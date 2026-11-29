@@ -20,7 +20,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-11-28T08:55:45.082Z"
+        "classifiedAt": "2026-11-29T08:46:42.843Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -60,7 +60,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-11-28T08:55:45.082Z"
+        "classifiedAt": "2026-11-29T08:46:42.843Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -100,7 +100,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-11-28T08:55:45.082Z"
+        "classifiedAt": "2026-11-29T08:46:42.843Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -140,7 +140,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-11-28T08:55:45.082Z"
+        "classifiedAt": "2026-11-29T08:46:42.843Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -180,7 +180,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-11-28T08:55:45.082Z"
+        "classifiedAt": "2026-11-29T08:46:42.843Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -220,7 +220,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-11-28T08:55:45.082Z"
+        "classifiedAt": "2026-11-29T08:46:42.843Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -260,7 +260,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-11-28T08:55:45.082Z"
+        "classifiedAt": "2026-11-29T08:46:42.843Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -300,7 +300,15 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-11-28T08:55:45.082Z"
+        "classifiedAt": "2026-11-29T08:46:42.843Z"
+      },
+      "advertorial": {
+        "status": "unmarked",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "标题摘要未命中试运行标记规则；不代表全文已经审查。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
       },
       "publicationStatus": "published",
       "locations": [
@@ -311,15 +319,7 @@
           "listingHash": "801eb9dc8b98a537c705ed7a4b9b8ab233bc612f2293cac05d78b2861f9769a9"
         }
       ],
-      "duplicateCandidates": [],
-      "advertorial": {
-        "status": "unmarked",
-        "method": "rules",
-        "basis": "title-description",
-        "reason": "标题摘要未命中试运行标记规则；不代表全文已经审查。",
-        "evidence": [],
-        "version": "advertorial-trial-1"
-      }
+      "duplicateCandidates": []
     },
     {
       "id": "7c6ba5f124dcaa6d63da",
@@ -340,7 +340,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-11-28T08:55:45.082Z"
+        "classifiedAt": "2026-11-29T08:46:42.843Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -380,7 +380,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-11-28T08:55:45.082Z"
+        "classifiedAt": "2026-11-29T08:46:42.843Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -420,7 +420,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-11-28T08:55:45.082Z"
+        "classifiedAt": "2026-11-29T08:46:42.843Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -460,7 +460,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-11-28T08:55:45.082Z"
+        "classifiedAt": "2026-11-29T08:46:42.843Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -489,10 +489,10 @@
       "title": "一个向量库，两种检索：VikingDB 关键词检索实践",
       "canonicalUrl": "https://www.toutiao.com/article/7712164480108511778",
       "author": "字节跳动技术团队",
-      "description": "给 content 字段加上 FullText 配置，指定 analyzer 为 standard，就可以使用关键词检索。",
+      "description": "引言用户搜索内容时，既可能用自然语言描述问题，也可能直接输入关键词。向量检索按语义相似度匹配文本，即使用词不同，也能找到意思相近的内容。但有些查询需要区分具体的名称、型号或编号。这类词语即使只差一个字符，也可能指向不同的对象，相关文档讨论的主题却很接近。",
       "publishedAt": "2026-11-25T17:37:09.000Z",
       "discoveredAt": "2026-11-26T09:32:25.608Z",
-      "updatedAt": "2026-11-26T09:32:25.608Z",
+      "updatedAt": "2026-11-29T08:46:38.970Z",
       "classification": {
         "status": "accepted",
         "topics": [],
@@ -500,7 +500,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-11-28T08:55:45.082Z"
+        "classifiedAt": "2026-11-29T08:46:42.843Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -516,7 +516,7 @@
           "sourceId": "bytedance-tech-toutiao",
           "externalId": "MS4wLjABAAAAVKlHQZBJGZmdsWK7YD2J35tCaIoSsZnMTKNkAzw6qEE:7712164480108511778",
           "url": "https://www.toutiao.com/article/7712164480108511778",
-          "listingHash": "71285f3a1ea60e2f30e07ab300cce937b2e40c4216b888eaac34d91da1583c20"
+          "listingHash": "d476a18d7e5b918158bf16040717f7dfdb09ff1513dd9291a83725d98e339b51"
         }
       ],
       "duplicateCandidates": []
@@ -540,7 +540,15 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-11-28T08:55:45.082Z"
+        "classifiedAt": "2026-11-29T08:46:42.843Z"
+      },
+      "advertorial": {
+        "status": "unmarked",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "标题摘要未命中试运行标记规则；不代表全文已经审查。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
       },
       "publicationStatus": "published",
       "locations": [
@@ -551,15 +559,7 @@
           "listingHash": "1bfc564eda57d88378dafb773a69e476ccecdd10ea96e5af3a69f21a3cd74bed"
         }
       ],
-      "duplicateCandidates": [],
-      "advertorial": {
-        "status": "unmarked",
-        "method": "rules",
-        "basis": "title-description",
-        "reason": "标题摘要未命中试运行标记规则；不代表全文已经审查。",
-        "evidence": [],
-        "version": "advertorial-trial-1"
-      }
+      "duplicateCandidates": []
     },
     {
       "id": "be97f4b949a939fc9e13",
@@ -580,7 +580,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-11-28T08:55:45.082Z"
+        "classifiedAt": "2026-11-29T08:46:42.843Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -609,10 +609,10 @@
       "title": "不用自建后端，前端页面也能接入云端数据了：Pages Data SDK 正式上线",
       "canonicalUrl": "https://www.toutiao.com/article/7712164445190947370",
       "author": "字节跳动技术团队",
-      "description": "IGA Pages 是火山引擎全站加速产品体系中的 Web 应用托管和部署能力。Pages Data SDK 让你在 Web 页面应用里直接创建、查询、更新和删除云端数据，不需要额外搭建后端服务和数据库。",
+      "description": "AI 帮你把页面做出来了，也部署上线了。换个设备打开，却发现之前添加的内容没了，因为数据还留在上一台电脑的浏览器里。想让所有人看到同一份数据，通常得再搭一个后端，申请数据库、写接口、处理部署。这条路，跟快速做出一个可用的应用刚好背道而驰。",
       "publishedAt": "2026-11-25T17:37:03.000Z",
       "discoveredAt": "2026-11-26T09:32:25.608Z",
-      "updatedAt": "2026-11-26T09:32:25.608Z",
+      "updatedAt": "2026-11-29T08:46:38.970Z",
       "classification": {
         "status": "accepted",
         "topics": [],
@@ -620,7 +620,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-11-28T08:55:45.082Z"
+        "classifiedAt": "2026-11-29T08:46:42.843Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -636,7 +636,7 @@
           "sourceId": "bytedance-tech-toutiao",
           "externalId": "MS4wLjABAAAAVKlHQZBJGZmdsWK7YD2J35tCaIoSsZnMTKNkAzw6qEE:7712164445190947370",
           "url": "https://www.toutiao.com/article/7712164445190947370",
-          "listingHash": "a01cb671f0f4dadd16cf45bdf98cf89558bdd54b25fb1e3f48bcfd7fb69b96d7"
+          "listingHash": "84b3a73b8efd7ddf24abccbb70fcfb4780b358d0c658fd0c4c0eb21a8aa8546c"
         }
       ],
       "duplicateCandidates": []
@@ -660,7 +660,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-11-28T08:55:45.082Z"
+        "classifiedAt": "2026-11-29T08:46:42.843Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -700,7 +700,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-11-28T08:55:45.082Z"
+        "classifiedAt": "2026-11-29T08:46:42.843Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -740,7 +740,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-11-28T08:55:45.082Z"
+        "classifiedAt": "2026-11-29T08:46:42.843Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -780,7 +780,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-11-28T08:55:45.082Z"
+        "classifiedAt": "2026-11-29T08:46:42.843Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -820,7 +820,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-11-28T08:55:45.082Z"
+        "classifiedAt": "2026-11-29T08:46:42.843Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -860,7 +860,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-11-28T08:55:45.082Z"
+        "classifiedAt": "2026-11-29T08:46:42.843Z"
       },
       "advertorial": {
         "status": "unmarked",
