@@ -2,13 +2,13 @@
   "schemaVersion": 1,
   "state": {
     "sourceId": "baidu-cloud-csdn-candidate",
-    "lastCheckedAt": "2026-11-30T09:52:36.295Z",
-    "lastSuccessAt": "2026-11-30T09:52:36.295Z",
-    "nextRunAt": "2026-12-01T09:52:36.295Z",
+    "lastCheckedAt": "2026-12-01T17:25:04.903Z",
+    "lastSuccessAt": "2026-12-01T17:25:04.903Z",
+    "nextRunAt": "2026-12-02T17:25:04.903Z",
     "consecutiveFailures": 0,
-    "etag": "\"6bc71d3f4a52567e7d490664912642bcd4b1a8ec30469efdc91a83a777e611a1\"",
-    "status": "not-modified",
-    "discovered": 0,
-    "httpStatus": 304
+    "etag": "\"b0ee6cfaace4559b75cf47031828e940caf01dd62482b233c8df6f299092bb7a\"",
+    "status": "success",
+    "discovered": 20,
+    "httpStatus": 200
   }
 }

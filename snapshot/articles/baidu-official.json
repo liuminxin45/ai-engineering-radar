@@ -20,7 +20,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-11-30T09:52:40.118Z"
+        "classifiedAt": "2026-12-01T17:25:07.460Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -60,7 +60,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-11-30T09:52:40.118Z"
+        "classifiedAt": "2026-12-01T17:25:07.460Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -100,7 +100,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-11-30T09:52:40.118Z"
+        "classifiedAt": "2026-12-01T17:25:07.460Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -142,7 +142,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-11-30T09:52:40.118Z"
+        "classifiedAt": "2026-12-01T17:25:07.460Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -182,7 +182,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-11-30T09:52:40.118Z"
+        "classifiedAt": "2026-12-01T17:25:07.460Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -222,7 +222,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-11-30T09:52:40.118Z"
+        "classifiedAt": "2026-12-01T17:25:07.460Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -262,7 +262,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-11-30T09:52:40.118Z"
+        "classifiedAt": "2026-12-01T17:25:07.460Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -302,7 +302,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-11-30T09:52:40.118Z"
+        "classifiedAt": "2026-12-01T17:25:07.460Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -342,7 +342,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-11-30T09:52:40.118Z"
+        "classifiedAt": "2026-12-01T17:25:07.460Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -382,7 +382,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-11-30T09:52:40.118Z"
+        "classifiedAt": "2026-12-01T17:25:07.460Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -422,7 +422,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-11-30T09:52:40.118Z"
+        "classifiedAt": "2026-12-01T17:25:07.460Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -444,6 +444,46 @@
       "duplicateCandidates": []
     },
     {
+      "id": "7216a10f5e29390ea47d",
+      "publisherId": "baidu-official",
+      "companyId": "baidu",
+      "contentType": "blog",
+      "title": "百度沧海构建 Agent 时代的存储基础设施",
+      "canonicalUrl": "https://blog.csdn.net/2301_82040283/article/details/171724150",
+      "author": "2301_82040283",
+      "description": "第三，是统一的多模数据存储能力。Agent 的启动、唤醒、和任务执行，都有很强的突发性，流量是瞬时的、洪峰的。其中，Workspace 工作区挂载 PFS，依托 PFS 的多租户、容量和性能隔离能力，为用户提供高性能、持久化的文件工作空间，满足 Agent 任务执行过程中的文件读写需求。随着 Agent 全面进入各个产业，无论是金融、制造、汽车、医疗、教育、零售，各行各业都在依托 Agent 处理复杂、自动化、持续性的业务任务，包括办公、研发、销售、内容创作、数据分析与挖掘等全业务场景。",
+      "publishedAt": "2026-12-01T09:44:48.000Z",
+      "discoveredAt": "2026-12-01T17:25:04.903Z",
+      "updatedAt": "2026-12-01T17:25:04.903Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-01T17:25:07.461Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "baidu-cloud-csdn-candidate",
+          "externalId": "https://blog.csdn.net/2301_82040283/article/details/171724150",
+          "url": "https://blog.csdn.net/2301_82040283/article/details/171724150",
+          "listingHash": "95b3467fded701ebe382461a48d442ba90c5cdcbf02c7ec964df37b73fc6fce2"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "unmarked",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "标题摘要未命中试运行标记规则；不代表全文已经审查。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
       "id": "7d681e2bb6ed18085b1c",
       "publisherId": "baidu-official",
       "companyId": "baidu",
@@ -462,7 +502,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-11-30T09:52:40.118Z"
+        "classifiedAt": "2026-12-01T17:25:07.460Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -502,7 +542,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-11-30T09:52:40.118Z"
+        "classifiedAt": "2026-12-01T17:25:07.460Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -541,7 +581,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-11-30T09:52:40.118Z"
+        "classifiedAt": "2026-12-01T17:25:07.460Z"
       },
       "advertorial": {
         "status": "suspected",
@@ -586,7 +626,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-11-30T09:52:40.118Z"
+        "classifiedAt": "2026-12-01T17:25:07.460Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -626,7 +666,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-11-30T09:52:40.118Z"
+        "classifiedAt": "2026-12-01T17:25:07.460Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -666,7 +706,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-11-30T09:52:40.118Z"
+        "classifiedAt": "2026-12-01T17:25:07.460Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -706,7 +746,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-11-30T09:52:40.118Z"
+        "classifiedAt": "2026-12-01T17:25:07.460Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -746,7 +786,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-11-30T09:52:40.118Z"
+        "classifiedAt": "2026-12-01T17:25:07.460Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -786,7 +826,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-11-30T09:52:40.118Z"
+        "classifiedAt": "2026-12-01T17:25:07.460Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -826,7 +866,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-11-30T09:52:40.118Z"
+        "classifiedAt": "2026-12-01T17:25:07.460Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -866,7 +906,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-11-30T09:52:40.118Z"
+        "classifiedAt": "2026-12-01T17:25:07.460Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -906,7 +946,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-11-30T09:52:40.118Z"
+        "classifiedAt": "2026-12-01T17:25:07.460Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -946,7 +986,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-11-30T09:52:40.118Z"
+        "classifiedAt": "2026-12-01T17:25:07.460Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -968,6 +1008,46 @@
       "duplicateCandidates": []
     },
     {
+      "id": "da21710952e9de74ab4c",
+      "publisherId": "baidu-official",
+      "companyId": "baidu",
+      "contentType": "blog",
+      "title": "让各种国产 AI 芯片，也能像 GPU 一样直驱网卡",
+      "canonicalUrl": "https://blog.csdn.net/2301_82040283/article/details/171723310",
+      "author": "2301_82040283",
+      "description": "DeepSeek 开源的高性能通信库 DeepEP，针对 MoE 专家并行场景优化了通信过程。其中，GPU 绕过 CPU 直接驱动网卡，是实现低时延通信的重要机制之一。但 NVIDIA GPU 的直驱方案与具体芯片、网卡绑定，换一款芯片或换一款网卡就要重新适配。国产各类 AI 加速卡 xPU 缺少适配时，只能退回 CPU 代理。百度百舸 LoongDirect 把直驱网卡做成芯片与网卡之间的通用接口：xPU 只写统一格式的描述符 CORD（写明发给谁、数据在哪、多长），由网卡自己翻译成本卡指令。芯片和网卡各",
+      "publishedAt": "2026-12-01T09:00:16.000Z",
+      "discoveredAt": "2026-12-01T17:25:04.903Z",
+      "updatedAt": "2026-12-01T17:25:04.903Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-01T17:25:07.461Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "baidu-cloud-csdn-candidate",
+          "externalId": "https://blog.csdn.net/2301_82040283/article/details/171723310",
+          "url": "https://blog.csdn.net/2301_82040283/article/details/171723310",
+          "listingHash": "38565da82a6ee7010954390df2998003748e5fc84e0210adf3fbbeba333d896b"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "unmarked",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "标题摘要未命中试运行标记规则；不代表全文已经审查。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
       "id": "e64acdb57fbebd7d2e31",
       "publisherId": "baidu-official",
       "companyId": "baidu",
@@ -986,7 +1066,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-11-30T09:52:40.118Z"
+        "classifiedAt": "2026-12-01T17:25:07.460Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -1026,7 +1106,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-11-30T09:52:40.118Z"
+        "classifiedAt": "2026-12-01T17:25:07.460Z"
       },
       "advertorial": {
         "status": "unmarked",

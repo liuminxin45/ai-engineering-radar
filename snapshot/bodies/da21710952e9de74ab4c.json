@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "body": {
+    "articleId": "da21710952e9de74ab4c",
+    "status": "ready",
+    "html": "<p>DeepSeek 开源的高性能通信库 DeepEP，针对 MoE 专家并行场景优化了通信过程。其中，GPU 绕过 CPU 直接驱动网卡，是实现低时延通信的重要机制之一。但 NVIDIA GPU 的直驱方案与具体芯片、网卡绑定，换一款芯片或换一款网卡就要重新适配。国产各类&nbsp;AI&nbsp;加速卡 xPU 缺少适配时，只能退回 CPU 代理。</p>\n\n<p>百度百舸 LoongDirect 把直驱网卡做成芯片与网卡之间的通用接口：xPU&nbsp;只写统一格式的描述符 CORD（写明发给谁、数据在哪、多长），由网卡自己翻译成本卡指令。芯片和网卡各适配一次即可互通，3 种芯片搭配 4 款网卡，适配工作从 12 套降到 7 套。</p>\n\n<p>在 H20 上的 DeepEP 测试中，LoongDirect 的 dispatch 时延比 CPU 代理低 31.5%～63.2%，多数测试档位与同卡 IBGDA 接近，每个节点省下 32 个 CPU 核。芯片和网卡分别完成 LoongDirect 接入后，便可复用统一接口进行组合，减少新硬件上线时重复开发适配的工作。</p>\n\n<p>此次研发成果，由百度智能云、北京云融芯联、星云智联共同完成。</p>\n\n<hr>\n<h2 id=\"section-1-业务背景-国产-xpu-为什么难以用上-deepep-的直驱通信\">1. &nbsp; &nbsp;业务背景：国产 xPU 为什么难以用上 DeepEP 的直驱通信<a class=\"heading-anchor\" href=\"#section-1-业务背景-国产-xpu-为什么难以用上-deepep-的直驱通信\" aria-label=\"链接到本节：1. 业务背景：国产 xPU 为什么难以用上 DeepEP 的直驱通信\">#</a></h2>\n\n<p>DeepEP 是 DeepSeek 开源的一套通信库，专门为 MoE 模型的专家并行（EP）设计。在 MoE 模型中，专家分布在多台机器上，每一层都要先把 token 发往对应专家所在的节点（dispatch），算完后再把结果收回来（combine）。这两次通信都在每一层的关键路径上，时延会直接叠加到整体耗时里。DeepEP 让 GPU 在发起通信时直接通知网卡发送数据，省去了主机 CPU 的转手，因此能把时延压得很低。目前 SGLang、vLLM 等主流推理框架都已接入 DeepEP。</p>\n\n<p>不过，直驱网卡的能力并不在 DeepEP 自己手里，而在它下面的通信栈。这条路径分三层。最上层是 DeepEP，负责专家路由和分发。中间是通信栈向设备侧提供的通信接口，如 NVSHMEM 和 NCCL GIN。最下层是把请求真正交给网卡的提交后端，如 NVSHMEM 的 IBGDA 和 NCCL GIN 的 GDAKI。不同通信栈的实现路径有所区别，但最终都需要解决一个问题：如何将设备侧的通信请求转换为网卡能够执行的操作。</p>\n\n<p>与硬件绑定的是最下层：提交后端要按网卡的指令格式填写请求，每款网卡都得单独实现，而 IBGDA 和 GDAKI 的设备侧代码都是针对 NVIDIA GPU 编写的。国产 AI xPU（各类 AI 加速芯片）要获得同样的直驱能力，就要在自己的通信库里为每一款网卡补上这一层。</p>\n\n<p>如果没有对应的提交后端，请求只能先交给主机上的 CPU 代理，再由代理转发给网卡。我们在同一块 ConnectX-7 网卡上做过对比，CPU 代理路径的 dispatch 时延是 GPU 直驱的 2.5 倍，而且代理线程还要长期占用 CPU 核。</p>\n\n<p>国内智算集群的现状让这个问题更加突出。一方面，加速卡的种类越来越多，百度百舸目前已兼容昆仑芯、昇腾、海光 DCU、英伟达等芯片，并支持在同一个集群里混用不同厂商、不同代际的芯片。另一方面，网卡也不再只有 NVIDIA ConnectX 一种选择，国产 400G RDMA 网卡已经在智算中心商用。客户最终选用哪款加速卡、搭配哪款网卡，往往取决于实际业务要求。</p>\n\n<p>由于直驱后端需要按「xPU × 网卡」逐一编写，组合越多，适配缺口就越大。在多芯集群中，n 种 xPU 搭配 m 款网卡，最多需要 n×m 套后端，每引入一种新芯片或新网卡，都要补上一批适配。即使集群只用一种国产 xPU，也可能要求更换网卡。如果芯片厂商的通信库还没有适配新网卡，客户就只能退回 CPU 代理，或者等待厂商排期。</p>\n\n<p>百度百舸 LoongDirect 就是为解决这个问题而设计的。它在 xPU 与网卡之间定义了不依赖具体 xPU 和网卡型号的通用接口，并提出统一的通信卸载请求描述符 CORD（Communication Offload Request Descriptor）。xPU 只需按 CORD 格式提交请求，网卡上的 LoongDirect 执行器读取 CORD 后，将其转换成符合本卡格式的指令，再由网卡完成后续的数据传输。</p>\n\n<p>这样，xPU 的通信库只要实现一次 CORD 提交接口，就能直驱所有支持 LoongDirect 的网卡。网卡只要实现一次 LoongDirect 执行器，也能被所有接入的 xPU 直驱。对多芯集群来说，每接入一种芯片或一款网卡，只需完成自己这一侧的适配。对单一芯片的集群来说，更换已支持 LoongDirect 的网卡，也能复用原有的 xPU 侧提交代码。</p>\n\n<p></p>\n\n<p><img alt=\"图片\" height=\"480\" src=\"https://i-blog.csdnimg.cn/img_convert/aafa2a05e94e295205e195b914977974.png\" width=\"883\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：图片\"></p>\n\n<p>LoongDirect 可以作为通信栈的底层网络提交后端，与 DeepEP 等上层通信组件配合使用。以 DeepEP 为例，它照常负责专家路由和数据分发，通过底层通信库发起通信请求，LoongDirect 则接手最底层的网卡提交环节，负责将通信请求交给网卡执行。</p>\n\n<p>在不同芯片平台上，LoongDirect 可以对接不同的通信栈：在 NVIDIA GPU 平台上，可以通过 NCCL GIN 集成。在昆仑芯 XPU 平台上，可以通过 XCCL 集成。在昇腾平台上，则可以与 HCCL 等通信栈配合。LoongDirect 不依赖特定通信库，而是通过统一的 CORD 接口提供底层网络提交能力。</p>\n\n<p></p>\n\n<p><img alt=\"图片\" height=\"612\" src=\"https://i-blog.csdnimg.cn/img_convert/4d054e463105dd271292d2ab2ecc586e.png\" width=\"1080\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：图片\"></p>\n\n<p>目前，我们已在 NVIDIA H20 和 400 Gb/s 商用可编程 RDMA 网卡上完成验证。在 DeepEP 低时延模式下，LoongDirect 的 dispatch 时延比 CPU 代理低 31.5% 至 63.2%，多数测试档位与同卡的 IBGDA 接近。在本次 EP16 部署中，稳态通信不再需要专用的 CPU 代理核，每个节点可节省 32 个核。</p>\n\n<h2 id=\"section-2-技术挑战-直驱后端为何需要逐款适配网卡\">2. &nbsp; &nbsp;技术挑战：直驱后端为何需要逐款适配网卡<a class=\"heading-anchor\" href=\"#section-2-技术挑战-直驱后端为何需要逐款适配网卡\" aria-label=\"链接到本节：2. 技术挑战：直驱后端为何需要逐款适配网卡\">#</a></h2>\n\n<p>要理解直驱后端为什么和网卡型号绑定，需要先看 RDMA 请求是如何提交的。每次 RDMA 操作提交时，都需要把通信库的请求填写成网卡能执行的工作队列项（WQE），再通过写门铃通知网卡。各家网卡的 WQE 布局和门铃操作方式各不相同，因此负责填写 WQE 的一方必须了解这款网卡。目前业界有两种做法，分别把这项工作交给主机 CPU 和设备侧。</p>\n\n<p></p>\n\n<p><img alt=\"图片\" height=\"453\" src=\"https://i-blog.csdnimg.cn/img_convert/36f73419c39d27657288e02093fb431d.png\" width=\"1080\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：图片\"></p>\n\n<p>CPU 代理的问题在于多了一次转手。xPU 先把请求放进共享队列，代理线程取走后再填写 WQE、敲门铃，网卡这时才开始发送。dispatch 阶段发送的是大量小消息，每一笔多出来的等待时间都很难被摊薄。此外，代理线程需要持续轮询，会一直占用 CPU 核。</p>\n\n<p>设备侧直连省掉了这次转手，代价是设备侧代码和网卡紧密绑定。以 ROCm XIO 为例，其 Beta 0.1.0 官方文档列出了 MLX5、BNXT、IONIC、ERNIC 四类网卡的实现路径，并分别说明相关操作的支持情况。多款网卡的接入仍需要处理各自的队列和提交差异。如果 n 种 xPU 都要直驱 m 款网卡，最多需要维护 n×m 套实现。新网卡上线后，也必须等对应的后端开发完成，才能用上直驱。</p>\n\n<p>因此，国产集群需要的方案要兼顾两者的优点：运行时，xPU 能绕过 CPU 直接发起小消息传输。接入时，同一种 xPU 的提交代码能复用到多款网卡上。</p>\n\n<h2 id=\"section-3-设计思路-用统一描述符解耦-xpu-与网卡\">3. &nbsp; &nbsp;设计思路：<strong>用统一描述符解耦 xPU 与网卡</strong><a class=\"heading-anchor\" href=\"#section-3-设计思路-用统一描述符解耦-xpu-与网卡\" aria-label=\"链接到本节：3. 设计思路：用统一描述符解耦 xPU 与网卡\">#</a></h2>\n\n<p>既然 WQE 的格式随网卡而变，LoongDirect 就把生成 WQE 的工作交给最了解格式的网卡来完成。</p>\n\n<p>一笔发送需要两类信息。第一类是发给谁、数据在哪里、长度是多少，这些由上层通信库决定；第二类是使用哪个队列、哪把密钥、指令按什么格式填写，这些由网卡侧处理。LoongDirect 让 xPU 把第一类信息写进通用格式的 CORD，网卡上的 LoongDirect 执行器读取 CORD 后，再结合本卡的队列和内存信息生成 WQE。</p>\n\n<p><img alt=\"图片\" height=\"371\" src=\"https://i-blog.csdnimg.cn/img_convert/b2fe16dd60a030c1236a1a68d708534b.png\" width=\"882\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：图片\"></p>\n\n<p>这样一来，适配工作就被拆分到了 xPU 和网卡两侧，双方只需对齐 CORD 这一种格式。对 xPU 来说，通信库只要支持写入 CORD，就能直驱所有能够解析并执行 CORD 的网卡，不必再逐款网卡开发后端。对网卡来说，LoongDirect 执行器只要能把 CORD 翻译成本卡的 WQE，所有支持 CORD 的 xPU 就都能直驱这款网卡。</p>\n\n<p>举个例子，假设集群里有 3 种 xPU 和 4 款网卡，过去最多要写 12 套后端，现在 xPU 侧写 3 套、网卡侧写 4 套，总共只需 7 套。专家路由和数据切分仍由 DeepEP 负责，不受这一改动影响。</p>\n\n<p></p>\n\n<p><img alt=\"图片\" height=\"488\" src=\"https://i-blog.csdnimg.cn/img_convert/c549b0794592a1026eadd44740eed6be.png\" width=\"880\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：图片\"></p>\n\n<p>由于 LoongDirect 执行器运行在网卡上，这套方案要求网卡具备可编程能力，或者由网卡厂商在网卡中实现执行器。</p>\n\n<p>这种分工也带来了新的开销：每个请求都要在网卡上多经过一次翻译。小消息对时延非常敏感，如果这一步的开销控制不好，直驱节省下来的时间就会被抵消。</p>\n\n<h2 id=\"section-4-方案实现-从请求提交到网卡侧调度优化\">4. &nbsp; &nbsp;方案实现：从请求提交到网卡侧调度优化<a class=\"heading-anchor\" href=\"#section-4-方案实现-从请求提交到网卡侧调度优化\" aria-label=\"链接到本节：4. 方案实现：从请求提交到网卡侧调度优化\">#</a></h2>\n\n<p>在具体实现上，LoongDirect 需要回答三个问题：一笔请求如何从 xPU 交到网卡；当大量小请求连续到来时，网卡如何调度和读取，才能避免翻译增加的开销抵消直驱收益；在 Top-k 分发中，一个 token 要发给多个专家时，能否进一步减少提交次数和跨网传输的份数。</p>\n\n<h3 id=\"section-4-1-一次远端写-从-cord-提交到-rdma-完成\">4.1. &nbsp; &nbsp;一次远端写：从 CORD 提交到 RDMA 完成<a class=\"heading-anchor\" href=\"#section-4-1-一次远端写-从-cord-提交到-rdma-完成\" aria-label=\"链接到本节：4.1. 一次远端写：从 CORD 提交到 RDMA 完成\">#</a></h3>\n\n<p>基础流程需要满足两点：一是 xPU 只负责写 CORD，不涉及网卡格式；二是 xPU 能及时知道哪些槽位可以复用。下面以一次远端写为例说明。</p>\n\n<p>假设 xPU 要把一批 token 写到远端 xPU。通信库首先找到目标 rank 对应的环形队列，在下一个空槽中写入一条 64 字节的 CORD。CORD 中的内存句柄、偏移和长度指明了要搬运的数据，操作码和信号编号则说明数据到达后要执行的动作。xPU 确认写入的 CORD 对网卡可见后，推进生产者索引 PI，并写一次门铃通知网卡。整个过程中，xPU 都不需要了解网卡的指令格式。</p>\n\n<p>网卡检测到新的 PI 后，通过 DMA 读回 CORD。LoongDirect 执行器根据目标队列和句柄查出对应的队列对（QP）和内存密钥，生成两条本卡格式的 WQE：第一条执行 RDMA 写，第二条为远端计数器加一。这两条 WQE 在同一个 QP 上按顺序执行，接收端使用的仍然是标准的 RDMA 操作。</p>\n\n<p>请求提交后，还需要将完成进度反馈给 xPU，才能安全地复用环形队列中的槽位。LoongDirect 通过网卡回写消费者索引 CI 来反馈完成进度。CI 表示截至当前，哪些请求对应的 RDMA 操作已经连续完成。</p>\n\n<p>下图用深度为 8 的环形队列说明索引推进过程，实际使用的环深远大于 8。当 PI 为 5、CI 为 1 时，槽 1 到槽 4 的请求尚未全部完成，不能覆盖。当 CI 推进到 3 时，槽 1 和槽 2 就可以重新写入。如果 PI − CI 达到环深，说明队列已满，xPU 需要等待 CI 前移后才能继续提交。</p>\n\n<p><img alt=\"图片\" height=\"493\" src=\"https://i-blog.csdnimg.cn/img_convert/f8f560217856d9b011216afc519423cb.png\" width=\"880\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：图片\"></p>\n\n<h3 id=\"section-4-2-连续小请求-硬件调度与批量拉取\">4.2. &nbsp; &nbsp;连续小请求：硬件调度与批量拉取<a class=\"heading-anchor\" href=\"#section-4-2-连续小请求-硬件调度与批量拉取\" aria-label=\"链接到本节：4.2. 连续小请求：硬件调度与批量拉取\">#</a></h3>\n\n<p>一次 dispatch 往往会同时用到多个发送队列，同一个队列中也可能连续写入多条请求。如果网卡每收到一条 CORD 就重新调度一次队列、跨 PCIe 读取一次设备内存，调度和读取的开销就会抵消直驱带来的收益。为此，我们在商用可编程网卡上把这两项工作都交给了硬件。</p>\n\n<p>在队列调度方面，xPU 写好 CORD 后敲门铃，硬件随即把对应队列标记为待处理。如果队列在等待调度期间又收到新的门铃，硬件不会让它重复排队，新写入的 CORD 会留在环中，等轮到时一并读取。当多个队列同时有请求时，硬件会在它们之间轮流处理，并且只在下游有空间时才发起拉取。</p>\n\n<p>在批量读取方面，轮到某个队列时，LoongDirect 执行器会根据可读请求的数量和到环尾的连续长度，决定本次读取多少条。当前原型单次最多读取 8 条连续的 CORD，共 512 字节。如果只有一条请求，执行器会立即取走；如果已经积累了 8 条，则通过一次 DMA 全部读回，再逐条翻译。这样，请求较少时不必为了凑批次而等待，请求较多时读取开销也能分摊到多条请求上。</p>\n\n<h3 id=\"section-4-3-top-k-多目的分发-一次提交-按节点合并发送\">4.3. &nbsp; &nbsp;Top-k 多目的分发：一次提交，按节点合并发送<a class=\"heading-anchor\" href=\"#section-4-3-top-k-多目的分发-一次提交-按节点合并发送\" aria-label=\"链接到本节：4.3. Top-k 多目的分发：一次提交，按节点合并发送\">#</a></h3>\n\n<p>以 DeepEP 的 Top-8 分发为例，一个 token 要发给 8 个专家。如果按专家逐个提交，xPU 需要为同一份数据写 8 条 CORD，跨网也要发送 8 份。即使网卡一次就把这 8 条请求全部取走，它们仍然是 xPU 逐条写出来的。既然网卡已经能够自己生成 WQE，多播扩展就把这部分工作也交给网卡，从提交和传输两个环节减少开销。</p>\n\n<p>在提交环节，上层根据专家路由结果确定目的列表，xPU 只需写一条多播任务描述符，其中包含 token 的地址、长度和 8 个专家的 ID，然后敲一次门铃。源端网卡读取专家列表后生成相应的 WQE，token 数据只从设备内存拉取一次，在网卡上重复使用。对于同一个 Top-8 token，xPU 侧的提交次数由 8 次减少到 1 次。</p>\n\n<p>在传输环节，源端网卡会根据专家 ID 查出各自的目的节点，把位于同一节点的专家合并为一个目标，并为 token 附上该节点的专家位图。目的端网卡再根据位图，把数据分发到本机对应 xPU 的接收区。</p>\n\n<p>跨网有效载荷的份数取决于专家的实际落点：如果 8 个远端专家分布在 4 个节点，每个节点只需接收一份，跨网有效载荷就从 8 份减为 4 份；如果 8 个专家分别位于 8 个节点，则仍需发送 8 份。多播把重复提交和同一目的节点上的重复传输交给网卡处理，使收益能够随专家分布体现出来。</p>\n\n<h2 id=\"section-5-测试结果-在-h20-上对比-cpu-代理与-ibgda\">5. &nbsp; &nbsp;测试结果：在 H20 上对比 CPU 代理与 IBGDA<a class=\"heading-anchor\" href=\"#section-5-测试结果-在-h20-上对比-cpu-代理与-ibgda\" aria-label=\"链接到本节：5. 测试结果：在 H20 上对比 CPU 代理与 IBGDA\">#</a></h2>\n\n<p>测试环境为两台服务器，每个节点配备 8 张 NVIDIA H20，每张 GPU 搭配一张 400 Gb/s 商用可编程 RDMA 网卡。CPU 代理、LoongDirect 和厂商 GPU 直连方案 IBGDA 均在同款网卡上进行对比。</p>\n\n<p>测试按「点到点基础操作、all-to-all 标准通信算子、DeepEP 专家并行通信」三个层次展开。点到点测试先观察单笔写入和并发提交的时延、吞吐及 CPU 占用；all-to-all 让多个 rank 同时互相发送数据，检验网卡上的翻译和调度在多对多通信中的表现；DeepEP 再引入专家路由结果、token 数据组织与 dispatch、combine 流程，检验面向 MoE 负载的通信时延。</p>\n\n<p>三层测试从基础操作逐步走向应用通信。all-to-all 是观察多对多通信能力的标准算子，DeepEP 则针对专家并行中的 token 分发和合并进行组织与优化，两者共同帮助判断底层直驱能力能否转化为实际通信收益。这里的 DeepEP 时延覆盖 dispatch 或 combine 通信过程。</p>\n\n<h3 id=\"section-5-1-点到点通信-时延-吞吐与-cpu-占用\">5.1. &nbsp; &nbsp;点到点通信：时延、吞吐与 CPU 占用<a class=\"heading-anchor\" href=\"#section-5-1-点到点通信-时延-吞吐与-cpu-占用\" aria-label=\"链接到本节：5.1. 点到点通信：时延、吞吐与 CPU 占用\">#</a></h3>\n\n<p>去掉 CPU 转手后，LoongDirect 的单笔时延和并发吞吐都优于 CPU 代理，并且并发越高，优势越明显，同时也不再占用代理核。</p>\n\n<p>在单笔 4 字节写并通知的场景下，LoongDirect 的往返时延比 CPU 代理低 8.5 μs，降幅约 26%。并发场景下的差距则主要来自代理线程的处理能力上限。以 16 KiB 写入为例，CPU 代理在 2 个线程块时就停留在约 4.4 GB/s。而 LoongDirect 从 1 个线程块的 4.76 GB/s 持续增长到 32 个线程块的 48.8 GB/s，约为同一并发条件下 CPU 代理写带宽的 11 倍。</p>\n\n<p><img alt=\"图片\" height=\"383\" src=\"https://i-blog.csdnimg.cn/img_convert/bbe37e00bf54fd3a118b94ecf414a0bd.png\" width=\"882\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：图片\"></p>\n\n<p>在 CPU 占用方面，本次 EP16 部署中，CPU 代理为每张 GPU 配置 4 个代理核，每个节点 8 张 GPU 共占用 32 个核。LoongDirect 的稳态通信路径只涉及 GPU 和网卡，不需要专用的代理核，因此每个节点可以节省这 32 个核。IBGDA 同样不占用代理核，LoongDirect 则进一步通过 CORD 统一设备侧提交接口，使更换已支持 LoongDirect 的网卡时，可以复用 xPU 侧的提交代码。</p>\n\n<h3 id=\"section-5-2-all-to-all-验证网卡侧翻译开销\">5.2. &nbsp; &nbsp;all-to-all：验证网卡侧翻译开销<a class=\"heading-anchor\" href=\"#section-5-2-all-to-all-验证网卡侧翻译开销\" aria-label=\"链接到本节：5.2. all-to-all：验证网卡侧翻译开销\">#</a></h3>\n\n<p>这项测试用于检验网卡上多出的一次翻译是否会拖慢多对多通信。结果显示，LoongDirect 在该测试中保持了与 IBGDA 接近的表现，小消息场景下时延更低。</p>\n\n<p>在两机 16 rank 的 all-to-all 测试中，当每个对端传输 512 B 时，LoongDirect 的时延为 20.87 μs，IBGDA 为 29.83 μs；当每个对端传输 64 KiB 及以上时，两者的时延差距在 3.5% 以内。</p>\n\n<p></p>\n\n<p><img alt=\"图片\" height=\"488\" src=\"https://i-blog.csdnimg.cn/img_convert/ca84542156f456d4df3a433158c11bb3.png\" width=\"880\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：图片\"></p>\n\n<h4>5.3. &nbsp; &nbsp;DeepEP：dispatch 与 combine 的时延对比</h4>\n\n<p>在 DeepEP 测试中，LoongDirect 的 dispatch 和 combine 时延均低于 CPU 代理，多数档位与 IBGDA 接近，在每 rank 128 个 token 这一档，IBGDA 更快。</p>\n\n<p>测试采用 DeepEP 官方的低时延配置：两机 EP16、128 个专家、top-k 为 8、隐藏维度 7168，dispatch 使用 FP8，combine 使用 BF16。LoongDirect 默认使用 8 个 context，IBGDA 使用 8 个 QP。开启 NVLink 时，只有跨节点流量经过网卡。关闭 NVLink 后，节点内流量也会经过网卡。</p>\n\n<p>在图中的四档负载下，关闭 NVLink 时，LoongDirect 的 dispatch 时延比 CPU 代理低 31.5% 至 47.4%。开启 NVLink 时，降幅为 35.1% 至 63.2%。例如，在开启 NVLink、每 rank 64 个 token 的情况下，CPU 代理耗时 183.5 μs，LoongDirect 为 67.6 μs。与同卡的 IBGDA 相比，LoongDirect 在图中各档均快 1.0 至 5.5 μs。</p>\n\n<p></p>\n\n<p><img alt=\"图片\" height=\"626\" src=\"https://i-blog.csdnimg.cn/img_convert/7eda70ab33c60bf18e44523e2d4960ed.png\" width=\"1080\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：图片\"></p>\n\n<p>图中未展示的每 rank 128 个 token 档位，在默认配置下 IBGDA 更快：关闭 NVLink 时，LoongDirect 和 IBGDA 分别为 200.5 μs 和 187.9 μs；开启 NVLink 时，分别为 121.1 μs 和 112.0 μs。如果把双方的 context 或 QP 都减少到 2 个，关闭 NVLink 时的差距可以缩小到 4.2 μs。</p>\n\n<p>combine 的情况类似。关闭 NVLink 时，LoongDirect 比 CPU 代理低 2.9% 至 25.5%；开启 NVLink 时，降幅为 11.7% 至 46.8%。差距最小的一档出现在关闭 NVLink、每 rank 8 个 token 时，LoongDirect 为 65.8 μs，CPU 代理为 67.8 μs。与同卡的 IBGDA 相比，图中 combine 各档的时延差距都在 4.6 μs 以内。</p>\n\n<h3 id=\"section-6-生态价值-让不同-xpu-与网卡共享直驱能力\">6. &nbsp; &nbsp;生态价值：让不同 xPU 与网卡共享直驱能力<a class=\"heading-anchor\" href=\"#section-6-生态价值-让不同-xpu-与网卡共享直驱能力\" aria-label=\"链接到本节：6. 生态价值：让不同 xPU 与网卡共享直驱能力\">#</a></h3>\n\n<p>H20 上的验证表明，通过通用描述符把请求交给网卡执行，可以在省去 CPU 代理的同时，获得与专用直驱路径接近的通信性能。LoongDirect 将这一机制用于 xPU 与网卡之间的通用接口，为更多算力卡和网卡复用直驱能力提供了接入方式。</p>\n\n<p>对 xPU 厂商而言，接入工作集中在通信库的设备侧：实现 CORD 写入、PI 推进和门铃通知，并根据 CI 回收槽位。完成这一侧适配后，就可以复用所有已实现 LoongDirect 执行器的网卡，无需为每款网卡分别编写 WQE 和门铃提交代码。</p>\n\n<p>对网卡厂商而言，接入工作集中在网卡侧：实现 LoongDirect 执行器，将 CORD 转换成本卡的 WQE，并反馈完成进度。完成这一侧适配后，就能面向所有已接入 CORD 的 xPU 提供直驱能力，无需随算力卡种类增加而逐一开发新的设备侧后端。</p>\n\n<p>这种分工把原本随硬件组合增加的适配工作，转化为围绕统一接口分别开展的工作。新增一种 xPU，已有的网卡实现可以继续复用。新增一款网卡，已有的 xPU 提交代码也可以继续复用。随着更多厂商接入，后续算力卡与网卡的适配工作将大幅减轻，每新增一种硬件，都能与已有适配的另一侧硬件形成更多组合。</p>\n\n<p>对于集群建设者，这意味着可以结合具体业务要求选择算力卡与网卡，并在硬件更新时保留已有的通信适配成果。多芯集群能够更灵活地扩展硬件组合，单一芯片的集群也能更方便地引入新的网卡。</p>\n\n<p>我们希望与算力卡、网卡及通信软件伙伴共同推进这一接口的应用，让直驱通信能力在更多国产硬件之间复用。通过减少硬件组合带来的重复适配，产业链各方可以把更多精力投入通信性能、模型运行效率和集群规模的提升，让多样化算力更便捷地服务于大模型训练与推理。</p>",
+    "headings": [
+      {
+        "id": "section-1-业务背景-国产-xpu-为什么难以用上-deepep-的直驱通信",
+        "level": 2,
+        "text": "1. 业务背景：国产 xPU 为什么难以用上 DeepEP 的直驱通信"
+      },
+      {
+        "id": "section-2-技术挑战-直驱后端为何需要逐款适配网卡",
+        "level": 2,
+        "text": "2. 技术挑战：直驱后端为何需要逐款适配网卡"
+      },
+      {
+        "id": "section-3-设计思路-用统一描述符解耦-xpu-与网卡",
+        "level": 2,
+        "text": "3. 设计思路：用统一描述符解耦 xPU 与网卡"
+      },
+      {
+        "id": "section-4-方案实现-从请求提交到网卡侧调度优化",
+        "level": 2,
+        "text": "4. 方案实现：从请求提交到网卡侧调度优化"
+      },
+      {
+        "id": "section-4-1-一次远端写-从-cord-提交到-rdma-完成",
+        "level": 3,
+        "text": "4.1. 一次远端写：从 CORD 提交到 RDMA 完成"
+      },
+      {
+        "id": "section-4-2-连续小请求-硬件调度与批量拉取",
+        "level": 3,
+        "text": "4.2. 连续小请求：硬件调度与批量拉取"
+      },
+      {
+        "id": "section-4-3-top-k-多目的分发-一次提交-按节点合并发送",
+        "level": 3,
+        "text": "4.3. Top-k 多目的分发：一次提交，按节点合并发送"
+      },
+      {
+        "id": "section-5-测试结果-在-h20-上对比-cpu-代理与-ibgda",
+        "level": 2,
+        "text": "5. 测试结果：在 H20 上对比 CPU 代理与 IBGDA"
+      },
+      {
+        "id": "section-5-1-点到点通信-时延-吞吐与-cpu-占用",
+        "level": 3,
+        "text": "5.1. 点到点通信：时延、吞吐与 CPU 占用"
+      },
+      {
+        "id": "section-5-2-all-to-all-验证网卡侧翻译开销",
+        "level": 3,
+        "text": "5.2. all-to-all：验证网卡侧翻译开销"
+      },
+      {
+        "id": "section-6-生态价值-让不同-xpu-与网卡共享直驱能力",
+        "level": 3,
+        "text": "6. 生态价值：让不同 xPU 与网卡共享直驱能力"
+      }
+    ],
+    "textLength": 8644,
+    "readingMinutes": 20,
+    "sourceId": "baidu-cloud-csdn-candidate",
+    "sourceUrl": "https://blog.csdn.net/2301_82040283/article/details/171723310",
+    "ruleId": "csdn",
+    "ruleVersion": "3",
+    "engineVersion": "radar-reader-2",
+    "contentHash": "75b5607cb7dc57d90e94986566b73bb3bb9fc8822b3a249d86d078da2a8cbc74",
+    "fetchedAt": "2026-12-01T17:25:11.386Z",
+    "checkedAt": "2026-12-01T17:25:11.386Z",
+    "nextRetryAt": "2026-12-31T17:25:11.386Z",
+    "warnings": [],
+    "acquisition": {
+      "provider": "rsshub-http",
+      "attempts": [
+        {
+          "provider": "rsshub-http",
+          "status": "success"
+        }
+      ]
+    }
+  }
+}
