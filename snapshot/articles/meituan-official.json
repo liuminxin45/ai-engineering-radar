@@ -19,7 +19,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-02T22:44:35.137Z"
+        "classifiedAt": "2026-12-04T02:00:36.335Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -58,7 +58,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-02T22:44:35.137Z"
+        "classifiedAt": "2026-12-04T02:00:36.335Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -97,7 +97,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-02T22:44:35.137Z"
+        "classifiedAt": "2026-12-04T02:00:36.335Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -136,7 +136,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-02T22:44:35.137Z"
+        "classifiedAt": "2026-12-04T02:00:36.335Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -176,7 +176,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-02T22:44:35.137Z"
+        "classifiedAt": "2026-12-04T02:00:36.335Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -216,7 +216,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-02T22:44:35.137Z"
+        "classifiedAt": "2026-12-04T02:00:36.335Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -256,7 +256,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-02T22:44:35.137Z"
+        "classifiedAt": "2026-12-04T02:00:36.335Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -295,7 +295,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-02T22:44:35.137Z"
+        "classifiedAt": "2026-12-04T02:00:36.335Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -334,7 +334,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-02T22:44:35.137Z"
+        "classifiedAt": "2026-12-04T02:00:36.335Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -374,7 +374,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-02T22:44:35.137Z"
+        "classifiedAt": "2026-12-04T02:00:36.335Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -413,7 +413,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-02T22:44:35.137Z"
+        "classifiedAt": "2026-12-04T02:00:36.335Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -453,7 +453,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-02T22:44:35.137Z"
+        "classifiedAt": "2026-12-04T02:00:36.335Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -492,7 +492,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-02T22:44:35.137Z"
+        "classifiedAt": "2026-12-04T02:00:36.335Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -531,7 +531,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-02T22:44:35.137Z"
+        "classifiedAt": "2026-12-04T02:00:36.335Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -553,6 +553,46 @@
       "duplicateCandidates": []
     },
     {
+      "id": "e1c7bc455a91727a4905",
+      "publisherId": "meituan-official",
+      "companyId": "meituan",
+      "contentType": "blog",
+      "title": "从代码生成到可信交付：美团 AIDE 数据研发 Agent 实践",
+      "canonicalUrl": "https://tech.meituan.com/2026/12/03/Agent-AIDE-in-meituan.html",
+      "description": "美团 AIDE 将跨多个系统的数据研发工作组织为面向 Agent 的流程，把平台工具、开发规范与业务知识用于需求澄清、方案设计、开发、测试和上线。知识库中的语义层按业务域组织术语、指标口径、实体关系和资产映射，为 Agent 理解业务、选择资产提供依据。数据开发人员的经验经过确认后沉淀，日常反馈与评测用于更新知识和召回策略。任务执行中，业务判断和关键变更保留人工确认，权限、安全与运行状态由平台校验。",
+      "language": "zh-CN",
+      "publishedAt": "2026-12-02T16:00:00.000Z",
+      "discoveredAt": "2026-12-04T02:00:29.254Z",
+      "updatedAt": "2026-12-04T02:00:29.254Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-04T02:00:36.335Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "meituan",
+          "externalId": "https://tech.meituan.com/2026/12/03/Agent-AIDE-in-meituan.html",
+          "url": "https://tech.meituan.com/2026/12/03/Agent-AIDE-in-meituan.html",
+          "listingHash": "dfb43fd1a6607c0b8915c8f2fb3fdf5ba7fb561f454d82ce4c231119cf890731"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "unmarked",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "标题摘要未命中试运行标记规则；不代表全文已经审查。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
       "id": "e7cce306861f27d09386",
       "publisherId": "meituan-official",
       "companyId": "meituan",
@@ -570,7 +610,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-02T22:44:35.137Z"
+        "classifiedAt": "2026-12-04T02:00:36.335Z"
       },
       "advertorial": {
         "status": "unmarked",
