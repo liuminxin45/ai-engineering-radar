@@ -20,7 +20,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-04T02:00:36.335Z"
+        "classifiedAt": "2026-12-05T09:02:59.188Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -60,7 +60,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-04T02:00:36.335Z"
+        "classifiedAt": "2026-12-05T09:02:59.188Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -100,7 +100,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-04T02:00:36.335Z"
+        "classifiedAt": "2026-12-05T09:02:59.188Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -142,7 +142,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-04T02:00:36.335Z"
+        "classifiedAt": "2026-12-05T09:02:59.188Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -182,7 +182,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-04T02:00:36.335Z"
+        "classifiedAt": "2026-12-05T09:02:59.188Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -204,6 +204,46 @@
       "duplicateCandidates": []
     },
     {
+      "id": "2d7ba220ba03bcba0b96",
+      "publisherId": "baidu-official",
+      "companyId": "baidu",
+      "contentType": "blog",
+      "title": "百度智能云 KV Cache 容量扩展之路：G3.5 技术实践与 PreCache 产品化落地",
+      "canonicalUrl": "https://blog.csdn.net/2301_82040283/article/details/171847347",
+      "author": "2301_82040283",
+      "description": "既然无法调整 KV 的布局，百度百舸便从数据搬运方式上入手，将数据合并方向从 Page 调整为 Layer：同一 Page 内不同 Layer 的数据可以连续读取，先将整段数据写入 staging buffer，再通过一次 Kernel 操作将数据分发到各个 Layer。从技术架构来看，G3.5 集中式 SSD 池化方案的核心思路是将 KV Cache 存储能力从计算节点中解耦，通过独立的存储资源池承接大规模缓存数据，再结合高速网络、缓存管理和数据传输优化，在扩展容量的同时控制访问开销。",
+      "publishedAt": "2026-12-04T02:02:38.000Z",
+      "discoveredAt": "2026-12-05T09:02:56.825Z",
+      "updatedAt": "2026-12-05T09:02:56.825Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-05T09:02:59.189Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "baidu-cloud-csdn-candidate",
+          "externalId": "https://blog.csdn.net/2301_82040283/article/details/171847347",
+          "url": "https://blog.csdn.net/2301_82040283/article/details/171847347",
+          "listingHash": "84eec501500415d8c131548f757a363dfd29d14b7cd2cbbf78eedf2b2247d1da"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "unmarked",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "标题摘要未命中试运行标记规则；不代表全文已经审查。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
       "id": "2ee9e20973dc490c6018",
       "publisherId": "baidu-official",
       "companyId": "baidu",
@@ -222,7 +262,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-04T02:00:36.335Z"
+        "classifiedAt": "2026-12-05T09:02:59.188Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -262,7 +302,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-04T02:00:36.335Z"
+        "classifiedAt": "2026-12-05T09:02:59.188Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -302,7 +342,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-04T02:00:36.335Z"
+        "classifiedAt": "2026-12-05T09:02:59.188Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -342,7 +382,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-04T02:00:36.335Z"
+        "classifiedAt": "2026-12-05T09:02:59.188Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -382,7 +422,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-04T02:00:36.335Z"
+        "classifiedAt": "2026-12-05T09:02:59.188Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -422,7 +462,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-04T02:00:36.335Z"
+        "classifiedAt": "2026-12-05T09:02:59.188Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -462,7 +502,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-04T02:00:36.335Z"
+        "classifiedAt": "2026-12-05T09:02:59.188Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -502,7 +542,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-04T02:00:36.335Z"
+        "classifiedAt": "2026-12-05T09:02:59.188Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -542,7 +582,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-04T02:00:36.335Z"
+        "classifiedAt": "2026-12-05T09:02:59.188Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -581,7 +621,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-04T02:00:36.335Z"
+        "classifiedAt": "2026-12-05T09:02:59.188Z"
       },
       "advertorial": {
         "status": "suspected",
@@ -626,7 +666,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-04T02:00:36.335Z"
+        "classifiedAt": "2026-12-05T09:02:59.188Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -666,7 +706,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-04T02:00:36.335Z"
+        "classifiedAt": "2026-12-05T09:02:59.188Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -706,7 +746,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-04T02:00:36.335Z"
+        "classifiedAt": "2026-12-05T09:02:59.188Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -746,7 +786,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-04T02:00:36.335Z"
+        "classifiedAt": "2026-12-05T09:02:59.188Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -786,7 +826,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-04T02:00:36.335Z"
+        "classifiedAt": "2026-12-05T09:02:59.188Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -826,7 +866,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-04T02:00:36.335Z"
+        "classifiedAt": "2026-12-05T09:02:59.188Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -866,7 +906,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-04T02:00:36.335Z"
+        "classifiedAt": "2026-12-05T09:02:59.188Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -906,7 +946,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-04T02:00:36.335Z"
+        "classifiedAt": "2026-12-05T09:02:59.188Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -946,7 +986,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-04T02:00:36.335Z"
+        "classifiedAt": "2026-12-05T09:02:59.188Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -986,7 +1026,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-04T02:00:36.335Z"
+        "classifiedAt": "2026-12-05T09:02:59.188Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -1026,7 +1066,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-04T02:00:36.335Z"
+        "classifiedAt": "2026-12-05T09:02:59.188Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -1066,7 +1106,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-04T02:00:36.335Z"
+        "classifiedAt": "2026-12-05T09:02:59.188Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -1106,7 +1146,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-04T02:00:36.335Z"
+        "classifiedAt": "2026-12-05T09:02:59.188Z"
       },
       "advertorial": {
         "status": "unmarked",

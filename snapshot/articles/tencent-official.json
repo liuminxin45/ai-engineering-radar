@@ -20,7 +20,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-04T02:00:36.335Z"
+        "classifiedAt": "2026-12-05T09:02:59.188Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -60,7 +60,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-04T02:00:36.335Z"
+        "classifiedAt": "2026-12-05T09:02:59.188Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -101,7 +101,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-04T02:00:36.335Z"
+        "classifiedAt": "2026-12-05T09:02:59.188Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -123,6 +123,47 @@
       "duplicateCandidates": []
     },
     {
+      "id": "16312dfc8ef5ffb3aafa",
+      "publisherId": "tencent-official",
+      "companyId": "tencent",
+      "contentType": "blog",
+      "title": "最高提速4.2倍！腾讯混元开源新一代草稿模型DFly2",
+      "canonicalUrl": "https://news.qq.com/rain/a/20261204A0C0IR00",
+      "author": "腾讯技术工程",
+      "description": "我们把让 Hy4 flash 模型变得更快的秘密武器，开源了。不久前发布的混元旗舰系列模型 Hy4 flash 把上下文拉到了百万级——整份长文档、整个代码库、几十轮的 Agent 轨迹，都能一次读进去。模型开源之后，这也成了社区用得最多的场景之一。而上下文一长，新的瓶颈就浮上来了，那就是生成速度。大模型每吐一个字，都要把整个...",
+      "language": "zh-CN",
+      "publishedAt": "2026-12-04T09:36:54.000Z",
+      "discoveredAt": "2026-12-05T09:02:54.153Z",
+      "updatedAt": "2026-12-05T09:02:54.153Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-05T09:02:59.189Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "tencent-qqnews",
+          "externalId": "20261204A0C0IR00",
+          "url": "https://news.qq.com/rain/a/20261204A0C0IR00",
+          "listingHash": "9e566b773b7ea4d32e4123010c19e0ca716375e6eb1179dc824e1d1c054a8f30"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "unmarked",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "标题摘要未命中试运行标记规则；不代表全文已经审查。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
       "id": "19483d4c33c55702ba4a",
       "publisherId": "tencent-official",
       "companyId": "tencent",
@@ -141,7 +182,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-04T02:00:36.335Z"
+        "classifiedAt": "2026-12-05T09:02:59.188Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -181,7 +222,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-04T02:00:36.335Z"
+        "classifiedAt": "2026-12-05T09:02:59.188Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -222,7 +263,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-04T02:00:36.335Z"
+        "classifiedAt": "2026-12-05T09:02:59.188Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -262,7 +303,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-04T02:00:36.335Z"
+        "classifiedAt": "2026-12-05T09:02:59.188Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -303,7 +344,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-04T02:00:36.335Z"
+        "classifiedAt": "2026-12-05T09:02:59.188Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -343,7 +384,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-04T02:00:36.335Z"
+        "classifiedAt": "2026-12-05T09:02:59.188Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -384,7 +425,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-04T02:00:36.335Z"
+        "classifiedAt": "2026-12-05T09:02:59.188Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -425,7 +466,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-04T02:00:36.335Z"
+        "classifiedAt": "2026-12-05T09:02:59.188Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -465,7 +506,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-04T02:00:36.335Z"
+        "classifiedAt": "2026-12-05T09:02:59.188Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -505,7 +546,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-04T02:00:36.335Z"
+        "classifiedAt": "2026-12-05T09:02:59.188Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -545,7 +586,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-04T02:00:36.335Z"
+        "classifiedAt": "2026-12-05T09:02:59.188Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -585,7 +626,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-04T02:00:36.335Z"
+        "classifiedAt": "2026-12-05T09:02:59.188Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -625,7 +666,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-04T02:00:36.335Z"
+        "classifiedAt": "2026-12-05T09:02:59.188Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -666,7 +707,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-04T02:00:36.335Z"
+        "classifiedAt": "2026-12-05T09:02:59.188Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -707,7 +748,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-04T02:00:36.335Z"
+        "classifiedAt": "2026-12-05T09:02:59.188Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -748,7 +789,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-04T02:00:36.335Z"
+        "classifiedAt": "2026-12-05T09:02:59.188Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -789,7 +830,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-04T02:00:36.335Z"
+        "classifiedAt": "2026-12-05T09:02:59.188Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -830,7 +871,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-04T02:00:36.335Z"
+        "classifiedAt": "2026-12-05T09:02:59.188Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -870,7 +911,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-04T02:00:36.335Z"
+        "classifiedAt": "2026-12-05T09:02:59.188Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -910,7 +951,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-04T02:00:36.335Z"
+        "classifiedAt": "2026-12-05T09:02:59.188Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -950,7 +991,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-04T02:00:36.335Z"
+        "classifiedAt": "2026-12-05T09:02:59.188Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -991,7 +1032,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-04T02:00:36.335Z"
+        "classifiedAt": "2026-12-05T09:02:59.188Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -1032,7 +1073,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-04T02:00:36.335Z"
+        "classifiedAt": "2026-12-05T09:02:59.188Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -1072,7 +1113,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-04T02:00:36.335Z"
+        "classifiedAt": "2026-12-05T09:02:59.188Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -1112,7 +1153,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-04T02:00:36.335Z"
+        "classifiedAt": "2026-12-05T09:02:59.188Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -1152,7 +1193,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-04T02:00:36.335Z"
+        "classifiedAt": "2026-12-05T09:02:59.188Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -1192,7 +1233,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-04T02:00:36.335Z"
+        "classifiedAt": "2026-12-05T09:02:59.188Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -1232,7 +1273,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-04T02:00:36.335Z"
+        "classifiedAt": "2026-12-05T09:02:59.188Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -1273,7 +1314,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-04T02:00:36.335Z"
+        "classifiedAt": "2026-12-05T09:02:59.188Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -1314,7 +1355,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-04T02:00:36.335Z"
+        "classifiedAt": "2026-12-05T09:02:59.188Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -1355,7 +1396,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-04T02:00:36.335Z"
+        "classifiedAt": "2026-12-05T09:02:59.188Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -1396,7 +1437,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-04T02:00:36.335Z"
+        "classifiedAt": "2026-12-05T09:02:59.188Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -1436,7 +1477,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-04T02:00:36.335Z"
+        "classifiedAt": "2026-12-05T09:02:59.188Z"
       },
       "advertorial": {
         "status": "unmarked",
