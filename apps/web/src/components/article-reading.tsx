@@ -19,7 +19,18 @@ type CopyTipState = {
   text: string;
   top: number;
   left: number;
+  visible: boolean;
 };
+
+const CODE_TIP_HOVER_DELAY = 380;
+const CODE_TIP_EXIT_MS = 120;
+
+function prefersReducedMotion() {
+  return (
+    typeof window !== "undefined" &&
+    Boolean(window.matchMedia?.("(prefers-reduced-motion: reduce)").matches)
+  );
+}
 
 const copySvg =
   '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4.5a2 2 0 0 1-2-2V4.5a2 2 0 0 1 2-2H13a2 2 0 0 1 2 2V5"/></svg>';
@@ -169,11 +180,61 @@ export function ArticleReading({
       container.querySelectorAll<HTMLPreElement>(".markdown-body pre"),
     );
 
+    let openTimer: number | undefined;
+    let closeTimer: number | undefined;
+    let frameId: number | undefined;
+
+    const clearTipTimers = () => {
+      if (openTimer !== undefined) {
+        clearTimeout(openTimer);
+        openTimer = undefined;
+      }
+      if (closeTimer !== undefined) {
+        clearTimeout(closeTimer);
+        closeTimer = undefined;
+      }
+      if (frameId !== undefined) {
+        cancelAnimationFrame(frameId);
+        frameId = undefined;
+      }
+    };
+
     const showTipFor = (button: HTMLButtonElement, text: string) => {
+      clearTipTimers();
       const rect = button.getBoundingClientRect();
-      const left = Math.max(8, Math.min(rect.left + rect.width / 2, innerWidth - 60));
+      const left = Math.max(
+        48,
+        Math.min(rect.left + rect.width / 2, innerWidth - 60),
+      );
       const top = rect.bottom + 8;
-      setCopyTip({ text, top, left });
+      if (prefersReducedMotion()) {
+        setCopyTip({ text, top, left, visible: true });
+        return;
+      }
+      setCopyTip((current) =>
+        current?.visible
+          ? { text, top, left, visible: true }
+          : { text, top, left, visible: false },
+      );
+      frameId = requestAnimationFrame(() => {
+        frameId = undefined;
+        setCopyTip((current) => (current ? { ...current, visible: true } : null));
+      });
+    };
+
+    const hideTip = (immediate = false) => {
+      clearTipTimers();
+      if (immediate || prefersReducedMotion()) {
+        setCopyTip(null);
+        return;
+      }
+      setCopyTip((current) =>
+        current ? { ...current, visible: false } : null,
+      );
+      closeTimer = window.setTimeout(() => {
+        closeTimer = undefined;
+        setCopyTip(null);
+      }, CODE_TIP_EXIT_MS);
     };
 
     for (const pre of pres) {
@@ -195,9 +256,14 @@ export function ArticleReading({
 
       const onEnter = (event: PointerEvent) => {
         if (event.pointerType === "touch") return;
-        showTipFor(btn, copied ? "已复制" : "复制代码");
+        clearTipTimers();
+        openTimer = window.setTimeout(() => {
+          openTimer = undefined;
+          showTipFor(btn, copied ? "已复制" : "复制代码");
+        }, CODE_TIP_HOVER_DELAY);
       };
-      const onLeave = () => setCopyTip(null);
+      const onLeave = () => hideTip(false);
+      const onPointerDown = () => clearTipTimers();
       const onFocus = () => {
         try {
           if (!btn.matches(":focus-visible")) return;
@@ -206,7 +272,7 @@ export function ArticleReading({
         }
         showTipFor(btn, copied ? "已复制" : "复制代码");
       };
-      const onBlur = () => setCopyTip(null);
+      const onBlur = () => hideTip(false);
       const onClick = async () => {
         const text =
           pre.querySelector("code")?.textContent ?? pre.textContent ?? "";
@@ -223,7 +289,9 @@ export function ArticleReading({
             btn.innerHTML = copySvg;
             delete btn.dataset.copied;
             btn.setAttribute("aria-label", "复制代码");
-            setCopyTip((current) => (current ? { ...current, text: "复制代码" } : null));
+            setCopyTip((current) =>
+              current ? { ...current, text: "复制代码" } : null,
+            );
           }, 1800);
         } catch {
           showTipFor(btn, "复制失败");
@@ -232,6 +300,7 @@ export function ArticleReading({
 
       btn.addEventListener("pointerenter", onEnter);
       btn.addEventListener("pointerleave", onLeave);
+      btn.addEventListener("pointerdown", onPointerDown);
       btn.addEventListener("focus", onFocus);
       btn.addEventListener("blur", onBlur);
       btn.addEventListener("click", onClick);
@@ -240,6 +309,7 @@ export function ArticleReading({
         if (resetTimer) clearTimeout(resetTimer);
         btn.removeEventListener("pointerenter", onEnter);
         btn.removeEventListener("pointerleave", onLeave);
+        btn.removeEventListener("pointerdown", onPointerDown);
         btn.removeEventListener("focus", onFocus);
         btn.removeEventListener("blur", onBlur);
         btn.removeEventListener("click", onClick);
@@ -247,9 +317,10 @@ export function ArticleReading({
       });
     }
 
-    const clearOnScroll = () => setCopyTip(null);
+    const clearOnScroll = () => hideTip(true);
     window.addEventListener("scroll", clearOnScroll, { passive: true });
     return () => {
+      clearTipTimers();
       window.removeEventListener("scroll", clearOnScroll);
       setCopyTip(null);
       for (const cleanup of cleanups) cleanup();
@@ -299,11 +370,11 @@ export function ArticleReading({
             role="tooltip"
             className={tooltipStyles.tooltip}
             data-side="bottom"
-            data-visible="true"
+            data-visible={copyTip.visible ? "true" : "false"}
             style={{
               top: copyTip.top,
               left: copyTip.left,
-              transform: "translateX(-50%)",
+              translate: "-50% 0",
             }}
           >
             {copyTip.text}

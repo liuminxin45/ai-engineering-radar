@@ -10,6 +10,15 @@ import {
 } from "react";
 import { createPortal } from "react-dom";
 
+const EXIT_DURATION = 140;
+
+function prefersReducedMotion() {
+  return (
+    typeof window !== "undefined" &&
+    Boolean(window.matchMedia?.("(prefers-reduced-motion: reduce)").matches)
+  );
+}
+
 export function Popover({
   open,
   onOpenChange,
@@ -33,46 +42,94 @@ export function Popover({
 }) {
   const panelRef = useRef<HTMLDivElement>(null);
   const [portal, setPortal] = useState<Element | null>(null);
+  const [mounted, setMounted] = useState(open);
+  const [visible, setVisible] = useState(false);
+  const [side, setSide] = useState<"bottom" | "top">("bottom");
   const [position, setPosition] = useState({ top: 0, left: 0 });
-  const [ready, setReady] = useState(false);
+  const closeTimer = useRef<number | undefined>(undefined);
+  const frameId = useRef<number | undefined>(undefined);
 
   useEffect(() => {
     setPortal(document.querySelector(".radar-ui") || document.body);
+    return () => {
+      if (closeTimer.current !== undefined) clearTimeout(closeTimer.current);
+      if (frameId.current !== undefined) cancelAnimationFrame(frameId.current);
+    };
   }, []);
 
-  useLayoutEffect(() => {
-    if (!open) {
-      setReady(false);
+  useEffect(() => {
+    if (closeTimer.current !== undefined) {
+      clearTimeout(closeTimer.current);
+      closeTimer.current = undefined;
+    }
+    if (frameId.current !== undefined) {
+      cancelAnimationFrame(frameId.current);
+      frameId.current = undefined;
+    }
+
+    if (open) {
+      setMounted(true);
       return;
     }
+
+    setVisible(false);
+    if (!mounted) return;
+    if (prefersReducedMotion()) {
+      setMounted(false);
+      return;
+    }
+    closeTimer.current = window.setTimeout(() => {
+      closeTimer.current = undefined;
+      setMounted(false);
+    }, EXIT_DURATION);
+  }, [open, mounted]);
+
+  useLayoutEffect(() => {
+    if (!open || !mounted) return;
     const updatePosition = () => {
       const anchor = anchorRef.current;
       const panel = panelRef.current;
       if (!anchor || !panel) return;
       const rect = anchor.getBoundingClientRect();
-      const box = panel.getBoundingClientRect();
-      const rawLeft =
-        align === "end" ? rect.right - box.width : rect.left;
+      const boxWidth = panel.offsetWidth;
+      const boxHeight = panel.offsetHeight;
+      const rawLeft = align === "end" ? rect.right - boxWidth : rect.left;
       const left = Math.max(
         collisionPadding,
-        Math.min(rawLeft, innerWidth - box.width - collisionPadding),
+        Math.min(rawLeft, innerWidth - boxWidth - collisionPadding),
       );
+      let actualSide: "bottom" | "top" = "bottom";
       let top = rect.bottom + sideOffset;
-      if (top + box.height > innerHeight - collisionPadding) {
-        const above = rect.top - box.height - sideOffset;
-        if (above >= collisionPadding) top = above;
+      if (top + boxHeight > innerHeight - collisionPadding) {
+        const above = rect.top - boxHeight - sideOffset;
+        if (above >= collisionPadding) {
+          top = above;
+          actualSide = "top";
+        }
       }
+      setSide(actualSide);
       setPosition({ top, left });
-      setReady(true);
     };
     updatePosition();
+    if (prefersReducedMotion()) {
+      setVisible(true);
+    } else {
+      frameId.current = requestAnimationFrame(() => {
+        frameId.current = undefined;
+        setVisible(true);
+      });
+    }
     window.addEventListener("resize", updatePosition);
     window.addEventListener("scroll", updatePosition, true);
     return () => {
+      if (frameId.current !== undefined) {
+        cancelAnimationFrame(frameId.current);
+        frameId.current = undefined;
+      }
       window.removeEventListener("resize", updatePosition);
       window.removeEventListener("scroll", updatePosition, true);
     };
-  }, [open, anchorRef, align, sideOffset, collisionPadding]);
+  }, [open, mounted, anchorRef, align, sideOffset, collisionPadding]);
 
   useEffect(() => {
     if (!open) return;
@@ -97,20 +154,22 @@ export function Popover({
     };
   }, [open, onOpenChange, anchorRef]);
 
-  if (!open || !portal) return null;
+  if (!mounted || !portal) return null;
 
   return createPortal(
     <div
       ref={panelRef}
       role="dialog"
       aria-labelledby={ariaLabelledBy}
-      className={className}
+      className={`radar-popover ${className}`.trim()}
+      data-visible={visible ? "true" : "false"}
+      data-align={align}
+      data-side={side}
       style={{
         position: "fixed",
         top: position.top,
         left: position.left,
         zIndex: 60,
-        opacity: ready ? 1 : 0,
       }}
     >
       {children}

@@ -38,6 +38,39 @@ test("all icon controls use custom accessible tooltips with zero native title hi
   const github = page.getByRole("link", { name: "GitHub 项目", exact: true });
 
   if (!isMobile) {
+    // Cold hover delays tooltip reveal instead of flashing immediately.
+    await page.mouse.move(1, 1);
+    await page.waitForTimeout(320);
+    await search.hover();
+    await page.waitForTimeout(120);
+    await expect(page.getByRole("tooltip")).toHaveCount(0);
+    await expect(page.getByRole("tooltip")).toBeVisible();
+    await page.mouse.move(1, 1);
+    await expect(page.getByRole("tooltip")).toHaveCount(0);
+
+    // Panel vertical scrollbar fades in smoothly on hover and fades out at rest.
+    const firstPanel = page.locator("#panel-latest");
+    const firstList = firstPanel.locator("[data-board-list]");
+    await expect(firstList).toBeVisible();
+    await expect(firstList).toHaveCSS("transition-property", "--panel-scrollbar-color");
+    const restAlpha = await firstList.evaluate((el) => {
+      const color = getComputedStyle(el).getPropertyValue("--panel-scrollbar-color").trim();
+      const match = color.match(/rgba?\([^)]+,\s*([0-9.]+)\)|\/\s*([0-9.]+)\)/);
+      return Number(match?.[1] ?? match?.[2] ?? 1);
+    });
+    expect(restAlpha).toBeCloseTo(0, 1);
+    await firstPanel.hover();
+    await expect
+      .poll(async () =>
+        firstList.evaluate((el) => {
+          const color = getComputedStyle(el).getPropertyValue("--panel-scrollbar-color").trim();
+          const match = color.match(/rgba?\([^)]+,\s*([0-9.]+)\)|\/\s*([0-9.]+)\)/);
+          return Number(match?.[1] ?? match?.[2] ?? 0);
+        }),
+      )
+      .toBeGreaterThan(0.2);
+    await page.mouse.move(1, 1);
+
     await expectTooltipVisible(page, search, "搜索文章");
     await expectTooltipVisible(page, appearance, /切换到.*外观/);
     await expectTooltipVisible(page, feed, "订阅 RSS / Atom");

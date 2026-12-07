@@ -56,6 +56,11 @@
   height: 22px;
   flex-shrink: 0;
   color: var(--accent);
+  transition: transform 220ms var(--ease-decelerate);
+}
+
+.brand:hover .logo {
+  transform: scale(1.06);
 }
 
 .mobileBrand {
@@ -101,13 +106,18 @@
   font-weight: 500;
   white-space: nowrap;
   transition:
-    color 150ms cubic-bezier(0.22, 1, 0.36, 1),
-    background-color 150ms cubic-bezier(0.22, 1, 0.36, 1);
+    color 160ms var(--ease-standard),
+    background-color 160ms var(--ease-standard),
+    transform 150ms var(--ease-decelerate);
 }
 
 .companyTab:hover {
   color: var(--ink);
   background: var(--surface-hover);
+}
+
+.companyTab:active {
+  transform: scale(0.96);
 }
 
 .companyTab.current {
@@ -147,6 +157,14 @@
   padding: 16px 20px max(12px, env(safe-area-inset-bottom));
   position: relative;
   overscroll-behavior-x: contain;
+  --viewport-scrollbar-color: var(--scrollbar-thumb-subtle);
+  transition: --viewport-scrollbar-color 320ms ease-out;
+}
+
+.viewport:hover,
+.viewport:focus-within {
+  --viewport-scrollbar-color: var(--scrollbar-thumb-hover);
+  transition: --viewport-scrollbar-color 220ms var(--ease-decelerate);
 }
 
 .viewport::-webkit-scrollbar {
@@ -165,12 +183,12 @@
 }
 
 .viewport::-webkit-scrollbar-thumb {
-  background: color-mix(in srgb, var(--muted) 22%, transparent);
+  background-color: var(--viewport-scrollbar-color);
   border-radius: 9999px;
 }
 
 .viewport::-webkit-scrollbar-thumb:hover {
-  background: color-mix(in srgb, var(--muted) 45%, transparent);
+  background-color: var(--scrollbar-thumb-active);
 }
 
 .viewport:focus-visible {
@@ -219,6 +237,13 @@
   overflow-x: hidden;
   padding: 2px 4px 16px 8px;
   overscroll-behavior-y: contain;
+  --panel-scrollbar-color: var(--scrollbar-thumb-idle);
+  transition: --panel-scrollbar-color 320ms ease-out;
+}
+
+.panel:is(:hover, :focus-within) .panelList {
+  --panel-scrollbar-color: var(--scrollbar-thumb-hover);
+  transition: --panel-scrollbar-color 220ms var(--ease-decelerate);
 }
 
 .panelList::-webkit-scrollbar {
@@ -237,16 +262,12 @@
 }
 
 .panelList::-webkit-scrollbar-thumb {
-  background: transparent;
+  background-color: var(--panel-scrollbar-color);
   border-radius: 9999px;
 }
 
-.panel:is(:hover, :focus-within) .panelList::-webkit-scrollbar-thumb {
-  background: color-mix(in srgb, var(--muted) 32%, transparent);
-}
-
 .panelList::-webkit-scrollbar-thumb:hover {
-  background: color-mix(in srgb, var(--muted) 56%, transparent);
+  background-color: var(--scrollbar-thumb-active);
 }
 
 @supports not selector(::-webkit-scrollbar) {
@@ -268,15 +289,33 @@
   outline-offset: -3px;
 }
 
+@keyframes story-enter {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .story {
   position: relative;
   padding: 10px 12px;
   border-radius: var(--radius-md);
-  transition: background-color 150ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition:
+    background-color 180ms var(--ease-standard),
+    transform 140ms var(--ease-decelerate);
+  animation: story-enter 220ms var(--ease-decelerate) both;
 }
 
 .story:hover {
   background: var(--surface-hover);
+}
+
+.story:active {
+  transform: scale(0.994);
 }
 
 .story h3 {
@@ -337,11 +376,15 @@
   background: var(--advertorial-bg);
   color: var(--advertorial-ink);
   text-decoration: none;
-  transition: transform 150ms ease;
+  transition: transform 160ms var(--ease-decelerate);
 }
 
 .advertorialBadge:hover {
-  transform: scale(1.06);
+  transform: scale(1.08);
+}
+
+.advertorialBadge:active {
+  transform: scale(0.94);
 }
 
 .advertorialBadge:focus-visible {

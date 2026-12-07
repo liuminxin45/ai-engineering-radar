@@ -29,12 +29,12 @@
   box-shadow: var(--shadow-dialog);
   font-family: var(--font-sans);
   opacity: 0;
-  transform: translateY(-6px) scale(0.99);
+  transform: translateY(-10px) scale(0.975);
   transition:
-    opacity 150ms ease,
-    transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
-    display 180ms allow-discrete,
-    overlay 180ms allow-discrete;
+    opacity 180ms var(--ease-decelerate),
+    transform 220ms var(--ease-decelerate),
+    display 220ms allow-discrete,
+    overlay 220ms allow-discrete;
 }
 
 .site-search-dialog:not([open]) {
@@ -52,9 +52,9 @@
   backdrop-filter: blur(4px);
   opacity: 0;
   transition:
-    opacity 180ms ease,
-    display 180ms allow-discrete,
-    overlay 180ms allow-discrete;
+    opacity 200ms var(--ease-standard),
+    display 220ms allow-discrete,
+    overlay 220ms allow-discrete;
 }
 
 .site-search-dialog[open]::backdrop {
@@ -64,7 +64,7 @@
 @starting-style {
   .site-search-dialog[open] {
     opacity: 0;
-    transform: translateY(-6px) scale(0.99);
+    transform: translateY(-10px) scale(0.975);
   }
   .site-search-dialog[open]::backdrop {
     opacity: 0;
@@ -110,6 +110,13 @@
   overflow-y: auto;
   overscroll-behavior: contain;
   padding: 8px;
+  --panel-scrollbar-color: var(--scrollbar-thumb-subtle);
+  transition: --panel-scrollbar-color 300ms ease-out;
+}
+
+.site-search-results:hover {
+  --panel-scrollbar-color: var(--scrollbar-thumb-hover);
+  transition: --panel-scrollbar-color 200ms var(--ease-decelerate);
 }
 
 .site-search-results::-webkit-scrollbar {
@@ -128,12 +135,12 @@
 }
 
 .site-search-results::-webkit-scrollbar-thumb {
-  background: color-mix(in srgb, var(--muted) 28%, transparent);
+  background-color: var(--panel-scrollbar-color);
   border-radius: 9999px;
 }
 
 .site-search-results::-webkit-scrollbar-thumb:hover {
-  background: color-mix(in srgb, var(--muted) 52%, transparent);
+  background-color: var(--scrollbar-thumb-active);
 }
 
 @supports not selector(::-webkit-scrollbar) {
@@ -161,13 +168,19 @@
   border-radius: var(--radius-md);
   color: var(--ink);
   text-decoration: none;
-  transition: background-color 150ms ease;
+  transition:
+    background-color 160ms var(--ease-standard),
+    transform 140ms var(--ease-decelerate);
 }
 
 .site-search-results li > a:hover,
 .site-search-results li[aria-selected="true"] > a {
   background: var(--surface-hover);
   color: var(--ink);
+}
+
+.site-search-results li > a:active {
+  transform: scale(0.994);
 }
 
 .site-search-results li > a:focus-visible {
@@ -268,12 +281,19 @@
   font-size: 13px;
   font-weight: 500;
   cursor: pointer;
-  transition: background-color 160ms ease;
+  transition:
+    background-color 160ms var(--ease-standard),
+    transform 140ms var(--ease-decelerate);
 }
 
 .site-search-more button:hover,
 .search-retry:hover {
   background: var(--surface-hover);
+}
+
+.site-search-more button:active,
+.search-retry:active {
+  transform: scale(0.97);
 }
 
 .search-spinner {

@@ -137,7 +137,7 @@ test("reference motion is retained and reduced motion disables it; backdrop clic
   const dialog = page.getByRole("dialog", { name: "搜索文章", exact: true });
   await expect(dialog).toHaveCSS(
     "transition-duration",
-    "0.15s, 0.18s, 0.18s, 0.18s",
+    "0.18s, 0.22s, 0.22s, 0.22s",
   );
   expect(
     await dialog.evaluate(

@@ -201,7 +201,11 @@
   border-radius: var(--radius-md);
   background: var(--surface);
   cursor: zoom-in;
-  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 220ms var(--ease-decelerate);
+}
+
+.markdown-body img:hover {
+  transform: scale(1.004);
 }
 
 .markdown-body img:active {
@@ -255,6 +259,11 @@
   min-width: 34px !important;
   min-height: 34px !important;
   opacity: 0.78;
+  transition:
+    opacity 180ms var(--ease-standard),
+    color 180ms var(--ease-standard),
+    background-color 180ms var(--ease-standard),
+    transform 180ms var(--ease-decelerate);
 }
 
 .code-block-wrap:hover .code-copy-btn,
@@ -332,7 +341,46 @@
   overflow-x: hidden;
   padding-left: 14px;
   border-left: 1px solid var(--line);
-  scrollbar-width: thin;
+  --panel-scrollbar-color: var(--scrollbar-thumb-idle);
+  transition: --panel-scrollbar-color 320ms ease-out;
+}
+
+.article-toc:is(:hover, :focus-within) {
+  --panel-scrollbar-color: var(--scrollbar-thumb-hover);
+  transition: --panel-scrollbar-color 220ms var(--ease-decelerate);
+}
+
+.article-toc::-webkit-scrollbar {
+  width: 5px;
+}
+
+.article-toc::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+.article-toc::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.article-toc::-webkit-scrollbar-thumb {
+  background-color: var(--panel-scrollbar-color);
+  border-radius: 9999px;
+}
+
+.article-toc::-webkit-scrollbar-thumb:hover {
+  background-color: var(--scrollbar-thumb-active);
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  .article-toc {
+    scrollbar-width: thin;
+    scrollbar-color: transparent transparent;
+  }
+  .article-toc:is(:hover, :focus-within) {
+    scrollbar-color: var(--line-strong) transparent;
+  }
 }
 
 .article-toc nav,
@@ -350,7 +398,9 @@
   line-height: 1.5;
   overflow-wrap: anywhere;
   text-decoration: none;
-  transition: color 140ms ease;
+  transition:
+    color 160ms var(--ease-standard),
+    transform 160ms var(--ease-decelerate);
 }
 
 .article-toc .is-subheading,
@@ -361,6 +411,10 @@
 .article-toc a:is(:hover, [aria-current="location"]),
 .article-toc-mobile a:is(:hover, [aria-current="location"]) {
   color: var(--ink);
+}
+
+.article-toc a:hover {
+  transform: translateX(2px);
 }
 
 .article-toc a[aria-current="location"] {
@@ -387,6 +441,7 @@
   background: var(--accent);
   transform: scaleX(0);
   transform-origin: left center;
+  transition: transform 80ms linear;
 }
 
 .reader-notice {
@@ -459,16 +514,31 @@
   background: rgba(0, 0, 0, 0.92);
   color: #fff;
   overflow: auto;
+  opacity: 0;
+  transition:
+    opacity 200ms var(--ease-decelerate),
+    display 200ms allow-discrete,
+    overlay 200ms allow-discrete;
 }
 
 .image-lightbox[open] {
   display: flex;
   align-items: center;
   justify-content: center;
+  opacity: 1;
 }
 
 .image-lightbox::backdrop {
   background: rgba(0, 0, 0, 0.92);
+  opacity: 0;
+  transition:
+    opacity 200ms var(--ease-standard),
+    display 200ms allow-discrete,
+    overlay 200ms allow-discrete;
+}
+
+.image-lightbox[open]::backdrop {
+  opacity: 1;
 }
 
 .image-lightbox img {
@@ -478,6 +548,21 @@
   height: auto;
   object-fit: contain;
   border-radius: var(--radius-sm);
+  transform: scale(1);
+  transition:
+    opacity 220ms var(--ease-decelerate),
+    transform 220ms var(--ease-decelerate);
+}
+
+@starting-style {
+  .image-lightbox[open],
+  .image-lightbox[open]::backdrop {
+    opacity: 0;
+  }
+  .image-lightbox[open] img {
+    opacity: 0;
+    transform: scale(0.96);
+  }
 }
 
 .image-lightbox-close {
@@ -539,7 +624,13 @@
 @media (prefers-reduced-motion: reduce) {
   .markdown-body img,
   .markdown-body .heading-anchor,
-  .article-toc a {
+  .code-copy-btn,
+  .article-toc,
+  .article-toc a,
+  .reading-progress span,
+  .image-lightbox,
+  .image-lightbox::backdrop,
+  .image-lightbox img {
     transition: none;
   }
 }

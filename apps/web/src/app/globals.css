@@ -1,5 +1,27 @@
+@property --panel-scrollbar-color {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: rgba(95, 99, 104, 0);
+}
+
+@property --viewport-scrollbar-color {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: rgba(95, 99, 104, 0.16);
+}
+
 :root {
   color-scheme: light dark;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-decelerate: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-accelerate: cubic-bezier(0.3, 0, 0.8, 0.15);
+  --dur-fast: 140ms;
+  --dur-base: 200ms;
+  --dur-slow: 300ms;
+  --scrollbar-thumb-idle: rgba(95, 99, 104, 0);
+  --scrollbar-thumb-subtle: rgba(95, 99, 104, 0.16);
+  --scrollbar-thumb-hover: rgba(95, 99, 104, 0.34);
+  --scrollbar-thumb-active: rgba(95, 99, 104, 0.56);
   --bg: #ffffff;
   --surface: #f8f9fa;
   --surface-elevated: #ffffff;
@@ -35,6 +57,10 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
+    --scrollbar-thumb-idle: rgba(154, 160, 166, 0);
+    --scrollbar-thumb-subtle: rgba(154, 160, 166, 0.18);
+    --scrollbar-thumb-hover: rgba(154, 160, 166, 0.36);
+    --scrollbar-thumb-active: rgba(154, 160, 166, 0.58);
     --bg: #131314;
     --surface: #1e1f20;
     --surface-elevated: #242527;
@@ -60,6 +86,10 @@
 
 .radar-ui[data-preference="light"] {
   color-scheme: light;
+  --scrollbar-thumb-idle: rgba(95, 99, 104, 0);
+  --scrollbar-thumb-subtle: rgba(95, 99, 104, 0.16);
+  --scrollbar-thumb-hover: rgba(95, 99, 104, 0.34);
+  --scrollbar-thumb-active: rgba(95, 99, 104, 0.56);
   --bg: #ffffff;
   --surface: #f8f9fa;
   --surface-elevated: #ffffff;
@@ -84,6 +114,10 @@
 
 .radar-ui[data-preference="dark"] {
   color-scheme: dark;
+  --scrollbar-thumb-idle: rgba(154, 160, 166, 0);
+  --scrollbar-thumb-subtle: rgba(154, 160, 166, 0.18);
+  --scrollbar-thumb-hover: rgba(154, 160, 166, 0.36);
+  --scrollbar-thumb-active: rgba(154, 160, 166, 0.58);
   --bg: #131314;
   --surface: #1e1f20;
   --surface-elevated: #242527;
@@ -214,9 +248,9 @@ summary:focus-visible {
   background: transparent;
   text-decoration: none;
   transition:
-    color 160ms cubic-bezier(0.22, 1, 0.36, 1),
-    background-color 160ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
+    color 180ms var(--ease-standard),
+    background-color 180ms var(--ease-standard),
+    transform 180ms var(--ease-decelerate);
 }
 
 .icon-action:hover,
@@ -228,7 +262,7 @@ summary:focus-visible {
 
 .icon-action:active {
   background: var(--surface-active);
-  transform: scale(0.94);
+  transform: scale(0.93);
 }
 
 .icon-action:focus-visible {
@@ -240,6 +274,15 @@ summary:focus-visible {
   width: 18px;
   height: 18px;
   flex-shrink: 0;
+  transition: transform 180ms var(--ease-decelerate);
+}
+
+.icon-action:hover > svg {
+  transform: scale(1.06);
+}
+
+.icon-action:active > svg {
+  transform: scale(0.94);
 }
 
 /* Shared standard buttons */
@@ -256,10 +299,11 @@ summary:focus-visible {
   font-weight: 500;
   line-height: 1;
   transition:
-    color 160ms cubic-bezier(0.22, 1, 0.36, 1),
-    background-color 160ms cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 160ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
+    color 180ms var(--ease-standard),
+    background-color 180ms var(--ease-standard),
+    border-color 180ms var(--ease-standard),
+    filter 180ms var(--ease-standard),
+    transform 160ms var(--ease-decelerate);
 }
 
 .radar-btn:active {
@@ -348,6 +392,42 @@ summary:focus-visible {
   height: 22px;
   flex-shrink: 0;
   color: var(--accent);
+  transition: transform 220ms var(--ease-decelerate);
+}
+
+.brand:hover .radar-mark {
+  transform: scale(1.06);
+}
+
+/* Shared popover surface motion */
+.radar-popover {
+  opacity: 0;
+  transform: translateY(-6px) scale(0.97);
+  transform-origin: top right;
+  transition:
+    opacity 130ms var(--ease-accelerate),
+    transform 130ms var(--ease-accelerate);
+}
+
+.radar-popover[data-align="start"] {
+  transform-origin: top left;
+}
+
+.radar-popover[data-side="top"] {
+  transform: translateY(6px) scale(0.97);
+  transform-origin: bottom right;
+}
+
+.radar-popover[data-side="top"][data-align="start"] {
+  transform-origin: bottom left;
+}
+
+.radar-popover[data-visible="true"] {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  transition:
+    opacity 200ms var(--ease-decelerate),
+    transform 200ms var(--ease-decelerate);
 }
 
 .doc-utilities {
@@ -468,6 +548,9 @@ summary:focus-visible {
   text-decoration: underline;
   text-decoration-color: var(--line-strong);
   text-underline-offset: 3px;
+  transition:
+    color 160ms var(--ease-standard),
+    text-decoration-color 160ms var(--ease-standard);
 }
 
 .doc-footer a:hover {
@@ -489,9 +572,13 @@ summary:focus-visible {
 
 @media (prefers-reduced-motion: reduce) {
   .icon-action,
+  .icon-action > svg,
+  .radar-mark,
+  .radar-popover,
   .radar-btn,
   .skip-link,
-  .detail-section a {
+  .detail-section a,
+  .doc-footer a {
     transition: none;
   }
 }
