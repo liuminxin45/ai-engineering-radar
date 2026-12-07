@@ -99,14 +99,26 @@ jobs:
       - run: pnpm data:check && pnpm build && pnpm typecheck && pnpm check:public
         env:
           RADAR_AI_SCREEN_MODE: off
+          RADAR_STATIC_SCREEN_MODE: off
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm test:e2e
       # Browser regression tests use the full catalog, including the soft-ad samples.
       - name: Build and validate screened publication
-        if: vars.RADAR_AI_SCREEN_MODE == 'enforce'
+        if: vars.RADAR_STATIC_SCREEN_MODE != 'off' || vars.RADAR_AI_SCREEN_MODE == 'enforce'
         env:
-          RADAR_AI_SCREEN_MODE: enforce
+          RADAR_STATIC_SCREEN_MODE: ${{ vars.RADAR_STATIC_SCREEN_MODE || 'enforce' }}
+          RADAR_AI_SCREEN_MODE: ${{ vars.RADAR_AI_SCREEN_MODE || 'off' }}
         run: pnpm build && pnpm check:public
+      - name: Upload static screening score report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: static-screen-report-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            work/static-screen-report.json
+            work/static-screen-summary.md
+          retention-days: 90
+          if-no-files-found: ignore
       - name: Preserve failure diagnostics
         if: failure()
         uses: actions/upload-artifact@v4
@@ -120,10 +132,15 @@ jobs:
       - name: Commit validated snapshot
         run: |
           rsync -a --delete .radar/data/ .radar/state/snapshot/
+          if [ -f work/static-screen-report.json ]; then
+            mkdir -p .radar/state/reports
+            cp work/static-screen-report.json .radar/state/reports/static-screen.json
+            cp work/static-screen-summary.md .radar/state/reports/static-screen-summary.md
+          fi
           cd .radar/state
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add snapshot
+          git add snapshot reports
           if ! git diff --cached --quiet; then
             git commit -m 'data: update reviewed engineering metadata'
             for attempt in 1 2 3; do
@@ -132,8 +149,13 @@ jobs:
               sleep $((attempt * 5))
             done
           fi
-      - name: Publish source acceptance summary
-        run: cat work/source-acceptance.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Publish source acceptance and screening summary
+        run: |
+          cat work/source-acceptance.md >> "$GITHUB_STEP_SUMMARY"
+          if [ -f work/static-screen-summary.md ]; then
+            printf '\n---\n\n' >> "$GITHUB_STEP_SUMMARY"
+            cat work/static-screen-summary.md >> "$GITHUB_STEP_SUMMARY"
+          fi
       - uses: actions/upload-pages-artifact@v3
         with:
           path: apps/web/out

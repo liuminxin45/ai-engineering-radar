@@ -145,10 +145,32 @@
   scroll-snap-type: none;
   scroll-padding-left: 20px;
   padding: 16px 20px max(12px, env(safe-area-inset-bottom));
-  scrollbar-width: thin;
-  scrollbar-color: var(--line-strong) transparent;
   position: relative;
   overscroll-behavior-x: contain;
+}
+
+.viewport::-webkit-scrollbar {
+  height: 6px;
+}
+
+.viewport::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+.viewport::-webkit-scrollbar-track {
+  background: transparent;
+  margin-inline: 20px;
+}
+
+.viewport::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--muted) 22%, transparent);
+  border-radius: 9999px;
+}
+
+.viewport::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--muted) 45%, transparent);
 }
 
 .viewport:focus-visible {
@@ -195,10 +217,50 @@
   min-height: 0;
   overflow-y: auto;
   overflow-x: hidden;
-  padding: 2px 8px 16px;
-  scrollbar-width: thin;
-  scrollbar-color: var(--line-strong) transparent;
+  padding: 2px 4px 16px 8px;
   overscroll-behavior-y: contain;
+}
+
+.panelList::-webkit-scrollbar {
+  width: 6px;
+}
+
+.panelList::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+.panelList::-webkit-scrollbar-track {
+  background: transparent;
+  margin-block: 6px;
+}
+
+.panelList::-webkit-scrollbar-thumb {
+  background: transparent;
+  border-radius: 9999px;
+}
+
+.panel:is(:hover, :focus-within) .panelList::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--muted) 32%, transparent);
+}
+
+.panelList::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--muted) 56%, transparent);
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  .viewport {
+    scrollbar-width: thin;
+    scrollbar-color: var(--line-strong) transparent;
+  }
+  .panelList {
+    scrollbar-width: thin;
+    scrollbar-color: transparent transparent;
+  }
+  .panel:is(:hover, :focus-within) .panelList {
+    scrollbar-color: var(--line-strong) transparent;
+  }
 }
 
 .panelList:focus-visible {

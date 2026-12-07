@@ -175,7 +175,7 @@ async function run() {
       const config = screeningConfig();
       // Apply editorial overrides to a copy; persist only machine decisions.
       const articles = structuredClone(snapshot.articles);
-      const overrides = await applyOverrides(articles);
+      const { aiScreen: overrides } = await applyOverrides(articles);
       const candidates = publishedArticles(articles, registry).filter(
         (a) => !overrides.has(a.id),
       );
@@ -203,7 +203,7 @@ async function run() {
       if (process.env.GITHUB_STEP_SUMMARY)
         await appendFile(process.env.GITHUB_STEP_SUMMARY, summary + "\n");
     } else if (command === "export") {
-      const screeningOverrides = await applyOverrides(snapshot.articles);
+      const overrides = await applyOverrides(snapshot.articles);
       validateRelations(
         snapshot.articles,
         snapshot.states,
@@ -215,7 +215,8 @@ async function run() {
         registry,
         root,
         resolveSiteUrl(),
-        screeningOverrides,
+        overrides.aiScreen,
+        overrides.staticScreen,
       );
     } else throw new Error(`Unknown command: ${command}`);
   }

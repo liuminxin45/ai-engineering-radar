@@ -110,6 +110,7 @@ export const aiScreenAnswerSchema = z.discriminatedUnion("decision", [
   }),
 ]);
 export type AiScreenOverride = "keep" | "drop";
+export type StaticScreenOverride = "keep" | "drop";
 export const locationSchema = z.object({
   sourceId: z.string(),
   externalId: z.string().optional(),

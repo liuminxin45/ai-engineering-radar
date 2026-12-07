@@ -1,0 +1,146 @@
+[
+  {
+    "id": "keep-kvcache",
+    "expected": "keep",
+    "category": "ai-infra",
+    "title": "百度智能云 KV Cache 容量扩展之路：G3.5 技术实践与 PreCache 产品化落地",
+    "description": "介绍推理引擎 KV Cache 显存扩展与分级缓存调度实践。",
+    "bodyHtml": "<h2>背景与瓶颈</h2><p>随着长上下文推理请求增多，我们在线上生产环境观察到单卡显存容量成为核心瓶颈，TPOT 与首字延迟 TTFT 在高并发下波动明显。</p><h2>架构设计与权衡</h2><p>基于分级 KV Cache 架构，我们在推理服务中引入异步卸载队列与前缀路由调度，在网络带宽与显存命中率之间做了严格权衡。</p><pre><code>precache_config:\n  tier: [hbm, dram, nvme]\n  async_offload: true</code></pre><h2>压测结果</h2><p>经线上压测对比实验，KV Cache 容量扩展至 4.5 倍，长文本首字延迟降低 62%，整体吞吐提升 2.1 倍。</p>"
+  },
+  {
+    "id": "keep-agent-cicd",
+    "expected": "keep",
+    "category": "ai-coding",
+    "title": "AI时代的CI/CD：准入准出Agent的工程实现与演进",
+    "description": "团队在研发流水线中落地准入准出 Agent 的架构设计与踩坑复盘。",
+    "bodyHtml": "<h2>痛点分析</h2><p>传统流水线在变更风险识别上依赖人工抽检，我们设计并实现了多阶段准入准出 Agent 流水线。</p><h2>核心机制与踩坑</h2><p>通过 Tool Calling 调用静态分析与单测沙箱，我们解决了上下文窗口膨胀导致的误报问题，并对比了不同 Prompt 约束策略。</p><pre><code>const verdict = await agent.run({ diff, sandbox: true });</code></pre><h2>验证指标</h2><p>灰度上线后缺陷拦截率提升 38%，误报率从 18% 降至 4.2%，平均耗时控制在 45 秒内。</p>"
+  },
+  {
+    "id": "keep-camel-agentloop",
+    "expected": "keep",
+    "category": "agent",
+    "title": "经验自进化：自动挖掘经验资产，消融实验验证真实收益丨AgentLoop 数据飞轮实践（五）",
+    "description": "利用 AgentLoop 构建经验资产挖掘管线，并通过消融实验验证收益。",
+    "bodyHtml": "<h2>数据飞轮架构与背景</h2><p>在生产环境的多轮 Agent 执行轨迹中，我们构建了自动经验抽取、去重与向量检索增强索引管线，将复杂长程任务的失败轨迹与成功修复路径自动沉淀为可复用的结构化经验资产，避免重复踩坑并提升上下文命中率。</p><h2>消融实验与工程权衡</h2><p>在线下标准评测集与线上灰度环境中，我们针对经验检索策略开展了多组对照消融实验，对比启用经验检索与无经验基线的端到端成功率及延迟差异，重点权衡了误检经验污染上下文窗口的代价，并在调度器中引入置信度过滤与自动回退机制。</p><pre><code>select step_id, success_rate, avg_tokens from eval_runs where experiment = 'ablation_v2';</code></pre><h2>线上验证结果</h2><p>最终真实业务验证显示，端到端任务成功率提升 14.6%，平均 Token 消耗减少 21%，p99 调度耗时控制在 85ms 以内。</p>"
+  },
+  {
+    "id": "keep-rag-hybrid",
+    "expected": "keep",
+    "category": "rag",
+    "title": "一个向量库，两种检索：VikingDB 关键词检索实践",
+    "description": "在企业知识 Agent 场景下落地向量检索与关键词混合检索。",
+    "bodyHtml": "<h2>业务场景与痛点</h2><p>企业知识库 RAG 检索中，专有名词与错误码仅靠 Embedding 向量检索召回率不足，因此团队在生产环境引入倒排关键词与向量混合检索及 Rerank 重排。</p><h2>切分与索引设计</h2><p>我们采用按语义段落动态切分并保留上下文元数据的方案，权衡了索引内存开销与查询 p99 延迟。</p><pre><code>hybrid_search(query=\"ERR_CONNECTION_RESET\", alpha=0.35, top_k=20)</code></pre><p>经过真实评测集验证，Top-5 召回率从 68% 提升至 91.4%，p99 查询耗时稳定在 35ms 以内。</p>"
+  },
+  {
+    "id": "keep-footer-boilerplate",
+    "expected": "keep",
+    "category": "ai-infra",
+    "title": "Qoder Cloud Agents 手脑分离实践：RocketMQ LiteTopic 如何支撑规模化长程 Agent 任务",
+    "description": "长程异步 Agent 的状态持久化与消息调度工程实践。",
+    "bodyHtml": "<h2>架构背景</h2><p>在云端长程 Agent 沙箱执行场景中，执行器节点可能发生弹性缩容或故障重启。我们基于 RocketMQ LiteTopic 设计了手脑分离的异步调度队列。</p><h2>实现细节与踩坑</h2><p>通过将状态机检查点与 Tool Calling 事件解耦，避免了长连接断连导致的任务丢失。团队在线上压测中发现了冷启动消息堆积问题并引入了分级消费隔离。</p><pre><code>await producer.send({ topic: 'agent-tasks', liteTopic: taskId, body });</code></pre><p>线上验证显示单集群可稳定支撑 10 万级并发长程任务，端到端恢复耗时降至 120ms，成功率达到 99.95%。</p><h2>关于我们</h2><p>欢迎扫码关注公众号并点击立即注册领取新人限时免费体验礼包，诚聘英才加入团队！</p>"
+  },
+  {
+    "id": "keep-opensource-benchmark",
+    "expected": "keep",
+    "category": "ai-infra",
+    "title": "网关处理时延降低 97.1%：开源 Higress 与阿里云 AI 网关 Serverless 企业版性能对比",
+    "description": "针对大模型流量转发与 Token 限流场景的性能对比测试与剖析。",
+    "bodyHtml": "<h2>测试环境与对比方案</h2><p>针对大规模 LLM API 网关路由与 Token 限流场景，我们在相同规格集群下对开源版与企业版 AI Gateway 进行了压测对比。</p><h2>核心瓶颈定位</h2><p>通过火焰图定位到流式 SSE 响应解析与动态插件路由存在锁竞争，采用无锁环形队列和异步批处理重构后消除了长尾抖动。</p><pre><code>wrk -t12 -c400 -d60s https://gateway.example.internal/v1/chat/completions</code></pre><p>实测网关额外处理时延降低 97.1%，p99 时延从 42ms 降至 1.2ms，QPS 提升 3.4 倍。</p>"
+  },
+  {
+    "id": "drop-promo-benefits",
+    "expected": "drop",
+    "category": "hard-promo",
+    "title": "Visa持卡人请查收！你的专属Token福利来了！",
+    "description": "持卡人专属 AI Token 优惠限时领取。",
+    "bodyHtml": "<p>活动期间 Visa 持卡人可限时免费领取专属大模型 Token 礼包，立即注册开通即可享受首单立减优惠！</p>"
+  },
+  {
+    "id": "drop-event-preview",
+    "expected": "drop",
+    "category": "hard-event",
+    "title": "直播预告｜字节跳动 ByteKMP 技术沙龙：从基建优化到业务落地",
+    "description": "本周四晚直播沙龙，欢迎免费报名参与。",
+    "bodyHtml": "<p>直播间预约现已开启，点击下方链接免费报名参与本次技术沙龙，查看完整议程公布。</p>"
+  },
+  {
+    "id": "drop-event-recap",
+    "expected": "drop",
+    "category": "hard-event",
+    "title": "让 Agent 成为企业生产力丨Alibaba Cloud AgentCore 企业智能体构建与治理沙龙·上海站精彩回顾 & PPT 下载",
+    "description": "沙龙上海站精彩回顾及嘉宾演讲 PPT 下载。",
+    "bodyHtml": "<p>本次 AgentCore 沙龙上海站圆满落幕，以下为多位嘉宾分享的精彩回顾与 PPT 下载链接，欢迎扫码关注领取完整资料。</p>"
+  },
+  {
+    "id": "drop-award-pr",
+    "expected": "drop",
+    "category": "hard-award-pr",
+    "title": "阿里云云原生四项 AI 应用工程化实践荣获“鼎新杯”优秀案例",
+    "description": "近日行业大会揭晓评选结果，多项应用工程化案例获奖。",
+    "bodyHtml": "<p>在近日举办的行业大会上，四项 AI 应用工程化成果荣获“鼎新杯”优秀案例奖，未来我们将持续推动技术普惠与产业赋能。</p>"
+  },
+  {
+    "id": "drop-interview",
+    "expected": "drop",
+    "category": "hard-interview-pr",
+    "title": "概率、插座与 5000 个爱因斯坦：专访阿里云研发副总裁周琦",
+    "description": "人物专访：探讨研发效能与工程管理思考。",
+    "bodyHtml": "<p>记者：您如何看待当前工程团队的演进方向？</p><p>受访者：我认为核心还是工程效率与组织协同。</p><p>记者：对于年轻工程师有哪些建议？</p><p>受访者：保持好奇心，多在一线业务中打磨。</p>"
+  },
+  {
+    "id": "drop-model-release",
+    "expected": "drop",
+    "category": "hard-model-release",
+    "title": "最高提速4.2倍！腾讯混元开源新一代草稿模型DFly2",
+    "description": "混元开源新一代草稿模型 DFly2，现已发布权重。",
+    "bodyHtml": "<p>今日正式开源新一代草稿模型 DFly2，欢迎前往开源仓库下载模型权重体验。</p>"
+  },
+  {
+    "id": "drop-oss-trending",
+    "expected": "drop",
+    "category": "hard-model-release",
+    "title": "登上GitHub Trending｜腾讯开源 LoopForge",
+    "description": "开源项目登上 GitHub Trending，欢迎 Star 支持。",
+    "bodyHtml": "<p>近日我们的开源工具登上 GitHub Trending，支持快速安装体验：git clone 并运行即可开启自动化流程，欢迎大家点击 Star 支持！</p>"
+  },
+  {
+    "id": "drop-explainer",
+    "expected": "drop",
+    "category": "hard-explainer",
+    "title": "一文读懂 MCP 与大模型 Agent 的基本概念",
+    "description": "带你快速入门了解 MCP 是什么以及 Agent 的基本构成。",
+    "bodyHtml": "<p>近期大模型和 Agent 概念大爆发，本文将用通俗易懂的语言带大家入门理解什么是 MCP、什么是提示词以及它们能做什么。</p><p>首先 Agent 就像是拥有大脑和手脚的智能助手，它能够调用外部工具完成任务，未来将彻底重塑软件形态并赋能千行百业。</p>"
+  },
+  {
+    "id": "drop-thin-body",
+    "expected": "drop",
+    "category": "hard-thin-body",
+    "title": "阿里云微服务引擎 MSE 及 API 网关 2026 年 9 月产品动态",
+    "description": "9 月产品功能更新列表。",
+    "bodyHtml": "<p>本月 MSE 新增多项控制台交互优化与 API 网关路由配置项，欢迎登录控制台体验。</p>"
+  },
+  {
+    "id": "drop-traditional-es",
+    "expected": "drop",
+    "category": "non-ai-traditional",
+    "title": "从堆内存 91% 告警到高可用搜索：商城订单系统 Elasticsearch 重构之路",
+    "description": "商城订单搜索链路 Elasticsearch 集群调优与索引重构实战。",
+    "bodyHtml": "<h2>背景与故障定位</h2><p>大促期间商城订单搜索频繁触发 JVM 堆内存 91% 告警，GC 停顿超过 2 秒。团队通过堆转储分析定位到深分页聚合查询导致的内存膨胀。</p><h2>索引与分片重构</h2><p>我们重构了 Elasticsearch 索引冷热分层与分片路由策略，将历史订单归档并限制聚合桶大小，采用 search_after 替代深分页。</p><pre><code>GET /orders_v2/_search\n{ \"size\": 20, \"search_after\": [1728000000] }</code></pre><p>重构上线后集群堆内存峰值从 91% 降至 46%，搜索 p99 延迟稳定在 28ms。AI 时代团队也将持续夯实基础设施。</p>"
+  },
+  {
+    "id": "drop-traditional-mobile",
+    "expected": "drop",
+    "category": "non-ai-traditional",
+    "title": "从直板到折叠屏：腾讯Kuikly如何适配 iPhone Duo？",
+    "description": "跨端移动框架在折叠屏多窗口分栏场景下的布局适配实践。",
+    "bodyHtml": "<h2>跨端布局挑战</h2><p>折叠屏设备展开态与折叠态的屏幕宽高比差异显著，我们在移动端跨端引擎中设计了响应式栅格布局管线与状态同步机制。</p><h2>生命周期与渲染优化</h2><p>通过将窗口尺寸变更事件解耦并引入异步测量缓存，避免了分屏切换时的掉帧卡顿。</p><pre><code>override fun onConfigurationChanged(newConfig: Configuration) { relayout(newConfig) }</code></pre><p>线上灰度验证后页面切换掉帧率降低 72%，内存增量控制在 5MB 以内。</p>"
+  },
+  {
+    "id": "drop-fluff-hype",
+    "expected": "drop",
+    "category": "shallow-fluff",
+    "title": "AI 大爆发！2026 大模型将如何重新定义企业生产力终极指南",
+    "description": "全面解析大模型重塑未来软件行业的必看趋势。",
+    "bodyHtml": "<p>在当前生成式人工智能大爆发的时代，大模型正在以颠覆性的力量重新定义企业软件标准，赋能千行百业实现全方位降本增效。本文将从行业视角深度揭秘未来趋势。</p><p>这套遥遥领先的行业第一智能范式提供了最强大脑与一站式解决能力，无缝衔接所有业务流程，带来极致体验与全面赋能，重塑未来开发者工作方式。</p><p>无论你是产品经理还是开发者，都可以立即注册领取免费大礼包，点击立即购买解锁更多高阶权益，开启高效办公新时代！</p>"
+  }
+]

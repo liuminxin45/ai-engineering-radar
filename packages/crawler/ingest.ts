@@ -5,6 +5,7 @@ import type {
   Article,
   Snapshot,
   SourceState,
+  StaticScreenOverride,
 } from "../shared/types.js";
 import type { Registry } from "../source-registry/index.js";
 import {
@@ -26,6 +27,7 @@ import { knownArticle } from "./incremental.js";
 
 export async function applyOverrides(articles: Article[]) {
   const screening = new Map<string, AiScreenOverride>();
+  const staticScreening = new Map<string, StaticScreenOverride>();
   const raw = JSON.parse(
     await readFile(
       new URL("../../config/overrides.json", import.meta.url),
@@ -54,6 +56,7 @@ export async function applyOverrides(articles: Article[]) {
         paperAffiliations: z.array(paperAffiliationSchema).min(1).optional(),
         advertorial: z.enum(["suspected", "cleared"]).optional(),
         aiScreen: z.enum(["keep", "drop"]).optional(),
+        staticScreen: z.enum(["keep", "drop"]).optional(),
         topics: z
           .array(
             z.enum([
@@ -76,6 +79,7 @@ export async function applyOverrides(articles: Article[]) {
     const a = articles.find((a) => a.id === id);
     if (!a) throw new Error(`Override references missing article ${id}`);
     if (o.aiScreen) screening.set(id, o.aiScreen);
+    if (o.staticScreen) staticScreening.set(id, o.staticScreen);
     if (
       o.contentType !== undefined ||
       o.companyIds !== undefined ||
@@ -110,7 +114,7 @@ export async function applyOverrides(articles: Article[]) {
     }
     // A label correction must not change collection or publication decisions.
     if (
-      (o.advertorial || o.aiScreen) &&
+      (o.advertorial || o.aiScreen || o.staticScreen) &&
       o.status === undefined &&
       o.hidden === undefined &&
       o.topics === undefined
@@ -185,7 +189,7 @@ export async function applyOverrides(articles: Article[]) {
       version: "manual-1",
     };
   }
-  return screening;
+  return { aiScreen: screening, staticScreen: staticScreening };
 }
 // Public publishing hold: this article repeatedly failed the raw output gate.
 // Keep it out of the durable public snapshot until reviewed; never exempt it

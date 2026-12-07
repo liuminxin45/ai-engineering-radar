@@ -1,7 +1,12 @@
 import { mkdir, writeFile, rm } from "node:fs/promises";
 import { join } from "node:path";
 import { Feed } from "feed";
-import type { AiScreenOverride, Article, Snapshot } from "../shared/types.js";
+import type {
+  AiScreenOverride,
+  Article,
+  Snapshot,
+  StaticScreenOverride,
+} from "../shared/types.js";
 import {
   articleCompanyIds,
   compareArticles,
@@ -11,6 +16,11 @@ import {
 import type { Registry } from "../source-registry/index.js";
 import { assessAdvertorial } from "../classifier/advertorial.js";
 import { screenMode } from "../classifier/ai-screen.js";
+import {
+  evaluateStaticScreenBatch,
+  formatStaticScreenSummaryMarkdown,
+  staticScreenMode,
+} from "../classifier/static-screen/index.js";
 export function publishedArticles(articles: Article[], registry: Registry) {
   return articles
     .filter(
@@ -81,24 +91,64 @@ export async function exportSite(
   root: string,
   siteUrl: string,
   screeningOverrides: ReadonlyMap<string, AiScreenOverride> = new Map(),
+  staticScreeningOverrides: ReadonlyMap<string, StaticScreenOverride> = new Map(),
 ) {
   const mode = screenMode();
+  const staticMode = staticScreenMode();
   const candidates = publishedArticles(snapshot.articles, registry);
-  const articles = candidates
-    .filter(
-      (article) =>
-        mode !== "enforce" ||
-        (screeningOverrides.get(article.id) ??
-          article.aiScreen?.answer.decision) === "keep",
-    )
-    .map(({ aiScreen: _internalDecision, ...article }) => ({
-      ...article,
-      advertorial: assessAdvertorial(article),
-    }));
-  if (mode === "enforce" && candidates.length > 0 && articles.length === 0)
+  const aiFiltered = candidates.filter(
+    (article) =>
+      mode !== "enforce" ||
+      (screeningOverrides.get(article.id) ??
+        article.aiScreen?.answer.decision) === "keep",
+  );
+  if (mode === "enforce" && candidates.length > 0 && aiFiltered.length === 0)
     throw new Error(
       "AI screening would publish an empty catalog. Complete shadow review before enforcing.",
     );
+
+  let screened = aiFiltered;
+  if (staticMode !== "off") {
+    const report = evaluateStaticScreenBatch(
+      aiFiltered,
+      snapshot.bodies ?? [],
+      staticScreeningOverrides,
+      staticMode,
+      snapshot.manifest.generatedAt,
+    );
+    const workDir = join(root, "work");
+    await mkdir(workDir, { recursive: true });
+    await writeFile(
+      join(workDir, "static-screen-report.json"),
+      JSON.stringify(report, null, 2) + "\n",
+    );
+    await writeFile(
+      join(workDir, "static-screen-summary.md"),
+      formatStaticScreenSummaryMarkdown(report),
+    );
+    console.log(
+      `Static screening (${staticMode}): ${report.stats.total} candidates, ${report.stats.keep} keep, ${report.stats.borderline} borderline, ${report.stats.drop} drop`,
+    );
+    if (staticMode === "enforce") {
+      const keptIds = new Set(
+        report.entries
+          .filter((entry) => entry.effectiveDecision === "keep")
+          .map((entry) => entry.id),
+      );
+      screened = aiFiltered.filter((article) => keptIds.has(article.id));
+      if (aiFiltered.length > 0 && screened.length === 0)
+        throw new Error(
+          "Static screening would publish an empty catalog. Review static-screen-report.json before enforcing.",
+        );
+    }
+  }
+
+  const articles = screened.map(
+    ({ aiScreen: _internalDecision, ...article }) => ({
+      ...article,
+      advertorial: assessAdvertorial(article),
+    }),
+  );
   const generatedAt = snapshot.manifest.generatedAt;
   const publicDir = join(root, "apps/web/public");
   const dataDir = join(publicDir, "data");
