@@ -76,7 +76,7 @@
     },
     {
       "id": "tencent-news",
-      "version": "1",
+      "version": "2",
       "hosts": ["news.qq.com", "new.qq.com", "view.inews.qq.com"],
       "title": ["h1"],
       "include": [

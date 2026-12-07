@@ -6,6 +6,8 @@ import { BoardActions } from "./board-actions";
 import { Button } from "./action-button";
 import SearchLauncher from "./search-launcher";
 import { BrandMark } from "./brand-mark";
+import { AdvertorialIcon } from "./icons";
+import { Tooltip } from "./tooltip";
 import { useBoardWheel } from "./use-board-wheel";
 import { articleHref } from "../article-url";
 import { ArticleLink } from "./article-link";
@@ -20,7 +22,6 @@ import {
   type BoardQuery,
 } from "../board";
 import type { Article } from "../../../../packages/shared/types";
-import { articleCompanyIds } from "../../../../packages/shared/content.ts";
 import styles from "./article-board.module.css";
 
 const companies = boardCompanies(site.companies);
@@ -138,8 +139,6 @@ export function ArticleBoard() {
     const previous = scrollTops.current[id] ?? 0;
     scrollTops.current[id] = list.scrollTop;
     if (restoring.current) return;
-    // Load once on approaching the bottom; appending keeps the reading position.
-    // Another batch requires scrolling down through the newly appended articles.
     if (
       list.scrollTop > previous &&
       list.scrollHeight - list.scrollTop - list.clientHeight <= 32 &&
@@ -168,8 +167,6 @@ export function ArticleBoard() {
       if (step <= 0) return;
       const selected = panels.current[queryRef.current.company || "latest"];
       if (selected) {
-        // The final desktop columns share the same clamped scroll position.
-        // Keep the explicitly focused column when it cannot align to the left.
         const destination = Math.min(
           selected.offsetLeft - first.offsetLeft,
           board.scrollWidth - board.clientWidth,
@@ -197,6 +194,7 @@ export function ArticleBoard() {
         ?.scrollIntoView({ block: "nearest", inline: "nearest" });
     });
   }
+
   useEffect(() => {
     const save = () => {
       if (location.pathname !== asset("/")) return;
@@ -220,9 +218,6 @@ export function ArticleBoard() {
       );
     };
     const restore = () => {
-      try {
-        sessionStorage.removeItem("radar:reader-origin");
-      } catch {}
       const next = readBoardQuery(location.search, companyIds),
         id = next.company || "latest";
       queryRef.current = next;
@@ -253,81 +248,81 @@ export function ArticleBoard() {
     };
     restore();
     window.addEventListener("popstate", restore);
-    window.addEventListener("radar:save-board", save);
     window.addEventListener("pagehide", save);
     const resized = () => moveTo(queryRef.current.company || "latest", false);
     window.addEventListener("resize", resized);
     return () => {
       window.removeEventListener("popstate", restore);
-      window.removeEventListener("radar:save-board", save);
       window.removeEventListener("pagehide", save);
       window.removeEventListener("resize", resized);
       if (scrollFrame.current !== null)
         cancelAnimationFrame(scrollFrame.current);
     };
   }, []);
+
   return (
     <div className={`board-layout ${styles.reader}`}>
       <h1 className={styles.srOnly}>
         AI Engineering Radar 国内技术{contentName}看板
       </h1>
       <header className={styles.toolbar}>
-        <Link
-          className={`brand ${styles.brand}`}
-          prefetch={false}
-          href="/"
-          aria-label="AI Engineering Radar 首页"
-          onClick={(event) => {
-            if (
-              event.ctrlKey ||
-              event.metaKey ||
-              event.shiftKey ||
-              event.altKey
-            )
-              return;
-            event.preventDefault();
-            changeGlobal(initialBoardQuery);
-            moveTo("latest");
-          }}
+        <Tooltip content="回到最新">
+          <Link
+            className={`brand ${styles.brand}`}
+            prefetch={false}
+            href="/"
+            aria-label="AI Engineering Radar 首页"
+            onClick={(event) => {
+              if (
+                event.ctrlKey ||
+                event.metaKey ||
+                event.shiftKey ||
+                event.altKey
+              )
+                return;
+              event.preventDefault();
+              changeGlobal(initialBoardQuery);
+              moveTo("latest");
+            }}
+          >
+            <BrandMark className={styles.logo} />
+            <span className={styles.desktopBrand}>
+              AI Engineering <strong>Radar</strong>
+            </span>
+            <span className={styles.mobileBrand}>Radar</span>
+          </Link>
+        </Tooltip>
+
+        <nav
+          ref={companyNav}
+          className={styles.companyNav}
+          aria-label="定位公司面板"
         >
-          <BrandMark className={styles.logo} />
-          <span className={styles.desktopBrand}>
-            AI Engineering <strong>Radar</strong>
-          </span>
-          <span className={styles.mobileBrand}>Radar</span>
-        </Link>
+          {ids.map((id) => (
+            <Button
+              id={`company-${id}`}
+              key={id}
+              variant="ghost"
+              className={`${styles.companyTab} ${active === id ? styles.current : ""}`}
+              aria-label={label(id)}
+              aria-current={active === id ? "location" : undefined}
+              aria-controls={`panel-${id}`}
+              onClick={() => locate(id)}
+            >
+              {label(id)}
+            </Button>
+          ))}
+        </nav>
 
         <div className={styles.actions}>
-          <div className={styles.utilities}>
-            <SearchLauncher type={query.type} />
-            <BoardActions />
-          </div>
-          <span className={styles.sync}>
-            <span>更新于</span>
-            <time dateTime={site.generatedAt}>{snapshotTime}</time>
-          </span>
+          <SearchLauncher type={query.type} />
+          <BoardActions
+            generatedAt={site.generatedAt}
+            snapshotTime={snapshotTime}
+          />
         </div>
       </header>
-      <nav
-        ref={companyNav}
-        className={styles.companyNav}
-        aria-label="定位公司面板"
-      >
-        {ids.map((id) => (
-          <Button
-            id={`company-${id}`}
-            key={id}
-            variant="ghost"
-            className={`${styles.companyTab} ${active === id ? styles.current : ""}`}
-            aria-label={label(id)}
-            aria-current={active === id ? "location" : undefined}
-            aria-controls={`panel-${id}`}
-            onClick={() => locate(id)}
-          >
-            <span className="link-label">{label(id)}</span>
-          </Button>
-        ))}
-      </nav>
+
       <div
         id="content-board"
         role="region"
@@ -406,7 +401,7 @@ export function ArticleBoard() {
                     >
                       <h3>
                         <ArticleLink href={articleHref(a)}>
-                          <span className="link-label">{a.title}</span>
+                          {a.title}
                         </ArticleLink>
                       </h3>
                       <div className={styles.storyMeta}>
@@ -423,15 +418,15 @@ export function ArticleBoard() {
                           </time>
                         </span>
                         {a.advertorial?.status === "suspected" && (
-                          <Link
-                            className={styles.advertorialBadge}
-                            data-no-underline
-                            href={`/articles/${a.id}/#advertorial-review`}
-                            prefetch={false}
-                            aria-label="疑似软文：查看标记依据"
-                          >
-                            疑似软文
-                          </Link>
+                          <Tooltip content="疑似软文 · 查看标记依据">
+                            <ArticleLink
+                              className={styles.advertorialBadge}
+                              href={`/articles/${a.id}/#advertorial-review`}
+                              aria-label="疑似软文：查看标记依据"
+                            >
+                              <AdvertorialIcon size={14} />
+                            </ArticleLink>
+                          </Tooltip>
                         )}
                       </div>
                     </article>

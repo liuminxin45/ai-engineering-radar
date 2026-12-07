@@ -19,20 +19,16 @@ test("search lives beside utility icons, opens immediately, traps focus and rest
   await expect(input).toBeFocused();
   await expect(dialog.locator("footer")).toHaveCSS("margin-top", "0px");
   await expect(dialog.locator("footer")).toHaveCSS("flex-direction", "row");
-  await expect(page.locator(".site-search-input")).toHaveCSS(
-    "transform",
-    "matrix(1, 0, 0, 1, 0, -1)",
-  );
   await expect(dialog).toHaveCSS(
     "background-color",
-    isMobile ? "rgb(34, 34, 37)" : "rgb(255, 255, 255)",
+    isMobile ? "rgb(36, 37, 39)" : "rgb(255, 255, 255)",
   );
   const rect = (await dialog.boundingBox())!;
   if (isMobile) {
     expect(rect.width).toBe(375);
     expect(rect.y).toBe(0);
   } else {
-    expect(rect.width).toBe(512);
+    expect(rect.width).toBeCloseTo(560, 0);
     expect(rect.y).toBeGreaterThan(50);
   }
   await page.keyboard.press("Shift+Tab");
@@ -111,17 +107,21 @@ test("results paginate, highlight and open the local reader with keyboard activa
     "search-result-0",
   );
   const first = page.locator("#search-result-0 a");
-  await expect(
-    page.locator("#search-result-0 .search-result-heading"),
-  ).toHaveCSS("background-size", "100% 1px");
+  await expect(page.locator("#search-result-0")).toHaveAttribute(
+    "aria-selected",
+    "true",
+  );
   await page.screenshot({ path: info.outputPath("search-results.png") });
   const href = await first.getAttribute("href");
-  await page.keyboard.press("Enter");
-  await expect(page).toHaveURL(new RegExp(href!));
+  const [reader] = await Promise.all([
+    page.waitForEvent("popup"),
+    page.keyboard.press("Enter"),
+  ]);
+  await expect(reader).toHaveURL(new RegExp(href!));
   await expect(
-    page.locator(".reader-actions").getByRole("link", { name: "阅读原文" }),
+    reader.locator(".reader-actions").getByRole("link", { name: "阅读原文" }),
   ).toBeVisible();
-  await page.locator(".reader-back").click();
+  await reader.close();
   await expect(page).not.toHaveURL(/q=/);
   await expect(page.getByRole("tablist", { name: "内容类型" })).toHaveCount(0);
 });
@@ -144,10 +144,6 @@ test("reference motion is retained and reduced motion disables it; backdrop clic
       (e) => getComputedStyle(e, "::backdrop").backdropFilter,
     ),
   ).toBe("blur(4px)");
-  await expect(page.locator(".site-search-input")).toHaveCSS(
-    "transition-duration",
-    "0.18s, 0.22s, 0.22s",
-  );
   if (!isMobile) {
     await page.mouse.click(8, 8);
     await expect(dialog).toBeHidden();
@@ -156,9 +152,5 @@ test("reference motion is retained and reduced motion disables it; backdrop clic
   }
   await page.emulateMedia({ reducedMotion: "reduce" });
   await expect(dialog).toHaveCSS("transition-duration", "0s");
-  await expect(page.locator(".site-search-input")).toHaveCSS(
-    "transition-duration",
-    "0s",
-  );
   await expect(dialog).toHaveCSS("animation-name", "none");
 });

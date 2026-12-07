@@ -10,7 +10,9 @@ import {
   type ReactNode,
   type RefObject,
 } from "react";
-import { Search, X, LoaderCircle } from "./search-icons";
+import { CloseIcon, SearchIcon, SpinnerIcon } from "./icons";
+import { IconButton } from "./action-button";
+import { Tooltip } from "./tooltip";
 import type { SearchSession } from "../site-search";
 import type { SearchResultState } from "./search-results";
 import "./site-search.css";
@@ -80,6 +82,7 @@ export default function SearchDialog({
     (state: SearchResultState) => setSelection(state),
     [],
   );
+
   useLayoutEffect(() => {
     if (!open) {
       dialog.current?.close();
@@ -100,6 +103,7 @@ export default function SearchDialog({
       document.body.style.overflow = previousOverflow;
     };
   }, [open, triggerRef]);
+
   const outside = (event: React.PointerEvent<HTMLDialogElement>) => {
     const bounds = event.currentTarget.getBoundingClientRect();
     return (
@@ -109,6 +113,7 @@ export default function SearchDialog({
       event.clientY > bounds.bottom
     );
   };
+
   return (
     <dialog
       ref={dialog}
@@ -148,14 +153,14 @@ export default function SearchDialog({
         搜索文章
       </h2>
       <div className="site-search-input">
-        <Search size={20} strokeWidth={1.6} aria-hidden="true" />
+        <SearchIcon size={18} strokeWidth={1.75} />
         <input
           ref={input}
           type="search"
           value={query}
           autoComplete="off"
           spellCheck={false}
-          placeholder="搜索文章、关键词…"
+          placeholder="搜索文章、公司或关键词…"
           aria-label="搜索所有面板的文章"
           role="combobox"
           aria-autocomplete="list"
@@ -192,9 +197,11 @@ export default function SearchDialog({
             }
           }}
         />
-        <button type="button" aria-label="关闭搜索" onClick={onClose}>
-          <X size={20} strokeWidth={1.6} aria-hidden="true" />
-        </button>
+        <Tooltip content="关闭搜索" shortcut="Esc">
+          <IconButton aria-label="关闭搜索" onClick={onClose}>
+            <CloseIcon />
+          </IconButton>
+        </Tooltip>
       </div>
       {open && (
         <SearchErrorBoundary>
@@ -202,11 +209,7 @@ export default function SearchDialog({
             fallback={
               <div className="site-search-results" aria-busy="true">
                 <div className="site-search-state" role="status">
-                  <LoaderCircle
-                    size={22}
-                    className="search-spinner"
-                    aria-hidden="true"
-                  />
+                  <SpinnerIcon size={22} className="search-spinner" />
                   <p>正在加载搜索…</p>
                 </div>
               </div>

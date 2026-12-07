@@ -42,7 +42,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - name: Restore durable snapshot
         run: cp -a .radar/state/snapshot .radar/data
-      - run: pnpm registry:check && pnpm data:migrate-domestic && pnpm data:check && pnpm test
+      - run: pnpm registry:check && pnpm data:migrate-domestic && pnpm bodies:reclassify && pnpm data:check && pnpm test
       - uses: actions/setup-python@v5
         if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.collect)
         with:

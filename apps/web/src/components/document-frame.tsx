@@ -1,38 +1,60 @@
+"use client";
+
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { BrandMark } from "./brand-mark";
+import { BoardIcon, GitHubIcon } from "./icons";
+import { ThemeToggle } from "./theme-toggle";
+import { Tooltip } from "./tooltip";
+
+const repository = "https://github.com/liuminxin45/ai-engineering-radar";
 
 export function DocumentFrame({ children }: { children: ReactNode }) {
   return (
     <div className="shell">
-      <header className="header">
-        <Link className="brand" prefetch={false} href="/">
-          <BrandMark className="radar-mark" />
-          <span>
-            AI Engineering <strong>Radar</strong>
-          </span>
-        </Link>
-        <nav aria-label="主导航">
-          <Link prefetch={false} href="/">
-            文章
-          </Link>
-          <Link prefetch={false} href="/about/">
-            关于
-          </Link>
-          <a
-            href="https://github.com/liuminxin45/ai-engineering-radar"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            GitHub <span aria-hidden="true">↗</span>
-          </a>
-        </nav>
+      <header className="doc-header">
+        <div className="doc-header-inner">
+          <Tooltip content="返回看板">
+            <Link className="brand" prefetch={false} href="/">
+              <BrandMark className="radar-mark" />
+              <span>
+                AI Engineering <strong>Radar</strong>
+              </span>
+            </Link>
+          </Tooltip>
+          <nav className="doc-utilities" aria-label="页面工具">
+            <Tooltip content="文章看板">
+              <Link
+                className="icon-action"
+                prefetch={false}
+                href="/"
+                aria-label="文章看板"
+              >
+                <BoardIcon />
+              </Link>
+            </Tooltip>
+            <ThemeToggle />
+            <Tooltip content="GitHub 仓库">
+              <a
+                className="icon-action"
+                href={repository}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitHub 项目"
+              >
+                <GitHubIcon />
+              </a>
+            </Tooltip>
+          </nav>
+        </div>
       </header>
-      <main id="main">{children}</main>
-      <footer>
+      <main id="main" className="doc-main">
+        {children}
+      </main>
+      <footer className="doc-footer">
         <p>
-          文章版权归原作者。<span aria-hidden="true"> · </span>
-          <a href="https://github.com/liuminxin45/ai-engineering-radar/blob/main/CONTRIBUTING.md">
+          文章版权归原作者 ·{" "}
+          <a href={`${repository}/blob/main/CONTRIBUTING.md`}>
             提交 PR 适配新来源
           </a>
         </p>

@@ -3,6 +3,7 @@ import type { ArticleBody } from "../shared/article-body.js";
 import { createHash } from "node:crypto";
 import { load } from "cheerio";
 import { normalizeCsdnCode } from "../article-parser/csdn.js";
+import { normalizeTencentNewsCode } from "../article-parser/tencent-news.js";
 
 // Reader v2 changes completeness labels only; stored sanitized HTML is valid.
 // Upgrade before queue selection to avoid refreshing successful v1 bodies.
@@ -51,6 +52,29 @@ export function upgradeBodyPolicy(bodies: ArticleBody[]): ArticleBody[] {
         ruleVersion: "3",
         ...(emptyCode ? { refreshPending: true } : {}),
       };
+    }
+    if (
+      body.html &&
+      body.ruleId === "tencent-news" &&
+      body.ruleVersion === "1" &&
+      ["news.qq.com", "new.qq.com", "view.inews.qq.com"].includes(
+        new URL(body.sourceUrl).hostname,
+      )
+    ) {
+      const $ = load(body.html, {}, false);
+      const changed = normalizeTencentNewsCode($);
+      if (changed) {
+        const html = $.root().html() || "";
+        const textLength = $.root().text().replace(/\s+/g, " ").trim().length;
+        body = {
+          ...body,
+          html,
+          textLength,
+          readingMinutes: Math.max(1, Math.ceil(textLength / 450)),
+          contentHash: createHash("sha256").update(html).digest("hex"),
+        };
+      }
+      body = { ...body, ruleVersion: "2" };
     }
     return body;
   });

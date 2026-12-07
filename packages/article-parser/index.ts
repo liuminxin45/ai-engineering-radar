@@ -16,6 +16,7 @@ import {
 } from "./structured.js";
 import { tokensToMarkdown } from "./tokens.js";
 import { normalizeCsdnCode } from "./csdn.js";
+import { normalizeTencentNewsCode } from "./tencent-news.js";
 
 export const ENGINE_VERSION = "radar-reader-2";
 export { parserRuleSchema } from "./types.js";
@@ -105,6 +106,12 @@ export function normalizeArticleHtml(raw: string, url: string, title = "") {
     new URL(url).hostname,
   );
   if (csdn) normalizeCsdnCode($);
+  if (
+    ["news.qq.com", "new.qq.com", "view.inews.qq.com"].includes(
+      new URL(url).hostname,
+    )
+  )
+    normalizeTencentNewsCode($);
   $("script[type^='math/tex']").each((_, element) => {
     const replacement = $("<span></span>").text($(element).text());
     $(element).replaceWith(replacement);

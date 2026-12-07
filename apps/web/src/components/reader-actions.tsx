@@ -1,124 +1,42 @@
 "use client";
 
-import { useEffect } from "react";
-import { useRouter } from "next/navigation";
-import { IconButton } from "./action-button";
+import { BrandMark } from "./brand-mark";
+import { ExternalLinkIcon } from "./icons";
 import { ThemeToggle } from "./theme-toggle";
-import { asset, base } from "../lib";
+import { Tooltip } from "./tooltip";
+import { base } from "../lib";
 
-export function ReaderActions({
-  id,
-  originalUrl,
-}: {
-  id: string;
-  originalUrl: string;
-}) {
-  const router = useRouter();
-  useEffect(() => {
-    try {
-      const origin = JSON.parse(
-        sessionStorage.getItem("radar:reader-origin") || "null",
-      );
-      if (
-        origin?.target === `/articles/${id}/` &&
-        typeof origin.returnTo === "string" &&
-        origin.returnTo.split("?")[0] === asset("/")
-      ) {
-        history.replaceState(
-          {
-            ...history.state,
-            radarReturnTo: origin.returnTo,
-            radarReturnSteps:
-              Number.isInteger(origin.steps) && origin.steps > 0
-                ? origin.steps
-                : 1,
-          },
-          "",
-        );
-      }
-    } catch {
-      /* Direct links use the default board. */
-    }
-  }, [id]);
-  function back() {
-    let pending:
-      | { target?: string; returnTo?: string; steps?: number }
-      | undefined;
-    try {
-      pending = JSON.parse(
-        sessionStorage.getItem("radar:reader-origin") || "null",
-      );
-    } catch {}
-    const matching =
-      typeof pending?.target === "string" &&
-      location.pathname.endsWith(pending.target) &&
-      pending.returnTo?.split("?")[0] === asset("/");
-    const returnTo =
-      (matching ? pending?.returnTo : undefined) ||
-      history.state?.radarReturnTo;
-    const count =
-      (matching ? pending?.steps : undefined) ||
-      history.state?.radarReturnSteps;
-    const steps = Number.isSafeInteger(count) && count > 0 ? count : 1;
-    try {
-      sessionStorage.removeItem("radar:reader-origin");
-    } catch {}
-    if (
-      typeof returnTo === "string" &&
-      returnTo.split("?")[0] === asset("/") &&
-      history.length > 1
-    )
-      history.go(-Math.min(steps, history.length - 1));
-    else router.push("/");
-  }
+export function ReaderActions({ originalUrl }: { originalUrl: string }) {
   return (
-    <div className="reader-actions">
-      <IconButton
-        aria-label="返回博文看板"
-        onClick={back}
-        className="reader-back"
-      >
-        <svg
-          viewBox="0 0 24 24"
-          width="20"
-          height="20"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          <path d="m15 18-6-6 6-6" />
-        </svg>
-      </IconButton>
-      <a className="reader-brand" href={`${base}/`}>
-        AI Engineering Radar
-      </a>
-      <div className="reader-utilities">
-        <ThemeToggle />
-        <a
-          className="reader-original"
-          href={originalUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <span className="link-label">阅读原文</span>
-          <svg
-            viewBox="0 0 24 24"
-            width="16"
-            height="16"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
+    <header className="reader-actions">
+      <div className="reader-actions-inner">
+        <Tooltip content="返回看板">
+          <a
+            className="brand reader-brand"
+            href={`${base}/`}
+            aria-label="返回 AI Engineering Radar 看板"
           >
-            <path d="M7 17 17 7M7 7h10v10" />
-          </svg>
-        </a>
+            <BrandMark className="radar-mark" />
+            <span className="reader-brand-text">
+              AI Engineering <strong>Radar</strong>
+            </span>
+          </a>
+        </Tooltip>
+        <div className="reader-utilities">
+          <ThemeToggle />
+          <Tooltip content="阅读原文">
+            <a
+              className="icon-action"
+              href={originalUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="阅读原文"
+            >
+              <ExternalLinkIcon />
+            </a>
+          </Tooltip>
+        </div>
       </div>
-    </div>
+    </header>
   );
 }

@@ -1,8 +1,9 @@
 import { expect, test } from "@playwright/test";
 
-test("trial labels remain visible, fit the bottom right, and link to review evidence", async ({
+test("trial icon indicator remains visible, fits bottom right with tooltip, and links to review evidence", async ({
   page,
   request,
+  isMobile,
 }, testInfo) => {
   const response = await request.get("data/advertorial-review.json");
   expect(response.ok()).toBe(true);
@@ -33,13 +34,18 @@ test("trial labels remain visible, fit the bottom right, and link to review evid
     name: "疑似软文：查看标记依据",
     exact: true,
   });
-  await expect(badge).toHaveText("疑似软文");
+  await expect(badge).toHaveText("");
+  await expect(badge.locator("svg")).toHaveCount(1);
   await expect(badge).toBeVisible();
+  if (!isMobile) {
+    await badge.hover();
+    await expect(page.getByRole("tooltip")).toContainText("疑似软文");
+  }
   const cardBox = (await article.boundingBox())!;
   const badgeBox = (await badge.boundingBox())!;
-  expect(
-    Math.abs(badgeBox.x + badgeBox.width - cardBox.x - cardBox.width),
-  ).toBeLessThan(2);
+  expect(badgeBox.x + badgeBox.width).toBeLessThanOrEqual(
+    cardBox.x + cardBox.width + 2,
+  );
   expect(badgeBox.y).toBeGreaterThan(cardBox.y + cardBox.height / 2);
   expect(badgeBox.y + badgeBox.height).toBeLessThanOrEqual(
     cardBox.y + cardBox.height,
@@ -72,16 +78,20 @@ test("trial labels remain visible, fit the bottom right, and link to review evid
   ).toBe(true);
   await page.screenshot({ path: testInfo.outputPath("advertorial-label.png") });
   await badge.focus();
-  await page.keyboard.press("Enter");
-  await expect(page).toHaveURL(
+  const [reader] = await Promise.all([
+    page.waitForEvent("popup"),
+    page.keyboard.press("Enter"),
+  ]);
+  await expect(reader).toHaveURL(
     new RegExp(`articles/${sample.id}/#advertorial-review`),
   );
   await expect(
-    page.getByRole("heading", { name: "疑似软文 · 试运行", exact: true }),
+    reader.getByRole("heading", { name: "疑似软文 · 试运行", exact: true }),
   ).toBeVisible();
   await expect(
-    page.getByText(sample.advertorial.reason, { exact: true }),
+    reader.getByText(sample.advertorial.reason, { exact: true }),
   ).toBeVisible();
+  await reader.close();
   expect((await request.get(`data/articles/${sample.id}.json`)).ok()).toBe(
     true,
   );

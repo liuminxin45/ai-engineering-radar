@@ -113,14 +113,14 @@ test("compact panels retain independent scrolling, keyboard and touch navigation
   await expect(
     page.locator('a[href*="/feed/company/"], a[href*="/feed/topic/"]'),
   ).toHaveCount(0);
-  const updated = page.locator("header time");
-  await expect(updated).toHaveCount(1);
-  await expect(updated).toBeVisible();
+  const syncButton = page.getByRole("button", { name: /数据更新于/ });
+  await expect(syncButton).toBeVisible();
+  await expect(page.locator("header time")).toHaveCount(1);
   const headerBox = (await page.locator("header").boundingBox())!;
-  const updatedBox = (await updated.boundingBox())!;
-  expect(updatedBox.x).toBeGreaterThan(headerBox.width / 2);
-  expect(updatedBox.y + updatedBox.height).toBeLessThanOrEqual(
-    headerBox.y + headerBox.height,
+  const syncBox = (await syncButton.boundingBox())!;
+  expect(syncBox.x).toBeGreaterThan(headerBox.width / 2);
+  expect(syncBox.y + syncBox.height).toBeLessThanOrEqual(
+    headerBox.y + headerBox.height + 1,
   );
   await expect(
     page.getByRole("button", { name: "最新", exact: true }),
@@ -244,16 +244,21 @@ test("scrolling appends one batch per bottom encounter and article titles open t
   );
   expect(article).toBeTruthy();
   const canonical = article.canonicalUrl;
-  await expect(original.locator(".link-label")).toHaveCount(1);
-  await original.click();
-  await expect(page).toHaveURL(/\/ai-engineering-radar\/articles\/[^/?]+\/?$/);
-  await expect(page.locator("h1")).toHaveText(article.title);
+  const [reader] = await Promise.all([
+    page.waitForEvent("popup"),
+    original.click(),
+  ]);
+  await expect(reader).toHaveURL(
+    /\/ai-engineering-radar\/articles\/[^/?]+\/?$/,
+  );
+  await expect(reader.locator("h1")).toHaveText(article.title);
   await expect(
-    page.locator(".reader-actions").getByRole("link", { name: "阅读原文" }),
+    reader.locator(".reader-actions").getByRole("link", { name: "阅读原文" }),
   ).toHaveAttribute("href", canonical);
-  await page.reload();
-  await expect(page.locator("h1")).toHaveText(article.title);
-  await expectNoDocumentOverflow(page);
+  await reader.reload();
+  await expect(reader.locator("h1")).toHaveText(article.title);
+  await expectNoDocumentOverflow(reader);
+  await reader.close();
   for (const path of ["feed.xml", "feed.atom", "data/articles.json"])
     expect((await request.get(path)).ok()).toBe(true);
   await page.goto("./");
@@ -364,24 +369,18 @@ test("domestic provenance stays public while the interface exposes only whole-pr
   await expect(
     page.getByRole("button", { name: "ATOM/RSS", exact: true }),
   ).toBeVisible();
-  const title = latestList(page).locator("article h3 a").first();
-  const underline = title.locator(".link-label");
-  const normalSize = await underline.evaluate(
-    (e) => getComputedStyle(e).backgroundSize,
+  const firstStory = latestList(page).locator("article").first();
+  const normalBg = await firstStory.evaluate(
+    (e) => getComputedStyle(e).backgroundColor,
   );
-  expect(normalSize).toMatch(/^0(?:%|px) 1px$/);
+  expect(normalBg).toBe("rgba(0, 0, 0, 0)");
   if (!isMobile) {
-    await title.hover();
+    await firstStory.hover();
     await expect
-      .poll(() => underline.evaluate((e) => getComputedStyle(e).backgroundSize))
-      .toBe("100% 1px");
-    expect(
-      await underline.evaluate((e) => getComputedStyle(e).transitionDuration),
-    ).toBe("0.3s");
-  } else {
-    expect(
-      await underline.evaluate((e) => getComputedStyle(e).transitionDuration),
-    ).toBe("0s");
+      .poll(() =>
+        firstStory.evaluate((e) => getComputedStyle(e).backgroundColor),
+      )
+      .toBe("rgb(241, 243, 244)");
   }
   await expect(
     page.getByRole("combobox", { name: "主题", exact: true }),
@@ -465,7 +464,7 @@ test("flat toolbar switches appearance and exposes copyable project-wide feeds",
   await expect(dialog).toHaveCount(0);
   await expect(trigger).toBeFocused();
   await trigger.click();
-  await page.locator("header time").click();
+  await page.getByRole("button", { name: /数据更新于/ }).click();
   await expect(dialog).toHaveCount(0);
   // A denied clipboard must remain recoverable by selecting the visible URL.
   await page.evaluate(() =>

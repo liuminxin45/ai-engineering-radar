@@ -47,8 +47,8 @@ test("reader follows the reference layout, tracks anchors and previews images wi
   await page.goto(`./articles/${readable.articleId}/`);
   const body = page.locator(".markdown-body");
   await expect(body).toBeVisible();
-  await expect(body).toHaveCSS("font-size", "15px");
-  await expect(body).toHaveCSS("line-height", "28.5px");
+  await expect(body).toHaveCSS("font-size", "16px");
+  await expect(body).toHaveCSS("line-height", "29.6px");
   await expect(
     body.locator("script,iframe,style,form,[onclick],[onerror]"),
   ).toHaveCount(0);
@@ -89,6 +89,11 @@ test("reader follows the reference layout, tracks anchors and previews images wi
   await page.keyboard.press("Escape");
   await expect(dialog).toHaveCount(0);
   await expect(image).toBeFocused();
+  if ((await body.locator("pre").count()) > 0) {
+    const copyBtn = body.locator(".code-copy-btn").first();
+    await expect(copyBtn).toBeVisible();
+    await expect(copyBtn).toHaveAttribute("aria-label", "复制代码");
+  }
   await noOverflow(page);
   await page.evaluate(() => scrollTo(0, 0));
   await page.screenshot({
@@ -98,7 +103,7 @@ test("reader follows the reference layout, tracks anchors and previews images wi
   expect(errors).toEqual([]);
 });
 
-test("returning from a blog restores the selected company, loaded batches and independent scroll positions", async ({
+test("opening a blog in a new tab preserves the board state and omits reader navigation", async ({
   page,
   request,
 }) => {
@@ -121,20 +126,20 @@ test("returning from a blog restores the selected company, loaded batches and in
   await link.scrollIntoViewIfNeeded();
   const top = await list.evaluate((element) => element.scrollTop);
   const boardUrl = page.url();
-  await link.click();
+  await expect(link).toHaveAttribute("target", "_blank");
+  await expect(link).toHaveAttribute("rel", /noopener/);
+  const [reader] = await Promise.all([
+    page.waitForEvent("popup"),
+    link.click(),
+  ]);
+  await reader.waitForLoadState("domcontentloaded");
+  await expect(reader.locator("h1")).toBeVisible();
   await expect(
-    page.getByRole("button", { name: "返回博文看板" }),
-  ).toBeVisible();
-  const previous = page.getByRole("link", { name: /^上一篇：/ });
-  if (await previous.count()) {
-    const destination = new URL(
-      (await previous.getAttribute("href"))!,
-      page.url(),
-    ).href;
-    await previous.click();
-    await expect(page).toHaveURL(destination);
-  }
-  await page.getByRole("button", { name: "返回博文看板" }).click();
+    reader.getByRole("button", { name: "返回博文看板" }),
+  ).toHaveCount(0);
+  await expect(
+    reader.getByRole("navigation", { name: "文章翻页" }),
+  ).toHaveCount(0);
   await expect(page).toHaveURL(boardUrl);
   await expect(list.locator("article")).toHaveCount(
     Math.min(40, counts.get(company)!),
@@ -144,6 +149,8 @@ test("returning from a blog restores the selected company, loaded batches and in
       Math.abs((await list.evaluate((element) => element.scrollTop)) - top),
     )
     .toBeLessThan(2);
+  await noOverflow(reader);
+  await reader.close();
   await noOverflow(page);
 });
 

@@ -4,11 +4,10 @@ import { forwardRef, type ButtonHTMLAttributes } from "react";
 
 type ActionProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, "title">;
 type ButtonProps = ActionProps & {
-  variant?: "primary" | "secondary" | "ghost" | "danger";
+  variant?: "primary" | "secondary" | "ghost";
   size?: "sm" | "md";
 };
 
-// Keep the shared kit styling without its automatic aria-label tooltips.
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
   function Button(
     {
@@ -24,7 +23,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       <button
         ref={ref}
         type={type}
-        className={`desktop-button desktop-button--${variant} desktop-button--${size} ${className}`}
+        className={`radar-btn radar-btn--${variant} radar-btn--${size} ${className}`.trim()}
         {...props}
       />
     );
@@ -37,7 +36,7 @@ export const IconButton = forwardRef<HTMLButtonElement, ActionProps>(
       <button
         ref={ref}
         type={type}
-        className={`desktop-icon-control ${className}`}
+        className={`icon-action ${className}`.trim()}
         {...props}
       />
     );

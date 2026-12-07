@@ -8,7 +8,7 @@ import {
   useSyncExternalStore,
   type RefObject,
 } from "react";
-import { Search, SearchX, LoaderCircle } from "./search-icons";
+import { SearchEmptyIcon, SearchIcon, SpinnerIcon } from "./icons";
 import { SearchSession } from "../site-search";
 import { ArticleLink } from "./article-link";
 const formatBlogDate = (date: string) =>
@@ -61,6 +61,7 @@ export default function SearchResults({
   const snapshot = useSyncExternalStore(session.subscribe, session.getSnapshot);
   const { results, loading, error, visibleCount, activeIndex } = snapshot;
   const container = useRef<HTMLDivElement>(null);
+
   useEffect(() => {
     controlsRef.current = session;
     void session.initialize();
@@ -69,10 +70,12 @@ export default function SearchResults({
       session.dispose();
     };
   }, [session, controlsRef]);
+
   // Preserve text entered before this module or the index finishes loading.
   useEffect(() => {
     if (session.getSnapshot().query !== query) session.setQuery(query);
   }, [query, session]);
+
   useLayoutEffect(() => {
     onState({
       ready: true,
@@ -92,22 +95,20 @@ export default function SearchResults({
     error,
     onState,
   ]);
+
   useEffect(() => {
     if (activeIndex >= 0)
       container.current
         ?.querySelector(`#search-result-${activeIndex}`)
         ?.scrollIntoView({ block: "nearest" });
   }, [activeIndex]);
+
   const displayed = results.slice(0, visibleCount);
   return (
     <div className="site-search-results" ref={container} aria-busy={loading}>
       {loading ? (
         <div className="site-search-state" role="status">
-          <LoaderCircle
-            size={22}
-            className="search-spinner"
-            aria-hidden="true"
-          />
+          <SpinnerIcon size={22} className="search-spinner" />
           <span className="sr-only">正在搜索</span>
         </div>
       ) : error ? (
@@ -123,12 +124,12 @@ export default function SearchResults({
         </div>
       ) : !query.trim() ? (
         <div className="site-search-state">
-          <Search size={40} strokeWidth={1.25} aria-hidden="true" />
+          <SearchIcon size={36} strokeWidth={1.3} />
           <p>输入关键词搜索文章</p>
         </div>
       ) : results.length === 0 ? (
         <div className="site-search-state">
-          <SearchX size={44} strokeWidth={1.25} aria-hidden="true" />
+          <SearchEmptyIcon size={40} strokeWidth={1.3} />
           <p>没有找到与“{query}”匹配的内容</p>
         </div>
       ) : null}

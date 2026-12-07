@@ -72,6 +72,34 @@ describe("body completeness policy migration", () => {
     ]);
     expect(empty.refreshPending).toBe(true);
   });
+  it("repairs stored Tencent News code offline, preserves evidence, and is idempotent", () => {
+    const html =
+      '<h2 id="section-总结">总结</h2><ul><li></li><li></li></ul><pre><code>first</code><code>&nbsp; second</code></pre><ul><li>real</li></ul>';
+    const original = {
+      ...fixture().body,
+      status: "ready" as const,
+      warnings: [],
+      engineVersion: ENGINE_VERSION,
+      sourceUrl: "https://news.qq.com/rain/a/123",
+      sourceId: "tencent-qqnews",
+      ruleId: "tencent-news",
+      ruleVersion: "1",
+      html,
+      contentHash: digest(html),
+    };
+    const [body] = upgradeBodyPolicy([original]);
+    expect(body.html).toContain("first\n  second");
+    expect(body.html).not.toContain("<ul><li></li>");
+    expect(body.html).toContain("<ul><li>real</li></ul>");
+    expect(body.html).toContain('id="section-总结"');
+    expect(body.contentHash).toBe(digest(body.html));
+    expect(body.ruleVersion).toBe("2");
+    expect(body.fetchedAt).toBe(original.fetchedAt);
+    expect(body.checkedAt).toBe(original.checkedAt);
+    expect(upgradeBodyPolicy([body])).toEqual([body]);
+    const unrelated = { ...original, sourceUrl: "https://example.com/post" };
+    expect(upgradeBodyPolicy([unrelated])).toEqual([unrelated]);
+  });
   it("promotes only the removed short-body warning while preserving stored content and timestamps", () => {
     const { body } = fixture();
     const [upgraded] = upgradeBodyPolicy([body]);

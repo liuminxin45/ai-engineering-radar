@@ -111,6 +111,33 @@ describe("declarative article parser", () => {
     expect($("img").attr("src")).toBe("https://www.cnblogs.com/image.png");
     expect($("img").attr("loading")).toBe("lazy");
   });
+  it("normalizes Tencent News line blocks without disturbing real lists or ordinary code", () => {
+    const url = "https://news.qq.com/rain/a/20261102A0AY0M00";
+    const content =
+      '<div id="articleContent"><ul><li>保留列表</li><li>第二项</li></ul><section><ul><li></li><li><span></span></li><li></li></ul><pre><code><span>fun main() {</span></code><code><span>&nbsp;&nbsp;print(&lt;value&gt;)</span></code><code>}</code></pre></section><pre><code>single\nline</code></pre><h2>总结</h2><p>正文</p></div>';
+    const result = articleParser.parse({ url, content });
+    const $ = cheerio.load(result.html);
+    expect(result.ruleVersion).toBe("2");
+    expect($("pre").first().text()).toBe("fun main() {\n  print(<value>)\n}");
+    expect($("pre").first().children("code").length).toBe(1);
+    expect($("ul").length).toBe(1);
+    expect($("ul").first().text()).toContain("保留列表");
+    expect($("pre").last().text()).toBe("single\nline");
+    expect($("#section-总结").length).toBe(1);
+  });
+  it("keeps meaningful and mismatched lists adjacent to Tencent code", () => {
+    const content =
+      '<div id="articleContent"><ul><li>step one</li><li>step two</li></ul><pre><code>a</code><code>b</code></pre><ul><li></li><li></li><li></li></ul><pre><code>x</code><code>y</code></pre></div>';
+    const result = articleParser.parse({
+      url: "https://news.qq.com/rain/a/123",
+      content,
+    });
+    const $ = cheerio.load(result.html);
+    expect($("ul")).toHaveLength(2);
+    expect($("ul").first().text()).toBe("step onestep two");
+    expect($("ul").last().children("li")).toHaveLength(3);
+    expect($("pre").first().text()).toBe("a\nb");
+  });
   it("creates collision-free heading IDs and repairs article fragment links", () => {
     const result = parse(
       `<a href="#old">跳转</a><h2 id="old">章节</h2><p>${text}</p><h2>章节</h2><h3>子节</h3><div id="main">结尾</div>`,

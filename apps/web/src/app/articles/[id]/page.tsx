@@ -4,14 +4,17 @@ import { LocalTime } from "../../../components/local-time";
 import { loadArticleBody } from "../../../article-body";
 import { ArticleReading } from "../../../components/article-reading";
 import { ReaderActions } from "../../../components/reader-actions";
-import { ArticleLink } from "../../../components/article-link";
+import { ExternalLinkIcon } from "../../../components/icons";
 import "./reader.css";
+
 export const dynamicParams = false;
+
 export function generateStaticParams() {
   return site.articles.length
     ? site.articles.map((a) => ({ id: a.id }))
     : [{ id: "unavailable" }];
 }
+
 export async function generateMetadata({
   params,
 }: {
@@ -25,6 +28,7 @@ export async function generateMetadata({
     alternates: { canonical: a?.canonicalUrl ?? `articles/${id}/` },
   };
 }
+
 export default async function Detail({
   params,
 }: {
@@ -39,16 +43,10 @@ export default async function Detail({
     const publisher = site.publishers.find(
       (publisher) => publisher.id === a.publisherId,
     );
-    const index = site.articles.filter(
-      (article) => article.contentType !== "paper",
-    );
-    const position = index.findIndex((article) => article.id === id);
-    const previous = index[position + 1],
-      next = index[position - 1];
     return (
       <main id="main" className="record-article-page">
+        <ReaderActions originalUrl={a.canonicalUrl} />
         <div className="reader-shell">
-          <ReaderActions id={id} originalUrl={a.canonicalUrl} />
           <article className="record-article">
             <header className="reader-heading">
               <h1>{a.title}</h1>
@@ -63,7 +61,7 @@ export default async function Detail({
               </p>
             </header>
             {a.advertorial?.status === "suspected" && (
-              <section className="detail-section" id="advertorial-review">
+              <section className="advertorial-callout" id="advertorial-review">
                 <h2>疑似软文 · 试运行</h2>
                 <p>{a.advertorial.reason}</p>
                 <ul>
@@ -83,7 +81,7 @@ export default async function Detail({
               <ArticleReading headings={body.headings}>
                 {body.status === "partial" && (
                   <p className="reader-notice" role="status">
-                    正文可能不完整，可通过顶部“阅读原文”查看完整内容。
+                    正文可能不完整，可通过右上角原文链接查看完整内容。
                   </p>
                 )}
                 <div
@@ -96,12 +94,13 @@ export default async function Detail({
                 {a.description && <p>{a.description}</p>}
                 <p>正文暂时不可用，请阅读原文。</p>
                 <a
-                  className="reader-original"
+                  className="radar-btn radar-btn--primary"
                   href={a.canonicalUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  阅读原文 ↗
+                  <span>阅读原文</span>
+                  <ExternalLinkIcon size={15} />
                 </a>
               </div>
             )}
@@ -144,64 +143,10 @@ export default async function Detail({
                 </details>
               )}
             </div>
-            <nav className="article-pagination" aria-label="文章翻页">
-              {previous ? (
-                <ArticleLink
-                  className="article-page-button"
-                  href={`/articles/${previous.id}/`}
-                  aria-label={`上一篇：${previous.title}`}
-                >
-                  <Chevron direction="left" />
-                </ArticleLink>
-              ) : (
-                <button
-                  className="article-page-button"
-                  disabled
-                  aria-label="没有上一篇"
-                >
-                  <Chevron direction="left" />
-                </button>
-              )}
-              {next ? (
-                <ArticleLink
-                  className="article-page-button"
-                  href={`/articles/${next.id}/`}
-                  aria-label={`下一篇：${next.title}`}
-                >
-                  <Chevron direction="right" />
-                </ArticleLink>
-              ) : (
-                <button
-                  className="article-page-button"
-                  disabled
-                  aria-label="没有下一篇"
-                >
-                  <Chevron direction="right" />
-                </button>
-              )}
-            </nav>
           </article>
         </div>
       </main>
     );
   }
   notFound();
-}
-
-function Chevron({ direction }: { direction: "left" | "right" }) {
-  return (
-    <svg
-      width="20"
-      height="20"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d={direction === "left" ? "m15 18-6-6 6-6" : "m9 18 6-6-6-6"} />
-    </svg>
-  );
 }

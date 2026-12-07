@@ -2,6 +2,10 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
+import { IconButton } from "./action-button";
+import { CloseIcon } from "./icons";
+import { Tooltip } from "./tooltip";
+import tooltipStyles from "./tooltip.module.css";
 
 type Heading = { id: string; level: number; text: string };
 type Image = {
@@ -11,6 +15,16 @@ type Image = {
   height?: number;
   trigger: HTMLImageElement;
 };
+type CopyTipState = {
+  text: string;
+  top: number;
+  left: number;
+};
+
+const copySvg =
+  '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4.5a2 2 0 0 1-2-2V4.5a2 2 0 0 1 2-2H13a2 2 0 0 1 2 2V5"/></svg>';
+const checkSvg =
+  '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7"/></svg>';
 
 function Lightbox({ image, onClose }: { image: Image; onClose: () => void }) {
   const dialog = useRef<HTMLDialogElement>(null);
@@ -45,25 +59,16 @@ function Lightbox({ image, onClose }: { image: Image; onClose: () => void }) {
         if (event.target === event.currentTarget) onClose();
       }}
     >
-      <button
-        className="image-lightbox-close"
-        type="button"
-        aria-label="关闭图片预览"
-        onClick={onClose}
-        autoFocus
-      >
-        <svg
-          width="22"
-          height="22"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.5"
-          aria-hidden="true"
+      <Tooltip content="关闭预览" shortcut="Esc">
+        <IconButton
+          className="image-lightbox-close"
+          aria-label="关闭图片预览"
+          onClick={onClose}
+          autoFocus
         >
-          <path d="m6 6 12 12M6 18 18 6" />
-        </svg>
-      </button>
+          <CloseIcon size={20} />
+        </IconButton>
+      </Tooltip>
       <img
         src={image.src}
         alt={image.alt}
@@ -100,6 +105,8 @@ export function ArticleReading({
   const [portal, setPortal] = useState<Element | null>(null);
   const [active, setActive] = useState(headings[0]?.id || "");
   const [image, setImage] = useState<Image | null>(null);
+  const [copyTip, setCopyTip] = useState<CopyTipState | null>(null);
+
   useEffect(() => {
     setPortal(document.querySelector(".radar-ui") || document.body);
     let frame: number | undefined;
@@ -153,6 +160,102 @@ export function ArticleReading({
       if (frame !== undefined) cancelAnimationFrame(frame);
     };
   }, [headings]);
+
+  useEffect(() => {
+    const container = root.current;
+    if (!container) return;
+    const cleanups: Array<() => void> = [];
+    const pres = Array.from(
+      container.querySelectorAll<HTMLPreElement>(".markdown-body pre"),
+    );
+
+    const showTipFor = (button: HTMLButtonElement, text: string) => {
+      const rect = button.getBoundingClientRect();
+      const left = Math.max(8, Math.min(rect.left + rect.width / 2, innerWidth - 60));
+      const top = rect.bottom + 8;
+      setCopyTip({ text, top, left });
+    };
+
+    for (const pre of pres) {
+      if (pre.parentElement?.classList.contains("code-block-wrap")) continue;
+      const wrap = document.createElement("div");
+      wrap.className = "code-block-wrap";
+      pre.parentNode?.insertBefore(wrap, pre);
+      wrap.appendChild(pre);
+
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "icon-action code-copy-btn";
+      btn.setAttribute("aria-label", "复制代码");
+      btn.innerHTML = copySvg;
+      wrap.appendChild(btn);
+
+      let resetTimer: number | undefined;
+      let copied = false;
+
+      const onEnter = (event: PointerEvent) => {
+        if (event.pointerType === "touch") return;
+        showTipFor(btn, copied ? "已复制" : "复制代码");
+      };
+      const onLeave = () => setCopyTip(null);
+      const onFocus = () => {
+        try {
+          if (!btn.matches(":focus-visible")) return;
+        } catch {
+          /* Ignore unsupported selector. */
+        }
+        showTipFor(btn, copied ? "已复制" : "复制代码");
+      };
+      const onBlur = () => setCopyTip(null);
+      const onClick = async () => {
+        const text =
+          pre.querySelector("code")?.textContent ?? pre.textContent ?? "";
+        try {
+          await navigator.clipboard.writeText(text);
+          copied = true;
+          btn.innerHTML = checkSvg;
+          btn.dataset.copied = "true";
+          btn.setAttribute("aria-label", "已复制代码");
+          showTipFor(btn, "已复制");
+          if (resetTimer) clearTimeout(resetTimer);
+          resetTimer = window.setTimeout(() => {
+            copied = false;
+            btn.innerHTML = copySvg;
+            delete btn.dataset.copied;
+            btn.setAttribute("aria-label", "复制代码");
+            setCopyTip((current) => (current ? { ...current, text: "复制代码" } : null));
+          }, 1800);
+        } catch {
+          showTipFor(btn, "复制失败");
+        }
+      };
+
+      btn.addEventListener("pointerenter", onEnter);
+      btn.addEventListener("pointerleave", onLeave);
+      btn.addEventListener("focus", onFocus);
+      btn.addEventListener("blur", onBlur);
+      btn.addEventListener("click", onClick);
+
+      cleanups.push(() => {
+        if (resetTimer) clearTimeout(resetTimer);
+        btn.removeEventListener("pointerenter", onEnter);
+        btn.removeEventListener("pointerleave", onLeave);
+        btn.removeEventListener("focus", onFocus);
+        btn.removeEventListener("blur", onBlur);
+        btn.removeEventListener("click", onClick);
+        wrap.replaceWith(pre);
+      });
+    }
+
+    const clearOnScroll = () => setCopyTip(null);
+    window.addEventListener("scroll", clearOnScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", clearOnScroll);
+      setCopyTip(null);
+      for (const cleanup of cleanups) cleanup();
+    };
+  }, []);
+
   const links = headings.map((heading) => (
     <a
       key={heading.id}
@@ -163,6 +266,7 @@ export function ArticleReading({
       {heading.text}
     </a>
   ));
+
   function open(target: EventTarget | null) {
     if (
       !(target instanceof HTMLImageElement) ||
@@ -178,6 +282,7 @@ export function ArticleReading({
     });
     return true;
   }
+
   return (
     <>
       {portal &&
@@ -185,6 +290,24 @@ export function ArticleReading({
           <div className="reading-progress" aria-hidden="true">
             <span ref={bar} />
           </div>,
+          portal,
+        )}
+      {portal &&
+        copyTip &&
+        createPortal(
+          <span
+            role="tooltip"
+            className={tooltipStyles.tooltip}
+            data-side="bottom"
+            data-visible="true"
+            style={{
+              top: copyTip.top,
+              left: copyTip.left,
+              transform: "translateX(-50%)",
+            }}
+          >
+            {copyTip.text}
+          </span>,
           portal,
         )}
       <div className="record-reading-layout">

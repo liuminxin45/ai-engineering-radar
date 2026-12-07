@@ -1,13 +1,37 @@
 import type { Metadata } from "next";
+import { Google_Sans, Google_Sans_Code, Noto_Sans_SC } from "next/font/google";
 import {
   DEFAULT_BASE_PATH,
   resolveSiteUrl,
 } from "../../../../packages/shared/site";
 import { SiteUiProvider } from "../components/site-ui-provider";
-import "chatgpt-desktop-kit/components.css";
 import "./globals.css";
+
+const googleSans = Google_Sans({
+  subsets: ["latin"],
+  variable: "--font-google-sans",
+  display: "swap",
+  adjustFontFallback: false,
+});
+
+const notoSansSc = Noto_Sans_SC({
+  subsets: ["latin"],
+  variable: "--font-noto-sans-sc",
+  display: "swap",
+  preload: false,
+});
+
+const googleSansCode = Google_Sans_Code({
+  subsets: ["latin"],
+  variable: "--font-google-sans-code",
+  display: "swap",
+  preload: false,
+  adjustFontFallback: false,
+});
+
 const basePath = process.env.BASE_PATH ?? DEFAULT_BASE_PATH;
 const origin = resolveSiteUrl();
+
 export const metadata: Metadata = {
   metadataBase: new URL(origin + "/"),
   title: {
@@ -35,13 +59,17 @@ export const metadata: Metadata = {
     },
   },
 };
+
 export default function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
   return (
-    <html lang="zh-CN">
+    <html
+      lang="zh-CN"
+      className={`${googleSans.variable} ${notoSansSc.variable} ${googleSansCode.variable}`}
+    >
       <body>
         <SiteUiProvider>
           <a className="skip-link" href="#main">

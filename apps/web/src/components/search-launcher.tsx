@@ -1,7 +1,9 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Search } from "./search-icons";
+import { IconButton } from "./action-button";
+import { SearchIcon } from "./icons";
 import SearchDialog from "./search-dialog";
+import { Tooltip } from "./tooltip";
 
 export default function SearchLauncher({ type }: { type: "blog" | "paper" }) {
   const [query, setQuery] = useState("");
@@ -17,12 +19,14 @@ export default function SearchLauncher({ type }: { type: "blog" | "paper" }) {
     setSession((value) => value + 1);
     setOpen(true);
   }, [open]);
+
   useEffect(() => {
     if (sessionStorage.getItem("radar-search-retry") !== "1") return;
     sessionStorage.removeItem("radar-search-retry");
     const timer = setTimeout(show, 0);
     return () => clearTimeout(timer);
   }, [show]);
+
   useEffect(() => {
     const keydown = (event: KeyboardEvent) => {
       if (
@@ -38,19 +42,20 @@ export default function SearchLauncher({ type }: { type: "blog" | "paper" }) {
     document.addEventListener("keydown", keydown);
     return () => document.removeEventListener("keydown", keydown);
   }, [open, show]);
+
   return (
     <>
-      <button
-        type="button"
-        ref={trigger}
-        className="icon-action"
-        aria-label="搜索文章"
-        aria-haspopup="dialog"
-        aria-expanded={open}
-        onClick={show}
-      >
-        <Search size={18} strokeWidth={1.75} aria-hidden="true" />
-      </button>
+      <Tooltip content="搜索文章" shortcut="⌘K">
+        <IconButton
+          ref={trigger}
+          aria-label="搜索文章"
+          aria-haspopup="dialog"
+          aria-expanded={open}
+          onClick={show}
+        >
+          <SearchIcon />
+        </IconButton>
+      </Tooltip>
       <SearchDialog
         key={session}
         open={open}

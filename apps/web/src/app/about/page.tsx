@@ -14,7 +14,7 @@ export default function About() {
   return (
     <DocumentFrame>
       <article className="detail">
-        <header className="intro">
+        <header>
           <h1>发现工程实践，持续阅读与学习</h1>
           <p className="lede">
             一个开放的工程文章索引。首批追踪国内公司官方技术团队，
@@ -46,7 +46,7 @@ export default function About() {
             不做内容相关性筛选、模型审核或自动主题分类。
           </p>
           <p>
-            发现文章归属、链接、日期或重复关系有误时， 欢迎在
+            发现文章归属、链接、日期或重复关系有误时，欢迎在
             <a href="https://github.com/liuminxin45/ai-engineering-radar/issues">
               仓库 Issue
             </a>
@@ -57,16 +57,13 @@ export default function About() {
         <section className="detail-section" aria-labelledby="about-reading">
           <h2 id="about-reading">按需阅读与订阅</h2>
           <p>
-            你可以按公司分列浏览、搜索文章。点击博文标题进入本站阅读页，顶部提供原文入口，
-            每列触底时自动追加文章，右上角显示数据更新时间。 全站 RSS / Atom
-            订阅统一追踪整个项目的更新。
+            你可以按公司分列浏览、搜索文章。点击博文标题进入本站阅读页，右上角提供原文入口，
+            每列触底时自动追加文章。全站 RSS / Atom 订阅统一追踪整个项目的更新。
             博文保留原始语言，统一排版并提供目录、阅读进度和图片预览。正文不可用或可能不完整时会明确提示。
           </p>
-          <p>
+          <p className="doc-links">
             <Link href="/">浏览文章</Link>
-            <span aria-hidden="true"> · </span>
             <a href={asset("/feed.xml")}>RSS 订阅</a>
-            <span aria-hidden="true"> · </span>
             <a href={asset("/feed.atom")}>Atom 订阅</a>
           </p>
         </section>
@@ -95,12 +92,11 @@ export default function About() {
             or automatic topic classification. Search the index or browse
             company columns; blog titles open a local reading page with a link
             to the original publication. Each column loads another batch at its
-            bottom, and the update time appears at the top right. Follow
-            project-wide updates through the site-wide RSS / Atom feeds.
-            Articles keep their original language. Available blog text is saved
-            and rendered with consistent typography, a table of contents and
-            image previews. Missing or potentially incomplete text is clearly
-            marked.
+            bottom. Follow project-wide updates through the site-wide RSS / Atom
+            feeds. Articles keep their original language. Available blog text is
+            saved and rendered with consistent typography, a table of contents
+            and image previews. Missing or potentially incomplete text is
+            clearly marked.
           </p>
           <p>
             We welcome PRs that add or repair sources for Chinese companies,
@@ -115,10 +111,12 @@ export default function About() {
           </p>
         </section>
 
-        <p className="small muted">
-          代码采用 MIT 许可。文章、摘要、名称和商标归相应权利人所有。
-          如需更正或移除，请通过仓库 Issue 联系维护者。
-        </p>
+        <section className="detail-section">
+          <p className="small muted">
+            代码采用 MIT 许可。文章、摘要、名称和商标归相应权利人所有。
+            如需更正或移除，请通过仓库 Issue 联系维护者。
+          </p>
+        </section>
       </article>
     </DocumentFrame>
   );
