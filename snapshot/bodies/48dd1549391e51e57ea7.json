@@ -121,7 +121,7 @@
     "sourceId": "tencent-qqnews",
     "sourceUrl": "https://news.qq.com/rain/a/20261105A0BMNX00",
     "ruleId": "tencent-news",
-    "ruleVersion": "1",
+    "ruleVersion": "2",
     "engineVersion": "radar-reader-2",
     "contentHash": "cd22191dec498304feaee47a94b7faaf68c9b13aa4255876f5349ff336c8e011",
     "fetchedAt": "2026-11-06T03:27:13.493Z",
