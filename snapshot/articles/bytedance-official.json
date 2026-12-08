@@ -20,7 +20,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-07T09:50:41.947Z"
+        "classifiedAt": "2026-12-08T11:52:57.955Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -60,7 +60,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-07T09:50:41.947Z"
+        "classifiedAt": "2026-12-08T11:52:57.955Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -100,7 +100,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-07T09:50:41.947Z"
+        "classifiedAt": "2026-12-08T11:52:57.955Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -140,7 +140,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-07T09:50:41.947Z"
+        "classifiedAt": "2026-12-08T11:52:57.955Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -180,7 +180,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-07T09:50:41.947Z"
+        "classifiedAt": "2026-12-08T11:52:57.955Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -220,7 +220,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-07T09:50:41.947Z"
+        "classifiedAt": "2026-12-08T11:52:57.955Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -260,7 +260,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-07T09:50:41.947Z"
+        "classifiedAt": "2026-12-08T11:52:57.955Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -300,7 +300,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-07T09:50:41.947Z"
+        "classifiedAt": "2026-12-08T11:52:57.955Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -340,7 +340,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-07T09:50:41.947Z"
+        "classifiedAt": "2026-12-08T11:52:57.955Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -362,6 +362,46 @@
       "duplicateCandidates": []
     },
     {
+      "id": "73bb8a68f5ab826bc8bc",
+      "publisherId": "bytedance-official",
+      "companyId": "bytedance",
+      "contentType": "blog",
+      "title": "从 Interoperable Context 看 AI Agent 演进：跨工具上下文底座该如何落地？",
+      "canonicalUrl": "https://www.toutiao.com/article/7716895719491174947",
+      "author": "字节跳动技术团队",
+      "description": "12 月 7 日，OpenAI、微软、英伟达和 Notion 四家公司联合发布了一封公开信——Interoperable Context（可互操作的上下文）（https://interoperable-context.org/letter）。",
+      "publishedAt": "2026-12-08T11:36:44.000Z",
+      "discoveredAt": "2026-12-08T11:52:53.872Z",
+      "updatedAt": "2026-12-08T11:52:53.872Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-08T11:52:57.956Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "bytedance-tech-toutiao",
+          "externalId": "MS4wLjABAAAAVKlHQZBJGZmdsWK7YD2J35tCaIoSsZnMTKNkAzw6qEE:7716895719491174947",
+          "url": "https://www.toutiao.com/article/7716895719491174947",
+          "listingHash": "2cc4b5628d512e063914e00113dee15ca3ebdac1499f68437e850e70213b94a5"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "unmarked",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "标题摘要未命中试运行标记规则；不代表全文已经审查。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
       "id": "7c6ba5f124dcaa6d63da",
       "publisherId": "bytedance-official",
       "companyId": "bytedance",
@@ -380,7 +420,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-07T09:50:41.947Z"
+        "classifiedAt": "2026-12-08T11:52:57.955Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -420,7 +460,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-07T09:50:41.947Z"
+        "classifiedAt": "2026-12-08T11:52:57.955Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -460,7 +500,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-07T09:50:41.947Z"
+        "classifiedAt": "2026-12-08T11:52:57.955Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -500,7 +540,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-07T09:50:41.947Z"
+        "classifiedAt": "2026-12-08T11:52:57.955Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -540,7 +580,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-07T09:50:41.947Z"
+        "classifiedAt": "2026-12-08T11:52:57.955Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -580,7 +620,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-07T09:50:41.947Z"
+        "classifiedAt": "2026-12-08T11:52:57.955Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -620,7 +660,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-07T09:50:41.947Z"
+        "classifiedAt": "2026-12-08T11:52:57.955Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -660,7 +700,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-07T09:50:41.947Z"
+        "classifiedAt": "2026-12-08T11:52:57.955Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -700,7 +740,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-07T09:50:41.947Z"
+        "classifiedAt": "2026-12-08T11:52:57.955Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -740,7 +780,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-07T09:50:41.947Z"
+        "classifiedAt": "2026-12-08T11:52:57.955Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -780,7 +820,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-07T09:50:41.947Z"
+        "classifiedAt": "2026-12-08T11:52:57.955Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -820,7 +860,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-07T09:50:41.947Z"
+        "classifiedAt": "2026-12-08T11:52:57.955Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -860,7 +900,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-07T09:50:41.947Z"
+        "classifiedAt": "2026-12-08T11:52:57.955Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -900,7 +940,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-07T09:50:41.947Z"
+        "classifiedAt": "2026-12-08T11:52:57.955Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -940,7 +980,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-07T09:50:41.947Z"
+        "classifiedAt": "2026-12-08T11:52:57.955Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -980,7 +1020,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-07T09:50:41.947Z"
+        "classifiedAt": "2026-12-08T11:52:57.955Z"
       },
       "advertorial": {
         "status": "unmarked",

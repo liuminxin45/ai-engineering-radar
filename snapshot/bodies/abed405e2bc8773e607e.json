@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "body": {
+    "articleId": "abed405e2bc8773e607e",
+    "status": "ready",
+    "html": "<blockquote><p><span><span>丨 导语</span>&nbsp;最近无意中在家里瞧见了大学时候看的书《人月神话》，一个问题突然就掉到了脑袋里：AI时代，还有人月神话吗？ 带着这个问题，我又翻来了这本书。</span></p></blockquote><p><span>作</span><span>者：</span><span>昊俣</span></p><h2 id=\"section-定律一-这事-加人搞不定\"><span>定律一：这事，加人搞不定</span><a class=\"heading-anchor\" href=\"#section-定律一-这事-加人搞不定\" aria-label=\"链接到本节：定律一：这事，加人搞不定\">#</a></h2><p><span>《人月神话》的起源实际上是作者对自己失败经历的一次复盘…</span></p><p><span>1964 年，布鲁克斯</span><span>接手了大型操</span><span>作系统的开发，上千人参与导致项目严重延期。十年后，他把这次失败的经历写成了书：《人月神话》。</span></p><p><span>书中最著名的洞见是：</span></p><p><span>面对一个紧急项目，我们会下意识的通过加人去解决问题，但往往会适得其反。这就是著名的<span><span><span>人月定律</span></span></span>，通过“人”去交换“时间” 。布鲁克斯说：这是一个神话。</span></p><p><span>一个项目的进度，是否可以 通过加人 得到加速？需要分类讨论：</span></p><section><img src=\"https://inews.gtimg.com/om_bt/O-QnHAS41AbpmJKBhbOv0JGMp6ymvhfElQnKPWkbLxa38AA/641\" alt=\"图片\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：图片\"></section><p><span>而对于软件开发，实际上对应d图，过了最佳点后，<span><span><span>沟通成本</span></span></span>急剧上升。<img src=\"https://inews.gtimg.com/om_bt/OG2FtqeIFjlJmQa-_Qi9vjQqYPRmM2JzCAmJ9wywzfK4gAA/641\" alt=\"图片\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：图片\"></span></p><p><span>很不幸，这是一个二次函数，<span><span><span>沟通成本</span></span></span>比人数跑的快的多 。<img src=\"https://inews.gtimg.com/om_bt/O_ZnbB-JjmXX9l-dtSqmCL3Z5axr5NaVdsHEz2GZfAx10AA/641\" alt=\"图片\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：图片\"></span></p><p><span>问题来了：把人换成<span><span><span>Agent</span></span></span>，<span><span><span>沟通成本</span></span></span>就没了吗？</span></p><p><span><span><span><span>Agent</span></span></span>不需要培训，不需要开会，我一次可以同时开十个，AI貌似打破了人月神话？</span></p><p><span>但细想，实际上并不是这样：</span></p><p><span>1、智能体有软件领域共性的东西，但是没有项目个性的东西，每次开一个<span><span><span>Agent</span></span></span>，每一次都要重新讲清楚。</span></p><p><span>2、沟通开销没有消失，转移到了一个人身上。 智能体的所有输出内容，最终都要汇到同一个地方：负责的那个人的大脑。</span></p><p><span>3、<span><span><span>串行依赖</span></span></span>完全没有变。 一个问题可以被有效的拆分，才可以并行处理，如何拆分？本来就是难事。</span></p><p><span>所以真实的项目中，往往效能可能会更慢。</span></p><section><img src=\"https://inews.gtimg.com/om_bt/Og2dQmeVKQEhW71xvVcgRo_9qoiQU76paM6X91C3DxjGkAA/641\" alt=\"图片\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：图片\"></section><h2 id=\"section-范式转移-从-人月-到-注意力月\"><span>范式转移：从“人月”到“注意力月”</span><a class=\"heading-anchor\" href=\"#section-范式转移-从-人月-到-注意力月\" aria-label=\"链接到本节：范式转移：从“人月”到“注意力月”\">#</a></h2><p><span>我们做一个假想实验：</span></p><p><span>把一个八人团队 变成 一个人 加 八个智能体，会怎么样？</span></p><p><span>会发现：所有的沟通线收敛到了一个人的注意力上，</span></p><p><span>这点也解释了我们为什么越来越累了！每天和一堆智能体聊，谁能不累！</span></p><section><img src=\"https://inews.gtimg.com/om_bt/OO-89Gk5_4Adx37TQcMklhHKrObHkfAO9HnM5dhGPDINwAA/641\" alt=\"图片\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：图片\"></section><p><span>管理学里的<span><span><span>约束理论</span></span></span>（Goldratt，《目标》）说得很直白：</span></p><p><span>在一条流水线上，提升非<span><span><span>瓶颈</span></span></span>环节的速度，不会增加整条线的产出，只会让<span><span><span>瓶颈</span></span></span>前面的库存堆得更高。</span></p><p><span>换在软件场景，就是：</span></p><p><span>今天，写代码不再是<span><span><span>瓶颈</span></span></span>，审查和理解才是，AI 输出代码的背后是 等量的<span><span><span>注意力资源</span></span></span>。</span></p><p><span>直觉上，AI时代 人月的定律发生了转移：</span></p><section><img src=\"https://inews.gtimg.com/om_bt/OUFajdlS-8yrhYifa2hayiXsatboZBk35mduW2fL-8VLUAA/641\" alt=\"图片\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：图片\"></section><p><span>但实际生产中，情况会更加复杂。</span></p><p><span>因为团队内人与人的沟通并没有消失，在这个基础了还叠加了人与Agent的沟通。</span></p><p><span>每一次信息的传递，如何保证信息不失真？实际上挑战更大。</span></p><section><img src=\"https://inews.gtimg.com/om_bt/OXzPDxJTqN1Ev-PjejORH6NagWrTAS7YRGEvu2AD5Uy4sAA/641\" alt=\"图片\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：图片\"></section><p><span>我认为，在AI时代，还是需要一个“主刀”的团队，这个团队的作用就是维护一个<span><span><span>领域模型</span></span></span>，执行层面，只要不突破模型的限制，实际上就是可控的，而涉及到模型的改动，需要大家一致表决</span></p><section><img src=\"https://inews.gtimg.com/om_bt/Ora8DdOL_Ji8BW2dl6g0GKbcRrNyI1TSkHKeHKDZDW2SgAA/641\" alt=\"图片\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：图片\"></section><h2 id=\"section-定律二-没有银弹\"><span>定律二：没有银弹</span><a class=\"heading-anchor\" href=\"#section-定律二-没有银弹\" aria-label=\"链接到本节：定律二：没有银弹\">#</a></h2><p><span>1986 年，布鲁克斯发表了一篇论文，叫<span><span><span>《没有银弹》（No Silver Bullet）</span></span></span>。其中一个观点就是：</span></p><p><span>无论是技术还是管理方法，十年之内都不会出现任何一项单独的进展，能让软件的生产率、可靠性或简洁性提高哪怕一个数量级。</span></p><p><span>他把软件开发的困难分为两类：<span><span><span>本质复杂性</span></span></span> 与 <span><span><span>偶然复杂性</span></span></span></span></p><p><span>打个比方：</span></p><p><span>我要写一篇文章，想清楚要说什么、怎么论证，是本质的难，打字、排版、改错别字，是偶然的难</span></p><p><span>换一台更好的电脑，打字会快很多，但想不清楚的地方，照样想不清楚。</span></p><p><span>这就和AI很强，上天入地，但是你说不清你要干嘛，没辙。</span></p><p><span>AI可以消除了复杂性了吗？</span></p><p><span>如果把AI当成当一个提效工具，那也只能解决偶然复杂度的问题，本质复杂度并没有消失</span></p><section><img src=\"https://inews.gtimg.com/om_bt/O5aHtbboqiN_kwNrJ2XEqmbGAmBBYi5qewdBC95QsGvJgAA/641\" alt=\"图片\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：图片\"></section><p><span>但如果把AI当成智力的延伸，那情况又不一样了。</span></p><p><span>我们会发现，有一个绕不开的问题：我真的说清楚了吗？AI真的懂了吗？</span></p><p><span>如下图：</span></p><p><span>人懂但是说不出来（第三象限），AI就会开始猜，猜的背后是后续的<span><span><span>返工成本</span></span></span></span></p><p><span>人也不懂AI也不懂（第四象限），慢慢就变成了<span><span><span>认知负债</span></span></span>，可能程序还在跑，不知道什么时候就炸了，没人敢动；线上查问题，只能问AI！没一个人懂，我们看似每次需求都是认真评估的，但是\"做了什么\"这个事的记忆在脑里越来越模糊！最后的代码，就是一个大黑盒！！！</span></p><section><img src=\"https://inews.gtimg.com/om_bt/OePABNyNfdCePRI5NFgxUYH_N1zdhbBYncXs3XbQpZ_x0AA/641\" alt=\"图片\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：图片\"></section><p><span>软件开发中，我们的目标应该是：人讲得清楚，AI也看的懂（下图绿色区）</span></p><p><span>有两种解法：</span></p><p><span>解法一：把人脑中的东西显性化，比如：通过<span><span><span>领域建模</span></span></span>把<span><span><span>概念结构</span></span></span>表达出来。</span></p><p><span>解法二：定期反讲项目，十分警惕当代码生成过于快的时候，人逐渐失去了代码的掌控权。（让健康区掉落到危险区）</span></p><section><img src=\"https://inews.gtimg.com/om_bt/Ob-xzTRujlj5tkmHHEvD2SIY56SZd2lrIzSTEmCXghB7gAA/641\" alt=\"图片\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：图片\"></section><h2 id=\"section-定律三-概念完整性\"><span>定律三： 概念完整性</span><a class=\"heading-anchor\" href=\"#section-定律三-概念完整性\" aria-label=\"链接到本节：定律三： 概念完整性\">#</a></h2><p><span>布鲁克斯在书中说：</span></p><p><span><span><span><span>概念完整性</span></span></span>是系统设计中最重要的考虑。</span></p><p><span>设计的一个目标应该是：整个系统看起来像是一个人设计的。同一类问题，在系统的每个地方都用同一种办法解决。</span></p><p><span>如下图所示，系统的各个流程中、概念 语义应该都是完整的</span></p><section><img src=\"https://inews.gtimg.com/om_bt/O4tPlYnCXu5O2HX6kRtU1YzhNo5dlSUYS3plUbvVOiKrkAA/641\" alt=\"图片\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：图片\"></section><p><span>判断一个系统有没有<span><span><span>概念完整性</span></span></span>，有一个简单的办法：看懂一处，能不能猜中另一处。</span></p><p><span>能猜中，说明系统背后有一套统一的设计思路；</span></p><p><span>猜不中，说明系统是由许多互不商量的局部解法拼起来的。</span></p><p><span>现在的问题是： 当一个系统的代码由很多人、每个人再带着若干 AI 快速生成，而 AI 又天然倾向于就地解决眼前的问题时，谁来守护这个系统的统一设计？</span></p><section><img src=\"https://inews.gtimg.com/om_bt/OeVb5ma00zKknGAwJZCDkVgsurFmI0kT4JOz0oyq-ny8gAA/641\" alt=\"图片\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：图片\"></section><p><span>所以AI时代，布鲁斯克的概念完整性定律依旧适用！</span></p><h2 id=\"section-软件的本质是-概念结构\"><span>软件的本质是：概念结构</span><a class=\"heading-anchor\" href=\"#section-软件的本质是-概念结构\" aria-label=\"链接到本节：软件的本质是：概念结构\">#</a></h2><p><span>布鲁克斯说，软件的本质是一个<span><span><span>概念结构</span></span></span>（本质复杂度的来源）。我们AI的基础上，再进一步推演：</span></p><p><span>AI 时代，研发效率取决于概念结构被显式化的程度。</span></p><p><span>在研发流程的所有环节都应该围绕着“概念结构”展开，如：测试、开发、<span><span><span>CR</span></span></span>、发布、维护…..</span></p><p><span>更加通俗的说，我们应该：</span></p><p><span>从概念结构推导测试、</span></p><p><span>从概念结构演绎开发</span></p><p><span>从概念结构里去理解<span><span><span>CR</span></span></span></span></p><p><span>…</span></p><p><span>以及维护他们的一致性。</span></p><section><img src=\"https://inews.gtimg.com/om_bt/Ovfw8ihV7f1GiA8keU_2nocWyzZ0iAM5YD4TuxWaOLdm4AA/641\" alt=\"图片\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：图片\"></section><p><span>从这个方面看，<span><span><span>VibeCoding</span></span></span>实际上跳过了“概念结构”。</span></p><section><img src=\"https://inews.gtimg.com/om_bt/O6nzi1R5e7FNsqx-g3MjI32PaZD4ZduEpi_oNy8UabpcoAA/641\" alt=\"图片\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：图片\"></section><h2 id=\"section-加上建模-在回头看看-6-个月的需求\"><span>加上建模，在回头看看 6 个月的需求</span><a class=\"heading-anchor\" href=\"#section-加上建模-在回头看看-6-个月的需求\" aria-label=\"链接到本节：加上建模，在回头看看 6 个月的需求\">#</a></h2><p><span>如果我们加上了建模这一步，我们短期会发现确实增加了一些时间，但返工的时间大大减少，并且在多轮迭代中，可以复用之前的模型信息，无形中产生了<span><span><span>复利效应</span></span></span>。</span></p><section><img src=\"https://inews.gtimg.com/om_bt/Ob-SVySxtgAu3CgifxTX7yn0I5Qe4O6QTTiT_A6Ab_eLEAA/641\" alt=\"图片\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：图片\"></section><h2 id=\"section-领域建模是ai时代的好解法\"><span>领域建模是AI时代的好解法</span><a class=\"heading-anchor\" href=\"#section-领域建模是ai时代的好解法\" aria-label=\"链接到本节：领域建模是AI时代的好解法\">#</a></h2><p><span>过去，提高研发效率的主要办法是让写代码更快：更好的语言、更好的框架、更好的工具。</span></p><p><span>AI 把这条路几乎走到了尽头，写代码已经快到不再是瓶颈。</span></p><p><span>今天，效率取决于另外三件事：</span></p><p><span>能不能把要做的东西讲清楚</span></p><p><span>能不能让所有人和智能体按同一个设计工作</span></p><p><span>能不能快速判断做得对不对。</span></p><p><span>这三件事，分别对应布鲁克斯的三条定律，而领域建模同时作用于这三件事。</span></p><section><span>&nbsp;该图片疑似使用了AI生成技术，请谨慎甄别</span><img src=\"https://inews.gtimg.com/om_bt/OuaOYPkATgVYoUysqtTzm5f20jvD0fdVoD42I7FTX22S0AA/641\" alt=\"图片\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：图片\"></section><h2 id=\"section-写在最后\"><span>写在最后</span><a class=\"heading-anchor\" href=\"#section-写在最后\" aria-label=\"链接到本节：写在最后\">#</a></h2><p><span>作为一个普通人，如何面对AI浪潮？有三点建议，供参考：</span></p><p><span>1、保护自己的注意力，守住身体这个底座，健康的体魄才是创造力的根本来源。</span></p><p><span>2、给<span><span><span>深度工作</span></span></span>留出整块时间，把<span><span><span>心流</span></span></span>的体验找回来。</span></p><p><span>3、不要当Agent的信息分发器，保留自己“想”的部分。</span></p>",
+    "headings": [
+      {
+        "id": "section-定律一-这事-加人搞不定",
+        "level": 2,
+        "text": "定律一：这事，加人搞不定"
+      },
+      {
+        "id": "section-范式转移-从-人月-到-注意力月",
+        "level": 2,
+        "text": "范式转移：从“人月”到“注意力月”"
+      },
+      {
+        "id": "section-定律二-没有银弹",
+        "level": 2,
+        "text": "定律二：没有银弹"
+      },
+      {
+        "id": "section-定律三-概念完整性",
+        "level": 2,
+        "text": "定律三： 概念完整性"
+      },
+      {
+        "id": "section-软件的本质是-概念结构",
+        "level": 2,
+        "text": "软件的本质是：概念结构"
+      },
+      {
+        "id": "section-加上建模-在回头看看-6-个月的需求",
+        "level": 2,
+        "text": "加上建模，在回头看看 6 个月的需求"
+      },
+      {
+        "id": "section-领域建模是ai时代的好解法",
+        "level": 2,
+        "text": "领域建模是AI时代的好解法"
+      },
+      {
+        "id": "section-写在最后",
+        "level": 2,
+        "text": "写在最后"
+      }
+    ],
+    "textLength": 2592,
+    "readingMinutes": 6,
+    "sourceId": "tencent-qqnews",
+    "sourceUrl": "https://news.qq.com/rain/a/20261208A0CEW400",
+    "ruleId": "tencent-news",
+    "ruleVersion": "2",
+    "engineVersion": "radar-reader-2",
+    "contentHash": "7b55169aad3434384dfa2f8f1a319908cb7c0a37a688d91e7b7c5c9635bb5ee7",
+    "fetchedAt": "2026-12-08T11:53:00.160Z",
+    "checkedAt": "2026-12-08T11:53:00.160Z",
+    "nextRetryAt": "2027-01-07T11:53:00.160Z",
+    "warnings": []
+  }
+}

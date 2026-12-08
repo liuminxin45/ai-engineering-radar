@@ -2,18 +2,24 @@
   "schemaVersion": 1,
   "version": "static-screen-1",
   "mode": "enforce",
-  "generatedAt": "2026-12-07T11:06:56.108Z",
+  "generatedAt": "2026-12-08T11:53:11.628Z",
   "stats": {
-    "total": 365,
-    "keep": 241,
+    "total": 367,
+    "keep": 243,
     "borderline": 34,
     "drop": 90,
     "overridden": 0
   },
   "byCompany": {
+    "bytedance": {
+      "total": 26,
+      "keep": 11,
+      "borderline": 6,
+      "drop": 9
+    },
     "tencent": {
-      "total": 38,
-      "keep": 24,
+      "total": 39,
+      "keep": 25,
       "borderline": 5,
       "drop": 9
     },
@@ -22,12 +28,6 @@
       "keep": 19,
       "borderline": 2,
       "drop": 8
-    },
-    "bytedance": {
-      "total": 25,
-      "keep": 10,
-      "borderline": 6,
-      "drop": 9
     },
     "vivo": {
       "total": 26,
@@ -73,7 +73,7 @@
     }
   },
   "byReason": {
-    "keep:符合 AI 工程落地实践": 241,
+    "keep:符合 AI 工程落地实践": 243,
     "hard-model-release": 6,
     "borderline:处于边界区间，建议人工或增量复核": 34,
     "drop:AI 工程相关性不足": 47,
@@ -85,6 +85,106 @@
     "hard-promo": 1
   },
   "entries": [
+    {
+      "id": "73bb8a68f5ab826bc8bc",
+      "companyId": "bytedance",
+      "publisherId": "bytedance-official",
+      "title": "从 Interoperable Context 看 AI Agent 演进：跨工具上下文底座该如何落地？",
+      "canonicalUrl": "https://www.toutiao.com/article/7716895719491174947",
+      "publishedAt": "2026-12-08T11:36:44.000Z",
+      "effectiveDecision": "keep",
+      "result": {
+        "decision": "keep",
+        "gate": null,
+        "reason": "符合 AI 工程落地实践（高相关 + 有工程深度 + 低水文）",
+        "basis": "full-body",
+        "scores": {
+          "aiRelevance": 83,
+          "engineeringDepth": 67,
+          "fluffPenalty": 0
+        },
+        "metrics": {
+          "textLength": 3130,
+          "headingCount": 0,
+          "preCount": 0,
+          "codeChars": 0,
+          "tableCount": 1,
+          "imgCount": 2,
+          "bodyStatus": "ready"
+        },
+        "evidence": [
+          {
+            "zone": "ai",
+            "text": "AI 工程信号: Agent, 向量库, MCP, Trae, Cursor"
+          },
+          {
+            "zone": "depth",
+            "text": "团队"
+          },
+          {
+            "zone": "depth",
+            "text": "局限"
+          },
+          {
+            "zone": "depth",
+            "text": "go"
+          },
+          {
+            "zone": "metric",
+            "text": "准确率从各自原生方案的 24%"
+          }
+        ],
+        "version": "static-screen-1"
+      }
+    },
+    {
+      "id": "abed405e2bc8773e607e",
+      "companyId": "tencent",
+      "publisherId": "tencent-official",
+      "title": "AI时代的《人月神话》",
+      "canonicalUrl": "https://news.qq.com/rain/a/20261208A0CEW400",
+      "publishedAt": "2026-12-08T09:38:02.000Z",
+      "effectiveDecision": "keep",
+      "result": {
+        "decision": "keep",
+        "gate": null,
+        "reason": "符合 AI 工程落地实践（高相关 + 有工程深度 + 低水文）",
+        "basis": "full-body",
+        "scores": {
+          "aiRelevance": 56,
+          "engineeringDepth": 55,
+          "fluffPenalty": 0
+        },
+        "metrics": {
+          "textLength": 2731,
+          "headingCount": 8,
+          "preCount": 0,
+          "codeChars": 0,
+          "tableCount": 0,
+          "imgCount": 17,
+          "bodyStatus": "ready"
+        },
+        "evidence": [
+          {
+            "zone": "ai",
+            "text": "AI 工程信号: Agent, 智能体"
+          },
+          {
+            "zone": "depth",
+            "text": "我们"
+          },
+          {
+            "zone": "depth",
+            "text": "瓶颈"
+          },
+          {
+            "zone": "depth",
+            "text": "Go"
+          }
+        ],
+        "version": "static-screen-1"
+      }
+    },
     {
       "id": "4f01dd91dd4ca879831d",
       "companyId": "tencent",

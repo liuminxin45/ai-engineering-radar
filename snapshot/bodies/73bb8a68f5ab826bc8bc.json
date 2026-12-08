@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "body": {
+    "articleId": "73bb8a68f5ab826bc8bc",
+    "status": "ready",
+    "html": "<div><article><p><span>12 月 7 日，OpenAI、微软、英伟达和 Notion 四家公司联合发布了一封公开信——Interoperable Context（可互操作的上下文）（<br>https://interoperable-context.org/letter）。</span></p><p>信的核心观点非常清晰：随着 AI 工具与 Agent 快速演进，用户和团队在一个工具中积累的上下文（包括共享知识库、指令、技能、插件以及工作文档）不应被局限在单一产品内，而应依托 <strong>MCP、AGENTS.md、Agent Skills、Agent Plugins</strong>等开放标准，在不同 Agent 之间顺畅复用。</p><p>Notion CEO Ivan Zhao 在 11 月的博客里给过一个数字：<strong>如今 Notion 中大约一半的页面由 AI Agent 创建</strong>。</p><p>公开信发布当天，Obsidian CEO Steph Ango 发布了 <strong>interoperable.md</strong>作为回应，从“文件高于应用（File over app）”的角度主张，真正的互操作来自用户自己持有的开放文件格式。</p><p>两封信的出发点不同，但都指向同一件事：<strong>上下文（Context）正在成为多 Agent 时代的关键基础设施</strong>。</p><p><strong>一、从协议共识到工程落地：跨 Agent 上下文面临的三道现实挑战</strong></p><p>开放协议与格式标准为“多工具互通”铺好了路。<strong>OpenViking</strong>是由火山引擎发起并开源的 AI Agent 上下文数据库。在它的实际开发中，我们已经原生支持了<strong>MCP、Agent Skills</strong>以及零依赖的<strong>Agent Plugins 1.0 </strong>插件包，并接入了 Claude Code、Codex、Cursor、TRAE、OpenCode 等多个主流 Agent。</p><p>但在真实的多 Agent 协作场景中跑起来之后，我们发现光有连接协议还远远不够，工程落地时必须面对三个具体问题：</p><p><strong>1. 上下文规模增长后，不能简单全量塞入模型窗口</strong></p><p>当项目文档、历史会话和经验记录积累到数百份甚至更多时，直接把文件明细拼进上下文不仅会让 Token 消耗激增，还会稀释关键信息、拉低推理准确率。Agent 需要的是一种<strong>先看目录摘要、再按需读取原文</strong>的分层访问机制。</p><p><strong>2.协议规范与“自动记忆流转”之间仍有空白</strong></p><p>公开信同时指出，并非所有数据都需要互操作，对话历史、记忆、个性化等内部状态可以合理地保留在 Agent 或宿主平台内部；信里也提到，随着新的上下文类型出现，应考虑让它们同样可互操作。另一方面，以 Agent Plugins 1.0 为例，由于各客户端机制不同，规范目前暂未包含生命周期触发能力（hooks）。在实际研发与办公场景里，不少个人开发者和企业团队希望在<strong>自主可控、明确授权的前提下</strong>，也能把工作偏好、架构决策和排错经验带到下一个工具中复用。</p><p><strong>3.团队协作与企业落地，需要清晰的隔离与权限治理</strong></p><p>个人使用可以靠本地文件夹，但一旦进入团队协作——项目知识库需要多人共享、个人工作记忆需要相互隔离、敏感资料需要精细访问控制——就必须具备多租户隔离与目录级权限管理能力。</p><img src=\"https://p3-sign.toutiaoimg.com/tos-cn-i-axegupay5k/d3be291976ef404e950f66cea561d75d~tplv-tt-origin-web:gif.jpeg?_iz=58558&amp;from=article.pc_detail&amp;lk3s=953192f4&amp;x-expires=1797335588&amp;x-signature=CudiwHWX%2FFBcduSLjVJwpDsHrdc%3D\" alt=\"\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：文章图片\"><p><sub>从开放协议到运行时底座：OpenViking 的三层按需加载架构与实测数据</sub></p><p><strong>二、OpenViking 的工程实践：用“开放虚拟文件系统”构建上下文数据库</strong></p><p>围绕上述问题，我们在开源项目 <strong>OpenViking</strong>中尝试将“开放文件的透明可控”与“面向 Agent 的运行时引擎”结合起来：<strong>把知识（Resources）、记忆（Memories）和技能（Skills）统一放进一个开放的虚拟文件系统（viking://），构建面向 AI Agent 的上下文数据库（Context Database）。</strong></p><img src=\"https://p3-sign.toutiaoimg.com/tos-cn-i-tjoges91tu/f90add6613fa92990b7fceadd34bad96~tplv-tt-origin-web:gif.jpeg?_iz=58558&amp;from=article.pc_detail&amp;lk3s=953192f4&amp;x-expires=1797335588&amp;x-signature=Kus4yFoohPG40G2BbB%2B3864ANqU%3D\" alt=\"\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：文章图片\"><p><sub>OpenViking Web Studio 界面：像管理本地文件夹一样，随时查看和编辑 Agent 的知识、技能与记忆</sub></p><p>具体到日常研发与团队协作场景，这种架构带来了四点直观变化：</p><div><div><div class=\"markdown-table-wrap\"><table> <tbody> <tr> <td> <p><strong>常见场景</strong></p></td><td> <p><strong>常见做法</strong></p></td><td> <p><strong>OpenViking 的架构做法</strong></p></td></tr><tr> <td> <p><strong>同时使用多个 Agent</strong></p></td><td> <p>不同编程或办公 Agent 各自维护上下文，切换工具需要重复配置背景</p></td><td> <p>通过 MCP / Agent Plugins 1.0 统一连接同一 viking:// 空间，知识、技能与个人记忆按需共享</p></td></tr><tr> <td> <p><strong>记忆透明与可维护性</strong></p></td><td> <p>记忆只以向量形式存储时难以查看，信息过时或偏差时不便修正</p></td><td> <p>会话提炼出的记忆以可读、可编辑的 Markdown 文件落盘，随时审查与调整</p></td></tr><tr> <td> <p><strong>大规模上下文检索</strong></p></td><td> <p>向量库全量检索，易引入噪音且上下文窗口压力大</p></td><td> <p>按目录范围精准检索，配合 <strong>L0 摘要 / L1 概览 / L2 </strong>原文三层按需加载</p></td></tr><tr> <td> <p><strong>团队共享与安全边界</strong></p></td><td> <p>缺少统一隔离机制，难以兼顾团队共享与个人隐私</p></td><td> <p>原生支持多租户账号隔离与目录级访问权限控制，支持开源自托管</p></td></tr></tbody></table></div></div></div><p>在 2026 年 5 月公开的<strong>评测</strong><span>（<br>https://blog.openviking.ai/post/openviking-benchmark-results/）中，OpenClaw、Hermes、Claude Code 分别接入 OpenViking 后，LoCoMo 长对话记忆准确率从各自原生方案的 24%–57% 提升至</span><strong>80%–83%</strong>，同时输入 Token 消耗降低了<strong>34.3%–91.0%</strong>。</p><p><strong>三、拥抱开放标准，参与社区共建</strong></p><p>Interoperable Context 公开信的发布，标志着行业对“跨 Agent 上下文互操作”的重视进入了一个新阶段。</p><p>OpenViking 开源社区认同这一方向，并计划以开源社区名义申请加入 Interoperable Context 工作组。我们希望把在落地 MCP、Agent Skills、Agent Plugins 1.0 以及跨工具上下文管理过程中积累的一线工程实践（例如跨客户端生命周期触发、动态 MCP 端点与鉴权便携性、以及用户可选的开放记忆格式）带入讨论，与行业伙伴共同完善开放生态。</p><p>无论模型与 Agent 工具如何演进，让开发者和企业沉淀下来的知识与经验能够清晰可见、按需流动、长期复用，是我们持续探索的方向。</p><p>欢迎体验和参与 OpenViking 开源项目：</p><ul> <li><p><strong>GitHub 仓库</strong>：</p><p>https://github.com/volcengine/OpenViking</p></li><li><p><strong>在线体验（Web Studio）</strong>：</p><p>https://studio.openviking.ai</p></li><li><p><strong>官方文档</strong><span>：<br>https://docs.openviking.ai</span></p></li></ul></article></div>",
+    "headings": [],
+    "textLength": 2622,
+    "readingMinutes": 6,
+    "sourceId": "bytedance-tech-toutiao",
+    "sourceUrl": "https://www.toutiao.com/article/7716895719491174947/",
+    "ruleId": "toutiao",
+    "ruleVersion": "1",
+    "engineVersion": "radar-reader-2",
+    "contentHash": "461de7266be3eabc7eecf9d31f9c00fcd4a4f823bf12200d44ae0a5a5c961330",
+    "fetchedAt": "2026-12-08T11:53:11.362Z",
+    "checkedAt": "2026-12-08T11:53:11.362Z",
+    "nextRetryAt": "2027-01-07T11:53:11.362Z",
+    "warnings": [],
+    "acquisition": {
+      "provider": "camoufox",
+      "attempts": [
+        {
+          "provider": "camoufox",
+          "status": "success"
+        }
+      ]
+    }
+  }
+}
