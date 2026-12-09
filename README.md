@@ -83,6 +83,9 @@ flowchart TD
 | 京东              | [京东云开发者 · 博客园](https://www.cnblogs.com/Jcloud/)                                  |
 | 百度              | [百度智能云技术站 · CSDN](https://blog.csdn.net/2301_82040283)                            |
 | 蚂蚁集团          | [蚂蚁数据 AntData · CSDN](https://devpress.csdn.net/user/DB_GPT)                          |
+| Zilliz            | [Zilliz 官方博客](https://zilliz.com.cn/blog)                                             |
+| JuiceFS           | [JuiceFS 官方博客](https://juicefs.com/zh-cn/blog)                                        |
+| EMQX              | [EMQX 官方博客](https://www.emqx.com/zh/blog)                                             |
 
 欢迎[提议新来源](https://github.com/liuminxin45/ai-engineering-radar/issues/new?template=source.yml)或[提交贡献](CONTRIBUTING.md)。
 

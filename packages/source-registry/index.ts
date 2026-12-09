@@ -6,6 +6,11 @@ import { validateMiMoSource } from "../crawler/platforms/xiaomi-mimo.js";
 import { validateQwenSource } from "../crawler/platforms/qwen.js";
 import { toutiaoAccount } from "../crawler/platforms/toutiao.js";
 import {
+  validateEmqxSource,
+  validateJuicefsSource,
+  validateZillizSource,
+} from "../crawler/platforms/official-blogs.js";
+import {
   sourceSchema,
   type Source,
   type Company,
@@ -74,6 +79,18 @@ export function validateAccountScope(source: Source) {
   }
   if (source.platform === "xiaomi-mimo") {
     validateMiMoSource(source);
+    return;
+  }
+  if (source.platform === "zilliz-blog") {
+    validateZillizSource(source);
+    return;
+  }
+  if (source.platform === "juicefs-blog") {
+    validateJuicefsSource(source);
+    return;
+  }
+  if (source.platform === "emqx-blog") {
+    validateEmqxSource(source);
     return;
   }
   if (source.platform === "ant-ling-blog") {

@@ -22,6 +22,13 @@ import { collectQwen } from "./platforms/qwen.js";
 import { parseVolcengineAccount } from "./platforms/volcengine.js";
 import { parseAntLingBlog } from "./platforms/ant-ling.js";
 import { collectMiMo } from "./platforms/xiaomi-mimo.js";
+import {
+  nextEmqxPage,
+  nextJuicefsPage,
+  parseEmqxBlog,
+  parseJuicefsBlog,
+  parseZillizBlog,
+} from "./platforms/official-blogs.js";
 import { toutiaoAccount, parseToutiaoFeed } from "./platforms/toutiao.js";
 import { type PaperContext } from "./platforms/papers.js";
 import { createRssHubClient, rssHubCandidates } from "./rsshub.js";
@@ -127,6 +134,12 @@ export function parseFeed(xml: string, source: Source): Candidate[] {
 export function parseListing(html: string, source: Source): Candidate[] {
   if (source.platform === "ant-ling-blog")
     return parseAntLingBlog(html, source);
+  if (source.platform === "zilliz-blog")
+    return parseZillizBlog(html, source);
+  if (source.platform === "juicefs-blog")
+    return parseJuicefsBlog(html, source);
+  if (source.platform === "emqx-blog")
+    return parseEmqxBlog(html, source);
   if (source.platform === "aliyun-group") return parseAliyunGroup(html, source);
   if (source.platform === "aliyun-profile")
     return parseAliyunProfile(html, source);
@@ -369,15 +382,18 @@ export async function collect(
       ? parseFeed(response.text, source)
       : parseListing(response.text, source)
   ).slice(0, limit);
-  if (["aliyun-group", "aliyun-profile"].includes(source.platform)) {
-    const parse =
-      source.platform === "aliyun-profile"
-        ? parseAliyunProfile
-        : parseAliyunGroup;
-    const nextPage =
-      source.platform === "aliyun-profile"
-        ? nextAliyunProfilePage
-        : nextAliyunPage;
+  const paginatedHandlers = {
+    "aliyun-group": { parse: parseAliyunGroup, next: nextAliyunPage },
+    "aliyun-profile": {
+      parse: parseAliyunProfile,
+      next: nextAliyunProfilePage,
+    },
+    "juicefs-blog": { parse: parseJuicefsBlog, next: nextJuicefsPage },
+    "emqx-blog": { parse: parseEmqxBlog, next: nextEmqxPage },
+  } as const;
+  if (source.platform in paginatedHandlers) {
+    const { parse, next: nextPage } =
+      paginatedHandlers[source.platform as keyof typeof paginatedHandlers];
     const unique = new Map(items.map((item) => [item.url, item]));
     const visited = new Set([source.url]);
     let current = response;
@@ -403,7 +419,7 @@ export async function collect(
       });
       if (!pageItems.length)
         throw new CrawlError(
-          "Aliyun paginated listing has no reviewed article metadata",
+          `Paginated listing has no reviewed article metadata: ${source.id}`,
         );
       for (const item of pageItems) unique.set(item.url, item);
     }
@@ -424,6 +440,9 @@ export async function collect(
     "aliyun-profile",
     "volcengine-account",
     "ant-ling-blog",
+    "zilliz-blog",
+    "juicefs-blog",
+    "emqx-blog",
     "tencent-user",
   ].includes(source.platform);
   for (const item of items) {

@@ -50,6 +50,21 @@
       "id": "bilibili",
       "name": "B站",
       "region": "cn"
+    },
+    {
+      "id": "zilliz",
+      "name": "Zilliz",
+      "region": "cn"
+    },
+    {
+      "id": "juicefs",
+      "name": "JuiceFS",
+      "region": "cn"
+    },
+    {
+      "id": "emqx",
+      "name": "EMQX",
+      "region": "cn"
     }
   ],
   "publishers": [
@@ -102,6 +117,21 @@
       "id": "ant-data",
       "companyId": "ant",
       "name": "蚂蚁数据 AntData"
+    },
+    {
+      "id": "zilliz-official",
+      "companyId": "zilliz",
+      "name": "Zilliz"
+    },
+    {
+      "id": "juicefs-official",
+      "companyId": "juicefs",
+      "name": "JuiceFS"
+    },
+    {
+      "id": "emqx-official",
+      "companyId": "emqx",
+      "name": "EMQX"
     }
   ],
   "sources": [
@@ -381,6 +411,87 @@
       },
       "authorAllowlist": ["pawmkwdq37c7s"],
       "linkPattern": "^/article/[0-9]+/?$"
+    },
+    {
+      "id": "zilliz-blog",
+      "publisherId": "zilliz-official",
+      "name": "Zilliz · 官方博客",
+      "entryUrl": "https://zilliz.com.cn/blog",
+      "url": "https://zilliz.com.cn/blog",
+      "priority": "A",
+      "adapter": "html",
+      "platform": "zilliz-blog",
+      "verification": {
+        "status": "verified",
+        "evidenceUrls": [
+          "https://zilliz.com.cn/blog",
+          "https://zilliz.com.cn/robots.txt"
+        ],
+        "note": "维护者指定的 Zilliz（Milvus）官方中文博客目录。自有域名公开页面展示团队工程与向量检索实践文章，robots 允许；仅读取目录中 belong=blog 的官方博客条目，不抓取失效 learn 路径。",
+        "reviewedAt": "2026-12-09T02:00:00Z"
+      },
+      "crawl": {
+        "enabled": true,
+        "intervalMinutes": 1440,
+        "maxItems": 30,
+        "backfillLimit": 50
+      },
+      "authorAllowlist": ["zilliz"],
+      "linkPattern": "^/blog/[a-zA-Z0-9._-]+/?$"
+    },
+    {
+      "id": "juicefs-blog",
+      "publisherId": "juicefs-official",
+      "name": "JuiceFS · 官方博客",
+      "entryUrl": "https://juicefs.com/zh-cn/blog",
+      "url": "https://juicefs.com/zh-cn/blog",
+      "priority": "A",
+      "adapter": "html",
+      "platform": "juicefs-blog",
+      "verification": {
+        "status": "verified",
+        "evidenceUrls": [
+          "https://juicefs.com/zh-cn/blog",
+          "https://juicefs.com/robots.txt"
+        ],
+        "note": "维护者指定的 JuiceFS（Juicedata）官方中文博客目录。自有域名公开页面展示 AI Infra 与分布式存储工程文章，robots 允许；使用标准分页目录抓取真实文章卡片。",
+        "reviewedAt": "2026-12-09T02:00:00Z"
+      },
+      "crawl": {
+        "enabled": true,
+        "intervalMinutes": 1440,
+        "maxItems": 30,
+        "backfillLimit": 50
+      },
+      "authorAllowlist": ["juicefs"],
+      "linkPattern": "^/zh-cn/blog/[a-z0-9-]+/[a-z0-9._-]+/?$"
+    },
+    {
+      "id": "emqx-blog",
+      "publisherId": "emqx-official",
+      "name": "EMQX · 官方博客",
+      "entryUrl": "https://www.emqx.com/zh/blog",
+      "url": "https://www.emqx.com/zh/blog",
+      "priority": "A",
+      "adapter": "html",
+      "platform": "emqx-blog",
+      "verification": {
+        "status": "verified",
+        "evidenceUrls": [
+          "https://www.emqx.com/zh/blog",
+          "https://www.emqx.com/robots.txt"
+        ],
+        "note": "维护者指定的 EMQX（映云科技）官方中文博客目录。自有域名公开页面展示团队工程与端侧 Agent 实践文章，robots 允许；仅收录中文博客列表分页内的官方文章。",
+        "reviewedAt": "2026-12-09T02:00:00Z"
+      },
+      "crawl": {
+        "enabled": true,
+        "intervalMinutes": 1440,
+        "maxItems": 30,
+        "backfillLimit": 50
+      },
+      "authorAllowlist": ["emqx"],
+      "linkPattern": "^/zh/blog/[a-zA-Z0-9._-]+/?$"
     }
   ]
 }

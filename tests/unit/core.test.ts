@@ -43,7 +43,7 @@ describe("registry and identity", () => {
   it("keeps the expected verified blog sources", () =>
     expect(
       registry.sources.filter((s) => s.contentType !== "paper").length,
-    ).toBe(10));
+    ).toBe(13));
   it("rejects verified records without evidence", () =>
     expect(() =>
       sourceSchema.parse({

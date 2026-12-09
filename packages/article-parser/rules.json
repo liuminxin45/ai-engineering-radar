@@ -129,6 +129,33 @@
         "article"
       ],
       "exclude": [".post-header", ".post-footer", ".post-nav", ".breadcrumbs"]
+    },
+    {
+      "id": "zilliz",
+      "version": "1",
+      "hosts": ["zilliz.com.cn"],
+      "pathPattern": "^/blog/[a-zA-Z0-9._-]+/?$",
+      "title": ["h1"],
+      "include": [".blogArticleContainer", "main"],
+      "exclude": ["nav", "aside", "footer", ".toc", "button"]
+    },
+    {
+      "id": "juicefs",
+      "version": "1",
+      "hosts": ["juicefs.com"],
+      "pathPattern": "^/zh-cn/blog/[a-z0-9-]+/[a-z0-9._-]+/?$",
+      "title": ["h1"],
+      "include": [".entry", "main"],
+      "exclude": ["nav", "aside", "footer", "button"]
+    },
+    {
+      "id": "emqx",
+      "version": "1",
+      "hosts": ["www.emqx.com"],
+      "pathPattern": "^/zh/blog/[a-zA-Z0-9._-]+/?$",
+      "title": ["h1"],
+      "include": ["article"],
+      "exclude": ["nav", "aside", "footer", "button"]
     }
   ]
 }
