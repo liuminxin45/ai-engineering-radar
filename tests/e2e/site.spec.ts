@@ -327,7 +327,7 @@ test("domestic provenance stays public while the interface exposes only whole-pr
   }
   expect(
     sources.filter((s: { contentType?: string }) => s.contentType !== "paper"),
-  ).toHaveLength(10);
+  ).toHaveLength(13);
   expect(
     sources.find((s: { id: string }) => s.id === "bytedance-tech-toutiao")
       .entryUrl,

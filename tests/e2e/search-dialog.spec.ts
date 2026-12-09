@@ -23,12 +23,15 @@ test("search lives beside utility icons, opens immediately, traps focus and rest
     "background-color",
     isMobile ? "rgb(36, 37, 39)" : "rgb(255, 255, 255)",
   );
-  const rect = (await dialog.boundingBox())!;
   if (isMobile) {
+    const rect = (await dialog.boundingBox())!;
     expect(rect.width).toBe(375);
     expect(rect.y).toBe(0);
   } else {
-    expect(rect.width).toBeCloseTo(560, 0);
+    await expect
+      .poll(async () => (await dialog.boundingBox())!.width)
+      .toBeCloseTo(560, 0);
+    const rect = (await dialog.boundingBox())!;
     expect(rect.y).toBeGreaterThan(50);
   }
   await page.keyboard.press("Shift+Tab");
