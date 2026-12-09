@@ -2,13 +2,13 @@
   "schemaVersion": 1,
   "state": {
     "sourceId": "zilliz-blog",
+    "lastCheckedAt": "2026-12-09T12:46:57.977Z",
+    "lastSuccessAt": "2026-12-09T12:46:57.977Z",
+    "nextRunAt": "2026-12-10T12:46:57.977Z",
     "consecutiveFailures": 0,
+    "etag": "\"jy3esmlc8g3u42\"",
     "status": "success",
-    "discovered": 50,
-    "lastCheckedAt": "2026-12-09T02:26:32.080Z",
-    "nextRunAt": "2026-12-10T02:26:32.080Z",
-    "httpStatus": 200,
-    "lastSuccessAt": "2026-12-09T02:26:32.080Z",
-    "etag": "\"14l1ger70983u42\""
+    "discovered": 30,
+    "httpStatus": 200
   }
 }

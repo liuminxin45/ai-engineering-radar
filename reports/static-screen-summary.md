@@ -1,14 +1,14 @@
 ## 纯静态筛选报告（enforce · static-screen-1）
 
-总计 **517** 篇：`keep` **319**（61.7%） · `borderline` **52**（10.1%） · `drop` **146**（28.2%）
+总计 **528** 篇：`keep` **324**（61.4%） · `borderline` **54**（10.2%） · `drop` **150**（28.4%）
 
 | 公司 | 总数 | keep | borderline | drop | 留存率 |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| alibaba | 150 | 97 | 11 | 42 | 64.7% |
+| alibaba | 158 | 102 | 11 | 45 | 64.6% |
+| emqx | 51 | 21 | 5 | 25 | 41.2% |
+| juicefs | 51 | 14 | 6 | 31 | 27.5% |
 | zilliz | 50 | 41 | 8 | 1 | 82.0% |
-| emqx | 50 | 21 | 5 | 24 | 42.0% |
-| juicefs | 50 | 14 | 5 | 31 | 28.0% |
-| tencent | 39 | 25 | 5 | 9 | 64.1% |
+| tencent | 40 | 25 | 6 | 9 | 62.5% |
 | baidu | 29 | 19 | 2 | 8 | 65.5% |
 | bytedance | 26 | 11 | 6 | 9 | 42.3% |
 | vivo | 26 | 14 | 4 | 8 | 53.8% |
@@ -22,21 +22,23 @@
 
 | 分类 / 原因 | 数量 |
 | --- | ---: |
-| keep:符合 AI 工程落地实践 | 319 |
-| drop:AI 工程相关性不足 | 103 |
-| borderline:处于边界区间，建议人工或增量复核 | 52 |
+| keep:符合 AI 工程落地实践 | 324 |
+| drop:AI 工程相关性不足 | 105 |
+| borderline:处于边界区间，建议人工或增量复核 | 54 |
 | hard-thin-body | 15 |
 | hard-event | 10 |
-| drop:工程实操深度不足 | 7 |
+| drop:工程实操深度不足 | 8 |
 | hard-model-release | 6 |
+| hard-award-pr | 3 |
 | hard-interview-pr | 2 |
-| hard-award-pr | 2 |
 | hard-promo | 1 |
 
-### 边界待复核文章（borderline · 52 篇）
+### 边界待复核文章（borderline · 54 篇）
 
 | 公司 | 标题 | ai / depth / fluff | 原因 |
 | --- | --- | --- | --- |
+| tencent | [Hy3D PolyGen 3.0 上线，一键直出美术级低模](https://news.qq.com/rain/a/20261209A0BID200) | 36 / 42 / 0 | 处于边界区间，建议人工或增量复核 |
+| juicefs | [14B 模型仅需 1.5 秒：fal 模型权重加载优化之道](https://juicefs.com/zh-cn/blog/user-stories/fal-flashpack-14b-model-weight-loading-optimization) | 41 / 89 / 0 | 处于边界区间，建议人工或增量复核 |
 | bytedance | [VikingDB：企业知识 Agent 复杂检索实战](https://www.toutiao.com/article/7715055797352350246) | 85 / 40 / 0 | 处于边界区间，建议人工或增量复核 |
 | bytedance | [优化器优化优化器：字节 Creative AI 自主研究 Agent 获 Kaggle 金牌](https://www.toutiao.com/article/7714298134829990435) | 76 / 45 / 0 | 处于边界区间，建议人工或增量复核 |
 | bytedance | [飞连 × 豆包工作企业 AI 办公安全联合方案发布](https://www.toutiao.com/article/7712458269553459748) | 50 / 40 / 0 | 处于边界区间，建议人工或增量复核 |
@@ -90,10 +92,14 @@
 | juicefs | [从 MLPerf Storage v2.0 看 AI 训练中的存储性能与扩展能力](https://juicefs.com/zh-cn/blog/engineering/juicefs-mlperf-storage-v2-ai-training-storage-performance) | 40 / 84 / 0 | 处于边界区间，建议人工或增量复核 |
 | juicefs | [稿定科技：多云架构下的 AI 存储挑战与 JuiceFS 实践](https://juicefs.com/zh-cn/blog/user-stories/gaoding-ai-storage-challenges-multi-cloud-juicefs) | 40 / 60 / 0 | 处于边界区间，建议人工或增量复核 |
 
-### 已拦截文章（drop · 146 篇）
+### 已拦截文章（drop · 150 篇）
 
 | 公司 | 标题 | gate / 分数 | 原因 |
 | --- | --- | --- | --- |
+| emqx | [HiveMQ Cloud Serverless 即将停服：迁移至 EMQX Cloud 的实用指南](https://www.emqx.com/zh/blog/migrate-hivemq-cloud-serverless-to-emqx-cloud) | 0/42/0 | AI 工程相关性不足（ai=0 < 35） |
+| alibaba | [用户说 App“下不了单”：用 Session Replay 看清流程卡在哪一步](https://developer.aliyun.com/article/1796409) | 0/64/0 | AI 工程相关性不足（ai=0 < 35） |
+| alibaba | [阿里云可观测 2026 年 10 月产品动态](https://developer.aliyun.com/article/1796435) | 44/18/0 | 工程实操深度不足（depth=18 < 35） |
+| alibaba | [RocketMQ 和 Higress 荣获“直通乌镇”全球互联网大赛开源先锋社区奖](https://developer.aliyun.com/article/1796455) | hard-award-pr | 标题为获奖喜报或厂商公关宣传 |
 | tencent | [最高提速4.2倍！腾讯混元开源新一代草稿模型DFly2](https://news.qq.com/rain/a/20261204A0C0IR00) | hard-model-release | 标题为纯模型/开源项目发布或跑分宣传，非 AI 工程落地实践 |
 | emqx | [从云平台绑定到多云部署：EMQX 助力出海车企全球车联网布局](https://www.emqx.com/zh/blog/emqx-global-connected-car-deployment) | 4/60/0 | AI 工程相关性不足（ai=4 < 35） |
 | vivo | [从堆内存 91% 告警到高可用搜索：商城订单系统 Elasticsearch 重构之路](https://blog.csdn.net/vivo_tech/article/details/171799948) | 6/86/0 | AI 工程相关性不足（ai=6 < 35） |

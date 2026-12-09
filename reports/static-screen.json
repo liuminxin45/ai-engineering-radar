@@ -2,25 +2,43 @@
   "schemaVersion": 1,
   "version": "static-screen-1",
   "mode": "enforce",
-  "generatedAt": "2026-12-09T02:28:05.544Z",
+  "generatedAt": "2026-12-09T12:47:09.120Z",
   "stats": {
-    "total": 517,
-    "keep": 319,
-    "borderline": 52,
-    "drop": 146,
+    "total": 528,
+    "keep": 324,
+    "borderline": 54,
+    "drop": 150,
     "overridden": 0
   },
   "byCompany": {
+    "tencent": {
+      "total": 40,
+      "keep": 25,
+      "borderline": 6,
+      "drop": 9
+    },
+    "alibaba": {
+      "total": 158,
+      "keep": 102,
+      "borderline": 11,
+      "drop": 45
+    },
+    "emqx": {
+      "total": 51,
+      "keep": 21,
+      "borderline": 5,
+      "drop": 25
+    },
+    "juicefs": {
+      "total": 51,
+      "keep": 14,
+      "borderline": 6,
+      "drop": 31
+    },
     "bytedance": {
       "total": 26,
       "keep": 11,
       "borderline": 6,
-      "drop": 9
-    },
-    "tencent": {
-      "total": 39,
-      "keep": 25,
-      "borderline": 5,
       "drop": 9
     },
     "zilliz": {
@@ -34,12 +52,6 @@
       "keep": 19,
       "borderline": 2,
       "drop": 8
-    },
-    "emqx": {
-      "total": 50,
-      "keep": 21,
-      "borderline": 5,
-      "drop": 24
     },
     "vivo": {
       "total": 26,
@@ -58,18 +70,6 @@
       "keep": 13,
       "borderline": 1,
       "drop": 2
-    },
-    "juicefs": {
-      "total": 50,
-      "keep": 14,
-      "borderline": 5,
-      "drop": 31
-    },
-    "alibaba": {
-      "total": 150,
-      "keep": 97,
-      "borderline": 11,
-      "drop": 42
     },
     "jd": {
       "total": 16,
@@ -91,18 +91,530 @@
     }
   },
   "byReason": {
-    "keep:符合 AI 工程落地实践": 319,
+    "borderline:处于边界区间，建议人工或增量复核": 54,
+    "keep:符合 AI 工程落地实践": 324,
+    "drop:AI 工程相关性不足": 105,
+    "drop:工程实操深度不足": 8,
+    "hard-award-pr": 3,
     "hard-model-release": 6,
-    "drop:AI 工程相关性不足": 103,
-    "borderline:处于边界区间，建议人工或增量复核": 52,
     "hard-event": 10,
     "hard-interview-pr": 2,
-    "hard-award-pr": 2,
     "hard-thin-body": 15,
-    "drop:工程实操深度不足": 7,
     "hard-promo": 1
   },
   "entries": [
+    {
+      "id": "87a5cf4fb1843db936ef",
+      "companyId": "tencent",
+      "publisherId": "tencent-official",
+      "title": "Hy3D PolyGen 3.0 上线，一键直出美术级低模",
+      "canonicalUrl": "https://news.qq.com/rain/a/20261209A0BID200",
+      "publishedAt": "2026-12-09T07:10:07.000Z",
+      "effectiveDecision": "borderline",
+      "result": {
+        "decision": "borderline",
+        "gate": null,
+        "reason": "处于边界区间，建议人工或增量复核",
+        "basis": "full-body",
+        "scores": {
+          "aiRelevance": 36,
+          "engineeringDepth": 42,
+          "fluffPenalty": 0
+        },
+        "metrics": {
+          "textLength": 2701,
+          "headingCount": 0,
+          "preCount": 0,
+          "codeChars": 0,
+          "tableCount": 0,
+          "imgCount": 12,
+          "bodyStatus": "ready"
+        },
+        "evidence": [
+          {
+            "zone": "ai",
+            "text": "AI 工程信号: 智能体, 多模态"
+          },
+          {
+            "zone": "depth",
+            "text": "取舍"
+          },
+          {
+            "zone": "depth",
+            "text": "配置"
+          },
+          {
+            "zone": "metric",
+            "text": "提升至 64 倍"
+          }
+        ],
+        "version": "static-screen-1"
+      }
+    },
+    {
+      "id": "b111c9c9db4e65adbde5",
+      "companyId": "alibaba",
+      "publisherId": "aliyun-cloud-native",
+      "title": "HiRoute 新版本发布：结合自己的真实工作选择最佳模型",
+      "canonicalUrl": "https://developer.aliyun.com/article/1796421",
+      "publishedAt": "2026-12-08T16:00:00.000Z",
+      "effectiveDecision": "keep",
+      "result": {
+        "decision": "keep",
+        "gate": null,
+        "reason": "符合 AI 工程落地实践（高相关 + 有工程深度 + 低水文）",
+        "basis": "full-body",
+        "scores": {
+          "aiRelevance": 79,
+          "engineeringDepth": 68,
+          "fluffPenalty": 0
+        },
+        "metrics": {
+          "textLength": 7800,
+          "headingCount": 13,
+          "preCount": 2,
+          "codeChars": 377,
+          "tableCount": 0,
+          "imgCount": 7,
+          "bodyStatus": "ready"
+        },
+        "evidence": [
+          {
+            "zone": "ai",
+            "text": "AI 工程信号: Agent, Qoder, Claude Code, Codex, 评测集"
+          },
+          {
+            "zone": "depth",
+            "text": "我们"
+          },
+          {
+            "zone": "depth",
+            "text": "对比实验"
+          },
+          {
+            "zone": "depth",
+            "text": "API"
+          }
+        ],
+        "version": "static-screen-1"
+      }
+    },
+    {
+      "id": "af21752f6055e0f7ac25",
+      "companyId": "alibaba",
+      "publisherId": "aliyun-cloud-native",
+      "title": "易点天下：AI 驱动 IT 运维组织提效的实践",
+      "canonicalUrl": "https://developer.aliyun.com/article/1796460",
+      "publishedAt": "2026-12-08T16:00:00.000Z",
+      "effectiveDecision": "keep",
+      "result": {
+        "decision": "keep",
+        "gate": null,
+        "reason": "符合 AI 工程落地实践（高相关 + 有工程深度 + 低水文）",
+        "basis": "full-body",
+        "scores": {
+          "aiRelevance": 65,
+          "engineeringDepth": 66,
+          "fluffPenalty": 0
+        },
+        "metrics": {
+          "textLength": 6932,
+          "headingCount": 10,
+          "preCount": 0,
+          "codeChars": 0,
+          "tableCount": 0,
+          "imgCount": 6,
+          "bodyStatus": "ready"
+        },
+        "evidence": [
+          {
+            "zone": "ai",
+            "text": "AI 工程信号: Agent, RAG, MCP, AgentLoop, AgentCore"
+          },
+          {
+            "zone": "depth",
+            "text": "基于 AgentCore，我们构建了一套 IT 运维组织提效的闭环架构"
+          },
+          {
+            "zone": "depth",
+            "text": "我们"
+          },
+          {
+            "zone": "depth",
+            "text": "挑战"
+          },
+          {
+            "zone": "depth",
+            "text": "配置"
+          },
+          {
+            "zone": "metric",
+            "text": "从 7.1% 提升到 36"
+          }
+        ],
+        "version": "static-screen-1"
+      }
+    },
+    {
+      "id": "a9e9da8f141eaba4504c",
+      "companyId": "emqx",
+      "publisherId": "emqx-official",
+      "title": "HiveMQ Cloud Serverless 即将停服：迁移至 EMQX Cloud 的实用指南",
+      "canonicalUrl": "https://www.emqx.com/zh/blog/migrate-hivemq-cloud-serverless-to-emqx-cloud",
+      "publishedAt": "2026-12-08T16:00:00.000Z",
+      "effectiveDecision": "drop",
+      "result": {
+        "decision": "drop",
+        "gate": null,
+        "reason": "AI 工程相关性不足（ai=0 < 35）",
+        "basis": "full-body",
+        "scores": {
+          "aiRelevance": 0,
+          "engineeringDepth": 42,
+          "fluffPenalty": 0
+        },
+        "metrics": {
+          "textLength": 2789,
+          "headingCount": 10,
+          "preCount": 0,
+          "codeChars": 0,
+          "tableCount": 0,
+          "imgCount": 1,
+          "bodyStatus": "ready"
+        },
+        "evidence": [
+          {
+            "zone": "depth",
+            "text": "生产环境"
+          },
+          {
+            "zone": "depth",
+            "text": "Go"
+          }
+        ],
+        "version": "static-screen-1"
+      }
+    },
+    {
+      "id": "9c6af44d914b8fef95ba",
+      "companyId": "juicefs",
+      "publisherId": "juicefs-official",
+      "title": "14B 模型仅需 1.5 秒：fal 模型权重加载优化之道",
+      "canonicalUrl": "https://juicefs.com/zh-cn/blog/user-stories/fal-flashpack-14b-model-weight-loading-optimization",
+      "publishedAt": "2026-12-08T16:00:00.000Z",
+      "effectiveDecision": "borderline",
+      "result": {
+        "decision": "borderline",
+        "gate": null,
+        "reason": "处于边界区间，建议人工或增量复核",
+        "basis": "full-body",
+        "scores": {
+          "aiRelevance": 41,
+          "engineeringDepth": 89,
+          "fluffPenalty": 0
+        },
+        "metrics": {
+          "textLength": 4441,
+          "headingCount": 6,
+          "preCount": 2,
+          "codeChars": 426,
+          "tableCount": 0,
+          "imgCount": 4,
+          "bodyStatus": "ready"
+        },
+        "evidence": [
+          {
+            "zone": "ai",
+            "text": "AI 工程信号: Memory"
+          },
+          {
+            "zone": "depth",
+            "text": "通过并行读取、异步"
+          },
+          {
+            "zone": "depth",
+            "text": "生产环境"
+          },
+          {
+            "zone": "depth",
+            "text": "瓶颈"
+          },
+          {
+            "zone": "depth",
+            "text": "代码"
+          },
+          {
+            "zone": "metric",
+            "text": "吞吐量最高只有 1–3 GB"
+          }
+        ],
+        "version": "static-screen-1"
+      }
+    },
+    {
+      "id": "90157da1c8513b2e9e6f",
+      "companyId": "alibaba",
+      "publisherId": "aliyun-cloud-native",
+      "title": "运维走出控制台：阿里云 AgentCore AI Native 运维实践",
+      "canonicalUrl": "https://developer.aliyun.com/article/1796392",
+      "publishedAt": "2026-12-08T16:00:00.000Z",
+      "effectiveDecision": "keep",
+      "result": {
+        "decision": "keep",
+        "gate": null,
+        "reason": "符合 AI 工程落地实践（高相关 + 有工程深度 + 低水文）",
+        "basis": "full-body",
+        "scores": {
+          "aiRelevance": 100,
+          "engineeringDepth": 59,
+          "fluffPenalty": 0
+        },
+        "metrics": {
+          "textLength": 5322,
+          "headingCount": 5,
+          "preCount": 0,
+          "codeChars": 0,
+          "tableCount": 0,
+          "imgCount": 3,
+          "bodyStatus": "ready"
+        },
+        "evidence": [
+          {
+            "zone": "ai",
+            "text": "AI 工程信号: AgentCore, Agent, 智能体, MCP, 提示词"
+          },
+          {
+            "zone": "depth",
+            "text": "排查"
+          },
+          {
+            "zone": "depth",
+            "text": "不足"
+          },
+          {
+            "zone": "depth",
+            "text": "代码"
+          }
+        ],
+        "version": "static-screen-1"
+      }
+    },
+    {
+      "id": "76aad344e713b3ae9459",
+      "companyId": "alibaba",
+      "publisherId": "aliyun-cloud-native",
+      "title": "用户说 App“下不了单”：用 Session Replay 看清流程卡在哪一步",
+      "canonicalUrl": "https://developer.aliyun.com/article/1796409",
+      "publishedAt": "2026-12-08T16:00:00.000Z",
+      "effectiveDecision": "drop",
+      "result": {
+        "decision": "drop",
+        "gate": null,
+        "reason": "AI 工程相关性不足（ai=0 < 35）",
+        "basis": "full-body",
+        "scores": {
+          "aiRelevance": 0,
+          "engineeringDepth": 64,
+          "fluffPenalty": 0
+        },
+        "metrics": {
+          "textLength": 2617,
+          "headingCount": 5,
+          "preCount": 3,
+          "codeChars": 427,
+          "tableCount": 1,
+          "imgCount": 4,
+          "bodyStatus": "ready"
+        },
+        "evidence": [
+          {
+            "zone": "depth",
+            "text": "定位"
+          },
+          {
+            "zone": "depth",
+            "text": "API"
+          }
+        ],
+        "version": "static-screen-1"
+      }
+    },
+    {
+      "id": "62d846a7821cbeb69be9",
+      "companyId": "alibaba",
+      "publisherId": "aliyun-cloud-native",
+      "title": "从长程 Agent 到 Super-agent，解锁更多场景",
+      "canonicalUrl": "https://developer.aliyun.com/article/1796387",
+      "publishedAt": "2026-12-08T16:00:00.000Z",
+      "effectiveDecision": "keep",
+      "result": {
+        "decision": "keep",
+        "gate": null,
+        "reason": "符合 AI 工程落地实践（高相关 + 有工程深度 + 低水文）",
+        "basis": "full-body",
+        "scores": {
+          "aiRelevance": 74,
+          "engineeringDepth": 75,
+          "fluffPenalty": 0
+        },
+        "metrics": {
+          "textLength": 9138,
+          "headingCount": 8,
+          "preCount": 0,
+          "codeChars": 0,
+          "tableCount": 1,
+          "imgCount": 10,
+          "bodyStatus": "ready"
+        },
+        "evidence": [
+          {
+            "zone": "ai",
+            "text": "AI 工程信号: Agent, Multi-Agent, 提示词, Token, 大模型"
+          },
+          {
+            "zone": "depth",
+            "text": "我们"
+          },
+          {
+            "zone": "depth",
+            "text": "取舍"
+          },
+          {
+            "zone": "depth",
+            "text": "配置"
+          },
+          {
+            "zone": "metric",
+            "text": "耗时只从 2.5 秒"
+          }
+        ],
+        "version": "static-screen-1"
+      }
+    },
+    {
+      "id": "592accb38d1a92305ce7",
+      "companyId": "alibaba",
+      "publisherId": "aliyun-cloud-native",
+      "title": "阿里云可观测 2026 年 10 月产品动态",
+      "canonicalUrl": "https://developer.aliyun.com/article/1796435",
+      "publishedAt": "2026-12-08T16:00:00.000Z",
+      "effectiveDecision": "drop",
+      "result": {
+        "decision": "drop",
+        "gate": null,
+        "reason": "工程实操深度不足（depth=18 < 35）",
+        "basis": "full-body",
+        "scores": {
+          "aiRelevance": 44,
+          "engineeringDepth": 18,
+          "fluffPenalty": 0
+        },
+        "metrics": {
+          "textLength": 535,
+          "headingCount": 2,
+          "preCount": 0,
+          "codeChars": 0,
+          "tableCount": 0,
+          "imgCount": 1,
+          "bodyStatus": "ready"
+        },
+        "evidence": [
+          {
+            "zone": "ai",
+            "text": "AI 工程信号: Agent, Dify, AgentLoop, AgentCore"
+          },
+          {
+            "zone": "depth",
+            "text": "排查"
+          }
+        ],
+        "version": "static-screen-1"
+      }
+    },
+    {
+      "id": "2f657d98cd7e1baf16ff",
+      "companyId": "alibaba",
+      "publisherId": "aliyun-cloud-native",
+      "title": "用 Nacos 3.3.0 ARD 让 Agent 按任务发现工具和 Skill",
+      "canonicalUrl": "https://developer.aliyun.com/article/1796438",
+      "publishedAt": "2026-12-08T16:00:00.000Z",
+      "effectiveDecision": "keep",
+      "result": {
+        "decision": "keep",
+        "gate": null,
+        "reason": "符合 AI 工程落地实践（高相关 + 有工程深度 + 低水文）",
+        "basis": "full-body",
+        "scores": {
+          "aiRelevance": 97,
+          "engineeringDepth": 68,
+          "fluffPenalty": 25
+        },
+        "metrics": {
+          "textLength": 8012,
+          "headingCount": 14,
+          "preCount": 5,
+          "codeChars": 1034,
+          "tableCount": 3,
+          "imgCount": 4,
+          "bodyStatus": "ready"
+        },
+        "evidence": [
+          {
+            "zone": "ai",
+            "text": "AI 工程信号: Agent, 向量检索, MCP, Prompt, Coding Agent"
+          },
+          {
+            "zone": "depth",
+            "text": "排查"
+          },
+          {
+            "zone": "depth",
+            "text": "代码"
+          },
+          {
+            "zone": "release",
+            "text": "偏安装/发布介绍(GitHub 仓库, GitHub 仓库)"
+          }
+        ],
+        "version": "static-screen-1"
+      }
+    },
+    {
+      "id": "1f63e6fb7e0ee4d8d8a2",
+      "companyId": "alibaba",
+      "publisherId": "aliyun-cloud-native",
+      "title": "RocketMQ 和 Higress 荣获“直通乌镇”全球互联网大赛开源先锋社区奖",
+      "canonicalUrl": "https://developer.aliyun.com/article/1796455",
+      "publishedAt": "2026-12-08T16:00:00.000Z",
+      "effectiveDecision": "drop",
+      "result": {
+        "decision": "drop",
+        "gate": "hard-award-pr",
+        "reason": "标题为获奖喜报或厂商公关宣传",
+        "basis": "full-body",
+        "scores": {
+          "aiRelevance": 15,
+          "engineeringDepth": 10,
+          "fluffPenalty": 90
+        },
+        "metrics": {
+          "textLength": 1839,
+          "headingCount": 0,
+          "preCount": 0,
+          "codeChars": 0,
+          "tableCount": 0,
+          "imgCount": 3,
+          "bodyStatus": "ready"
+        },
+        "evidence": [
+          {
+            "zone": "title",
+            "text": "RocketMQ 和 Higress 荣获“直通乌镇”全球互联网大赛开源先锋社区奖"
+          }
+        ],
+        "version": "static-screen-1"
+      }
+    },
     {
       "id": "73bb8a68f5ab826bc8bc",
       "companyId": "bytedance",
