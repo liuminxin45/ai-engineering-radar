@@ -1075,6 +1075,14 @@
         "version": "source-index-1",
         "classifiedAt": "2026-12-08T11:52:57.956Z"
       },
+      "advertorial": {
+        "status": "unmarked",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "标题摘要未命中试运行标记规则；不代表全文已经审查。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      },
       "publicationStatus": "published",
       "locations": [
         {
@@ -1084,15 +1092,7 @@
           "listingHash": "d75ec0bfc1eb737bfd243ac38c17fd84d9bb9aa2f589605068e8db9028a73cab"
         }
       ],
-      "duplicateCandidates": [],
-      "advertorial": {
-        "status": "unmarked",
-        "method": "rules",
-        "basis": "title-description",
-        "reason": "标题摘要未命中试运行标记规则；不代表全文已经审查。",
-        "evidence": [],
-        "version": "advertorial-trial-1"
-      }
+      "duplicateCandidates": []
     },
     {
       "id": "aebe28af747415951295",
