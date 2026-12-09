@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "body": {
+    "articleId": "1cb08bc66dca6c8be9fb",
+    "status": "ready",
+    "html": "<p><strong>同样的一个问题，在不同学科中的表达与关键词，往往天差地别。</strong></p>\n<p>比如，同样是流体在多孔介质中的输运规律，石油工程领域叫 “渗流力学”，重点关注油气驱替效率；水文地质学中称 “地下水动力学”，围绕含水层渗透系数展开；化学工程里归为 “固定床流体力学”，核算催化剂床层压降与传质效率；到了生物医学工程的组织支架研究中，又成了 “孔隙内流体剪切应力分布” 问题。</p>\n<p><strong>如何找到这些容易被关键词检索遗漏的论文，是科研人员寻找文献时经常会遇到一个困扰；也是AI 科研平台 Consensus 提升研究质量的重要一环。</strong></p>\n<p>\n  <span>\n    <img src=\"https://assets.zilliz.com/cms-cn/ai_consensuszilliz_cloud4_md_2_11229c0c21.png\" alt=\"\" id=\"article-anchor-1\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：文章图片\">\n    <span></span>\n  </span>\n</p>\n<p>在 Consensus 的产品设计中，答案不能直接来自模型自身的知识：<strong>每项论断都必须追溯到实际检索到的论文</strong>。这意味着，智能体能给出怎样的答案，首先取决于它找到了哪些研究。</p>\n<p>为此，Consensus 在覆盖 4 亿多条学术资源的检索体系中引入 Zilliz Cloud，为科研智能体提供按语义查找文献的能力。<strong>而基于Zilliz Cloud提供的语义检索能力，Consensus已经服务于 12,500 多所高校的 1,000 多万名研究人</strong>员、学生和临床医生，累计处理超过 1.5 亿个科研问题，帮助用户大量减少了筛选论文、整合证据，减少研究中的繁琐工作。</p>\n<p>下文是Consensus的实践全流程复盘。</p>\n<p><strong>划重点</strong></p>\n<ul>\n<li><p>4 亿多条学术文献资源</p></li>\n<li><p>约 45 毫秒的生产环境语义检索 P99 延迟</p></li>\n<li><p>加入语义检索后，搜索结果精确率提升 14%</p></li>\n<li><p>全量重建由 24 小时以上缩短至约 1 小时</p></li>\n</ul>\n<h2 id=\"section-01-从查找文献到完成研究-检索面临更高要求\">01 从查找文献到完成研究，检索面临更高要求<a class=\"heading-anchor\" href=\"#section-01-从查找文献到完成研究-检索面临更高要求\" aria-label=\"链接到本节：01 从查找文献到完成研究，检索面临更高要求\">#</a></h2><p>此前，Consensus 采用稀疏检索和 BM25 关键词检索，能够较好地处理大多数查询。但在科研场景中，研究者提问时使用的表达，未必与论文中的术语一致。尤其是跨学科问题，答案可能就在相邻领域的研究里，却因为措辞不同，被原有检索方式遗漏。</p>\n<p>随着 Consensus 将文献综述功能转向Agent架构，一个研究问题不再只对应一次搜索：Agent可能需要拆解问题、从多个角度查找论文，再根据已找到的内容继续补充证据。每次检索都要尽可能找准，而且足够快。</p>\n<p><strong>为此，Consensus 选择将架构升级为稀疏检索、BM25 关键词检索和稠密向量语义检索并行的三路混合检索（tri-brid search）架构。</strong></p>\n<p>\n  <span>\n    <img src=\"https://assets.zilliz.com/cms-cn/ai_consensuszilliz_cloud4_md_3_82f5e5d6a3.png\" alt=\"\" id=\"article-anchor-3\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：文章图片\">\n    <span></span>\n  </span>\n</p>\n<p>收到查询请求时，智能体会先制定检索策略，并调用不同的检索能力，最后将返回的结果通过再融合与rerank形成统一证据集，最终交由模型生成答案，且每一项结论都对应到具体的检索文献。</p>\n<p>这套流程支撑了文献综述Agent，以及用于综合呈现支持和反对某一观点的研究证据的 Consensus Meter能力。</p>\n<p>在升级过程中，关于应该用什么产品来支撑新加入的语义检索能力，Consensus一开始曾经尝试用过Elasticsearch，但很快就遇到了三个问题。</p>\n<p><strong>当向量数量达到数亿时，检索质量明显下降。</strong> 为了处理如此庞大的密集向量，团队不得不使用二进制量化对其进行压缩，而压缩会显著降低排名质量。对于研究型产品而言，这种做法得不偿失。</p>\n<p><strong>全量重建耗时超过一天</strong>。新研究可能要等一天甚至更久才能被检索到；每评估一个候选 embedding 模型，也要付出一天左右的重建时间。</p>\n<p><strong>每篇文献都基于标题和摘要生成一条单向量，为了提升检索精度，向量维度从256维增加为1024维后，成本也会同步增加4倍</strong>。对于已经拥有数亿向量的consensus来说，是一笔不小的成本开支。</p>\n<p>面对不断增加的业务流量与成本压力，Consensus急需一个专业化的语义检索引擎。</p>\n<h2 id=\"section-02-为什么选择-zilliz-cloud\">02 为什么选择 Zilliz Cloud<a class=\"heading-anchor\" href=\"#section-02-为什么选择-zilliz-cloud\" aria-label=\"链接到本节：02 为什么选择 Zilliz Cloud\">#</a></h2><p>做语义检索方案落地时，Consensus 对四种方案做了对比：已经使用过的 Elasticsearch 稠密向量检索、基于开源向量库 FAISS 搭建的自运维方案，以及 Pinecone 和 Zilliz Cloud。</p>\n<p>在团队的测试中，Zilliz Cloud 具备几个无可替代的优势。</p>\n<h3 id=\"section-2-1-冷热双集合-每日全量重建-耗时从逾一天缩短至约一小时\">2.1 冷热双集合 + 每日全量重建，耗时从逾一天缩短至约一小时<a class=\"heading-anchor\" href=\"#section-2-1-冷热双集合-每日全量重建-耗时从逾一天缩短至约一小时\" aria-label=\"链接到本节：2.1 冷热双集合 + 每日全量重建，耗时从逾一天缩短至约一小时\">#</a></h3><p>对于亿级规模的向量索引，行业常规做法是原地增量更新：找出变动的内容，写新向量、删旧向量，还要花大量精力维护数据一致性。</p>\n<p>Consensus 没走这条路。<strong>他们在 Zilliz Cloud 里存了两份集合副本，总共超过 4 亿条向量：一份在线提供查询服务，另一份离线待命</strong>；每天通过批量导入的方式，从零开始重建离线的那份，建完直接切换成在线服务。</p>\n<p>敢这么设计，前提是全量重建得足够快、存储成本得足够低。换之前的系统，这两个条件一个都满足不了；<strong>用了 Zilliz Cloud 之后，整套集合从导入、建索引到能对外服务只需要大概 1 小时，成本反而更低。</strong></p>\n<p>这套方案直接解决了一堆问题：在线服务的集合全程不会有写入操作，不用处理数据积压，也不用操心数据一致性；文献库每天都是最新的，研究人员当天就能查到刚发表的成果；试新嵌入模型、新检索策略也不用等一整天的重建，改完就能看效果，迭代效率高了很多。</p>\n<p>Consensus 技术负责人兼检索经理 希思・霍瓦尔德（Heath Hohwald）发现“团队用了 Zilliz 之后发现，重建速度快到我们完全可以从零开始重新导入整份集合。我们维护两份索引副本，一小时就能完成全量导入，之后一键切换上线。现在我们每天都能做一次全量重建。这也极大地放开了实验空间，尝试新想法再也没有顾虑。”</p>\n<h3 id=\"section-2-2-上亿条1024-维向量-不用压缩也能控制成本\">2.2 上亿条1024 维向量，不用压缩也能控制成本<a class=\"heading-anchor\" href=\"#section-2-2-上亿条1024-维向量-不用压缩也能控制成本\" aria-label=\"链接到本节：2.2 上亿条1024 维向量，不用压缩也能控制成本\">#</a></h3><p>借助Zilliz Cloud，为检索链路<strong>增加了语义检索能力后，Consensus 整体的搜索精度提升了 14%。</strong></p>\n<p>但过去，Consensus 团队用的是 256 维向量，默认向量维度越高，成本和延迟就会线性上涨，所以迟迟不敢轻易升维到1024维，甚至得靠压缩向量来控成本，但压缩就会牺牲检索质量。</p>\n<p>实测 Zilliz Cloud 后发现，<strong>维度从 256 升到 1024（整整翻了四倍），集群规模只需要扩大大概 2.5 倍</strong>，远低于预期的 4 倍，而且延迟几乎没涨。</p>\n<p>业务效果上，根据团队内部的基准测试，<strong>1024 维向量比之前 256 维向量，检索到的文献质量提升了 27%</strong>，效果提升非常明显。</p>\n<h3 id=\"section-2-3-托管式服务-开发者体验更优\">2.3 托管式服务，开发者体验更优<a class=\"heading-anchor\" href=\"#section-2-3-托管式服务-开发者体验更优\" aria-label=\"链接到本节：2.3 托管式服务，开发者体验更优\">#</a></h3><p>做文献检索时，Agent经常需要改写问题、从好几个角度检索，看完已经找到的文献还能再补搜，所以一个任务可能会调用好几次检索。</p>\n<p>这种调用模式有个硬要求：每一次检索都得够快、够准 —— 因为只要慢一点、准度差一点，智能体多调用几次，问题就会被放大。</p>\n<p>Consensus 曾基于 FAISS 完成原型开发，技术能力虽然基本达标，但要落地生产环境，团队需自行承担资源编排与运维工作。</p>\n<p>而Zilliz Cloud作为托管服务，不仅SDK 文档写得清楚，日常管理集合的控制台简单好用；更是在性能上做到了<strong>在 4 亿多条向量的规模下，语义检索的 P99 延迟仅有45 毫秒，</strong>完全满足要求，能帮智能体挖到单次查询根本找不到的小众文献。</p>\n<h2 id=\"section-03-后续规划\">03 后续规划<a class=\"heading-anchor\" href=\"#section-03-后续规划\" aria-label=\"链接到本节：03 后续规划\">#</a></h2><p>后续 ，随着业务的不断增长，Consensus 会持续加深对 Zilliz Cloud 的依赖，主要有三个方向：</p>\n<p><strong>业务场景扩容：</strong> 语义检索会接入更多智能体场景，单任务的检索调用次数、整体访问量都会随之增长。而 Zilliz Cloud 一小时完成全量重建的能力，能支撑新embedding模型保持每日迭代的节奏，是业务增长中最牢靠的保障。</p>\n<p><strong>功能架构下沉：</strong> 目前元数据过滤是在应用层实现的，后续计划把这部分能力下沉到 Zilliz Cloud 中直接执行，减少上层链路损耗，进一步提升处理效率。</p>\n<p><strong>全文索引升级</strong>：当前仅对论文的标题和摘要建索引，Consensus 已通过出版商合作拿到全文授权，下一步会把论文正文也纳入 Zilliz 的稠密集合建索引，实现更细粒度的内容匹配，检索结果会精准很多。</p>\n",
+    "headings": [
+      {
+        "id": "section-01-从查找文献到完成研究-检索面临更高要求",
+        "level": 2,
+        "text": "01 从查找文献到完成研究，检索面临更高要求"
+      },
+      {
+        "id": "section-02-为什么选择-zilliz-cloud",
+        "level": 2,
+        "text": "02 为什么选择 Zilliz Cloud"
+      },
+      {
+        "id": "section-2-1-冷热双集合-每日全量重建-耗时从逾一天缩短至约一小时",
+        "level": 3,
+        "text": "2.1 冷热双集合 + 每日全量重建，耗时从逾一天缩短至约一小时"
+      },
+      {
+        "id": "section-2-2-上亿条1024-维向量-不用压缩也能控制成本",
+        "level": 3,
+        "text": "2.2 上亿条1024 维向量，不用压缩也能控制成本"
+      },
+      {
+        "id": "section-2-3-托管式服务-开发者体验更优",
+        "level": 3,
+        "text": "2.3 托管式服务，开发者体验更优"
+      },
+      {
+        "id": "section-03-后续规划",
+        "level": 2,
+        "text": "03 后续规划"
+      }
+    ],
+    "textLength": 3230,
+    "readingMinutes": 8,
+    "sourceId": "zilliz-blog",
+    "sourceUrl": "https://zilliz.com.cn/blog/ai-consensuszilliz-cloud4",
+    "ruleId": "zilliz",
+    "ruleVersion": "1",
+    "engineVersion": "radar-reader-2",
+    "contentHash": "795a73b054b0c65ca0e862b5ae03873083c4e686932272e8989aa6f1e22281fb",
+    "fetchedAt": "2026-12-09T02:26:58.128Z",
+    "checkedAt": "2026-12-09T02:26:58.128Z",
+    "nextRetryAt": "2027-01-08T02:26:58.128Z",
+    "warnings": []
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "body": {
+    "articleId": "f35795487b12d4512abc",
+    "status": "ready",
+    "html": "<p>现在，无论是做Agent、 RAG还是语义检索等AI 业务，整条链路基本都绕不开 GPU：前端用 GPU 跑 Embedding 模型把文本转成向量，中间检索完召回结果，后端还要喂给大模型做 GPU 推理。</p>\n<p>一头一尾都在 GPU 上跑，中间的向量检索环节，大家很自然地会默认也该用 GPU。久而久之，大家也就形成了一种惯性判断：GPU 干啥都比 CPU 快，索引肯定也不例外。</p>\n<p>但事实果真如此吗？</p>\n<p>前不久，我们<strong>基于 DGX Spark 平台，用 100 万条 768 维向量，对比了CPU/GPU下的暴力索引与图索引在逐条、批量两种查询模式下的表现，结论如下：</strong></p>\n<ul>\n<li><p>逐条近似检索（召回率约 99.3%）：CPU HNSW 延迟更低，单请求平均 6.6ms，优于 GPU CAGRA 的 7.9ms。</p></li>\n<li><p>逐条精确检索（100% 召回）：GPU 暴力搜索性能约为 CPU FLAT 的一倍，单请求耗时分别为 57.5ms 和 102.5ms。</p></li>\n<li><p>256 条批量检索：GPU 暴力搜索吞吐量最高，每秒可处理 4495 条查询向量且结果精确（为此次测试的4种索引中，吞吐量最高的）；如果业务允许近似结果，同条件下 GPU CAGRA 吞吐量为 1748 条 / 秒。</p></li>\n</ul>\n<p>以下是我的实验过程以及我们对性能差异背后的逻辑拆解，与我们建议的选型思路。</p>\n<h2 id=\"section-01-为什么-gpu-索引不一定更快\">01 为什么 GPU 索引不一定更快<a class=\"heading-anchor\" href=\"#section-01-为什么-gpu-索引不一定更快\" aria-label=\"链接到本节：01 为什么 GPU 索引不一定更快\">#</a></h2><p>这次测试里，有一个有趣的对比：同样是一次只查一条，用图索引时 CPU 更快，换成全量检索却是 GPU 更快。这背后的差别与硬件性能无关，核心影响在于索引的计算模式和 硬件架构的匹配度。</p>\n<h3 id=\"section-1-1-不同索引的并行逻辑天差地别\">1.1 不同索引的并行逻辑天差地别<a class=\"heading-anchor\" href=\"#section-1-1-不同索引的并行逻辑天差地别\" aria-label=\"链接到本节：1.1 不同索引的并行逻辑天差地别\">#</a></h3><p>向量检索的目标是从库中找出 TopK 最相似向量，但不同索引的执行逻辑完全不同，可并行程度、以及资源资源（CPU 和 GPU ）的调用逻辑差异极大。</p>\n<p>在FLAT 暴力检索中，查询向量要和全库所有向量逐一算距离，再按照相似度进行输出。计算总量和数据量成正比，但每一次距离计算相互独立，天然是高并行任务。</p>\n<p>\n  <span>\n    <img src=\"https://assets.zilliz.com/cms-cn/gpu_cpu_dgx_spark_md_1_c60b7da083.png\" alt=\"图 1  Flat 如何从全库向量中选出 TopK\" id=\"article-anchor-3\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：图 1  Flat 如何从全库向量中选出 TopK\">\n    <span>图 1  Flat 如何从全库向量中选出 TopK</span>\n  </span>\n</p>\n<p><strong>IVF 类索引是先把全库向量按相似度聚类分成多个簇，查询时只检索和查询向量最接近的少数几个簇，再在簇内做暴力距离计算。</strong> 簇内的距离计算依然可以高度并行，但计算总量比 FLAT 小很多，整体并行空间小于 FLAT。</p>\n<p><strong>图索引（HNSW、CAGRA 均属此类）则是沿着索引图的连接边迭代搜索，每一轮先算一批候选向量的距离，再根据结果筛选下一轮要访问的节点。</strong> 整个过程强依赖上一步的输出，串行逻辑占比高，只有单轮内的距离计算可以并行，整体并行空间远小于暴力检索。</p>\n<p>总结来说：从 FLAT 到 IVF 再到图索引，计算总量逐级降低，任务的天然并行度也逐级降低。</p>\n<h3 id=\"section-1-2-cpu-与-gpu-的计算逻辑差异\">1.2 CPU 与 GPU 的计算逻辑差异<a class=\"heading-anchor\" href=\"#section-1-2-cpu-与-gpu-的计算逻辑差异\" aria-label=\"链接到本节：1.2 CPU 与 GPU 的计算逻辑差异\">#</a></h3><p>CPU 和 GPU两种硬件的设计目标完全不同。CPU 是少核高主频架构，分支预测能力强，擅长处理逻辑复杂、跳转频繁的串行任务。放到检索里，图索引的迭代跳转、候选筛选这类操作，CPU 跑起来延迟更低。</p>\n<p>GPU 则是众核并行架构，几千甚至上万个计算单元适合批量执行同质化、无依赖的计算。放到检索里，暴力检索的海量独立距离计算，刚好能吃满 GPU 的算力。</p>\n<p>\n  <span>\n    <img src=\"https://assets.zilliz.com/cms-cn/gpu_cpu_dgx_spark_md_2_cea2c4de61.png\" alt=\"图 2  CPU 与 GPU 如何完成同一组向量比较\" id=\"article-anchor-5\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：图 2  CPU 与 GPU 如何完成同一组向量比较\">\n    <span>图 2  CPU 与 GPU 如何完成同一组向量比较</span>\n  </span>\n</p>\n<p>相应的，只有当索引的计算模式能充分利用 GPU 的并行能力时，GPU 才有优势。</p>\n<h3 id=\"section-1-3-逐条查询与批量查询对比\">1.3 逐条查询与批量查询对比<a class=\"heading-anchor\" href=\"#section-1-3-逐条查询与批量查询对比\" aria-label=\"链接到本节：1.3 逐条查询与批量查询对比\">#</a></h3><p>\n  <span>\n    <img src=\"https://assets.zilliz.com/cms-cn/gpu_cpu_dgx_spark_md_3_4cd768a8d9.png\" alt=\"图 3  逐条查询与批量查询的并行计算示意   NQ 表示一次请求中的查询向量数。\" id=\"article-anchor-7\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：图 3  逐条查询与批量查询的并行计算示意   NQ 表示一次请求中的查询向量数。\">\n    <span>图 3  逐条查询与批量查询的并行计算示意   NQ 表示一次请求中的查询向量数。</span>\n  </span>\n</p>\n<p>上面的结论都是基于逐条查询。如果是离线场景，手里已经攒了一批查询向量，可以一次性提交各自查询Top K，情况就会变化。</p>\n<p>批量查询的核心是：同批次内的多条查询相互独立，可以并行执行完整检索流程。相当于在逐条查询内部的并行之外，又多了一层查询间的并行，整体可计算量大幅提升。</p>\n<p>这时候，CPU 核心数量有限，逐条查询已经占用了不少算力，批量带来的吞吐量增益有限；而 GPU 核心充足，逐条查询通常喂不满全部算力，批量查询刚好能填充剩余资源，因此吞吐量的提升幅度会明显高于 CPU。</p>\n<p>但批量查询有其明确的适用边界：如果是在线实时请求，攒够一批再检索的话，会额外增加用户等待时长。因此在实际业务中，我们必须在吞吐量和延迟之间做业务权衡。</p>\n<h2 id=\"section-02-实验验证\">02 实验验证<a class=\"heading-anchor\" href=\"#section-02-实验验证\" aria-label=\"链接到本节：02 实验验证\">#</a></h2><p>当然，以上内容只是理论推演，接下来我们基于 DGX Spark（GB10）平台，设计了一个对比实验来验证两个问题。</p>\n<p>第一，同等召回率下，CPU 与 GPU 索引在不同检索算法下的性能差异到底有多大；</p>\n<p>第二，批量查询带来的并行度提升，对 CPU 和 GPU 各自的性能增益有什么区别。</p>\n<p>为此我们做了严格的变量控制：</p>\n<p>\n  <span>\n    <img src=\"https://assets.zilliz.com/cms-cn/gpu_cpu_dgx_spark_md_4_6cf9b407bf.png\" alt=\"\" id=\"article-anchor-9\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：文章图片\">\n    <span></span>\n  </span>\n</p>\n<ul>\n<li><p><strong>自变量（测试变量）</strong>：索引类型（4 种）、单批查询向量数 NQ（2 档：1 条 / 256 条）</p></li>\n<li><p><strong>控制变量（固定条件）</strong>：数据集规模与维度、距离度量方式、TopK 取值、并发数、硬件资源上限（CPU 与 GPU 共享 128GB 物理内存， GPU 内存池上限由 Milvus 配置）、软件版本全部保持一致。所有索引均测试 NQ=1 和 NQ=256 两种批量大小，测试并发统一为 4，索引参数保持一致，排除参数调优对结果的影响。</p></li>\n<li><p><strong>观测指标</strong>：召回率、查询吞吐量（QPS）、平均请求耗时</p></li>\n</ul>\n<p>测试环境与配置如下</p>\n<p>\n  <span>\n    <img src=\"https://assets.zilliz.com/cms-cn/gpu_cpu_dgx_spark_md_5_b689c6c532.png\" alt=\"\" id=\"article-anchor-10\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：文章图片\">\n    <span></span>\n  </span>\n</p>\n<p><strong>测试规则与指标定义：</strong></p>\n<ul>\n<li><p>每组测试先执行预热，消除冷启动影响；正式测试持续至少 60 秒、完成不少于 30 次成功请求，重复 3 轮取平均结果。</p></li>\n<li><p>召回率：以 CPU FLAT 精确结果为基准，统计 1000 条查询的 Top100 命中率，取平均值。</p></li>\n<li><p>吞吐量（QPS）：每秒处理的查询向量总数，单批 256 条完整返回计为 256 条。</p></li>\n<li><p>请求延迟：同机客户端从发起请求到收到完整结果的耗时，NQ=256 时为整批总耗时。</p></li>\n</ul>\n<h3 id=\"section-2-2-测试结果\">2.2 测试结果<a class=\"heading-anchor\" href=\"#section-2-2-测试结果\" aria-label=\"链接到本节：2.2 测试结果\">#</a></h3><h4 id=\"article-anchor-12\">2.2.1 全量检索的吞吐量</h4><p>在 1000 条查询向量上，CPU FLAT 和 GPU 暴力搜索都找全了精确 Top 100 结果，召回率均为 100%。</p>\n<p>\n  <span>\n    <img src=\"https://assets.zilliz.com/cms-cn/gpu_cpu_dgx_spark_md_6_92668d6a79.png\" alt=\"图 4  CPU FLAT 与 GPU 暴力搜索的查询吞吐量，误差线两端分别是三轮中的最小值和最大值。\" id=\"article-anchor-13\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：图 4  CPU FLAT 与 GPU 暴力搜索的查询吞吐量，误差线两端分别是三轮中的最小值和最大值。\">\n    <span>图 4  CPU FLAT 与 GPU 暴力搜索的查询吞吐量，误差线两端分别是三轮中的最小值和最大值。</span>\n  </span>\n</p>\n<p>逐条查询时 GPU 已经具备明显性能优势，批量提升至 256 条后差距进一步拉大。测试中 NQ=256 时 CPU FLAT 的 CPU 使用率已触及 12 核容器上限，出现算力瓶颈，而 GPU 仍能消化批量带来的计算压力。</p>\n<h4 id=\"article-anchor-14\">2.2.2 图索引的吞吐量</h4><p>CPU HNSW 在两种批量大小下的召回率均为 99.255%，GPU CAGRA 均约为 99.28%。两者找回的结果比例接近，可以对照它们的查询吞吐量。</p>\n<p>\n  <span>\n    <img src=\"https://assets.zilliz.com/cms-cn/gpu_cpu_dgx_spark_md_7_d3061850ee.png\" alt=\"图 5  CPU HNSW 与 GPU CAGRA 的查询吞吐量，误差线两端分别是三轮中的最小值和最大值。\" id=\"article-anchor-15\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：图 5  CPU HNSW 与 GPU CAGRA 的查询吞吐量，误差线两端分别是三轮中的最小值和最大值。\">\n    <span>图 5  CPU HNSW 与 GPU CAGRA 的查询吞吐量，误差线两端分别是三轮中的最小值和最大值。</span>\n  </span>\n</p>\n<p>逐条查询时 CPU HNSW 更快，每批 256 条时则是 GPU CAGRA 更快。</p>\n<p>另外，同样是每批 256 条，GPU 暴力搜索每秒处理约 4495 条查询向量，高于 GPU CAGRA 的 1748 条。原因在于，暴力检索计算模式高度规整，一批库向量读取后可被同批次多条查询复用，算力利用率极高；而 CAGRA 每轮迭代都需要随机读取邻接节点、筛选候选集，访存开销与分支逻辑大幅增加。在本次百万级向量规模下，这些额外开销抵消了 “减少距离计算” 带来的收益。</p>\n<h4 id=\"article-anchor-16\">2.2.3 平均请求耗时</h4><p>在线场景更关注单请求延迟，批量场景则关注整批耗时，具体数据如下：</p>\n<p>表 3　平均请求耗时（毫秒）</p>\n<p>\n  <span>\n    <img src=\"https://assets.zilliz.com/cms-cn/gpu_cpu_dgx_spark_md_8_85904f5e1a.png\" alt=\"\" id=\"article-anchor-17\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：文章图片\">\n    <span></span>\n  </span>\n</p>\n<p>要注意NQ=256 的耗时为整批请求的总耗时。如果在线业务采用攒批模式，用户实际等待时间还需加上凑批时长，不能仅参考查询本身的耗时。</p>\n<h2 id=\"section-03-选型建议\">03 选型建议<a class=\"heading-anchor\" href=\"#section-03-选型建议\" aria-label=\"链接到本节：03 选型建议\">#</a></h2><h3 id=\"section-3-1-实验结果分析\">3.1 实验结果分析<a class=\"heading-anchor\" href=\"#section-3-1-实验结果分析\" aria-label=\"链接到本节：3.1 实验结果分析\">#</a></h3><p>批量从 1 增加到 256，两组对照里都是 GPU 的查询吞吐量提高得更多，和前面的猜想一致。逐条查询则要看索引。即使只有一条查询向量，全量检索也要做百万次向量比较，GPU 已经能从并行计算中受益。换成图索引，逐条查询时则是 CPU HNSW 更快。</p>\n<p>在这台 DGX Spark 上，Milvus 容器可用的 CPU 时间相当于 12 个核心满载。每批提交 256 条查询向量时，GPU 暴力搜索的吞吐量约为 CPU FLAT 的 68.1 倍。</p>\n<h3 id=\"section-3-2-应用场景与索引选择\">3.2 应用场景与索引选择<a class=\"heading-anchor\" href=\"#section-3-2-应用场景与索引选择\" aria-label=\"链接到本节：3.2 应用场景与索引选择\">#</a></h3><p>针对三类最常见的业务场景，可以直接按优先级测试，再结合自身数据验证。</p>\n<ol>\n<li><p><strong>在线单条查询，允许近似结果</strong>，典型场景：知识库问答、语义搜索、在线内容推荐。对延迟敏感，可接受一定精度损失。这时候优先测 CPU HNSW。百万级数据下它的单条延迟更低，且不占用 GPU 资源，可将 GPU 算力留给 Embedding 模型或大模型推理。只有 CPU 资源出现瓶颈时，再评估 GPU CAGRA 的收益。</p></li>\n<li><p><strong>在线单条查询，要求精确结果</strong>，典型场景：精确去重、小库高精度匹配、对召回零容忍的业务。 优先测 GPU 暴力搜索，以 CPU FLAT 作为基线。精确检索计算量随数据量线性增长，数据规模越大，GPU 的并行优势越明显。</p></li>\n<li><p><strong>离线大批量查询</strong>， 典型场景：夜间批量召回、全量相似度计算、批量特征处理。查询向量已就绪，优先追求吞吐量，不纠结单条延迟。 优先测 GPU 暴力搜索。本次测试中它既能输出 100% 精确结果，吞吐量也是四类索引中最高的。若业务允许近似，可补充测试 GPU CAGRA，对比精度与吞吐量的性价比。</p></li>\n</ol>\n<h3 id=\"section-3-3-内存与显存需求\">3.3 内存与显存需求<a class=\"heading-anchor\" href=\"#section-3-3-内存与显存需求\" aria-label=\"链接到本节：3.3 内存与显存需求\">#</a></h3><p>先算向量本身的大小。100 万条、768 维 Float32 向量，每维 4 字节，原始向量约占 3.07 GB。还要为索引结构、查询时的临时空间和服务本身留出余量，不能只按原始向量大小选机器。</p>\n<p>DGX Spark 上，CPU 和 GPU 从同一块物理内存里分配空间。换成带独立显存的显卡，就要单独核算 GPU 可用的显存。</p>\n<p>如果 GPU 同时还要跑 Embedding 或大模型，就把模型和检索放在一起测。它们会共用计算和内存资源。手里已经有卡，值得尝试，但最终要看整个应用的响应是否改善。本次实验没有覆盖模型与检索同时运行的场景。</p>\n<h3 id=\"section-3-4-业务场景验证\">3.4 业务场景验证<a class=\"heading-anchor\" href=\"#section-3-4-业务场景验证\" aria-label=\"链接到本节：3.4 业务场景验证\">#</a></h3><p>选好候选索引、确认内存够用后，就可以用业务里的数据和请求来验证。</p>\n<ul>\n<li><p>召回率。使用业务里的查询向量、TopK 和过滤条件，检查返回结果是否满足要求。</p></li>\n<li><p>请求耗时和查询吞吐量。逐条查询重点看高峰期要等多久、请求能否成功。批量任务还要看整批耗时和每秒处理的查询向量数。如果业务需要凑批，也要计入这段等待。</p></li>\n<li><p>如果 CPU 和 GPU 都能满足业务要求，再按实际业务量比较两种方案的总费用。</p></li>\n</ul>\n<h2 id=\"section-04-结语\">04 结语<a class=\"heading-anchor\" href=\"#section-04-结语\" aria-label=\"链接到本节：04 结语\">#</a></h2><p>这次测试只覆盖了 GPU_BRUTE_FORCE 和 GPU_CAGRA 两类索引，核心是打破 “GPU 全链路都更快” 的惯性认知，给大家提供一个基础的选型判断逻辑。</p>\n<p>Milvus 的 GPU 索引体系还有 GPU_IVF_FLAT、GPU_IVF_PQ 等类型，分别适配不同数据规模与精度要求；加上真实业务中数据量、向量维度、并发度、召回率要求千差万别，没有一套结论能通吃所有场景。最稳妥的方式永远是基于自己的业务数据实测。</p>\n<p>过去 7 年我们在社区沉淀了大量 Milvus 落地实践经验，如果你有具体的场景拿不准选型，或是有实测数据想要交流，欢迎随时探讨。</p>\n",
+    "headings": [
+      {
+        "id": "section-01-为什么-gpu-索引不一定更快",
+        "level": 2,
+        "text": "01 为什么 GPU 索引不一定更快"
+      },
+      {
+        "id": "section-1-1-不同索引的并行逻辑天差地别",
+        "level": 3,
+        "text": "1.1 不同索引的并行逻辑天差地别"
+      },
+      {
+        "id": "section-1-2-cpu-与-gpu-的计算逻辑差异",
+        "level": 3,
+        "text": "1.2 CPU 与 GPU 的计算逻辑差异"
+      },
+      {
+        "id": "section-1-3-逐条查询与批量查询对比",
+        "level": 3,
+        "text": "1.3 逐条查询与批量查询对比"
+      },
+      {
+        "id": "section-02-实验验证",
+        "level": 2,
+        "text": "02 实验验证"
+      },
+      {
+        "id": "section-2-2-测试结果",
+        "level": 3,
+        "text": "2.2 测试结果"
+      },
+      {
+        "id": "section-03-选型建议",
+        "level": 2,
+        "text": "03 选型建议"
+      },
+      {
+        "id": "section-3-1-实验结果分析",
+        "level": 3,
+        "text": "3.1 实验结果分析"
+      },
+      {
+        "id": "section-3-2-应用场景与索引选择",
+        "level": 3,
+        "text": "3.2 应用场景与索引选择"
+      },
+      {
+        "id": "section-3-3-内存与显存需求",
+        "level": 3,
+        "text": "3.3 内存与显存需求"
+      },
+      {
+        "id": "section-3-4-业务场景验证",
+        "level": 3,
+        "text": "3.4 业务场景验证"
+      },
+      {
+        "id": "section-04-结语",
+        "level": 2,
+        "text": "04 结语"
+      }
+    ],
+    "textLength": 4637,
+    "readingMinutes": 11,
+    "sourceId": "zilliz-blog",
+    "sourceUrl": "https://zilliz.com.cn/blog/gpu-vs-cpu-vector-search-dgx-spark",
+    "ruleId": "zilliz",
+    "ruleVersion": "1",
+    "engineVersion": "radar-reader-2",
+    "contentHash": "53179ea47691634b266afeaaa9c113f21b5e418dd1aeb7480ed3ec8b0b03bd99",
+    "fetchedAt": "2026-12-09T02:26:44.299Z",
+    "checkedAt": "2026-12-09T02:26:44.299Z",
+    "nextRetryAt": "2027-01-08T02:26:44.299Z",
+    "warnings": []
+  }
+}

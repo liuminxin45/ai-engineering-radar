@@ -1,0 +1,2006 @@
+{
+  "schemaVersion": 1,
+  "articles": [
+    {
+      "id": "05466301b8001a5f98ab",
+      "publisherId": "zilliz-official",
+      "companyId": "zilliz",
+      "contentType": "blog",
+      "title": "我们给DeepSeek Harness接入了MemSearch ，自动把Memory提炼成Skill",
+      "canonicalUrl": "https://zilliz.com.cn/blog/deepseek-harnessmemsearch-memoryskill",
+      "author": "Zilliz",
+      "language": "zh-CN",
+      "publishedAt": "2026-09-12T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.080Z",
+      "updatedAt": "2026-12-09T02:26:32.080Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "zilliz-blog",
+          "externalId": "deepseek-harnessmemsearch-memoryskill",
+          "url": "https://zilliz.com.cn/blog/deepseek-harnessmemsearch-memoryskill",
+          "listingHash": "187cf58e7ee7372921f4ae6bdb5310f71293facfbfc615b0b0c637456aa58d7d"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "insufficient",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "缺少短摘要且标题没有明确营销信号，暂不标记；待补充材料复核。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "07329087336584876023",
+      "publisherId": "zilliz-official",
+      "companyId": "zilliz",
+      "contentType": "blog",
+      "title": "向量数据库+Jev ：Graph RAG 可以变得多简单？",
+      "canonicalUrl": "https://zilliz.com.cn/blog/jev-graph-rag",
+      "author": "Zilliz",
+      "language": "zh-CN",
+      "publishedAt": "2026-11-03T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.080Z",
+      "updatedAt": "2026-12-09T02:26:32.080Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "zilliz-blog",
+          "externalId": "jev-graph-rag",
+          "url": "https://zilliz.com.cn/blog/jev-graph-rag",
+          "listingHash": "c232488291ec6608a966db7de9702fb3a3a555cc37a9deda5d3c3ea265ba8f0a"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "insufficient",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "缺少短摘要且标题没有明确营销信号，暂不标记；待补充材料复核。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "07fd2c42fb75f2561c58",
+      "publisherId": "zilliz-official",
+      "companyId": "zilliz",
+      "contentType": "blog",
+      "title": "Zilliz Cloud 东京区域已全面支持 AWS、Google Cloud 和 Microsoft Azure",
+      "canonicalUrl": "https://zilliz.com.cn/blog/zilliz-cloud-awsgoogle-cloud-microsoft-azure",
+      "author": "Zilliz",
+      "language": "zh-CN",
+      "publishedAt": "2026-11-04T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.080Z",
+      "updatedAt": "2026-12-09T02:26:32.080Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "zilliz-blog",
+          "externalId": "zilliz-cloud-awsgoogle-cloud-microsoft-azure",
+          "url": "https://zilliz.com.cn/blog/zilliz-cloud-awsgoogle-cloud-microsoft-azure",
+          "listingHash": "a47ab39938bde29f4033436e6b6d1d72fb4cf18d38b500290755a5e550939de8"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "insufficient",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "缺少短摘要且标题没有明确营销信号，暂不标记；待补充材料复核。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "092879184e2a98e9ade4",
+      "publisherId": "zilliz-official",
+      "companyId": "zilliz",
+      "contentType": "blog",
+      "title": "Milvus 3.0开源解读 | 从Entity到Element，StructArray 如何重构多向量检索",
+      "canonicalUrl": "https://zilliz.com.cn/blog/milvus-3-0-structarray-multi-vector-search",
+      "author": "Zilliz",
+      "language": "zh-CN",
+      "publishedAt": "2026-08-17T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.080Z",
+      "updatedAt": "2026-12-09T02:26:32.080Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "zilliz-blog",
+          "externalId": "milvus-3-0-structarray-multi-vector-search",
+          "url": "https://zilliz.com.cn/blog/milvus-3-0-structarray-multi-vector-search",
+          "listingHash": "375311af49c1e2a98bbaf96fd131546187a1c48f14c5fb0fef5ecb69d5981b47"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "insufficient",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "缺少短摘要且标题没有明确营销信号，暂不标记；待补充材料复核。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "111921efb5f3df5d9974",
+      "publisherId": "zilliz-official",
+      "companyId": "zilliz",
+      "contentType": "blog",
+      "title": "针对Chroma停服，Zilliz Cloud对受影响用户提供免费迁移指导与额度支持",
+      "canonicalUrl": "https://zilliz.com.cn/blog/chroma-to-zilliz-cloud-migration-guide",
+      "author": "Zilliz",
+      "language": "zh-CN",
+      "publishedAt": "2026-10-29T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.080Z",
+      "updatedAt": "2026-12-09T02:26:32.080Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "zilliz-blog",
+          "externalId": "chroma-to-zilliz-cloud-migration-guide",
+          "url": "https://zilliz.com.cn/blog/chroma-to-zilliz-cloud-migration-guide",
+          "listingHash": "a40912611292ed24fffb5c06d1303b13067dfbd7764575dbbd5dd0b0a6663cbb"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "insufficient",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "缺少短摘要且标题没有明确营销信号，暂不标记；待补充材料复核。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "121ef0f227563ca1c3fb",
+      "publisherId": "zilliz-official",
+      "companyId": "zilliz",
+      "contentType": "blog",
+      "title": "Milvus Function Chain解读｜语义最相似的数据，为什么不一定是业务需要的结果？",
+      "canonicalUrl": "https://zilliz.com.cn/blog/milvus-function-chain",
+      "author": "Zilliz",
+      "language": "zh-CN",
+      "publishedAt": "2026-10-28T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.080Z",
+      "updatedAt": "2026-12-09T02:26:32.080Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "zilliz-blog",
+          "externalId": "milvus-function-chain",
+          "url": "https://zilliz.com.cn/blog/milvus-function-chain",
+          "listingHash": "2ae837e0f884b783d595aaad3761653da0e1c45a6dd4805f04efc4e19d562333"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "insufficient",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "缺少短摘要且标题没有明确营销信号，暂不标记；待补充材料复核。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "1709af56a17195905a62",
+      "publisherId": "zilliz-official",
+      "companyId": "zilliz",
+      "contentType": "blog",
+      "title": "Jev让判断比生成更便宜之后，我用它“复活”了8200多Star的GPTCache",
+      "canonicalUrl": "https://zilliz.com.cn/blog/jev8200stargptcache",
+      "author": "Zilliz",
+      "language": "zh-CN",
+      "publishedAt": "2026-10-15T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.080Z",
+      "updatedAt": "2026-12-09T02:26:32.080Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "zilliz-blog",
+          "externalId": "jev8200stargptcache",
+          "url": "https://zilliz.com.cn/blog/jev8200stargptcache",
+          "listingHash": "7a176e8109013b46051201dfa70c1a17b6e3e232fe05b6c95a296df471e65ae2"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "insufficient",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "缺少短摘要且标题没有明确营销信号，暂不标记；待补充材料复核。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "180d70902253994bc63b",
+      "publisherId": "zilliz-official",
+      "companyId": "zilliz",
+      "contentType": "blog",
+      "title": "Milvus HNSW 量化索引选型指南：从 SQ、PQ、PRQ 到 Refine 实测",
+      "canonicalUrl": "https://zilliz.com.cn/blog/milvus-hnsw-sqpqprq-refine",
+      "author": "Zilliz",
+      "language": "zh-CN",
+      "publishedAt": "2026-09-26T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.080Z",
+      "updatedAt": "2026-12-09T02:26:32.080Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "zilliz-blog",
+          "externalId": "milvus-hnsw-sqpqprq-refine",
+          "url": "https://zilliz.com.cn/blog/milvus-hnsw-sqpqprq-refine",
+          "listingHash": "8666aa10aa282b83e065bd4d5db403fe3ea41782ccd7b03b96e25ead20b3e948"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "insufficient",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "缺少短摘要且标题没有明确营销信号，暂不标记；待补充材料复核。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "1a004af3049695792284",
+      "publisherId": "zilliz-official",
+      "companyId": "zilliz",
+      "contentType": "blog",
+      "title": "比HNSW召回更高、内存更低，Milvus 正式引入英特尔SVS Vamana索引",
+      "canonicalUrl": "https://zilliz.com.cn/blog/milvus-svs-vamana-vs-hnsw",
+      "author": "Zilliz",
+      "language": "zh-CN",
+      "publishedAt": "2026-11-10T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.080Z",
+      "updatedAt": "2026-12-09T02:26:32.080Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "zilliz-blog",
+          "externalId": "milvus-svs-vamana-vs-hnsw",
+          "url": "https://zilliz.com.cn/blog/milvus-svs-vamana-vs-hnsw",
+          "listingHash": "0410099cb898860a0a2ec2be3b2d8e7f33f47c35ef9fcfb9f5915ff60aa7f766"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "insufficient",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "缺少短摘要且标题没有明确营销信号，暂不标记；待补充材料复核。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "1cb08bc66dca6c8be9fb",
+      "publisherId": "zilliz-official",
+      "companyId": "zilliz",
+      "contentType": "blog",
+      "title": "AI 科研平台Consensus，如何基于Zilliz Cloud构建4 亿文献的学术检索系统",
+      "canonicalUrl": "https://zilliz.com.cn/blog/ai-consensuszilliz-cloud4",
+      "author": "Zilliz",
+      "language": "zh-CN",
+      "publishedAt": "2026-10-19T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.080Z",
+      "updatedAt": "2026-12-09T02:26:32.080Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "zilliz-blog",
+          "externalId": "ai-consensuszilliz-cloud4",
+          "url": "https://zilliz.com.cn/blog/ai-consensuszilliz-cloud4",
+          "listingHash": "7fe4cfd1fe5b25bb3416c4f10944fdaac14ccf31d044b28f0a408cb3b5ef4f84"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "insufficient",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "缺少短摘要且标题没有明确营销信号，暂不标记；待补充材料复核。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "1e492de3f85192c5f089",
+      "publisherId": "zilliz-official",
+      "companyId": "zilliz",
+      "contentType": "blog",
+      "title": "模型训练中，如何低成本筛选large top-k数据",
+      "canonicalUrl": "https://zilliz.com.cn/blog/large-top-k",
+      "author": "Zilliz",
+      "language": "zh-CN",
+      "publishedAt": "2026-09-22T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.080Z",
+      "updatedAt": "2026-12-09T02:26:32.080Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "zilliz-blog",
+          "externalId": "large-top-k",
+          "url": "https://zilliz.com.cn/blog/large-top-k",
+          "listingHash": "2d9caa1fad875d107af7ed24150301db54bd820dda526735ba8f98510f35a375"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "insufficient",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "缺少短摘要且标题没有明确营销信号，暂不标记；待补充材料复核。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "22619ab523b95a5ba7c7",
+      "publisherId": "zilliz-official",
+      "companyId": "zilliz",
+      "contentType": "blog",
+      "title": "深度教程｜毕昇如何用Milvus实现千人千权的企业级 RAG 检索",
+      "canonicalUrl": "https://zilliz.com.cn/blog/bisheng-milvus-enterprise-rag-access-control",
+      "author": "Zilliz",
+      "language": "zh-CN",
+      "publishedAt": "2026-09-20T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.080Z",
+      "updatedAt": "2026-12-09T02:26:32.080Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "zilliz-blog",
+          "externalId": "bisheng-milvus-enterprise-rag-access-control",
+          "url": "https://zilliz.com.cn/blog/bisheng-milvus-enterprise-rag-access-control",
+          "listingHash": "4173f204edaaf3c45b5713e97cf69fde6f0ca57212c31433fee50f99f8562ecd"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "insufficient",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "缺少短摘要且标题没有明确营销信号，暂不标记；待补充材料复核。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "23e6e636902faa8acaa4",
+      "publisherId": "zilliz-official",
+      "companyId": "zilliz",
+      "contentType": "blog",
+      "title": "企业级向量数据库选型，开源Milvus 、云厂商版Milvus和Zilliz Cloud怎么选？",
+      "canonicalUrl": "https://zilliz.com.cn/blog/milvus-milvuszilliz-cloud",
+      "author": "Zilliz",
+      "language": "zh-CN",
+      "publishedAt": "2026-10-29T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.080Z",
+      "updatedAt": "2026-12-09T02:26:32.080Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "zilliz-blog",
+          "externalId": "milvus-milvuszilliz-cloud",
+          "url": "https://zilliz.com.cn/blog/milvus-milvuszilliz-cloud",
+          "listingHash": "1598e02e36d03571b2647bf3ace7cd5e1742b5acb5d0b158c6aa9e5d20cad768"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "insufficient",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "缺少短摘要且标题没有明确营销信号，暂不标记；待补充材料复核。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "2e11e8df02ff3355d013",
+      "publisherId": "zilliz-official",
+      "companyId": "zilliz",
+      "contentType": "blog",
+      "title": "Milvus 3.0 开源解读｜如何借助原生 TEXT 类型和 LOB 高效管理原始文本",
+      "canonicalUrl": "https://zilliz.com.cn/blog/milvus-3-0-text-lob-long-text-storage",
+      "author": "Zilliz",
+      "language": "zh-CN",
+      "publishedAt": "2026-08-15T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.080Z",
+      "updatedAt": "2026-12-09T02:26:32.080Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "zilliz-blog",
+          "externalId": "milvus-3-0-text-lob-long-text-storage",
+          "url": "https://zilliz.com.cn/blog/milvus-3-0-text-lob-long-text-storage",
+          "listingHash": "115fa1b45f460069906d9fcaa56be93495ce2fb4923834eb50e1c780091d39db"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "insufficient",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "缺少短摘要且标题没有明确营销信号，暂不标记；待补充材料复核。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "3465e0a1e0e8bd85c7ba",
+      "publisherId": "zilliz-official",
+      "companyId": "zilliz",
+      "contentType": "blog",
+      "title": "深圳Meetup回顾｜Zilliz、货拉拉、Teamily 、MemoraX 、Google Cloud的Milvus实践分享",
+      "canonicalUrl": "https://zilliz.com.cn/blog/meetupzillizteamily-memorax-google-cloudmilvus",
+      "author": "Zilliz",
+      "language": "zh-CN",
+      "publishedAt": "2026-11-12T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.080Z",
+      "updatedAt": "2026-12-09T02:26:32.080Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "zilliz-blog",
+          "externalId": "meetupzillizteamily-memorax-google-cloudmilvus",
+          "url": "https://zilliz.com.cn/blog/meetupzillizteamily-memorax-google-cloudmilvus",
+          "listingHash": "402b35e78d4f774aff33b415d9367371757e8227f5eed482a00eaa00b360aa8b"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "insufficient",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "缺少短摘要且标题没有明确营销信号，暂不标记；待补充材料复核。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "3c1b888b71bae9733535",
+      "publisherId": "zilliz-official",
+      "companyId": "zilliz",
+      "contentType": "blog",
+      "title": "谷歌EG 2模型+Milvus实测：最适合低成本本地部署的多模态embedding模型来了",
+      "canonicalUrl": "https://zilliz.com.cn/blog/eg-2milvusembedding",
+      "author": "Zilliz",
+      "language": "zh-CN",
+      "publishedAt": "2026-10-18T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.080Z",
+      "updatedAt": "2026-12-09T02:26:32.080Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "zilliz-blog",
+          "externalId": "eg-2milvusembedding",
+          "url": "https://zilliz.com.cn/blog/eg-2milvusembedding",
+          "listingHash": "0e002474db59b984ded3eb6f8f5ecba127413d4ef73e030143627abd1da1cb02"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "insufficient",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "缺少短摘要且标题没有明确营销信号，暂不标记；待补充材料复核。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "3c6616d1d8eefe42bfb1",
+      "publisherId": "zilliz-official",
+      "companyId": "zilliz",
+      "contentType": "blog",
+      "title": "百亿向量、100+场景、1000QPS，美团的Milvus生产级实践分享",
+      "canonicalUrl": "https://zilliz.com.cn/blog/meituan-milvus-vector-search-at-scale",
+      "author": "Zilliz",
+      "language": "zh-CN",
+      "publishedAt": "2026-11-09T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.080Z",
+      "updatedAt": "2026-12-09T02:26:32.080Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "zilliz-blog",
+          "externalId": "meituan-milvus-vector-search-at-scale",
+          "url": "https://zilliz.com.cn/blog/meituan-milvus-vector-search-at-scale",
+          "listingHash": "f1657cad54101e78e3e2d9a7ff748af4134e5781a6e8580dad0ef7414746eeba"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "insufficient",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "缺少短摘要且标题没有明确营销信号，暂不标记；待补充材料复核。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "41c980cb053d7b38af5b",
+      "publisherId": "zilliz-official",
+      "companyId": "zilliz",
+      "contentType": "blog",
+      "title": "EverOS接入Milvus 实测：这个1.2 万 Star 的Memory 项目，有哪些值得学习的地方？",
+      "canonicalUrl": "https://zilliz.com.cn/blog/everosmilvus-12-star-memory",
+      "author": "Zilliz",
+      "language": "zh-CN",
+      "publishedAt": "2026-09-27T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.080Z",
+      "updatedAt": "2026-12-09T02:26:32.080Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "zilliz-blog",
+          "externalId": "everosmilvus-12-star-memory",
+          "url": "https://zilliz.com.cn/blog/everosmilvus-12-star-memory",
+          "listingHash": "7d15a10166f715eb208ac8618080aebfe8dcf435823dfeca8763cf7d6571e004"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "insufficient",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "缺少短摘要且标题没有明确营销信号，暂不标记；待补充材料复核。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "4440e3defeec56034b51",
+      "publisherId": "zilliz-official",
+      "companyId": "zilliz",
+      "contentType": "blog",
+      "title": "Milvus 3.0 外表能力解读：如何让数据留在S3与湖上 ，Milvus 以只读模式检索",
+      "canonicalUrl": "https://zilliz.com.cn/blog/milvus-30-s3-milvus",
+      "author": "Zilliz",
+      "language": "zh-CN",
+      "publishedAt": "2026-09-21T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.080Z",
+      "updatedAt": "2026-12-09T02:26:32.080Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "zilliz-blog",
+          "externalId": "milvus-30-s3-milvus",
+          "url": "https://zilliz.com.cn/blog/milvus-30-s3-milvus",
+          "listingHash": "32ae9259737ffeebfc8d09649c01fea6ca664c76354c4eb94529bc14f0a586cd"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "insufficient",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "缺少短摘要且标题没有明确营销信号，暂不标记；待补充材料复核。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "4b909b170d75fdf52fc0",
+      "publisherId": "zilliz-official",
+      "companyId": "zilliz",
+      "contentType": "blog",
+      "title": "搜索提速80 倍：OpenArt 用 Zilliz Cloud 重构素材检索系统",
+      "canonicalUrl": "https://zilliz.com.cn/blog/80-openart-zilliz-cloud",
+      "author": "Zilliz",
+      "language": "zh-CN",
+      "publishedAt": "2026-10-27T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.080Z",
+      "updatedAt": "2026-12-09T02:26:32.080Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "zilliz-blog",
+          "externalId": "80-openart-zilliz-cloud",
+          "url": "https://zilliz.com.cn/blog/80-openart-zilliz-cloud",
+          "listingHash": "23836584f0367fbf45b3665350a8799b554aa1777d31418fada00bb6a3ee8958"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "insufficient",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "缺少短摘要且标题没有明确营销信号，暂不标记；待补充材料复核。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "582b3e745bdcc9614e30",
+      "publisherId": "zilliz-official",
+      "companyId": "zilliz",
+      "contentType": "blog",
+      "title": "多少花了上亿token的Agent Memory系统，效果其实还不如RAG",
+      "canonicalUrl": "https://zilliz.com.cn/blog/tokenagent-memoryrag",
+      "author": "Zilliz",
+      "language": "zh-CN",
+      "publishedAt": "2026-11-02T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.080Z",
+      "updatedAt": "2026-12-09T02:26:32.080Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "zilliz-blog",
+          "externalId": "tokenagent-memoryrag",
+          "url": "https://zilliz.com.cn/blog/tokenagent-memoryrag",
+          "listingHash": "f30018b8010a912a124526ec6a9ad0563c8120b0ed98b0022a5309a9ec908aff"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "insufficient",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "缺少短摘要且标题没有明确营销信号，暂不标记；待补充材料复核。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "59deef33d36ccb1231be",
+      "publisherId": "zilliz-official",
+      "companyId": "zilliz",
+      "contentType": "blog",
+      "title": "Milvus 3.0开源解读之Regex | 从=~到NGRAM，如何选择最优性价比的正则过滤",
+      "canonicalUrl": "https://zilliz.com.cn/blog/milvus-3-0-regex-filter-ngram-index",
+      "author": "Zilliz",
+      "language": "zh-CN",
+      "publishedAt": "2026-08-10T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.080Z",
+      "updatedAt": "2026-12-09T02:26:32.080Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "zilliz-blog",
+          "externalId": "milvus-3-0-regex-filter-ngram-index",
+          "url": "https://zilliz.com.cn/blog/milvus-3-0-regex-filter-ngram-index",
+          "listingHash": "1e2993c7d50b0ff428d3206aeae791cd7073276f06ab277e974ec9852478a67b"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "insufficient",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "缺少短摘要且标题没有明确营销信号，暂不标记；待补充材料复核。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "5dc6c17410aeca929e97",
+      "publisherId": "zilliz-official",
+      "companyId": "zilliz",
+      "contentType": "blog",
+      "title": "从语义检索到快照恢复：PilotDeck 接入 Milvus 3.0实战",
+      "canonicalUrl": "https://zilliz.com.cn/blog/pilotdeck-milvus-30",
+      "author": "Zilliz",
+      "language": "zh-CN",
+      "publishedAt": "2026-10-26T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.080Z",
+      "updatedAt": "2026-12-09T02:26:32.080Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "zilliz-blog",
+          "externalId": "pilotdeck-milvus-30",
+          "url": "https://zilliz.com.cn/blog/pilotdeck-milvus-30",
+          "listingHash": "4955d0862ca8390483f5988a276a3ff38059f074b179f9ad9a96a2b348587c5b"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "insufficient",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "缺少短摘要且标题没有明确营销信号，暂不标记；待补充材料复核。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "6fc76a8c29542cb2d7ce",
+      "publisherId": "zilliz-official",
+      "companyId": "zilliz",
+      "contentType": "blog",
+      "title": "Milvus 3.0 开源解读之Snapshot | 无需复制embedding数据的Milvus Collection视图",
+      "canonicalUrl": "https://zilliz.com.cn/blog/milvus-30-snapshot-embeddingmilvus-collection",
+      "author": "Zilliz",
+      "language": "zh-CN",
+      "publishedAt": "2026-08-09T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.080Z",
+      "updatedAt": "2026-12-09T02:26:32.080Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "zilliz-blog",
+          "externalId": "milvus-30-snapshot-embeddingmilvus-collection",
+          "url": "https://zilliz.com.cn/blog/milvus-30-snapshot-embeddingmilvus-collection",
+          "listingHash": "190cf7672d809d30d966f88caa3a95bfef553353fa41deba8c71157b821dfa53"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "insufficient",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "缺少短摘要且标题没有明确营销信号，暂不标记；待补充材料复核。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "71ae52c2c35157fb16e6",
+      "publisherId": "zilliz-official",
+      "companyId": "zilliz",
+      "contentType": "blog",
+      "title": "做Embedding用GPU能快多少？我在 DGX Spark 上测了离线入库和在线查询",
+      "canonicalUrl": "https://zilliz.com.cn/blog/gpu-embedding-benchmark-dgx-spark",
+      "author": "Zilliz",
+      "language": "zh-CN",
+      "publishedAt": "2026-11-30T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.080Z",
+      "updatedAt": "2026-12-09T02:26:32.080Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "zilliz-blog",
+          "externalId": "gpu-embedding-benchmark-dgx-spark",
+          "url": "https://zilliz.com.cn/blog/gpu-embedding-benchmark-dgx-spark",
+          "listingHash": "d92eb9f0d6372c5293d66ee02f50aa2a41837bb33812a94062fe163444abf2a1"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "insufficient",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "缺少短摘要且标题没有明确营销信号，暂不标记；待补充材料复核。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "74e11df5fee5b65f9973",
+      "publisherId": "zilliz-official",
+      "companyId": "zilliz",
+      "contentType": "blog",
+      "title": "教程｜没有搜索工程师，怎么用 Claude Code+Milvus，搭建搜索推荐系统（1）",
+      "canonicalUrl": "https://zilliz.com.cn/blog/claude-codemilvus1",
+      "author": "Zilliz",
+      "language": "zh-CN",
+      "publishedAt": "2026-11-17T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.080Z",
+      "updatedAt": "2026-12-09T02:26:32.080Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "zilliz-blog",
+          "externalId": "claude-codemilvus1",
+          "url": "https://zilliz.com.cn/blog/claude-codemilvus1",
+          "listingHash": "721dceb487ca17f658444533fcd44a2f2702783dc97bf665e9efb07ba591e9eb"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "insufficient",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "缺少短摘要且标题没有明确营销信号，暂不标记；待补充材料复核。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "7effcdcf35f5bf1ac213",
+      "publisherId": "zilliz-official",
+      "companyId": "zilliz",
+      "contentType": "blog",
+      "title": "Milvus 能取代全文检索吗？Milvus 3.0 VS Elasticsearch混合检索实测",
+      "canonicalUrl": "https://zilliz.com.cn/blog/milvus-milvus-30-vs-elasticsearch",
+      "author": "Zilliz",
+      "language": "zh-CN",
+      "publishedAt": "2026-11-04T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.080Z",
+      "updatedAt": "2026-12-09T02:26:32.080Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "zilliz-blog",
+          "externalId": "milvus-milvus-30-vs-elasticsearch",
+          "url": "https://zilliz.com.cn/blog/milvus-milvus-30-vs-elasticsearch",
+          "listingHash": "eabb9262751c22f0d4a3c1b98bb0af3631a5858d66871d5cba8bad5ac93eb116"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "insufficient",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "缺少短摘要且标题没有明确营销信号，暂不标记；待补充材料复核。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "816d9d66edb740d04339",
+      "publisherId": "zilliz-official",
+      "companyId": "zilliz",
+      "contentType": "blog",
+      "title": "19 万 Star 之后，我给 DeepSeek Harness 接入了Milvus",
+      "canonicalUrl": "https://zilliz.com.cn/blog/19-star-deepseek-harness-milvus",
+      "author": "Zilliz",
+      "language": "zh-CN",
+      "publishedAt": "2026-09-12T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.080Z",
+      "updatedAt": "2026-12-09T02:26:32.080Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "zilliz-blog",
+          "externalId": "19-star-deepseek-harness-milvus",
+          "url": "https://zilliz.com.cn/blog/19-star-deepseek-harness-milvus",
+          "listingHash": "3ec3deea32ede8c125b2a56342ec7719e79a221468d457cdbec3fb217beb36aa"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "insufficient",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "缺少短摘要且标题没有明确营销信号，暂不标记；待补充材料复核。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "83b717da81a18ba3d2a8",
+      "publisherId": "zilliz-official",
+      "companyId": "zilliz",
+      "contentType": "blog",
+      "title": "从微信WeMM-Embedding看：OCR、原图向量到子图多向量，谁是信息图检索最优解",
+      "canonicalUrl": "https://zilliz.com.cn/blog/wemm-embeddingocr",
+      "author": "Zilliz",
+      "language": "zh-CN",
+      "publishedAt": "2026-10-09T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.080Z",
+      "updatedAt": "2026-12-09T02:26:32.080Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "zilliz-blog",
+          "externalId": "wemm-embeddingocr",
+          "url": "https://zilliz.com.cn/blog/wemm-embeddingocr",
+          "listingHash": "6e63af995ff464d05bec7cb39b0d6eda317094395c30ef731f36442237bc3c89"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "insufficient",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "缺少短摘要且标题没有明确营销信号，暂不标记；待补充材料复核。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "8583cd174946c38b4a31",
+      "publisherId": "zilliz-official",
+      "companyId": "zilliz",
+      "contentType": "blog",
+      "title": "长期知识库怎么维护？WeKnora 维护机制拆解与Milvus 接入实测",
+      "canonicalUrl": "https://zilliz.com.cn/blog/weknora-milvus",
+      "author": "Zilliz",
+      "language": "zh-CN",
+      "publishedAt": "2026-09-26T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.080Z",
+      "updatedAt": "2026-12-09T02:26:32.080Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "zilliz-blog",
+          "externalId": "weknora-milvus",
+          "url": "https://zilliz.com.cn/blog/weknora-milvus",
+          "listingHash": "e1174b3d47405fa6a7b643ac28ce8af5c85a36259faee54064828cbc3278712e"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "insufficient",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "缺少短摘要且标题没有明确营销信号，暂不标记；待补充材料复核。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "87ffbdb68840e4d4bd5a",
+      "publisherId": "zilliz-official",
+      "companyId": "zilliz",
+      "contentType": "blog",
+      "title": "Milvus 3.0 开源解读｜词法+语义高亮，如何解决Agent的搜索噪音？",
+      "canonicalUrl": "https://zilliz.com.cn/blog/milvus-3-0-search-highlighting-rag-agent-context-pruning",
+      "author": "Zilliz",
+      "language": "zh-CN",
+      "publishedAt": "2026-08-16T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.080Z",
+      "updatedAt": "2026-12-09T02:26:32.080Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "zilliz-blog",
+          "externalId": "milvus-3-0-search-highlighting-rag-agent-context-pruning",
+          "url": "https://zilliz.com.cn/blog/milvus-3-0-search-highlighting-rag-agent-context-pruning",
+          "listingHash": "b4659ebd1e0ad27edad09205ef4591f3a91034e5639d488e48c1d64537094f3e"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "insufficient",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "缺少短摘要且标题没有明确营销信号，暂不标记；待补充材料复核。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "8a78e64a362ab81586c5",
+      "publisherId": "zilliz-official",
+      "companyId": "zilliz",
+      "contentType": "blog",
+      "title": "Milvus 3.0 开源解读｜自定义词典如何优化BM25 与Text Match 的专业词理解能力",
+      "canonicalUrl": "https://zilliz.com.cn/blog/milvus-3-0-custom-dictionary-bm25-text-match",
+      "author": "Zilliz",
+      "language": "zh-CN",
+      "publishedAt": "2026-08-11T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.080Z",
+      "updatedAt": "2026-12-09T02:26:32.080Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "zilliz-blog",
+          "externalId": "milvus-3-0-custom-dictionary-bm25-text-match",
+          "url": "https://zilliz.com.cn/blog/milvus-3-0-custom-dictionary-bm25-text-match",
+          "listingHash": "ded4adbcc0d7af17ba92c3b7301394421752d8cf93dfc3c8a02e41c34139dd1e"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "insufficient",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "缺少短摘要且标题没有明确营销信号，暂不标记；待补充材料复核。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "8e5b2938c81d2d84b701",
+      "publisherId": "zilliz-official",
+      "companyId": "zilliz",
+      "contentType": "blog",
+      "title": "Aquila语义去重精读：训练数据里的语义重复，白白烧掉了多少 GPU 时？",
+      "canonicalUrl": "https://zilliz.com.cn/blog/aquila-gpu",
+      "author": "Zilliz",
+      "language": "zh-CN",
+      "publishedAt": "2026-10-11T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.080Z",
+      "updatedAt": "2026-12-09T02:26:32.080Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "zilliz-blog",
+          "externalId": "aquila-gpu",
+          "url": "https://zilliz.com.cn/blog/aquila-gpu",
+          "listingHash": "7174cddd9d0f7cffbd4d8968bc7d46983d3e82454b489e29d676287e9bb6229b"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "insufficient",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "缺少短摘要且标题没有明确营销信号，暂不标记；待补充材料复核。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "a26a5dd01333774c7409",
+      "publisherId": "zilliz-official",
+      "companyId": "zilliz",
+      "contentType": "blog",
+      "title": "实战分享｜用户量超3000万的搜索产品，是如何搭建搜广推系统的",
+      "canonicalUrl": "https://zilliz.com.cn/blog/3000",
+      "author": "Zilliz",
+      "language": "zh-CN",
+      "publishedAt": "2026-11-23T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.080Z",
+      "updatedAt": "2026-12-09T02:26:32.080Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "zilliz-blog",
+          "externalId": "3000",
+          "url": "https://zilliz.com.cn/blog/3000",
+          "listingHash": "dc8c170fdd4c9d9cfa7a1588262be87a9a61536d23e2a65032bd428992e8d4df"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "insufficient",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "缺少短摘要且标题没有明确营销信号，暂不标记；待补充材料复核。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "a8b16f050cc9011ddfd6",
+      "publisherId": "zilliz-official",
+      "companyId": "zilliz",
+      "contentType": "blog",
+      "title": "从条件匹配到相似检索：同程旅行慧行搜索的火车换乘方案向量化实践",
+      "canonicalUrl": "https://zilliz.com.cn/blog/tongcheng-travel-milvus-train-transfer-vector-search",
+      "author": "Zilliz",
+      "language": "zh-CN",
+      "publishedAt": "2026-09-20T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.080Z",
+      "updatedAt": "2026-12-09T02:26:32.080Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "zilliz-blog",
+          "externalId": "tongcheng-travel-milvus-train-transfer-vector-search",
+          "url": "https://zilliz.com.cn/blog/tongcheng-travel-milvus-train-transfer-vector-search",
+          "listingHash": "99cf8f9e2a3823e559f352a212ac238160974dd554c5d0901f19a791dfa73ee7"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "insufficient",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "缺少短摘要且标题没有明确营销信号，暂不标记；待补充材料复核。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "ab1d25460ea43c7b7637",
+      "publisherId": "zilliz-official",
+      "companyId": "zilliz",
+      "contentType": "blog",
+      "title": "上海 Meetup 回顾：从 LakeBase 到 Agent Memory 的非结构化数据实践",
+      "canonicalUrl": "https://zilliz.com.cn/blog/meetup-lakebase-agent-memoryzillizcelhive-evermind",
+      "author": "Zilliz",
+      "language": "zh-CN",
+      "publishedAt": "2026-09-28T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.080Z",
+      "updatedAt": "2026-12-09T02:26:32.080Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "zilliz-blog",
+          "externalId": "meetup-lakebase-agent-memoryzillizcelhive-evermind",
+          "url": "https://zilliz.com.cn/blog/meetup-lakebase-agent-memoryzillizcelhive-evermind",
+          "listingHash": "894806c86d1a06cb26bfba66f11e993d5b3784e4db6b0ed3cb9905476ce890b6"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "insufficient",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "缺少短摘要且标题没有明确营销信号，暂不标记；待补充材料复核。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "bfd6e8c91e431bce7648",
+      "publisherId": "zilliz-official",
+      "companyId": "zilliz",
+      "contentType": "blog",
+      "title": "Zilliz Vector Lakebase 全面GA：一套架构打通万亿级在线检索与基于数据湖的按需检索",
+      "canonicalUrl": "https://zilliz.com.cn/blog/zilliz-vector-lakebase-ga-lake-search",
+      "author": "Zilliz",
+      "description": "Zilliz Vector Lakebase 全面 GA：一套架构支持万亿级在线向量检索与湖上按需搜索，免迁移检索多云数据湖。",
+      "language": "zh-CN",
+      "publishedAt": "2026-12-01T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.080Z",
+      "updatedAt": "2026-12-09T02:26:32.080Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "zilliz-blog",
+          "externalId": "zilliz-vector-lakebase-ga-lake-search",
+          "url": "https://zilliz.com.cn/blog/zilliz-vector-lakebase-ga-lake-search",
+          "listingHash": "b39c342f7814a8c98a7504a1d74b29ab4eb8bf25decea7daf0b52436e2efe8bf"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "unmarked",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "标题摘要未命中试运行标记规则；不代表全文已经审查。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "cbae407cd4455d979240",
+      "publisherId": "zilliz-official",
+      "companyId": "zilliz",
+      "contentType": "blog",
+      "title": "官宣：Milvus-backup 0.6 发布，Milvus 备份恢复提速 1.6 倍",
+      "canonicalUrl": "https://zilliz.com.cn/blog/milvus-backup-06-milvus-16",
+      "author": "Zilliz",
+      "language": "zh-CN",
+      "publishedAt": "2026-10-27T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.080Z",
+      "updatedAt": "2026-12-09T02:26:32.080Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "zilliz-blog",
+          "externalId": "milvus-backup-06-milvus-16",
+          "url": "https://zilliz.com.cn/blog/milvus-backup-06-milvus-16",
+          "listingHash": "57ad60a6971b2071361cb068bfedd2aff9e12ffb19a98c8fbde20a43a9db30b0"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "insufficient",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "缺少短摘要且标题没有明确营销信号，暂不标记；待补充材料复核。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "d21d4ea07558a6eb31d2",
+      "publisherId": "zilliz-official",
+      "companyId": "zilliz",
+      "contentType": "blog",
+      "title": "从关键词到语义检索：Deep Optica矿产勘探场景的 Milvus实践分享",
+      "canonicalUrl": "https://zilliz.com.cn/blog/deep-optica-milvus",
+      "author": "Zilliz",
+      "language": "zh-CN",
+      "publishedAt": "2026-10-07T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.080Z",
+      "updatedAt": "2026-12-09T02:26:32.080Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "zilliz-blog",
+          "externalId": "deep-optica-milvus",
+          "url": "https://zilliz.com.cn/blog/deep-optica-milvus",
+          "listingHash": "78bb7ca3add516e38ba842d5d4f876753bd5a308d29eb10f3d2a71f439a179e3"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "insufficient",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "缺少短摘要且标题没有明确营销信号，暂不标记；待补充材料复核。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "d37a5d964fbdabfa76cc",
+      "publisherId": "zilliz-official",
+      "companyId": "zilliz",
+      "contentType": "blog",
+      "title": "不用 Embedding的RAG，会更高效吗？PageIndex与Milvus对比实测",
+      "canonicalUrl": "https://zilliz.com.cn/blog/pageindex-vs-milvus-rag-without-embeddings",
+      "author": "Zilliz",
+      "language": "zh-CN",
+      "publishedAt": "2026-11-27T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.080Z",
+      "updatedAt": "2026-12-09T02:26:32.080Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "zilliz-blog",
+          "externalId": "pageindex-vs-milvus-rag-without-embeddings",
+          "url": "https://zilliz.com.cn/blog/pageindex-vs-milvus-rag-without-embeddings",
+          "listingHash": "db1d97da8c586a15834a7c300b2908b282d9d0c2a463c7bf31d6cda772b940dd"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "insufficient",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "缺少短摘要且标题没有明确营销信号，暂不标记；待补充材料复核。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "d9b366471d31d933e3c1",
+      "publisherId": "zilliz-official",
+      "companyId": "zilliz",
+      "contentType": "blog",
+      "title": "一把干净的 Token：我们如何将管控面与数据面做成同一套权限系统",
+      "canonicalUrl": "https://zilliz.com.cn/blog/zilliz-cloud-unified-access-control",
+      "author": "Zilliz",
+      "language": "zh-CN",
+      "publishedAt": "2026-11-25T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.080Z",
+      "updatedAt": "2026-12-09T02:26:32.080Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "zilliz-blog",
+          "externalId": "zilliz-cloud-unified-access-control",
+          "url": "https://zilliz.com.cn/blog/zilliz-cloud-unified-access-control",
+          "listingHash": "e1597fae570d52320cc92443c377ee627c3bc103cb9b59c0a1c78c93080d80b8"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "insufficient",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "缺少短摘要且标题没有明确营销信号，暂不标记；待补充材料复核。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "db3d964d3ae941eadaab",
+      "publisherId": "zilliz-official",
+      "companyId": "zilliz",
+      "contentType": "blog",
+      "title": "深度｜单集群超百亿向量，快手是怎样用好Milvus 的？",
+      "canonicalUrl": "https://zilliz.com.cn/blog/how-kuaishou-scales-to-10-billion-vectors-with-milvus",
+      "author": "Zilliz",
+      "language": "zh-CN",
+      "publishedAt": "2026-10-29T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.080Z",
+      "updatedAt": "2026-12-09T02:26:32.080Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "zilliz-blog",
+          "externalId": "how-kuaishou-scales-to-10-billion-vectors-with-milvus",
+          "url": "https://zilliz.com.cn/blog/how-kuaishou-scales-to-10-billion-vectors-with-milvus",
+          "listingHash": "51b3195e5d6f5c3b00a644936b01f79daa84796e22fd67e694b6f4ced5c7c5a0"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "insufficient",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "缺少短摘要且标题没有明确营销信号，暂不标记；待补充材料复核。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "dff70768ae0664f00047",
+      "publisherId": "zilliz-official",
+      "companyId": "zilliz",
+      "contentType": "blog",
+      "title": "Milvus 3.0 Embedding模型升级教程：从向量回填到灰度切流",
+      "canonicalUrl": "https://zilliz.com.cn/blog/milvus-30-embedding",
+      "author": "Zilliz",
+      "language": "zh-CN",
+      "publishedAt": "2026-10-26T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.080Z",
+      "updatedAt": "2026-12-09T02:26:32.080Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "zilliz-blog",
+          "externalId": "milvus-30-embedding",
+          "url": "https://zilliz.com.cn/blog/milvus-30-embedding",
+          "listingHash": "f3a3928139042b58901c12ac3abb5fc17e8da5373a8df445731d74e4adf8c92e"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "insufficient",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "缺少短摘要且标题没有明确营销信号，暂不标记；待补充材料复核。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "eafce25d127196ca4cc9",
+      "publisherId": "zilliz-official",
+      "companyId": "zilliz",
+      "contentType": "blog",
+      "title": "全球顶级音乐平台，如何用Milvus对超1亿首歌曲做听歌识曲？",
+      "canonicalUrl": "https://zilliz.com.cn/blog/milvus-billion-scale-audio-vector-search-music-recognition",
+      "author": "Zilliz",
+      "language": "zh-CN",
+      "publishedAt": "2026-11-18T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.080Z",
+      "updatedAt": "2026-12-09T02:26:32.080Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "zilliz-blog",
+          "externalId": "milvus-billion-scale-audio-vector-search-music-recognition",
+          "url": "https://zilliz.com.cn/blog/milvus-billion-scale-audio-vector-search-music-recognition",
+          "listingHash": "de03c0fa939fb1b263fb8e5580c33705f5d2bdac876bd560519f948646a5ed4f"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "insufficient",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "缺少短摘要且标题没有明确营销信号，暂不标记；待补充材料复核。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "ec1e7aa88bf1405521cf",
+      "publisherId": "zilliz-official",
+      "companyId": "zilliz",
+      "contentType": "blog",
+      "title": "为什么我们放弃了Kafka、Pulsar，让WoodPecker承担Milvus3.0的写入工作",
+      "canonicalUrl": "https://zilliz.com.cn/blog/kafkapulsarwoodpeckermilvus30",
+      "author": "Zilliz",
+      "language": "zh-CN",
+      "publishedAt": "2026-10-25T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.080Z",
+      "updatedAt": "2026-12-09T02:26:32.080Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "zilliz-blog",
+          "externalId": "kafkapulsarwoodpeckermilvus30",
+          "url": "https://zilliz.com.cn/blog/kafkapulsarwoodpeckermilvus30",
+          "listingHash": "1df06ff399adaa7ce431dcce0c467dcdc6dacfd94a290089abeba539596b3a4b"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "insufficient",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "缺少短摘要且标题没有明确营销信号，暂不标记；待补充材料复核。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "ec72578ab3c8f566364a",
+      "publisherId": "zilliz-official",
+      "companyId": "zilliz",
+      "contentType": "blog",
+      "title": "Anthropic是如何设计Agent记忆的，对我们有何启发",
+      "canonicalUrl": "https://zilliz.com.cn/blog/anthropicagent",
+      "author": "Zilliz",
+      "language": "zh-CN",
+      "publishedAt": "2026-11-12T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.080Z",
+      "updatedAt": "2026-12-09T02:26:32.080Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "zilliz-blog",
+          "externalId": "anthropicagent",
+          "url": "https://zilliz.com.cn/blog/anthropicagent",
+          "listingHash": "4a5e227bacd6a731a25eae0f77c7598b3b5bd97134e52c59f13caaa821525629"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "insufficient",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "缺少短摘要且标题没有明确营销信号，暂不标记；待补充材料复核。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "ef03a81a2ef9f73a5937",
+      "publisherId": "zilliz-official",
+      "companyId": "zilliz",
+      "contentType": "blog",
+      "title": "Milvus 11 月社区问答合集：3.0 升级、向量索引切换、QueryNode 调优与集群运维",
+      "canonicalUrl": "https://zilliz.com.cn/blog/milvus-3-0-upgrade-querynode-tuning-cluster-ops",
+      "author": "Zilliz",
+      "language": "zh-CN",
+      "publishedAt": "2026-12-06T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.080Z",
+      "updatedAt": "2026-12-09T02:26:32.080Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "zilliz-blog",
+          "externalId": "milvus-3-0-upgrade-querynode-tuning-cluster-ops",
+          "url": "https://zilliz.com.cn/blog/milvus-3-0-upgrade-querynode-tuning-cluster-ops",
+          "listingHash": "1f313da2486af89eb8345d08d946012064b59710bf8382827749d7d2d815d824"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "insufficient",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "缺少短摘要且标题没有明确营销信号，暂不标记；待补充材料复核。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "f35795487b12d4512abc",
+      "publisherId": "zilliz-official",
+      "companyId": "zilliz",
+      "contentType": "blog",
+      "title": "GPU 一定比 CPU 向量检索快吗？DGX Spark 实测",
+      "canonicalUrl": "https://zilliz.com.cn/blog/gpu-vs-cpu-vector-search-dgx-spark",
+      "author": "Zilliz",
+      "language": "zh-CN",
+      "publishedAt": "2026-11-20T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.080Z",
+      "updatedAt": "2026-12-09T02:26:32.080Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "zilliz-blog",
+          "externalId": "gpu-vs-cpu-vector-search-dgx-spark",
+          "url": "https://zilliz.com.cn/blog/gpu-vs-cpu-vector-search-dgx-spark",
+          "listingHash": "7e31d9792bb6d7ea5e0b5d61d72e1edae22fcdeda30bdc17647b33f38f9ad4fc"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "insufficient",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "缺少短摘要且标题没有明确营销信号，暂不标记；待补充材料复核。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "f4edac69ba5b09831d12",
+      "publisherId": "zilliz-official",
+      "companyId": "zilliz",
+      "contentType": "blog",
+      "title": "Jev 深度测评：它能颠覆 Agent 搜索吗？",
+      "canonicalUrl": "https://zilliz.com.cn/blog/jev-agent",
+      "author": "Zilliz",
+      "language": "zh-CN",
+      "publishedAt": "2026-10-13T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.080Z",
+      "updatedAt": "2026-12-09T02:26:32.080Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "zilliz-blog",
+          "externalId": "jev-agent",
+          "url": "https://zilliz.com.cn/blog/jev-agent",
+          "listingHash": "51efefed5b2212b3f3e652a7a5a259d458988bf478acd61d71f9bd304a26b5ea"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "insufficient",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "缺少短摘要且标题没有明确营销信号，暂不标记；待补充材料复核。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "f641f9e28e8410a46acd",
+      "publisherId": "zilliz-official",
+      "companyId": "zilliz",
+      "contentType": "blog",
+      "title": "实验对比｜爆火的Jev能替代Rerank模型吗？",
+      "canonicalUrl": "https://zilliz.com.cn/blog/jevrerank",
+      "author": "Zilliz",
+      "language": "zh-CN",
+      "publishedAt": "2026-10-12T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.080Z",
+      "updatedAt": "2026-12-09T02:26:32.080Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "zilliz-blog",
+          "externalId": "jevrerank",
+          "url": "https://zilliz.com.cn/blog/jevrerank",
+          "listingHash": "7f7dfb109f3021687aa7be3545737e3425622cd3eea004cedd8f4057f4385a52"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "insufficient",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "缺少短摘要且标题没有明确营销信号，暂不标记；待补充材料复核。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    }
+  ]
+}

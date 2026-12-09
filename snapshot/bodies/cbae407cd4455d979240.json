@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "body": {
+    "articleId": "cbae407cd4455d979240",
+    "status": "ready",
+    "html": "<p>在 Milvus 集群迁移、故障恢复或测试环境搭建中，备份和恢复都是常见操作。但备份成功之后，数据距离能够正常查询，还需要经过导入、索引重建和加载等步骤。比如对大规模向量数据来说，索引重建尤其耗时。</p>\n<p>为了加速备份恢复的效率，最近我们正式推出了<strong>milvus-backup 0.6。</strong></p>\n<p>借助该能力，在 Milvus 3.0.1 上，<strong>恢复不再受导入链路中 datanode 扫描文件速度的制约，并且索引文件可以随数据一并恢复，实测恢复提速 1.6 倍；</strong></p>\n<p><strong>配置文件也迎来 v2 结构化重构，并附带一键迁移命令</strong>。</p>\n<p>以下是本次更新速览。</p>\n<h2 id=\"section-01\">01<a class=\"heading-anchor\" href=\"#section-01\" aria-label=\"链接到本节：01\">#</a></h2><h2 id=\"section-更新速览-恢复更快-配置更简-进度更清晰\">更新速览：恢复更快、配置更简、进度更清晰<a class=\"heading-anchor\" href=\"#section-更新速览-恢复更快-配置更简-进度更清晰\" aria-label=\"链接到本节：更新速览：恢复更快、配置更简、进度更清晰\">#</a></h2><h3 id=\"section-1-1恢复更快\">1.1恢复更快<a class=\"heading-anchor\" href=\"#section-1-1恢复更快\" aria-label=\"链接到本节：1.1恢复更快\">#</a></h3><p>在 Milvus 3.0.1 之前，恢复 binlog 要经 Milvus 的 import 任务重新逐行读入，并在数据恢复后重建索引。数据规模较大时，读取数据和构建索引都会占用较长时间。</p>\n<p>在 Milvus 3.0.1 及以上版本中，<strong>milvus-backup 可以使用 snapshot 格式。恢复只是复制文件，并且数据文件与索引文件一起恢复</strong>，恢复完成即可加载使用，不再需要 datanode 逐行扫描。</p>\n<p>我们在内部环境中，对同一数据集（3 个 collection × 1000 万行 × 768 维向量，约 92 GB，索引总量约 32 GB）进行了恢复测试：</p>\n<p>\n  <span>\n    <img src=\"https://assets.zilliz.com/cms-cn/milvus_backup_06_milvus_16_md_2_521ec9ea0b.png\" alt=\"\" id=\"article-anchor-4\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：文章图片\">\n    <span></span>\n  </span>\n</p>\n<p>在这组测试中，snapshot 的恢复速度约为 binlog 的<strong>1.6 倍</strong>，耗时减少约<strong>36%</strong>，并且包含了索引文件的恢复。恢复完成后，可以直接进入 collection 加载和查询验证阶段。</p>\n<p>来，我们还会进一步优化 snapshot 格式的恢复速度。</p>\n<h3 id=\"section-1-2配置更简\">1.2配置更简<a class=\"heading-anchor\" href=\"#section-1-2配置更简\" aria-label=\"链接到本节：1.2配置更简\">#</a></h3><p>此外，自 backup 发布以来，配置太过复杂难懂是社区反馈最集中的地方：平铺的键看不出层级关系、tlsMode 用 0/1/2 表意费解、环境变量和配置文件混在一起，谁覆盖谁的行为不透明……</p>\n<p>在 0.6 中我们把配置重新组织，并明确了覆盖优先级：http request &gt; --set &gt; env &gt; 配置文件 &gt; 默认值。</p>\n<h3 id=\"section-1-3-进度清晰\">1.3 进度清晰<a class=\"heading-anchor\" href=\"#section-1-3-进度清晰\" aria-label=\"链接到本节：1.3 进度清晰\">#</a></h3><p>过去，判断一个备份的进度通常只能看见滚动的日志，在 0.6 的最新版本中，我们给大部分耗时任务都加上了进度条，让整个任务的进度更透明。</p>\n<p>\n  <span>\n    <img src=\"https://assets.zilliz.com/cms-cn/milvus_backup_06_milvus_16_md_3_597995b999.png\" alt=\"\" id=\"article-anchor-7\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：文章图片\">\n    <span></span>\n  </span>\n</p>\n<h2 id=\"section-02\">02<a class=\"heading-anchor\" href=\"#section-02\" aria-label=\"链接到本节：02\">#</a></h2><h2 id=\"section-更新教程\">更新教程<a class=\"heading-anchor\" href=\"#section-更新教程\" aria-label=\"链接到本节：更新教程\">#</a></h2><h3 id=\"section-第一步-迁移配置-确认实际生效的参数\">第一步：迁移配置，确认实际生效的参数<a class=\"heading-anchor\" href=\"#section-第一步-迁移配置-确认实际生效的参数\" aria-label=\"链接到本节：第一步：迁移配置，确认实际生效的参数\">#</a></h3><p>如果你已经使用 milvus-backup，可以先迁移现有配置。0.6 仍然兼容 v1 配置，不需要手动逐项改写：</p>\n<pre><code>milvus-backup <span>config</span> migrate <span>--config backup.yaml -o backup-v2.yaml</span>\n</code></pre>\n<p>命令会生成新的配置文件，并输出迁移报告。需要人工调整的内容，例如环境变量变化，会在报告中列出。</p>\n<p>v2 配置按用途重新组织了参数：</p>\n<p>\n  <span>\n    <img src=\"https://assets.zilliz.com/cms-cn/milvus_backup_06_milvus_16_md_4_87ce39f35e.png\" alt=\"\" id=\"article-anchor-11\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：文章图片\">\n    <span></span>\n  </span>\n</p>\n<p>部分参数也改用了更明确的取值。例如，旧版的 milvus.tlsMode: 0/1/2，调整为 milvus.grpc.tlsMode: disabled/server/mutual，可以直接看出当前采用的 TLS 模式。</p>\n<p>当备份与 Milvus 使用同一套存储服务时，backup.storage 中大部分未设置的参数会继承 milvus.storage，减少重复配置。rootPath 使用独立的默认值 backup，需要根据备份目录规划确认。</p>\n<p>迁移后，执行以下命令，查看最终生效的配置及其来源：</p>\n<pre><code>milvus-backup <span>config</span> show <span>--config backup-v2.yaml</span>\n</code></pre>\n<p>这一步适合用来排查“修改配置后没有生效”的问题。0.6 明确了配置覆盖优先级，从高到低依次为：</p>\n<pre><code>HTTP request &gt; --<span>set</span> &gt; 环境变量 &gt; 配置文件 &gt; 默认值\n</code></pre>\n<p>如果某个参数与预期不同，可以先检查是否存在更高优先级的设置。</p>\n<p>另外，v2 只保留凭据类环境变量，例如 MILVUS_USER、MILVUS_PASSWORD。旧版中用于设置其他参数的环境变量，需要按照迁移报告调整。</p>\n<p>此外，考虑到配置文件人工翻译复杂易错，我们还提供了一键迁移命令：迁移命令会翻译并输出新的配置文件。</p>\n<pre><code>milvus-backup <span>config</span> migrate <span>--config backup.yaml -o backup-v2.yaml</span>\nmilvus-backup <span>config</span> show        # 查看最终生效配置\n</code></pre>\n<h3 id=\"section-第二步-创建备份-使用-snapshot-格式\">第二步：创建备份，使用 snapshot 格式<a class=\"heading-anchor\" href=\"#section-第二步-创建备份-使用-snapshot-格式\" aria-label=\"链接到本节：第二步：创建备份，使用 snapshot 格式\">#</a></h3><p>下面以默认数据库中的 demo_vectors collection 为例，完成一次备份与恢复。请将名称替换为实际使用的 collection。</p>\n<p>先检查 Milvus 和存储连接：</p>\n<pre><code>milvus<span>-</span>backup <span>check</span> <span>--config backup-v2.yaml</span>\n</code></pre>\n<p>检查通过后，创建备份：</p>\n<pre><code>milvus-backup <span>create</span> \\\n  <span>--config backup-v2.yaml \\</span>\n  -n tutorial_backup \\\n  <span>--filter demo_vectors</span>\n</code></pre>\n<p>milvus-backup 会自动探测 Milvus 版本。在支持 snapshot 的版本上，默认自动选择 snapshot；旧版本则使用 binlog，通常不需要手动配置。</p>\n<p>如果需要继续使用 binlog，例如与现有流程保持一致，可以在创建备份时显式指定：</p>\n<pre><code>milvus-backup <span>create</span> \\\n  <span>--config backup-v2.yaml \\</span>\n  -n tutorial_binlog_backup \\\n  <span>--filter demo_vectors \\</span>\n  <span>--format binlog</span>\n</code></pre>\n<p>需要注意，snapshot 的收益取决于 Milvus 版本和备份格式，仅升级 milvus-backup，并不会将已有的 binlog 备份转换为 snapshot。</p>\n<h3 id=\"section-第三步-恢复副本-验证数据和查询\">第三步：恢复副本，验证数据和查询<a class=\"heading-anchor\" href=\"#section-第三步-恢复副本-验证数据和查询\" aria-label=\"链接到本节：第三步：恢复副本，验证数据和查询\">#</a></h3><p>备份完成后，可以为恢复出的 collection 添加后缀，方便与原 collection 对照：</p>\n<pre><code>milvus-backup restore \\\n  <span>--config</span> backup-v2<span>.yaml</span> \\\n  -n tutorial_backup \\\n  -s _recover\n</code></pre>\n<p>本例会恢复出 demo_vectors_recover。</p>\n<p>恢复任务完成后，使用 Milvus 客户端检查 schema、数据行数和索引状态，再加载 collection，执行一组固定查询，确认恢复结果符合预期。</p>\n<p>如果要评估恢复性能，建议分别记录两个时间点：</p>\n<ul>\n<li><p>恢复任务完成的时间；</p></li>\n<li><p>collection 加载完成、查询验证通过的时间。</p></li>\n</ul>\n<p>前者反映工具的恢复耗时，后者更接近业务实际需要的恢复时间。对于集群迁移和故障恢复，后一个指标更有参考价值。</p>\n<h3 id=\"section-根据备份用途选择参数预设\">根据备份用途选择参数预设<a class=\"heading-anchor\" href=\"#section-根据备份用途选择参数预设\" aria-label=\"链接到本节：根据备份用途选择参数预设\">#</a></h3><p>完成基本的备份与恢复后，还可以根据使用目的选择场景预设。0.6 在 create 命令下新增了三个选项：</p>\n<p>\n  <span>\n    <img src=\"https://assets.zilliz.com/cms-cn/milvus_backup_06_milvus_16_md_5_ff40346764.png\" alt=\"\" id=\"article-anchor-15\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：文章图片\">\n    <span></span>\n  </span>\n</p>\n<p>这些预设让备份用途有了明确的入口。后续版本还会进一步根据场景，自动决定是否备份索引、是否压缩等参数。</p>\n<h3 id=\"section-升级现有脚本时-还需要修改什么\">升级现有脚本时，还需要修改什么？<a class=\"heading-anchor\" href=\"#section-升级现有脚本时-还需要修改什么\" aria-label=\"链接到本节：升级现有脚本时，还需要修改什么？\">#</a></h3><p>如果你已经在定时任务或运维平台中使用 milvus-backup，除了迁移配置，还需要检查命令行参数。0.5 中已经弃用的 flag，在 0.6 中被移除：</p>\n<p>\n  <span>\n    <img src=\"https://assets.zilliz.com/cms-cn/milvus_backup_06_milvus_16_md_6_939ced0063.png\" alt=\"\" id=\"article-anchor-17\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：文章图片\">\n    <span></span>\n  </span>\n</p>\n<p>从源码构建的用户，还需要将 Go 环境升级至 1.26。</p>\n<p>建议先用一个 collection 完成配置迁移、备份、恢复和查询验证，再更新现有自动化任务。这样既能确认脚本兼容性，也能测出当前环境中的恢复时间，为后续迁移或故障恢复提供依据。</p>\n<p>完整变更请参阅v0.6.0 Release notes：https://github.com/zilliztech/milvus-backup/releases/tag/v0.6.0。</p>\n",
+    "headings": [
+      {
+        "id": "section-01",
+        "level": 2,
+        "text": "01"
+      },
+      {
+        "id": "section-更新速览-恢复更快-配置更简-进度更清晰",
+        "level": 2,
+        "text": "更新速览：恢复更快、配置更简、进度更清晰"
+      },
+      {
+        "id": "section-1-1恢复更快",
+        "level": 3,
+        "text": "1.1恢复更快"
+      },
+      {
+        "id": "section-1-2配置更简",
+        "level": 3,
+        "text": "1.2配置更简"
+      },
+      {
+        "id": "section-1-3-进度清晰",
+        "level": 3,
+        "text": "1.3 进度清晰"
+      },
+      {
+        "id": "section-02",
+        "level": 2,
+        "text": "02"
+      },
+      {
+        "id": "section-更新教程",
+        "level": 2,
+        "text": "更新教程"
+      },
+      {
+        "id": "section-第一步-迁移配置-确认实际生效的参数",
+        "level": 3,
+        "text": "第一步：迁移配置，确认实际生效的参数"
+      },
+      {
+        "id": "section-第二步-创建备份-使用-snapshot-格式",
+        "level": 3,
+        "text": "第二步：创建备份，使用 snapshot 格式"
+      },
+      {
+        "id": "section-第三步-恢复副本-验证数据和查询",
+        "level": 3,
+        "text": "第三步：恢复副本，验证数据和查询"
+      },
+      {
+        "id": "section-根据备份用途选择参数预设",
+        "level": 3,
+        "text": "根据备份用途选择参数预设"
+      },
+      {
+        "id": "section-升级现有脚本时-还需要修改什么",
+        "level": 3,
+        "text": "升级现有脚本时，还需要修改什么？"
+      }
+    ],
+    "textLength": 3215,
+    "readingMinutes": 8,
+    "sourceId": "zilliz-blog",
+    "sourceUrl": "https://zilliz.com.cn/blog/milvus-backup-06-milvus-16",
+    "ruleId": "zilliz",
+    "ruleVersion": "1",
+    "engineVersion": "radar-reader-2",
+    "contentHash": "9dacfdf9271fa62a19d73e03d05afe55bbc95f8af5507312f7e115e00c183a0e",
+    "fetchedAt": "2026-12-09T02:26:54.676Z",
+    "checkedAt": "2026-12-09T02:26:54.676Z",
+    "nextRetryAt": "2027-01-08T02:26:54.676Z",
+    "warnings": []
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "body": {
+    "articleId": "c23d9d404ed59b9f5033",
+    "status": "ready",
+    "html": "<img width=\"1520\" height=\"684\" alt=\"绿色能源 + AI：Device Agent 构建预测性智慧能源管理\" loading=\"lazy\" src=\"https://assets.emqx.com/images/be84dcd8b5097c89019e90c06cd46f5c.png?x-image-process=image%2Fresize,w_1472,h_662%2Fformat,webp\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：绿色能源 + AI：Device Agent 构建预测性智慧能源管理\"><div><div><h2 id=\"section-引言-绿色能源-ai-成为必答题\"><a href=\"#section-引言-绿色能源-ai-成为必答题\"><span></span>引言：绿色能源 + AI 成为必答题</a><a class=\"heading-anchor\" href=\"#section-引言-绿色能源-ai-成为必答题\" aria-label=\"链接到本节：引言：绿色能源 + AI 成为必答题\">#</a></h2><p>在「双碳」目标与电力市场化改革的双重驱动下，家庭储能正在从「存电的电池」进化为「会算账的资产」。而这场进化的核心驱动力，是 AI。</p><p>本文将分享我们如何基于 EMQ Device Agent 与 IoT 平台，为家庭储能场景构建一套理解自然语言指令、预测未来用电趋势、计算最优充放电策略的智慧能源管理方案，并给出预测算法的工程落地细节与实测数据。</p><h2 id=\"section-背景-市场刚需与政策发展\"><a href=\"#section-背景-市场刚需与政策发展\"><span></span>背景：市场刚需与政策发展</a><a class=\"heading-anchor\" href=\"#section-背景-市场刚需与政策发展\" aria-label=\"链接到本节：背景：市场刚需与政策发展\">#</a></h2><h3 id=\"section-欧洲出海-动态电价时代的刚需\"><a href=\"#section-欧洲出海-动态电价时代的刚需\"><span></span>欧洲出海：动态电价时代的刚需</a><a class=\"heading-anchor\" href=\"#section-欧洲出海-动态电价时代的刚需\" aria-label=\"链接到本节：欧洲出海：动态电价时代的刚需\">#</a></h3><p>面向欧洲市场的家庭储能产品，「绿色能源 + AI」已经不是加分项，而是入场券。欧洲电力现货市场普遍采用 15 分钟级结算周期，德国、荷兰、北欧等市场的动态电价合同（如 Tibber、Octopus Energy 等）快速普及，家庭购电价格随市场供需每小时甚至每 15 分钟浮动。</p><p>这意味着家庭储能的商业模式正在发生根本变化：从「光伏自发自用」扩展为「低价充电、高价放电」的主动套利。面对这种高频波动的价格信号，静态的定时充放电策略几乎失效，预测与优化能力成为刚需。</p><h3 id=\"section-国内-政策同向演进\"><a href=\"#section-国内-政策同向演进\"><span></span>国内：政策同向演进</a><a class=\"heading-anchor\" href=\"#section-国内-政策同向演进\" aria-label=\"链接到本节：国内：政策同向演进\">#</a></h3><p>国内的政策与法规也在逐步完善。2023 年 9 月，国家发展改革委、国家能源局印发《电力现货市场基本规则（试行）》（发改能源规〔2023〕1217 号），明确了电力现货市场的机制设计，确立 15 分钟级最小交易与结算时段的方向。</p><p>2025 年 12 月，《电力中长期市场基本规则》（发改能源规〔2025〕1656 号）发布并自 2026 年 3 月 1 日起施行，对直接参与市场交易的经营主体，不再人为规定分时电价水平和时段，电价跟随市场形成。</p><p>与此同时，虚拟电厂、需求侧响应等配套规则也对 15 分钟级用电数据采集提出了准入要求，「精细化、数据驱动的能量管理」同样是国内市场的明确走向。</p><h3 id=\"section-客户的通用问题\"><a href=\"#section-客户的通用问题\"><span></span>客户的通用问题</a><a class=\"heading-anchor\" href=\"#section-客户的通用问题\" aria-label=\"链接到本节：客户的通用问题\">#</a></h3><p>无论是出海还是国内客户，需求最终收敛到同一个技术问题：</p><blockquote><p>如何基于耗电历史数据、发电历史数据、天气数据（光照、温度、湿度、风速等）、15 分钟级电价，以及其他影响发电与耗电的因素，预测未来的耗能与发电，并据此确定储能的充放电策略。</p></blockquote><p>更进一步，客户还要求「每户个性化」。不同家庭的用电习惯千差万别，一套统一的曲线模板不足以应对实际情况。</p><h2 id=\"section-方案挑战-ai-是核心-也是难点\"><a href=\"#section-方案挑战-ai-是核心-也是难点\"><span></span>方案挑战：AI 是核心，也是难点</a><a class=\"heading-anchor\" href=\"#section-方案挑战-ai-是核心-也是难点\" aria-label=\"链接到本节：方案挑战：AI 是核心，也是难点\">#</a></h2><p>这个场景的技术挑战高度集中在 AI 层面，体现为两个维度：</p><p><strong>优化算法</strong></p><p>每户家庭的用电画像独一无二，需要基于完整的历史数据进行针对性学习与测试，才能打磨出适配的算法。模型还必须能随着数据积累持续迭代，而不是一次部署、终身不变。</p><p><strong>用户体验提升</strong></p><p>算法能力需要用「零门槛」的方式交付给最终用户，用户仅使用自然语言就能定制工作流——比如临时设置定时任务、调控设备、灵活查询历史数据——而不是让用户面对一堆参数表单。</p><h2 id=\"section-方案基座-device-agent-iot-平台\"><a href=\"#section-方案基座-device-agent-iot-平台\"><span></span>方案基座：Device Agent + IoT 平台</a><a class=\"heading-anchor\" href=\"#section-方案基座-device-agent-iot-平台\" aria-label=\"链接到本节：方案基座：Device Agent + IoT 平台\">#</a></h2><p>我们以两层基座支撑整个方案：上层是 <strong>Device Agent</strong>，负责智能体能力的快速构建；下层是 <strong>IoT 平台</strong>，负责设备连接与数据资产的沉淀。</p><p><img alt=\"image.png\" loading=\"lazy\" aria-haspopup=\"dialog\" aria-expanded=\"false\" src=\"https://assets.emqx.com/images/cba62ed531e2ae7dab0019c8b2dff69c.png?x-image-process=image%2Fresize,w_1536%2Fformat,webp\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：image.png\"></p><p><strong>Device Agent：发电、储能设备智能体的快速开发</strong></p><ul><li>提供设备接入、物模型、多模态对话等能力，让光伏逆变器、储能电池、智能电表等设备快速具备「可被对话」的属性。</li><li>通过工作流集成 AI 算法，将预测模型、优化求解器以工具（Tools）形式挂接到智能体，实现灵活集成与按需编排，算法迭代不影响交互链路。</li></ul><p><strong>IoT 平台：设备连接 + 设备管理</strong></p><ul><li>提供设备导入、标签、设备日志、设备影子等管理能力，保障设备生命周期的可运维性；</li><li>支持历史数据的存储与查询：耗电、发电、天气等历史数据是 AI 训练的「燃料」，数据资产的完整性直接决定个性化算法的上限。</li></ul><h2 id=\"section-方案架构-llm-预测模型-优化求解器\"><a href=\"#section-方案架构-llm-预测模型-优化求解器\"><span></span>方案架构：LLM × 预测模型 × 优化求解器</a><a class=\"heading-anchor\" href=\"#section-方案架构-llm-预测模型-优化求解器\" aria-label=\"链接到本节：方案架构：LLM × 预测模型 × 优化求解器\">#</a></h2><h3 id=\"section-总体流程\"><a href=\"#section-总体流程\"><span></span>总体流程</a><a class=\"heading-anchor\" href=\"#section-总体流程\" aria-label=\"链接到本节：总体流程\">#</a></h3><p>方案的运行链路可概括为「三段式」，三个模块各司其职：</p><ul><li><strong>LLM</strong>：理解用户意图、进行推理、生成自然语言反馈；</li><li><strong>预测模型</strong>：基于历史与实时数据，预测未来用电与发电走势；</li><li><strong>优化求解器</strong>：在硬约束下做出最优充放电决策。</li></ul><p>三者解耦，任一环节均可独立升级，互不影响。</p><p><img alt=\"image.png\" loading=\"lazy\" aria-haspopup=\"dialog\" aria-expanded=\"false\" src=\"https://assets.emqx.com/images/ecd4e7b5f9eed5f731a20abcd656241e.png?x-image-process=image%2Fresize,w_1536%2Fformat,webp\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：image.png\"></p><h3 id=\"section-负荷与发电预测算法\"><a href=\"#section-负荷与发电预测算法\"><span></span>负荷与发电预测算法</a><a class=\"heading-anchor\" href=\"#section-负荷与发电预测算法\" aria-label=\"链接到本节：负荷与发电预测算法\">#</a></h3><h4 id=\"article-anchor-11\"><a href=\"#article-anchor-11\">以 LightGBM 实现均衡模式</a></h4><p>预测算法的选择可以覆盖从经典机器学习到时序大模型的谱系，其中本文以 LightGBM 模型实现均衡模式。我们以公开的 UCI Appliances Energy Prediction 数据集（19735 条、10 分钟粒度的家庭能耗记录）配合样例代码，说明工程实践中的几个关键点：</p><p><strong>特征工程是预测质量的灵魂。</strong>样例代码构造了三类特征：</p><ul><li><strong>周期性时间特征：</strong>用正弦/余弦编码小时与星期，让模型理解「23 点离 0 点很近」，并辅以「时段」粗粒度分箱；</li><li><strong>多尺度滞后特征：</strong>过去 10 分钟到 24 小时的耗电量、室外温湿度滞后值，捕捉用电惯性；</li><li><strong>滑动窗口统计：</strong>过去 1 小时、4 小时、24 小时的均值与标准差，刻画近期用电水平与波动。</li></ul><p><strong>严格按时间顺序切分数据。</strong>前 70% 训练、后 30% 测试，坚决不使用随机切分，以避免未来信息泄露——这是时序建模中最容易踩的坑。</p><p><strong>实测效果。</strong>在数据集上按样例代码运行（learning_rate=0.03，num_leaves=63，early stopping），结果如下：</p><div><div class=\"markdown-table-wrap\"><table><thead><tr><th><strong>指标</strong></th><th><strong>LightGBM</strong></th><th><strong>Naive 基线（昨日同一时刻）</strong></th></tr></thead><tbody><tr><td>RMSE</td><td>60.34 Wh</td><td>111.64 Wh</td></tr><tr><td>相对基线提升</td><td><strong>下降约 46%</strong></td><td>—</td></tr></tbody></table></div></div><p>特征重要性 Top 10 几乎被滞后特征与滑动窗口统计包揽（其次是室内湿度与小时周期编码），印证了「历史用电规律」是负荷预测最强的信号，而天气特征提供重要补充。</p><h3 id=\"section-从样例到生产-四个待跨越的差距\"><a href=\"#section-从样例到生产-四个待跨越的差距\"><span></span><strong>从样例到生产：四个待跨越的差距</strong></a><a class=\"heading-anchor\" href=\"#section-从样例到生产-四个待跨越的差距\" aria-label=\"链接到本节：从样例到生产：四个待跨越的差距\">#</a></h3><p>公开数据集验证只是起点，真正落地生产还需补齐以下差距：</p><ul><li><strong>增加光伏发电预测</strong><br>UCI 数据集仅有电器耗电，生产环境需要「耗电预测 + 发电预测」双模型，光伏侧必须引入辐照度（irradiance）这一核心特征；</li><li><strong>从单步预测到多步预测</strong><br>样例用真实滞后值预测下一时刻，生产上需要一次性输出未来 96 个 15 分钟点，需采用 direct multi-horizon 方式（以天气预报特征替代真实天气）或递归预测；</li><li><strong>时间分辨率对齐</strong><br>样例为 10 分钟粒度，而电价与充放电计划均为 15 分钟粒度，需要重采样对齐；</li><li><strong>补充电价特征</strong><br>场景核心是与电价联动，训练时必须补充历史电价特征。</li></ul><blockquote><p>还有两个工程细节值得注意：样例直接使用测试集做 early stopping 验证，规范做法应从训练集尾部切一段验证集——按此修正后 RMSE 为 63.15 Wh，是更诚实的精度估计。此外 <code>root_mean_squared_error</code> 需要 scikit-learn ≥ 1.4，低版本环境需自行实现。</p><p>需要特别说明的是，该样例数据集的验证结果不等于生产环境表现，训练出高质量模型仍依赖充足的历史用户数据与精细的参数调优。</p></blockquote><h3 id=\"section-其他算法选型参考\"><a href=\"#section-其他算法选型参考\"><span></span>其他算法选型参考</a><a class=\"heading-anchor\" href=\"#section-其他算法选型参考\" aria-label=\"链接到本节：其他算法选型参考\">#</a></h3><ul><li><strong>XGBoost</strong>：与 LightGBM 同属梯度提升树家族，可作为对照与集成成员；</li><li><strong>线性拟合</strong>：线性拟合（ElasticNet / Ridge）：与 LightGBM 精度在同一量级（RMSE 相差 &lt;1%），适合作为生产级轻量基线直接部署在户储网关，也用作异常检测的参照基准;</li><li><strong>神经网络</strong>：在数据量足够大、多家庭联合建模时有优势；</li><li><strong>时序大模型（Google TimesFM 2.5）</strong>：基于众多的时序数据进行训练，是解决<strong>冷启动</strong>的关键——新用户没有历史数据时，先用 TimesFM 提供通用预测兜底；待数据积累到一定规模（例如 4 周以上），自动切换为个性化的 LightGBM 模型。由此形成「开箱即用、越用越准」的体验闭环。这个方案需要 GPU 部署大模型，会有一定的投入。</li></ul><h3 id=\"section-三种能量管理模式-同一框架-不同目标函数\"><a href=\"#section-三种能量管理模式-同一框架-不同目标函数\"><span></span>三种能量管理模式：同一框架，不同目标函数</a><a class=\"heading-anchor\" href=\"#section-三种能量管理模式-同一框架-不同目标函数\" aria-label=\"链接到本节：三种能量管理模式：同一框架，不同目标函数\">#</a></h3><p>方案提供均衡、EMS、环保三种模式。需要强调的是，三种模式<strong>不是三个独立算法，而是同一套预测模型 + 同一优化框架下，目标函数权重的不同取值</strong>：</p><div><div class=\"markdown-table-wrap\"><table><thead><tr><th><strong>模式</strong></th><th><strong>目标函数重点</strong></th><th><strong>适用用户</strong></th></tr></thead><tbody><tr><td>均衡模式</td><td>卖电收益 − 电池衰减成本（将循环寿命折损计入目标）</td><td>兼顾收益与电池寿命的大多数家庭</td></tr><tr><td>EMS 模式</td><td>卖电收益最大化，允许更深的充放电深度与更激进的策略</td><td>追求经济回报、电池质保余量充足的用户</td></tr><tr><td>环保模式</td><td>光伏自发自用率最大化，收益权重降低</td><td>以低碳为首要目标的用户</td></tr></tbody></table></div></div><p>这样的架构让「新增一种模式」退化为「新增一组权重配置」，而非重新开发一套算法。</p><h3 id=\"section-预测算法训练-个性化-定时训练\"><a href=\"#section-预测算法训练-个性化-定时训练\"><span></span>预测算法训练：个性化、定时训练</a><a class=\"heading-anchor\" href=\"#section-预测算法训练-个性化-定时训练\" aria-label=\"链接到本节：预测算法训练：个性化、定时训练\">#</a></h3><ul><li><strong>输入</strong>：从 IoT 平台获取的耗电量、发电历史数据与天气历史记录（按用户 ID 隔离）；</li><li><strong>输出</strong>：根据所选模式类型训练得到的、未来 24 小时的用电与发电预测模型；</li><li><strong>节奏</strong>：每个用户独立建模（个性化），Agent 自动按周触发一次重训练（定时进化），节假日与季节变化带来的用电规律漂移由此被持续吸收。</li></ul><h3 id=\"section-device-agent-算法工具箱\"><a href=\"#section-device-agent-算法工具箱\"><span></span>Device Agent 算法工具箱</a><a class=\"heading-anchor\" href=\"#section-device-agent-算法工具箱\" aria-label=\"链接到本节：Device Agent 算法工具箱\">#</a></h3><p>算法以两个标准工具形式部署在 IoT 平台，通过设备管理平台 API 访问，供 Device Agent 在工作流中调用：</p><div><div class=\"markdown-table-wrap\"><table><thead><tr><th><strong>工具</strong></th><th><strong>参数</strong></th><th><strong>返回值 / 作用</strong></th></tr></thead><tbody><tr><td>创建 / 更新预测训练算法</td><td>用户 ID（获取相关历史数据，用于更新训练模型）；模式类型</td><td>训练并更新该用户的个性化预测模型</td></tr><tr><td>调用算法（MILP / MPC 求解器）</td><td>用户 ID；模式类型；电池 SoC 现状；未来 24 小时天气预测；未来 24 小时电价</td><td>未来 24 小时的充放电计划</td></tr></tbody></table></div></div><h3 id=\"section-安全与可靠性护栏\"><a href=\"#section-安全与可靠性护栏\"><span></span>安全与可靠性护栏</a><a class=\"heading-anchor\" href=\"#section-安全与可靠性护栏\" aria-label=\"链接到本节：安全与可靠性护栏\">#</a></h3><p>充放电指令直接作用于储能设备，欧洲客户对电池安全尤为敏感，方案在三个层面设置护栏：</p><ul><li><strong>硬约束</strong>：SoC 上下限、充放电功率限制、温度保护在求解器中是<strong>不可违反的硬约束</strong>，而非目标函数中的惩罚项——AI 可以在约束内优化，但永远不能越界；</li><li><strong>人工确认</strong>：模式切换、非常规充放电等关键操作需用户确认后执行；</li><li><strong>失败回退</strong>：预测服务、求解器或通信异常时，自动回退到本地安全策略（如默认自发自用），保证设备离线也不失控。</li></ul><p>LLM 不直接操控设备：所有指令必须经过求解器与规则校验，这是「大模型 + 确定性系统」组合的基本原则。</p><h3 id=\"section-交互流程\"><a href=\"#section-交互流程\"><span></span>交互流程</a><a class=\"heading-anchor\" href=\"#section-交互流程\" aria-label=\"链接到本节：交互流程\">#</a></h3><p><strong>场景一：用户说「把我的电池设置为 EMS 模式」</strong></p><ol><li>Device Agent 阅读自身 Skill，发现可通过「创建 / 更新预测训练算法」工具为该用户创建 EMS 模式的个性化算法；</li><li>Device Agent 自动为该算法建立每周一次的定时重训练任务；</li><li>Device Agent 创建一个每小时执行一次的定时任务，调用求解器刷新充放电计划并下发；</li><li>Device Agent 用自然语言向用户确认：「已切换到 EMS 模式。系统将每小时根据最新电价和天气优化充放电策略，模型每周自动更新。」</li></ol><p><strong>场景二：用户说「我今天下午有客人过来，你调整一下今天的模式」</strong></p><ol><li>Device Agent 推断午后负荷将显著高于历史同期，仅切换模式标签并不够，需要同时调整预测输入与约束：切换至均衡模式、上调今日的负荷预测修正、提高傍晚前的 SoC 保留下限——避免客人到访的高用电时段撞上傍晚电价尖峰而被迫高价购电；</li><li>Device Agent 触发一次即时重算，生成当日的修订版充放电计划；</li><li>Device Agent 回复：「已按今日有访客调整：下午优先保障供电，电池将在午后光伏高峰多充电，并预留 40% 电量应对傍晚用电高峰。明天自动恢复原有模式。」</li></ol><p>这个场景体现了 Device Agent 区别于传统 EMS 的核心能力：<strong>LLM 能把临时的自然语言意图，映射为对算法参数与约束的调整</strong>，而不仅仅是切换一个预设档位。</p><h2 id=\"section-效果与收益测算\"><a href=\"#section-效果与收益测算\"><span></span>效果与收益测算</a><a class=\"heading-anchor\" href=\"#section-效果与收益测算\" aria-label=\"链接到本节：效果与收益测算\">#</a></h2><p>预测精度最终要换算成钱才有意义。收益测算的基本框架为：</p><div><pre><code>电费节省 = Σ（放电电量 × 放电时刻电价）− Σ（充电电量 × 充电时刻电价）− 电池衰减成本\n</code></pre></div><p>配合两个过程指标：<strong>光伏自发自用率</strong>（环保模式核心指标）与<strong>高价时段供电覆盖率</strong>。</p><p>三种模式的对比应通过回溯仿真（backtesting）完成：取同一段历史时期的真实用电、发电与电价数据，分别运行三种模式，对比电费支出与自用率差异。</p><p>精度与收益的关系是近似单调的：负荷预测误差越小，「该充的时候没充、该放的时候没放」的错配就越少。本文 LightGBM 样例相对 Naive 基线 46% 的 RMSE 降幅，落到结算口径上，意味着大部分「时段错配」被消除——这正是 AI 相对静态策略的价值来源。实际项目中建议以客户真实数据跑 3~6 个月的回溯仿真，得出可信的三种模式收益对比后再对外承诺数值。</p><h2 id=\"section-结语\"><a href=\"#section-结语\"><span></span>结语</a><a class=\"heading-anchor\" href=\"#section-结语\" aria-label=\"链接到本节：结语\">#</a></h2><p>AI 并没有取代传统 EMS，而是让它具备了三个新能力：</p><ul><li><strong>听得懂人话</strong>——LLM 将算法能力翻译为自然语言交互；</li><li><strong>跟得上电价</strong>——LightGBM 等预测模型将历史数据转化为对未来的判断；</li><li><strong>进得了千家万户</strong>——MILP / MPC 求解器在硬约束内做出最优决策。</li></ul><p>Device Agent 与 IoT 平台的分层设计，将这一切从「项目化定制」推向「产品化复制」——算法以工具形式挂接，模式以权重配置扩展，模型按周自动进化。「绿色能源 + AI」的答卷，核心不在某个单点算法，而在这套<strong>可持续进化的系统架构</strong>。</p><h2 id=\"section-参考资料\"><a href=\"#section-参考资料\"><span></span>参考资料</a><a class=\"heading-anchor\" href=\"#section-参考资料\" aria-label=\"链接到本节：参考资料\">#</a></h2><ol><li>国家发展改革委、国家能源局：《电力现货市场基本规则（试行）》（发改能源规〔2023〕1217 号），2023 年 9 月</li><li>国家发展改革委、国家能源局：《电力中长期市场基本规则》（发改能源规〔2025〕1656 号），2025 年 12 月</li><li>UCI Machine Learning Repository: Appliances Energy Prediction 数据集，<a href=\"https://archive.ics.uci.edu/dataset/374/appliances+energy+prediction\" target=\"_blank\" rel=\"noopener noreferrer\">https://archive.ics.uci.edu/dataset/374/appliances+energy+prediction</a></li></ol><section>\n    <div>\n        咨询 EMQ 技术专家\n    </div>\n    <a href=\"https://www.emqx.com/zh/contact?product=solutions\" target=\"_blank\" rel=\"noopener noreferrer\">联系我们 →</a></section></div></div>",
+    "headings": [
+      {
+        "id": "section-引言-绿色能源-ai-成为必答题",
+        "level": 2,
+        "text": "引言：绿色能源 + AI 成为必答题"
+      },
+      {
+        "id": "section-背景-市场刚需与政策发展",
+        "level": 2,
+        "text": "背景：市场刚需与政策发展"
+      },
+      {
+        "id": "section-欧洲出海-动态电价时代的刚需",
+        "level": 3,
+        "text": "欧洲出海：动态电价时代的刚需"
+      },
+      {
+        "id": "section-国内-政策同向演进",
+        "level": 3,
+        "text": "国内：政策同向演进"
+      },
+      {
+        "id": "section-客户的通用问题",
+        "level": 3,
+        "text": "客户的通用问题"
+      },
+      {
+        "id": "section-方案挑战-ai-是核心-也是难点",
+        "level": 2,
+        "text": "方案挑战：AI 是核心，也是难点"
+      },
+      {
+        "id": "section-方案基座-device-agent-iot-平台",
+        "level": 2,
+        "text": "方案基座：Device Agent + IoT 平台"
+      },
+      {
+        "id": "section-方案架构-llm-预测模型-优化求解器",
+        "level": 2,
+        "text": "方案架构：LLM × 预测模型 × 优化求解器"
+      },
+      {
+        "id": "section-总体流程",
+        "level": 3,
+        "text": "总体流程"
+      },
+      {
+        "id": "section-负荷与发电预测算法",
+        "level": 3,
+        "text": "负荷与发电预测算法"
+      },
+      {
+        "id": "section-从样例到生产-四个待跨越的差距",
+        "level": 3,
+        "text": "从样例到生产：四个待跨越的差距"
+      },
+      {
+        "id": "section-其他算法选型参考",
+        "level": 3,
+        "text": "其他算法选型参考"
+      },
+      {
+        "id": "section-三种能量管理模式-同一框架-不同目标函数",
+        "level": 3,
+        "text": "三种能量管理模式：同一框架，不同目标函数"
+      },
+      {
+        "id": "section-预测算法训练-个性化-定时训练",
+        "level": 3,
+        "text": "预测算法训练：个性化、定时训练"
+      },
+      {
+        "id": "section-device-agent-算法工具箱",
+        "level": 3,
+        "text": "Device Agent 算法工具箱"
+      },
+      {
+        "id": "section-安全与可靠性护栏",
+        "level": 3,
+        "text": "安全与可靠性护栏"
+      },
+      {
+        "id": "section-交互流程",
+        "level": 3,
+        "text": "交互流程"
+      },
+      {
+        "id": "section-效果与收益测算",
+        "level": 2,
+        "text": "效果与收益测算"
+      },
+      {
+        "id": "section-结语",
+        "level": 2,
+        "text": "结语"
+      },
+      {
+        "id": "section-参考资料",
+        "level": 2,
+        "text": "参考资料"
+      }
+    ],
+    "textLength": 5517,
+    "readingMinutes": 13,
+    "sourceId": "emqx-blog",
+    "sourceUrl": "https://www.emqx.com/zh/blog/green-energy-ai-device-agent-predictive-energy-management",
+    "ruleId": "emqx",
+    "ruleVersion": "1",
+    "engineVersion": "radar-reader-2",
+    "contentHash": "f696ab5b7717f6a2fffa00ef30a8bbff460e2a9a498fb76378e8747832ec9fc2",
+    "fetchedAt": "2026-12-09T02:27:12.593Z",
+    "checkedAt": "2026-12-09T02:27:12.593Z",
+    "nextRetryAt": "2027-01-08T02:27:12.593Z",
+    "warnings": []
+  }
+}

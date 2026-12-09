@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "body": {
+    "articleId": "1868aa7ed09d1f40ac5a",
+    "status": "ready",
+    "html": "<img width=\"1520\" height=\"684\" alt=\"NeuronEX 4.0 发布：回归工业连接本质，打造新一代工业连接服务器\" loading=\"lazy\" src=\"https://assets.emqx.com/images/d40d07fe3ee4e684cd20a160f82dad9a.png?x-image-process=image%2Fresize,w_1472,h_662%2Fformat,webp\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：NeuronEX 4.0 发布：回归工业连接本质，打造新一代工业连接服务器\"><div><div><p><a href=\"https://www.emqx.com/zh/products/emqx-neuron\" target=\"_blank\" rel=\"noopener noreferrer\">NeuronEX</a> 4.0 现已正式发布。</p><p>与通常不断增加新功能的做法不同，这一次我们主动做了减法：移除了内置数据库、数据探索模块、Node-RED 和 AI 助手——这些功能并无问题，只是与工厂已有的软件工具存在重叠。</p><p>新一代工业连接服务器应专注于连接设备、在边缘侧清洗数据，并将干净可靠的数据交付给专业系统存储。</p><p>因此，NeuronEX 4.0 将重点放回工业连接能力本身：新增 Brother 和 Mazak 数控机床驱动，优化 Beckhoff ADS、Siemens 和 EtherNet/IP 驱动，并简化标签列表的创建流程。</p><h2 id=\"section-移除了哪些功能-为什么\"><a href=\"#section-移除了哪些功能-为什么\"><span></span>移除了哪些功能？为什么？</a><a class=\"heading-anchor\" href=\"#section-移除了哪些功能-为什么\" aria-label=\"链接到本节：移除了哪些功能？为什么？\">#</a></h2><div><div class=\"markdown-table-wrap\"><table><thead><tr><th>移除的功能</th><th>原因</th></tr></thead><tbody><tr><td><strong>数据探索功能</strong>：包括内置 Datalayers 数据库、基于该数据库的查询分析功能，以及负责向数据库写入数据的 DataStorage 应用</td><td>需要存储历史数据的工厂通常已经部署了 Historian 或时序数据库。规则引擎可以将数据写入 InfluxDB、SQL 数据库和 Redis 等系统，直接利用客户现有的数据基础设施。</td></tr><tr><td><strong>内置 Node-RED</strong></td><td>规则引擎可以通过 SQL 完成类似的工作。SQL 规则以文本形式存储，便于通过 Pull Request 审查、比较版本差异，也方便后续维护。可视化画布在这些方面不够便利。</td></tr><tr><td><strong>LLM 功能</strong>：包括 AI 助手和 AI 问答</td><td>模型推理功能继续保留。此次移除的是基于大语言模型的相关功能，这类能力更适合部署在云端，而不是工厂现场的设备机柜中。</td></tr><tr><td><strong>Syslog 转发</strong></td><td>监控指标可以发送到 Prometheus Pushgateway，告警可以通过 Webhook 发送，满足原有的监控需求，也更便于接入现有监控工具。</td></tr></tbody></table></div></div><p>Docker 镜像也进行了精简，移除了不必要的系统依赖。标准镜像的体积缩小至原来的约四分之一。</p><p>镜像更小，意味着需要维护和修补的组件更少，安全审查更简单，新工程师也能更快上手。</p><h2 id=\"section-新增功能与优化\"><a href=\"#section-新增功能与优化\"><span></span>新增功能与优化</a><a class=\"heading-anchor\" href=\"#section-新增功能与优化\" aria-label=\"链接到本节：新增功能与优化\">#</a></h2><h3 id=\"section-新增两款数控机床驱动\"><a href=\"#section-新增两款数控机床驱动\"><span></span>新增两款数控机床驱动</a><a class=\"heading-anchor\" href=\"#section-新增两款数控机床驱动\" aria-label=\"链接到本节：新增两款数控机床驱动\">#</a></h3><ul><li><strong>Brother CNC 驱动：</strong>通过以太网或串口连接 Brother 加工中心，使用 Brother NC 协议采集轴坐标、主轴和刀具数据、报警信息、工件计数、程序编号、PLC 设备数据及刀具偏置量。</li><li><strong>Mazak CNC 驱动：</strong>通过 UDP 接收 Mazak 数控机床发送的状态数据包，并将各字段转换为数据标签。该驱动不会主动向机床发送请求。</li></ul><p>两款驱动均为只读，不会向机床写入数据。它们与现有的 FANUC、Siemens、Mitsubishi、HEIDENHAIN 等 CNC 驱动共同扩展了 NeuronEX 的数控设备接入能力。</p><p>与其他 CNC 驱动一样，这两款新驱动需要试用许可证或商业许可证，免费许可证不包含 CNC 驱动的使用权限。</p><h3 id=\"section-优化现有驱动\"><a href=\"#section-优化现有驱动\"><span></span>优化现有驱动</a><a class=\"heading-anchor\" href=\"#section-优化现有驱动\" aria-label=\"链接到本节：优化现有驱动\">#</a></h3><ul><li><strong>Beckhoff ADS：</strong>支持从 TwinCAT 2 和 TwinCAT 3 生成的 TPY 文件导入标签。</li><li><strong>Siemens：</strong>支持数组数据类型。</li><li><strong>EtherNet/IP：</strong>扩大设备兼容范围，支持在更多类型的设备上读取和写入标签。</li></ul><h3 id=\"section-更方便地管理标签列表\"><a href=\"#section-更方便地管理标签列表\"><span></span>更方便地管理标签列表</a><a class=\"heading-anchor\" href=\"#section-更方便地管理标签列表\" aria-label=\"链接到本节：更方便地管理标签列表\">#</a></h3><ul><li><strong>CSV 导入和导出：</strong>现在可以通过 CSV 文件导入和导出标签。标签列表可以直接用电子表格编辑、在不同实例之间复制，也可以纳入版本控制。</li><li><strong>在 OPC UA 浏览器中搜索标签：</strong>浏览 OPC UA 服务器的地址空间时，可以直接搜索和筛选标签。即使服务器规模较大，也能快速找到目标节点，无需逐层查找。</li></ul><h2 id=\"section-哪些功能保持不变\"><a href=\"#section-哪些功能保持不变\"><span></span>哪些功能保持不变？</a><a class=\"heading-anchor\" href=\"#section-哪些功能保持不变\" aria-label=\"链接到本节：哪些功能保持不变？\">#</a></h2><p>除了新增和移除的功能，以下核心能力在 NeuronEX 4.0 中均保持不变。</p><ul><li><strong>所有 3.x 版本的驱动均予以保留。</strong>NeuronEX 继续支持 70 多种工业协议，覆盖 PLC、数控机床、电力与能源标准及楼宇系统，并支持以太网和串口通信。</li><li><strong>数据采集机制保持不变。</strong>标签按采集组管理，每个采集组可以设置独立的轮询周期。同一采集组的数据可以供多个订阅应用共享。增加一个数据输出目标，不会增加设备端的读取次数。</li><li><strong>规则引擎保持不变。</strong>规则引擎继续提供基于 SQL 的流式处理能力，支持 160 多个函数和五种窗口类型。基于 ONNX 模型的推理功能也继续保留。</li></ul><h2 id=\"section-两种容器镜像-体积大幅缩小\"><a href=\"#section-两种容器镜像-体积大幅缩小\"><span></span>两种容器镜像，体积大幅缩小</a><a class=\"heading-anchor\" href=\"#section-两种容器镜像-体积大幅缩小\" aria-label=\"链接到本节：两种容器镜像，体积大幅缩小\">#</a></h2><div><div class=\"markdown-table-wrap\"><table><thead><tr><th>镜像</th><th>包含内容</th><th>下载体积</th><th>适用场景</th></tr></thead><tbody><tr><td></td><td>标准镜像，包含 Python 运行时和规则引擎的 Python SDK</td><td>小于 110 MB</td><td>默认镜像；运行 Python 插件时使用</td></tr><tr><td></td><td>标准镜像，额外包含 FFmpeg 和 ONNX</td><td>小于 275 MB</td><td>模型推理和视频数据源场景</td></tr></tbody></table></div></div><p>在 v3.9 中，标准镜像约为 450 MB，包含模型推理功能的 <code>-ai</code> 镜像则超过 700 MB。</p><p>镜像体积缩小后，在工厂网络较慢时下载更快，也能为资源有限的边缘网关节省空间。</p><p><code>-ai</code> 镜像现已移除，模型推理功能改由 <code>-extend</code> 镜像提供。如果当前正在运行模型，请在升级前修改镜像标签。</p><h2 id=\"section-升级前检查清单\"><a href=\"#section-升级前检查清单\"><span></span>升级前检查清单</a><a class=\"heading-anchor\" href=\"#section-升级前检查清单\" aria-label=\"链接到本节：升级前检查清单\">#</a></h2><p>升级前，建议按以下顺序完成检查：</p><ol><li><strong>确认已移除的功能是否仍在使用。</strong> 包括数据探索、内置数据库、DataStorage 应用、Node-RED、AI 助手和 Syslog 转发。如有依赖，请先规划替代方案。</li><li><strong>调整模型推理使用的镜像。</strong> 模型推理运行时现已包含在 <code>-extend</code> 镜像中。</li><li><strong>同时挂载</strong> <code>data/</code> <strong>和</strong> <code>plugins/</code><strong>。</strong> 避免替换容器后丢失已安装的插件。</li><li><strong>备份相关文件。</strong> 除上述两个目录外，还应备份 <code>etc/</code> 下经过修改的文件。</li></ol><h2 id=\"section-快速开始\"><a href=\"#section-快速开始\"><span></span>快速开始</a><a class=\"heading-anchor\" href=\"#section-快速开始\" aria-label=\"链接到本节：快速开始\">#</a></h2><p>如果你是第一次使用 NeuronEX，可以先安装软件并连接一台设备，快速体验其功能。</p><p>NeuronEX 提供永久有效的免费许可证，支持 30 个数据标签，无需申请即可使用。试用许可证有效期为 15 天，支持最多 1,000 个标签，并开放所有驱动、应用和完整的数据处理引擎。</p><p>试用许可证需要绑定硬件 ID，而容器没有硬件 ID。如果使用容器部署，请联系 EMQ 获取不绑定硬件 ID 的许可证。</p><p><strong>一行命令即可安装：</strong></p><div><pre><code>curl -fsSL emqx.sh/neuron | bash\n</code></pre></div><p>安装脚本会自动选择 <code>.deb</code>、<code>.rpm</code>、<code>tar.gz</code> 或 Docker 安装方式。NeuronEX 支持 Linux，可运行在 64 位 x86、32 位 ARM 和 64 位 ARM 平台上，既能部署在边缘网关，也能部署在服务器上。</p><p>如果你正在从 KEPServerEX 或 Litmus Edge 迁移，可以使用 EMQ 提供的<a href=\"https://www.emqx.com/en/products/emqx-neuron/migrator\" target=\"_blank\" rel=\"noopener noreferrer\">在线迁移工具</a>，将原有产品的驱动配置和标签配置转换为 NeuronEX 可导入的文件。建议先让新旧系统并行运行，完成对比验证后再切换。</p><p><strong>立即体验 NeuronEX 4.0：</strong><a href=\"https://www.emqx.com/zh/downloads-and-install/neuronex\" target=\"_blank\" rel=\"noopener noreferrer\">下载 EMQX Neuron</a></p><p><strong>了解更多版本更新内容：</strong><a href=\"https://www.emqx.com/zh/changelogs/neuronex/4.0.0\" target=\"_blank\" rel=\"noopener noreferrer\">emqx.com/zh/changelogs/neuronex/4.0.0</a></p><section>\n    <div>\n        咨询 EMQ 技术专家\n    </div>\n    <a href=\"https://www.emqx.com/zh/contact?product=solutions\" target=\"_blank\" rel=\"noopener noreferrer\">联系我们 →</a></section></div></div>",
+    "headings": [
+      {
+        "id": "section-移除了哪些功能-为什么",
+        "level": 2,
+        "text": "移除了哪些功能？为什么？"
+      },
+      {
+        "id": "section-新增功能与优化",
+        "level": 2,
+        "text": "新增功能与优化"
+      },
+      {
+        "id": "section-新增两款数控机床驱动",
+        "level": 3,
+        "text": "新增两款数控机床驱动"
+      },
+      {
+        "id": "section-优化现有驱动",
+        "level": 3,
+        "text": "优化现有驱动"
+      },
+      {
+        "id": "section-更方便地管理标签列表",
+        "level": 3,
+        "text": "更方便地管理标签列表"
+      },
+      {
+        "id": "section-哪些功能保持不变",
+        "level": 2,
+        "text": "哪些功能保持不变？"
+      },
+      {
+        "id": "section-两种容器镜像-体积大幅缩小",
+        "level": 2,
+        "text": "两种容器镜像，体积大幅缩小"
+      },
+      {
+        "id": "section-升级前检查清单",
+        "level": 2,
+        "text": "升级前检查清单"
+      },
+      {
+        "id": "section-快速开始",
+        "level": 2,
+        "text": "快速开始"
+      }
+    ],
+    "textLength": 2810,
+    "readingMinutes": 7,
+    "sourceId": "emqx-blog",
+    "sourceUrl": "https://www.emqx.com/zh/blog/emqx-neuron-v-4-0-release-notes",
+    "ruleId": "emqx",
+    "ruleVersion": "1",
+    "engineVersion": "radar-reader-2",
+    "contentHash": "6cae117dd39c2d9508a0e4c2b2f75fa086f412fa3a8be5af9a049d8d11b13a50",
+    "fetchedAt": "2026-12-09T02:26:58.191Z",
+    "checkedAt": "2026-12-09T02:26:58.191Z",
+    "nextRetryAt": "2027-01-08T02:26:58.191Z",
+    "warnings": []
+  }
+}

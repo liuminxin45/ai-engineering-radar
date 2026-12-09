@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "body": {
+    "articleId": "0768682f8146f21299ad",
+    "status": "ready",
+    "html": "\n                    \n                        \n                            <div>\n                                <p>随着 LLM 和多模态 AI 的兴起，非结构化数据的规模呈指数级增长，这对数据存储、检索和分析提出了更高的要求。LanceDB 是 AI 原生多模态数据湖产品，采用自研的开源数据格式 Lance，以解决传统数据格式在大规模非结构化数据场景中的局限性，已被多家 AI 公司，如 Runway 和 Midjourney 等采纳。</p>\n<p>LanceDB 在存储后端方面提供了多种选择，以满足用户在成本、延迟、可扩展性和可靠性方面的不同需求。近期，我们对 LanceDB 在不同存储方案中的性能进行了测试，测试涵盖 JuiceFS、本地 NVMe、AWS EBS、EFS、FSx for Lustre 等方案。结果表明，JuiceFS 在性能上优于 AWS EFS 和 FSx for Lustre，接近 EBS，能够稳定支持 LanceDB 的查询。</p>\n<h2 id=\"section-01-项目简介\">01 项目简介<a class=\"heading-anchor\" href=\"#section-01-项目简介\" aria-label=\"链接到本节：01 项目简介\">#</a></h2>\n<h3 id=\"section-lancedb-概述\">LanceDB 概述<a class=\"heading-anchor\" href=\"#section-lancedb-概述\" aria-label=\"链接到本节：LanceDB 概述\">#</a></h3>\n<p>LanceDB 是一个专为多模态数据设计的高性能向量数据库，旨在高效管理和搜索大规模的向量数据，特别适合用于 AI/ML 等应用场景，尤其是在多模态数据（如图像与文本嵌入）场景。</p>\n                            </div>\n                        \n                    \n                        \n                        \n                        <figure>\n                            <img alt=\"\" src=\"https://static1.juicefs.com/images/YeWu.original.png\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：文章图片\">\n                            <figcaption></figcaption>\n                        </figure>\n                        \n                    \n                        \n                            <div>\n                                <h3 id=\"section-juicefs-概述\">JuiceFS 概述<a class=\"heading-anchor\" href=\"#section-juicefs-概述\" aria-label=\"链接到本节：JuiceFS 概述\">#</a></h3>\n<p>JuiceFS 是一个为云原生环境设计的分布式 POSIX 文件系统。它采用元数据与数据分离架构，从而实现了对跨多个存储后端的大型数据集的高效管理。JuiceFS 提供了极高的可扩展性，适用于需要多个节点并行访问数据的场景，如大规模的 AI/ML 工作负载。</p>\n                            </div>\n                        \n                    \n                        \n                        \n                        <figure>\n                            <img alt=\"JuiceFS 社区版架构\" src=\"https://static1.juicefs.com/images/1JuiceFS_JiaGouTu.drawio.original.png\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：JuiceFS 社区版架构\">\n                            <figcaption>JuiceFS 社区版架构</figcaption>\n                        </figure>\n                        \n                    \n                        \n                            <div>\n                                <h2 id=\"section-02-多模态数据集测试\">02 多模态数据集测试<a class=\"heading-anchor\" href=\"#section-02-多模态数据集测试\" aria-label=\"链接到本节：02 多模态数据集测试\">#</a></h2>\n<p>在本次测试中，我们的主要评估 JuiceFS 与多种存储介质，在性能上的差异。我们所使用的 <code>multimodal_clip_diffusiondb</code> 数据集包含大约 5.8GB 的多模态数据（例如图像和文本嵌入）。测试通过运行 100 条不同的查询请求，比较在不同存储方案下的查询性能。测试代码和数据可以在<a href=\"https://github.com/lancedb/vectordb-recipes/tree/main/examples/multimodal_clip_diffusiondb\" target=\"_blank\" rel=\"noopener noreferrer\">此链接</a>中找到。</p>\n<p>数据表模式如下：</p>\n<div><pre><span></span><code>prompt:<span> </span>string\nseed:<span> </span>uint32\nstep:<span> </span>uint16\ncfg:<span> </span>float\nsampler:<span> </span>string\nwidth:<span> </span>uint16\nheight:<span> </span>uint16\ntimestamp:<span> </span>timestamp<span>[</span>s<span>]</span>\nimage_nsfw:<span> </span>float\nprompt_nsfw:<span> </span>float\nvector:<span> </span>fixed_size_list&lt;item:<span> </span>float&gt;<span>[</span><span>512</span><span>]</span>\n<span>  </span>child<span> </span><span>0</span>,<span> </span>item:<span> </span>float\nimage:<span> </span>binary\n</code></pre></div>\n\n<p>测试步骤如下：</p>\n<ul>\n<li>将数据集位置更新为测试目标的本地路径（例如，JuiceFS 的挂载路径，或 EFS 或 FSx for Lustre）。</li>\n<li>启动 <code>multimodal_clip_diffusiondb</code> 作为 HTTP 服务，获取来自服务器的100 个不同提示词，并将其保存为 JSON 文件。</li>\n</ul>\n<p>以下是一个 JSON 文件示例：</p>\n<div><pre><span></span><code><span>$</span><span> </span><span>ca</span><span>t</span><span> </span><span>close.jso</span><span>n</span>\n<span>{</span>\n<span>  </span><span>\"data\"</span><span>:</span><span> </span><span>[</span>\n<span>    </span><span>\"close\"</span>\n<span>  </span><span>],</span>\n<span>  </span><span>\"event_data\"</span><span>:</span><span> </span><span>null</span><span>,</span>\n<span>  </span><span>\"fn_index\"</span><span>:</span><span> </span><span>0</span><span>,</span>\n<span>  </span><span>\"session_hash\"</span><span>:</span><span> </span><span>\"ejnrxozcc9l\"</span>\n<span>}</span>\n</code></pre></div>\n\n<ul>\n<li>使用脚本并行调用全文搜索 API，执行 100 个不同关键词的查询请求。实际效果等同于运行下方代码中的逻辑。</li>\n</ul>\n<div><pre><span></span><code>$<span> </span>cat<span> </span>run.sh:\n<span>#!/bin/bash</span>\n\n<span>for</span><span> </span>i<span> </span><span>in</span><span> </span>data/*.json\n<span>do</span>\n<span>  </span>curl<span> </span><span>'http://127.0.0.1:7860/run/predict'</span><span> </span>-X<span> </span>POST<span> </span>-H<span> </span><span>'User-Agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:130.0) Gecko/20100101 Firefox/130.0'</span><span> </span>-H<span> </span><span>'Accept: */*'</span><span> </span>-H<span> </span><span>'Accept-Language: en-CA,en-US;q=0.7,en;q=0.3'</span><span> </span>-H<span> </span><span>'Accept-Encoding: gzip, deflate, br, zstd'</span><span> </span>-H<span> </span><span>'Referer: http://127.0.0.1:7860/'</span><span> </span>-H<span> </span><span>'Content-Type: application/json'</span><span> </span>-H<span> </span><span>'Origin: http://127.0.0.1:7860'</span><span> </span>-H<span> </span><span>'Connection: keep-alive'</span><span> </span>-H<span> </span><span>'Sec-Fetch-Dest: empty'</span><span> </span>-H<span> </span><span>'Sec-Fetch-Mode: cors'</span><span> </span>-H<span> </span><span>'Sec-Fetch-Site: same-origin'</span><span> </span>-H<span> </span><span>'Priority: u=0'</span><span> </span>-H<span> </span><span>'Pragma: no-cache'</span><span> </span>-H<span> </span><span>'Cache-Control: no-cache'</span><span> </span>--data<span> </span>@<span>$i</span>\n<span>done</span>\n</code></pre></div>\n\n<p>查询服务背后的访问代码：</p>\n<div><pre><span></span><code>import<span> </span>lancedb\n<span>db</span><span> </span><span>=</span><span> </span>lancedb.connect<span>(</span><span>'~/datasets/demo'</span><span>)</span>\n<span>tbl</span><span> </span><span>=</span><span> </span>db.open_table<span>(</span><span>'diffusiondb'</span><span>)</span>\ntbl.search<span>(</span><span>'{query}'</span><span>)</span>.limit<span>(</span><span>9</span><span>)</span>.to_df<span>()</span>\n</code></pre></div>\n\n<h2 id=\"section-03-测试结果\">03 测试结果<a class=\"heading-anchor\" href=\"#section-03-测试结果\" aria-label=\"链接到本节：03 测试结果\">#</a></h2>\n<p>我们将 LanceDB 数据集复制到多个存储位置进行测试：</p>\n<ul>\n<li>本地 NVMe 存储：数据存储在本地 PCIe 4.0x4 NVMe SSD 上。</li>\n<li>EBS（弹性块存储）</li>\n<li>JuiceFS</li>\n<li>AWS EFS（Elastic File System）</li>\n<li>AWS FSx for Lustre：1.2TB、3000MB/s 规格。</li>\n</ul>\n<p>以下是使用不同存储配置下查询完成所需时间：</p>\n                            </div>\n                        \n                    \n                        \n                        \n                        <figure>\n                            <img alt=\"\" src=\"https://static1.juicefs.com/images/DuiBi.original.png\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：文章图片\">\n                            <figcaption></figcaption>\n                        </figure>\n                        \n                    \n                        \n                            <div>\n                                <ul>\n<li>本地 NVMe 性能最佳，为 129 秒。</li>\n<li>JuiceFS 性能接近 EBS：JuiceFS 的查询耗时为 177 秒，略高于 EBS 的 176 秒。</li>\n<li>EFS 和 FSx for Lustre 的查询耗时分别为 194 秒和 195 秒，明显高于 JuiceFS 和 EBS。</li>\n</ul>\n<h2 id=\"section-04-小结\">04 小结<a class=\"heading-anchor\" href=\"#section-04-小结\" aria-label=\"链接到本节：04 小结\">#</a></h2>\n<p>通过本次测试，我们验证了 LanceDB 在结合不同存储方案下的实际查询性能表现。JuiceFS 相比 AWS EFS 和 FSx for Lustre 有更好的性能。</p>\n<p>JuiceFS 提供了出色的可扩展性和云原生适应性，满足分布式 AI/ML 应用对高效存储和数据访问的需求。对于大规模数据集、跨多个节点共享数据以及进行高并发查询的应用，JuiceFS + LanceDB 是一个值得探索的解决方案。</p>\n                            </div>\n                        \n                    \n                        \n                        <div>\n                            <h2 id=\"section-author\">Author<a class=\"heading-anchor\" href=\"#section-author\" aria-label=\"链接到本节：Author\">#</a></h2>\n                            \n                            <div>\n                                <div>\n                                    \n                                    \n                                </div>\n                                <div>\n                                    <span>白伯纯</span>\n                                    <div>JuiceFS 社区用户</div>\n                                </div>\n                            </div>\n                            \n                        </div>\n                        \n                    ",
+    "headings": [
+      {
+        "id": "section-01-项目简介",
+        "level": 2,
+        "text": "01 项目简介"
+      },
+      {
+        "id": "section-lancedb-概述",
+        "level": 3,
+        "text": "LanceDB 概述"
+      },
+      {
+        "id": "section-juicefs-概述",
+        "level": 3,
+        "text": "JuiceFS 概述"
+      },
+      {
+        "id": "section-02-多模态数据集测试",
+        "level": 2,
+        "text": "02 多模态数据集测试"
+      },
+      {
+        "id": "section-03-测试结果",
+        "level": 2,
+        "text": "03 测试结果"
+      },
+      {
+        "id": "section-04-小结",
+        "level": 2,
+        "text": "04 小结"
+      },
+      {
+        "id": "section-author",
+        "level": 2,
+        "text": "Author"
+      }
+    ],
+    "textLength": 2704,
+    "readingMinutes": 7,
+    "sourceId": "juicefs-blog",
+    "sourceUrl": "https://juicefs.com/zh-cn/blog/solutions/lancedb-query-performance-across-storage-solutions",
+    "ruleId": "juicefs",
+    "ruleVersion": "1",
+    "engineVersion": "radar-reader-2",
+    "contentHash": "1012820ae8dc680d5166809e597af56db69767bbd65204ba5fe75d9082021249",
+    "fetchedAt": "2026-12-09T02:27:48.582Z",
+    "checkedAt": "2026-12-09T02:27:48.582Z",
+    "nextRetryAt": "2027-01-08T02:27:48.582Z",
+    "warnings": []
+  }
+}

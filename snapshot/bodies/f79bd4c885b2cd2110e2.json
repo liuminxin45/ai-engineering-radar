@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "body": {
+    "articleId": "f79bd4c885b2cd2110e2",
+    "status": "ready",
+    "html": "\n                    \n                        \n                            <div>\n                                <p>不同应用访问数据的方式并不相同：有的依赖 POSIX 文件接口，有的基于 S3 API 构建，也有用户希望通过文件管理器浏览和编辑远程文件。JuiceFS 的多协议访问能力，正是为了让这些工具能够访问同一套文件系统。</p>\n<p>本文会先说明 S3 Gateway 与 WebDAV 共享的初始化链路，再说明二者的适用场景和常见映射关系，最后分别展开二者的实现原理与边界。</p>\n<h2 id=\"section-01-共用一条初始化链路\">01 共用一条初始化链路<a class=\"heading-anchor\" href=\"#section-01-共用一条初始化链路\" aria-label=\"链接到本节：01 共用一条初始化链路\">#</a></h2>\n<p>JuiceFS 底层由元数据引擎和对象存储组成：元数据引擎管理目录、属性、锁、会话等信息，对象存储保存实际文件数据块。</p>\n                            </div>\n                        \n                    \n                        \n                        \n                        <figure>\n                            <img alt=\"JuiceFS 社区版架构\" src=\"https://static1.juicefs.com/images/1JuiceFS_JiaGouTu.drawio.original.png\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：JuiceFS 社区版架构\">\n                            <figcaption>JuiceFS 社区版架构</figcaption>\n                        </figure>\n                        \n                    \n                        \n                            <div>\n                                <p>从实现上看，S3 Gateway 和 WebDAV 会先经过同一条服务初始化链路。服务进程根据元数据地址、监听地址，以及 subdir、read-only、cache、limits、access-log、metrics 等公共参数创建 JuiceFS 客户端，依次初始化元数据客户端、对象存储、数据块缓存和 VFS 配置，最终得到 fs.FileSystem。</p>\n                            </div>\n                        \n                    \n                        \n                        \n                        <figure>\n                            <img alt=\"S3 Gateway 与 WebDAV 共用的服务初始化链路\" src=\"https://static1.juicefs.com/images/S3_Gateway_Yu_WebDAV_GongYongDeFuWuChuShiHuaLia.original.png\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：S3 Gateway 与 WebDAV 共用的服务初始化链路\">\n                            <figcaption>S3 Gateway 与 WebDAV 共用的服务初始化链路</figcaption>\n                        </figure>\n                        \n                    \n                        \n                            <div>\n                                <p>也就是说，二者的共同基础不是 FUSE 挂载点，而是一个带会话、缓存、指标和后台任务的原生 JuiceFS 客户端。S3 请求和 WebDAV 请求进入各自的协议适配层之前，已经共享同一个 JuiceFS FileSystem 和同一个文件系统命名空间。</p>\n<h2 id=\"section-02-适用场景与常见映射\">02 适用场景与常见映射<a class=\"heading-anchor\" href=\"#section-02-适用场景与常见映射\" aria-label=\"链接到本节：02 适用场景与常见映射\">#</a></h2>\n<p>共用初始化链路说明了二者如何接入同一个文件系统。实际使用时，更关键的是访问方式的选择：哪些场景适合 S3 Gateway，哪些场景适合 WebDAV，以及常见请求会如何映射到 JuiceFS 操作。</p>\n<ul>\n<li>Linux 应用、训练任务或需要完整文件系统语义的工作负载，优先使用 FUSE / CSI。  </li>\n<li>已基于 S3 SDK、AWS CLI、MinIO Client 或对象存储工具链构建的应用，优先使用 S3 Gateway。  </li>\n<li>桌面文件管理器访问、DAV/rclone 同步、Office/Apps 协作和简单共享，优先使用 WebDAV。</li>\n</ul>\n                            </div>\n                        \n                    \n                        \n                        \n                        <figure>\n                            <img alt=\"S3 Gateway 常见接口与 JuiceFS 文件系统操作映射\" src=\"https://static1.juicefs.com/images/s3ChangJian.original.png\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：S3 Gateway 常见接口与 JuiceFS 文件系统操作映射\">\n                            <figcaption>S3 Gateway 常见接口与 JuiceFS 文件系统操作映射</figcaption>\n                        </figure>\n                        \n                    \n                        \n                        \n                        <figure>\n                            <img alt=\"WebDAV 常见方法与 JuiceFS 文件系统操作映射\" src=\"https://static1.juicefs.com/images/WebDAV_Yu_JuiceFS_WenJianXiTongCaoZuoYingShe.original.png\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：WebDAV 常见方法与 JuiceFS 文件系统操作映射\">\n                            <figcaption>WebDAV 常见方法与 JuiceFS 文件系统操作映射</figcaption>\n                        </figure>\n                        \n                    \n                        \n                            <div>\n                                <h2 id=\"section-03-s3-gateway-原理-对象语义到文件系统操作\">03 S3 Gateway 原理：对象语义到文件系统操作<a class=\"heading-anchor\" href=\"#section-03-s3-gateway-原理-对象语义到文件系统操作\" aria-label=\"链接到本节：03 S3 Gateway 原理：对象语义到文件系统操作\">#</a></h2>\n<p>S3 Gateway 负责把 S3 协议请求转换为 JuiceFS 文件系统操作。下文将从请求链路、内部状态、关键语义转换和权限协同四个层面展开。</p>\n<h3 id=\"section-请求链路-minio-s3-server-到-jfsobjects\">请求链路：MinIO S3 Server 到 jfsObjects<a class=\"heading-anchor\" href=\"#section-请求链路-minio-s3-server-到-jfsobjects\" aria-label=\"链接到本节：请求链路：MinIO S3 Server 到 jfsObjects\">#</a></h3>\n<p>MinIO S3 Server 负责 S3 协议层处理，包括请求路由、签名校验、认证授权和 Multipart Upload 编排等能力。请求通过协议层处理后，会进入 JuiceFS 实现的 ObjectLayer，也就是 jfsObjects。jfsObjects 负责把对象层面的读写、列举、删除和属性访问，转换为 JuiceFS 文件系统调用。</p>\n                            </div>\n                        \n                    \n                        \n                        \n                        <figure>\n                            <img alt=\"MinIO S3 Server、jfsObjects 与 JuiceFS FileSystem 的调用关系\" src=\"https://static1.juicefs.com/images/DiaoYongGuanXi.original.png\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：MinIO S3 Server、jfsObjects 与 JuiceFS FileSystem 的调用关系\">\n                            <figcaption>MinIO S3 Server、jfsObjects 与 JuiceFS FileSystem 的调用关系</figcaption>\n                        </figure>\n                        \n                    \n                        \n                            <div>\n                                <h3 id=\"section-状态保存-内部命名空间如何承载-gateway-状态\">状态保存：内部命名空间如何承载 Gateway 状态<a class=\"heading-anchor\" href=\"#section-状态保存-内部命名空间如何承载-gateway-状态\" aria-label=\"链接到本节：状态保存：内部命名空间如何承载 Gateway 状态\">#</a></h3>\n<p>在请求转换过程中，Gateway 不只访问用户可见的 object path，也会使用内部命名空间保存服务自身需要的状态。例如，.sys/tmp 用于临时写入，.sys/uploads 用于 Multipart Upload 状态，.minio.sys 用于保存 MinIO/IAM 相关元数据。</p>\n<p>这些内部路径不属于普通用户理解中的业务数据，但它们是 Gateway 维持上传过程、分片状态和权限配置所需的基础。</p>\n<h3 id=\"section-语义转换-putobject-multipart-bucket-与-metadata\">语义转换：PutObject、Multipart、Bucket 与 Metadata<a class=\"heading-anchor\" href=\"#section-语义转换-putobject-multipart-bucket-与-metadata\" aria-label=\"链接到本节：语义转换：PutObject、Multipart、Bucket 与 Metadata\">#</a></h3>\n<p>S3 对象模型和文件系统模型并不完全一致，因此 Gateway 需要在几个关键位置做语义转换。</p>\n<p>PutObject 需要保证对象上传完成后才对外可见。为避免客户端读到未完成对象，JuiceFS Gateway 会先写入临时文件，并保存 metadata/tag 等对象属性，完成后再通过 Rename 提交到目标路径。借助文件系统 Rename 的原子性，Gateway 可以把对象写入从“未提交”切换到“已提交”。</p>\n                            </div>\n                        \n                    \n                        \n                        \n                        <figure>\n                            <img alt=\"PutObject 写入流程：临时文件到 Rename 原子提交\" src=\"https://static1.juicefs.com/images/PutObject_XieRuLiuCheng.original.png\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：PutObject 写入流程：临时文件到 Rename 原子提交\">\n                            <figcaption>PutObject 写入流程：临时文件到 Rename 原子提交</figcaption>\n                        </figure>\n                        \n                    \n                        \n                            <div>\n                                <p>Multipart Upload 需要把多个 part 合并为最终对象。JuiceFS Gateway 可以利用 CopyFileRange 等文件系统能力组合已写入的 part，并通过 Rename 提交最终文件。这样主要调整的是文件系统元数据关系，而不是重新搬运全部数据。</p>\n                            </div>\n                        \n                    \n                        \n                        \n                        <figure>\n                            <img alt=\"Multipart Upload 分片合并与最终提交流程\" src=\"https://static1.juicefs.com/images/Multipart_Upload_FenPianHeBing.original.png\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：Multipart Upload 分片合并与最终提交流程\">\n                            <figcaption>Multipart Upload 分片合并与最终提交流程</figcaption>\n                        </figure>\n                        \n                    \n                        \n                            <div>\n                                <p>Bucket 映射用于处理对象命名空间和文件路径之间的关系。单桶模式下，文件系统名称对应 bucket；多桶模式下，顶层目录映射为 bucket。对象的 metadata、tag、ETag 等属性，则通过文件扩展属性 xattr 保存。</p>\n<h3 id=\"section-权限协同-iam-与多实例\">权限协同：IAM 与多实例<a class=\"heading-anchor\" href=\"#section-权限协同-iam-与多实例\" aria-label=\"链接到本节：权限协同：IAM 与多实例\">#</a></h3>\n<p>S3 Gateway 还需要处理身份和权限信息，包括 root 用户、普通用户、policy、service account 等。这些配置会通过内部路径保存在 JuiceFS 文件系统中，从而在多个 Gateway 实例之间复用。</p>\n<p>因此，多个 Gateway 实例可以共享同一套 IAM 配置；但每个实例会缓存 IAM 信息，权限变更并非瞬时同步，实际部署时需要考虑刷新周期。</p>\n<h2 id=\"section-04-webdav-原理-文件协议到-juicefs-操作\">04 WebDAV 原理：文件协议到 JuiceFS 操作<a class=\"heading-anchor\" href=\"#section-04-webdav-原理-文件协议到-juicefs-操作\" aria-label=\"链接到本节：04 WebDAV 原理：文件协议到 JuiceFS 操作\">#</a></h2>\n<p>WebDAV 的起点与 S3 Gateway 不同。它面向文件访问场景，常见客户端包括 macOS Finder、DAV/rclone，以及部分 Office / Apps 客户端。由于 WebDAV 协议本身就包含文件、目录、属性等概念，它不需要像 S3 Gateway 那样先处理 bucket、object、key 与 path、file 之间的模型转换。</p>\n<h3 id=\"section-请求链路-从-http-入口到-webdavfs\">请求链路：从 HTTP 入口到 webdavFS<a class=\"heading-anchor\" href=\"#section-请求链路-从-http-入口到-webdavfs\" aria-label=\"链接到本节：请求链路：从 HTTP 入口到 webdavFS\">#</a></h3>\n<p>WebDAV 请求进入 JuiceFS 后，会先经过 net/http 与 indexHandler。这一层主要处理 HTTP 入口相关能力，例如认证、传输和目录访问请求的转换。</p>\n<p>之后，请求进入 x/net/webdav.Handler，由它完成 WebDAV 协议层处理，并把协议方法转换为 webdavFS 可以处理的文件访问请求。</p>\n                            </div>\n                        \n                    \n                        \n                        \n                        <figure>\n                            <img alt=\"WebDAV 请求链路：从 HTTP 入口到 JuiceFS 文件系统操作\" src=\"https://static1.juicefs.com/images/WebDAV_QingQiuLianLu.original.png\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：WebDAV 请求链路：从 HTTP 入口到 JuiceFS 文件系统操作\">\n                            <figcaption>WebDAV 请求链路：从 HTTP 入口到 JuiceFS 文件系统操作</figcaption>\n                        </figure>\n                        \n                    \n                        \n                            <div>\n                                <p>进入 webdavFS 后，Handler 传入的文件访问请求会被转换为打开、创建、读写、重命名、删除和属性设置等 JuiceFS 文件系统调用。由于 WebDAV 协议本身接近文件系统语义，这里的重点不是重建对象模型，而是处理请求方法、文件打开标志和属性状态如何落到 JuiceFS 操作上。</p>\n<h3 id=\"section-状态边界-dead-properties-与-lock\">状态边界：dead properties 与 LOCK<a class=\"heading-anchor\" href=\"#section-状态边界-dead-properties-与-lock\" aria-label=\"链接到本节：状态边界：dead properties 与 LOCK\">#</a></h3>\n<p>WebDAV 的适配不只涉及数据读写，还涉及协议自身的状态。dead properties 可以用 JSON 形式保存到 xattr，从而落到 JuiceFS 的文件属性体系中；但 LOCK 状态不同，它当前保存在服务进程内存中。单实例部署通常没有问题；多实例部署时，不同实例无法自动同步锁状态。</p>\n<p>这些限制通常不影响 Finder 浏览、简单共享或 DAV/rclone 同步；但如果业务强依赖 WebDAV 文件锁语义，需要在部署方式和客户端行为上单独验证。</p>\n<p>S3 Gateway 和 WebDAV 共享同一条 JuiceFS 客户端初始化链路，并访问同一个文件系统命名空间；差异在于，S3 Gateway 需要将对象语义转换为文件系统操作，而 WebDAV 更接近文件访问语义。因此，访问方式的选择最终应回到应用本身：它是按对象组织数据，还是按文件和目录操作数据。</p>\n                            </div>\n                        \n                    \n                        \n                        <div>\n                            <h2 id=\"section-author\">Author<a class=\"heading-anchor\" href=\"#section-author\" aria-label=\"链接到本节：Author\">#</a></h2>\n                            \n                            <div>\n                                <div>\n                                    \n                                    \n                                </div>\n                                <div>\n                                    <span>执剑</span>\n                                    <div>Juicedata 系统工程师</div>\n                                </div>\n                            </div>\n                            \n                        </div>\n                        \n                    ",
+    "headings": [
+      {
+        "id": "section-01-共用一条初始化链路",
+        "level": 2,
+        "text": "01 共用一条初始化链路"
+      },
+      {
+        "id": "section-02-适用场景与常见映射",
+        "level": 2,
+        "text": "02 适用场景与常见映射"
+      },
+      {
+        "id": "section-03-s3-gateway-原理-对象语义到文件系统操作",
+        "level": 2,
+        "text": "03 S3 Gateway 原理：对象语义到文件系统操作"
+      },
+      {
+        "id": "section-请求链路-minio-s3-server-到-jfsobjects",
+        "level": 3,
+        "text": "请求链路：MinIO S3 Server 到 jfsObjects"
+      },
+      {
+        "id": "section-状态保存-内部命名空间如何承载-gateway-状态",
+        "level": 3,
+        "text": "状态保存：内部命名空间如何承载 Gateway 状态"
+      },
+      {
+        "id": "section-语义转换-putobject-multipart-bucket-与-metadata",
+        "level": 3,
+        "text": "语义转换：PutObject、Multipart、Bucket 与 Metadata"
+      },
+      {
+        "id": "section-权限协同-iam-与多实例",
+        "level": 3,
+        "text": "权限协同：IAM 与多实例"
+      },
+      {
+        "id": "section-04-webdav-原理-文件协议到-juicefs-操作",
+        "level": 2,
+        "text": "04 WebDAV 原理：文件协议到 JuiceFS 操作"
+      },
+      {
+        "id": "section-请求链路-从-http-入口到-webdavfs",
+        "level": 3,
+        "text": "请求链路：从 HTTP 入口到 webdavFS"
+      },
+      {
+        "id": "section-状态边界-dead-properties-与-lock",
+        "level": 3,
+        "text": "状态边界：dead properties 与 LOCK"
+      },
+      {
+        "id": "section-author",
+        "level": 2,
+        "text": "Author"
+      }
+    ],
+    "textLength": 3369,
+    "readingMinutes": 8,
+    "sourceId": "juicefs-blog",
+    "sourceUrl": "https://juicefs.com/zh-cn/blog/usage-tips/juicefs-s3-webdav-gateway-guide",
+    "ruleId": "juicefs",
+    "ruleVersion": "1",
+    "engineVersion": "radar-reader-2",
+    "contentHash": "2d3d0157e8b695c88ce23005ca9c2bb7a31c62198e15d93ba16221c5d1af0f59",
+    "fetchedAt": "2026-12-09T02:27:09.871Z",
+    "checkedAt": "2026-12-09T02:27:09.871Z",
+    "nextRetryAt": "2027-01-08T02:27:09.872Z",
+    "warnings": []
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "body": {
+    "articleId": "71ae52c2c35157fb16e6",
+    "status": "ready",
+    "html": "<p>本系列为VectorDB硬件选型系列文章之二。</p>\n<p>上一篇文章，我们聚焦向量入库后的检索环节性能对比，基于 NVIDIA DGX Spark 对比了 CPU 与 GPU 的向量检索性能，详情见：<a href=\"https://zilliz.com.cn/blog/gpu-vs-cpu-vector-search-dgx-spark\" target=\"_blank\" rel=\"noopener noreferrer\">GPU 一定比 CPU 向量检索快吗？DGX Spark 实测</a></p>\n<p>在真实的 RAG、知识库、以图搜图场景中，检索并不是全链路的起点。在此之前，<strong>不管是待入库的文档、图片，还是用户实时提交的查询，都得先经过 Embedding 模型转成向量。</strong></p>\n<p>那么新的问题也就来了：</p>\n<ul>\n<li><p>离线入库时，我们关注整批数据的总处理时长。面对数千甚至更多的文档与图片，GPU 批量做 Embedding 是否比 CPU 快得多？</p></li>\n<li><p>在线查询时，业务需要同时满足延迟要求与吞吐量指标，这一场景下，GPU 能否在满足延迟要求的前提下，承载更多 Embedding 请求？</p></li>\n</ul>\n<p>为此，我用同一台 DGX Spark，覆盖文本与图片两类 Embedding 任务，对比了CPU FP32、GPU FP32、GPU BF16 三种配置下，Embedding的构建速度。</p>\n<p>除计算速度外，我们同时测试了 Batch Size 与在线动态组批对性能的影响，并验证 BF16 精度对检索、分类效果的影响。</p>\n<p>以下为实验详情。</p>\n<h2 id=\"section-01-实验设计-如何公平对比-cpu-和-gpu-的-embedding-性能\">01 实验设计：如何公平对比 CPU 和 GPU 的 Embedding 性能？<a class=\"heading-anchor\" href=\"#section-01-实验设计-如何公平对比-cpu-和-gpu-的-embedding-性能\" aria-label=\"链接到本节：01 实验设计：如何公平对比 CPU 和 GPU 的 Embedding 性能？\">#</a></h2><p>为保证对比的参考价值，本次测试选取两类典型 Embedding 任务：文本与图片。</p>\n<p>embedding模型选型如下：</p>\n<p><strong>文本 Embedding：BGE-base-en-v1.5</strong></p>\n<p>离线测试使用 SciFact 数据集中的 5183 篇论文标题与摘要，在线测试从数据集的 300 条测试查询中选取短文本作为输入。模型输出 768 维向量，文本最长截断到 512 tokens。</p>\n<p><strong>图片 Embedding：CLIP ViT-B/32</strong></p>\n<p>离线测试使用 Imagenette 验证集中的 3925 张 JPEG 图片，在线测试使用单张压缩 JPEG 作为输入。模型输出 512 维向量，图片采用 Imagenette 160px v2，压测时从 JPEG 解码并预处理为 224×224 的模型输入尺寸。</p>\n<p>算精度设置三组对照：</p>\n<ul>\n<li><p>CPU FP32：CPU 运行单精度浮点数，作为 CPU 性能基准</p></li>\n<li><p>GPU FP32：GPU 运行单精度浮点数，对比同精度下 CPU 与 GPU 的差异</p></li>\n<li><p>GPU BF16：GPU 运行 16 位脑浮点数，测试低精度带来的性能提升</p></li>\n</ul>\n<p>为了减少其他因素干扰，三组配置都只运行一份常驻模型，推理侧固定使用同一组 10 个 CPU 核；模型预热完成后才开始计时，GPU FP32 关闭 TF32，三组最终都输出归一化后的 FP32 向量。</p>\n<p>单独设置 BF16 组的原因在于：BF16 采用 16 位脑浮点数，相比 32 位的 FP32 位宽更低，在支持对应算力的 GPU 上可获得更高计算效率；但精度下降可能导致向量产生数值差异，因此需要同时验证其对最终检索效果的影响。</p>\n<p>测试分为两部分：</p>\n<ul>\n<li><p>离线测试：由调用方主动组织 Batch，对比单条计算耗时与整批数据的处理总时长。</p></li>\n<li><p>在线测试：每个请求只携带一条输入，分别测试逐请求处理和服务端动态组批两种模式。</p></li>\n</ul>\n<p>\n  <span>\n    <img src=\"https://assets.zilliz.com/cms-cn/embeddinggpu_dgx_spark_md_1_36e9342778.png\" alt=\"\" id=\"article-anchor-2\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：文章图片\">\n    <span></span>\n  </span>\n</p>\n<p>基于以上测试环境，首先看离线入库场景的性能表现。</p>\n<h2 id=\"section-02-离线入库实测-gpu-能把-embedding-时长压缩多少\">02 离线入库实测：GPU 能把 Embedding 时长压缩多少？<a class=\"heading-anchor\" href=\"#section-02-离线入库实测-gpu-能把-embedding-时长压缩多少\" aria-label=\"链接到本节：02 离线入库实测：GPU 能把 Embedding 时长压缩多少？\">#</a></h2><p>离线入库的核心目标是压缩全量数据的 Embedding 总时长。我们先从单条数据的计算性能看起，再扩展到批量处理场景。</p>\n<h3 id=\"section-2-1-单条-embedding-gpu-已拉开显著差距\">2.1 单条 Embedding：GPU 已拉开显著差距<a class=\"heading-anchor\" href=\"#section-2-1-单条-embedding-gpu-已拉开显著差距\" aria-label=\"链接到本节：2.1 单条 Embedding：GPU 已拉开显著差距\">#</a></h3><p>测试从文本库、图片库各抽取 300 条样本，每组连续运行五轮，采用串行执行方式（上一条返回后再处理下一条），以 P50（中位耗时）、P95（95 分位耗时，表征长尾延迟）作为延迟衡量指标。最终结果如下：</p>\n<p>单条 Embedding 延迟（P50 / P95，单位：ms）</p>\n<p>\n  <span>\n    <img src=\"https://assets.zilliz.com/cms-cn/embeddinggpu_dgx_spark_md_2_4150cccdca.png\" alt=\"\" id=\"article-anchor-5\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：文章图片\">\n    <span></span>\n  </span>\n</p>\n<p>BGE 文本模型上，CPU FP32 单条中位耗时约 67ms，GPU FP32 降至 10ms 出头，GPU BF16 进一步压缩至 3.5ms 左右。</p>\n<p>CLIP 图片模型上，CPU FP32 中位耗时约 16ms，GPU FP32 降至 6.7ms，GPU BF16 为 3.1ms。</p>\n<p>这说明即使单条串行处理，GPU 也已表现出显著的速度优势。</p>\n<p>但单条性能无法完全代表离线入库的实际效率。实际建库通常采用批量处理模式，将多条数据组成一个 Batch 输入模型，GPU 的并行算力在批量场景下可得到更充分的发挥。</p>\n<h3 id=\"section-2-2-批量处理-batch-size-对整库-embedding-效率的影响\">2.2 批量处理：Batch Size 对整库 Embedding 效率的影响<a class=\"heading-anchor\" href=\"#section-2-2-批量处理-batch-size-对整库-embedding-效率的影响\" aria-label=\"链接到本节：2.2 批量处理：Batch Size 对整库 Embedding 效率的影响\">#</a></h3><p>Batch Size 即模型单次推理处理的数据条数，Batch Size=1 为逐条处理，Batch Size=32 则单次并行处理 32 条数据。</p>\n<p>理论上，批量处理可充分释放 GPU 的并行计算能力，但 Batch Size 并非越大越好：取值过小无法充分占用计算资源，过大则会受显存容量、输入长度、预处理性能等因素约束。因此，本次测试覆盖 1、8、32、64 四档 Batch Size。每组配置按相同顺序处理完整数据集，每档运行三轮，根据整库耗时的中位数选出最快的 Batch，再用选定配置独立跑三轮验证，最终计时包含最后不足完整 Batch 的尾批数据。</p>\n<p>完整数据集 Embedding 耗时</p>\n<p>\n  <span>\n    <img src=\"https://assets.zilliz.com/cms-cn/embeddinggpu_dgx_spark_md_3_65e50f2fbd.png\" alt=\"\" id=\"article-anchor-7\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：文章图片\">\n    <span></span>\n  </span>\n</p>\n<p>注：图片测试计时起点为内存中的压缩 JPEG 数据，覆盖图片解码、预处理、模型推理、数据传输与向量归一化全流程，终点为全部向量在 CPU 内存中可读。整库测试采用 4 个常驻预处理 Worker，单模型实例运行；磁盘 IO、模型加载、向量入库与索引构建耗时不计入统计。</p>\n<p>文本 Embedding 场景下，5183 篇文档的全量处理，CPU FP32 耗时 370.76 秒，GPU FP32 耗时 51.33 秒，速度提升 7.22 倍；GPU BF16 耗时进一步降至 15.68 秒，相对 CPU 提升 23.64 倍。</p>\n<p>图片 Embedding 场景下，3925 张图片的全量处理，CPU FP32 耗时 36.62 秒，GPU FP32 耗时 5.35 秒，GPU BF16 耗时 1.96 秒，分别实现 6.85 倍与 18.65 倍的速度提升。其中 GPU BF16 配置下，每秒可完成约 2000 张图片的 Embedding 处理。</p>\n<h3 id=\"section-2-3-batch-size-并非越大越好\">2.3 Batch Size 并非越大越好<a class=\"heading-anchor\" href=\"#section-2-3-batch-size-并非越大越好\" aria-label=\"链接到本节：2.3 Batch Size 并非越大越好\">#</a></h3><p>不难发现，不同模型与计算配置对应的最优 Batch Size 存在差异。</p>\n<p>例如 CLIP 图片模型在 GPU BF16 配置下，Batch 从 8 提升至 32 时，整库耗时从 2.57 秒降至 1.99 秒；继续提升至 64 时，耗时反而微升至 2.02 秒。</p>\n<p>BGE 文本模型在 GPU BF16 配置下，Batch 8 与 Batch 64 的整库耗时分别为 15.81 秒与 15.82 秒，二者基本持平。而 BGE 在 CPU FP32 配置下，逐条处理反而是本次测试中性能最优的模式。</p>\n<p>因此，实际落地中，Batch Size 的优化需要结合模型特性、输入长度、硬件环境与工程实现实测调优，不存在通用的最优取值。</p>\n<h2 id=\"section-03-在线查询实测-gpu-如何应对高并发请求\">03 在线查询实测：GPU 如何应对高并发请求<a class=\"heading-anchor\" href=\"#section-03-在线查询实测-gpu-如何应对高并发请求\" aria-label=\"链接到本节：03 在线查询实测：GPU 如何应对高并发请求\">#</a></h2><p>在线 Embedding 与离线入库的核心差异，在于请求的到达模式。离线场景下调用方可主动组织批量数据；在线场景下用户请求则是独立零散到达的，经常在系统处理当前请求时，后续请求已进入队列。<strong>也就是说，每次请求的输入数是 1，在途请求数可以大于 1。</strong></p>\n<p>有时候，高 QPS 可能以请求长时间排队为代价，对于实时查询场景不具备实际价值。我们需要的是满足延迟约束前提下的最大稳定吞吐量。</p>\n<p><strong>因此评估在线性能不能仅看单次 Embedding 计算耗时，需同时关注两个核心指标：</strong></p>\n<ul>\n<li><p>P95 延迟：95% 的请求可完成处理的时长，表征服务的延迟水平。</p></li>\n<li><p>QPS：每秒成功处理的请求数量，表征服务的吞吐能力。</p></li>\n</ul>\n<p>延迟预算上，本次测试设置两档延迟预算：</p>\n<ul>\n<li><p>P95 50ms：95% 的请求处理耗时不超过 50ms</p></li>\n<li><p>P95 100ms：95% 的请求处理耗时不超过 100ms</p></li>\n</ul>\n<p>计时从客户端发出请求开始，到客户端收到完整向量结束，包含排队、输入预处理、模型推理和结果回传全流程。客户端与服务端在同一台机器上通过 TCP 回环通信，各自使用独立的 10 个 CPU 核。</p>\n<p>注：该延迟预算仅针对 Embedding 服务，并非 RAG 全链路总延迟。实际业务还需为网络传输、向量检索、大模型生成等环节预留耗时。</p>\n<h3 id=\"section-3-1固定并发测试-确定服务承载区间\">3.1固定并发测试：确定服务承载区间<a class=\"heading-anchor\" href=\"#section-3-1固定并发测试-确定服务承载区间\" aria-label=\"链接到本节：3.1固定并发测试：确定服务承载区间\">#</a></h3><p>正式吞吐量测试前，我们先通过固定并发测试，确定了服务的承载区间。</p>\n<p>固定并发指控制系统内同时处于处理中的请求数量，完成一条即补充一条新请求。测试逐步提升在途请求数，每档运行 60 秒，重复三轮，观测吞吐量与延迟的变化趋势。以 CPU 为例，在 50ms 延迟预算下，文本和图片分别能在固定并发 3 和 2 的档位达标；预算放宽到 100ms 时，最高已测达标并发分别增加到 8 和 6。</p>\n<h3 id=\"section-3-2-持续请求测试-同等延迟下的吞吐量对比\">3.2 持续请求测试：同等延迟下的吞吐量对比<a class=\"heading-anchor\" href=\"#section-3-2-持续请求测试-同等延迟下的吞吐量对比\" aria-label=\"链接到本节：3.2 持续请求测试：同等延迟下的吞吐量对比\">#</a></h3><p>基于固定并发的测试结果，接下来，我们进一步模拟了真实的独立请求到达模式。</p>\n<p>客户端以随机间隔发送请求，到达时间不受上一条请求返回状态影响。每个发送速率档位持续 5 分钟，采用不同随机种子重复三轮。</p>\n<p>结果保留需同时满足以下条件：</p>\n<ol>\n<li><p>三轮测试的 P95 延迟均符合对应预算要求</p></li>\n<li><p>单轮失败率与超时率均不超过 0.1%</p></li>\n<li><p>服务端处理速度匹配客户端发送速度</p></li>\n<li><p>队列无持续积压</p></li>\n</ol>\n<p>最终在逐请求处理与动态组批两种策略中，选取各配置可达到的最高稳定吞吐量，取三轮结果的中位数。由于单请求仅包含一条输入，此处 QPS 等同于每秒生成的向量数量。</p>\n<p>P95 50ms 和 100ms 预算下的最高达标 QPS如下</p>\n<p>\n  <span>\n    <img src=\"https://assets.zilliz.com/cms-cn/embeddinggpu_dgx_spark_md_4_1a1495469e.png\" alt=\"\" id=\"article-anchor-12\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：文章图片\">\n    <span></span>\n  </span>\n</p>\n<p>在 50ms 延迟预算下，GPU FP32 的文本吞吐量约为 CPU 的 16.92 倍，图片吞吐量约为 CPU 的 13.21 倍。GPU BF16 的优势更加明显：文本吞吐量约为 CPU 的 51.31 倍，图片吞吐量约为 CPU 的 23.83 倍。</p>\n<p>以上数据表明，GPU 不仅在离线批量场景下有性能优势，在线实时查询场景中，同等延迟约束下的承载能力也远高于 CPU。</p>\n<p>需要注意：GPU 在线吞吐量的大幅提升，除自身计算能力外，还得益于服务端的请求调度策略。</p>\n<h3 id=\"section-3-3-在线动态组批测试-释放-gpu-并行算力\">3.3 在线动态组批测试：释放 GPU 并行算力<a class=\"heading-anchor\" href=\"#section-3-3-在线动态组批测试-释放-gpu-并行算力\" aria-label=\"链接到本节：3.3 在线动态组批测试：释放 GPU 并行算力\">#</a></h3><p>GPU天然擅长批量计算，但在线场景下客户端单条提交请求，若服务端逐条即时推理，GPU并行算力无法充分利用，利用率偏低。动态组批是解决这一问题的常用方案。</p>\n<p>其核心逻辑是：服务端收到请求后不立即推理，而是暂存至队列，在极短时间窗口内收集更多请求，合并为一个 Batch 后再执行模型推理；推理完成后，将结果分别返回给对应客户端。</p>\n<p>以 BGE 文本模型 GPU BF16 配置、50ms 延迟预算为例，逐请求处理的稳定吞吐量为 316.62 QPS；开启动态组批（最大等待 3ms，最大 Batch 16）后，吞吐量提升至 2467.15 QPS。</p>\n<p>动态组批将吞吐量提升至原有的 7.8 倍，且三轮测试中最差的 P95 延迟仅 36.94ms，满足 50ms 的延迟约束。这也是 GPU 在线场景下吞吐量大幅提升的核心原因之一。</p>\n<p>需要注意：动态组批并非在所有场景下都有效。等待凑批会占用部分延迟预算，若请求到达密度过低，等待开销可能超过批量计算带来的收益。</p>\n<h2 id=\"section-04-bf16-提速后-向量检索质量是否会下降\">04 BF16 提速后，向量检索质量是否会下降？<a class=\"heading-anchor\" href=\"#section-04-bf16-提速后-向量检索质量是否会下降\" aria-label=\"链接到本节：04 BF16 提速后，向量检索质量是否会下降？\">#</a></h2><p>性能是重要的优化维度，但向量检索的准确性是业务的核心前提。如果 Embedding 提速以检索准确率下降为代价，优化便失去了实际价值，为此，我们还对比了三种配置生成的向量在文本检索、图片分类任务中的实际检索性能表现。</p>\n<h3 id=\"section-4-1-文本检索-bf16-对召回效果的影响\">4.1 文本检索：BF16 对召回效果的影响<a class=\"heading-anchor\" href=\"#section-4-1-文本检索-bf16-对召回效果的影响\" aria-label=\"链接到本节：4.1 文本检索：BF16 对召回效果的影响\">#</a></h3><p>文本检索测试基于 SciFact 数据集的 300 条测试查询。</p>\n<p>三组配置分别以对应精度生成查询向量与文档向量，统一在 CPU 上执行 FP32 精确内积搜索，排除近似索引参数的干扰，仅验证 Embedding 精度对检索效果的影响。</p>\n<p>评估采用两个指标：</p>\n<ul>\n<li><p>Recall@10：查询标注的相关文档中，进入结果前 10 名的比例，表征召回能力。</p></li>\n<li><p>nDCG@10：同时考量相关文档的召回与排序位置，表征排序质量。</p></li>\n</ul>\n<p>\n  <span>\n    <img src=\"https://assets.zilliz.com/cms-cn/embeddinggpu_dgx_spark_md_5_1b15f02c30.png\" alt=\"\" id=\"article-anchor-16\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：文章图片\">\n    <span></span>\n  </span>\n</p>\n<p>测试结果显示，三组配置的 Recall@10 完全一致，BF16 的 nDCG@10 未出现下降，略高于另外两组。即在本次 SciFact 文本检索测试中，BF16 未造成召回质量损失。</p>\n<h3 id=\"section-4-2-图片分类-bf16-对图文匹配的影响\">4.2 图片分类：BF16 对图文匹配的影响<a class=\"heading-anchor\" href=\"#section-4-2-图片分类-bf16-对图文匹配的影响\" aria-label=\"链接到本节：4.2 图片分类：BF16 对图文匹配的影响\">#</a></h3><p>图片分类测试基于 Imagenette 验证集的 3925 张图片。</p>\n<p>测试固定采用 CPU FP32 生成的 10 个类别文本向量，分别用三种配置生成图片向量，计算图片与各类别向量的相似度，取最高相似度类别作为预测结果，以 Top-1 准确率评估效果。</p>\n<p>\n  <span>\n    <img src=\"https://assets.zilliz.com/cms-cn/embeddinggpu_dgx_spark_md_6_eb6f43a642.png\" alt=\"\" id=\"article-anchor-18\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：文章图片\">\n    <span></span>\n  </span>\n</p>\n<p>三组配置的分类准确率基本一致，BF16 仅比另外两组多正确分类 1 张图片。</p>\n<p>综合两组测试结果：BF16 生成的向量与 FP32 存在数值差异，但在本次实验的模型、数据集与任务下，未观察到下游任务指标下降。</p>\n<p>（该结论不代表 BF16 在所有模型与业务数据下均无质量损失。对于检索准确性要求高的业务，建议使用自有数据与真实检索任务做对照验证。）</p>\n<h2 id=\"section-05-结论-embedding-硬件选型建议\">05 结论：Embedding 硬件选型建议<a class=\"heading-anchor\" href=\"#section-05-结论-embedding-硬件选型建议\" aria-label=\"链接到本节：05 结论：Embedding 硬件选型建议\">#</a></h2><p>综合以上测试，我们可以得到3个结论：</p>\n<ol>\n<li><p>离线批量入库场景下，GPU 可显著缩短 Embedding 耗时。本次测试中 GPU FP32 整库处理速度比 CPU 快约 7 倍，GPU BF16 快约 18~24 倍。</p></li>\n<li><p>在线实时查询场景下，GPU 可承载更高的请求量。同等 P95 延迟约束下，GPU BF16 的文本与图片服务吞吐量均显著高于 CPU。</p></li>\n<li><p>BF16 精度未在本次测试中造成向量质量下降。SciFact 文本检索与 Imagenette 图片分类指标均未出现下滑。</p></li>\n</ol>\n<p>对应到场景落地中：</p>\n<p><strong>高并发在线 Embedding 服务</strong>，推荐采用 GPU 搭配动态组批的方案。 相比逐条推理，动态组批可合并多用户请求并行计算，大幅提升 GPU 利用率。需注意根据实际流量密度与延迟预算，调优组批等待时间与最大 Batch Size，平衡吞吐量与延迟表现。</p>\n<p><strong>低并发低流量在线服务</strong>，CPU 可能已满足延迟与吞吐量要求。 此类场景无需强制部署 GPU，可先基于真实请求量测试 CPU 的承载能力，再评估硬件升级的必要性。</p>\n<p><strong>高检索质量要求的业务</strong>，建议先以 FP32 建立质量基准，再将 BF16 作为优化方案做对照测试。 验证重点不应局限于向量数值差异，而应关注最终的 Recall@K、排序质量与真实查询的召回效果。</p>\n",
+    "headings": [
+      {
+        "id": "section-01-实验设计-如何公平对比-cpu-和-gpu-的-embedding-性能",
+        "level": 2,
+        "text": "01 实验设计：如何公平对比 CPU 和 GPU 的 Embedding 性能？"
+      },
+      {
+        "id": "section-02-离线入库实测-gpu-能把-embedding-时长压缩多少",
+        "level": 2,
+        "text": "02 离线入库实测：GPU 能把 Embedding 时长压缩多少？"
+      },
+      {
+        "id": "section-2-1-单条-embedding-gpu-已拉开显著差距",
+        "level": 3,
+        "text": "2.1 单条 Embedding：GPU 已拉开显著差距"
+      },
+      {
+        "id": "section-2-2-批量处理-batch-size-对整库-embedding-效率的影响",
+        "level": 3,
+        "text": "2.2 批量处理：Batch Size 对整库 Embedding 效率的影响"
+      },
+      {
+        "id": "section-2-3-batch-size-并非越大越好",
+        "level": 3,
+        "text": "2.3 Batch Size 并非越大越好"
+      },
+      {
+        "id": "section-03-在线查询实测-gpu-如何应对高并发请求",
+        "level": 2,
+        "text": "03 在线查询实测：GPU 如何应对高并发请求"
+      },
+      {
+        "id": "section-3-1固定并发测试-确定服务承载区间",
+        "level": 3,
+        "text": "3.1固定并发测试：确定服务承载区间"
+      },
+      {
+        "id": "section-3-2-持续请求测试-同等延迟下的吞吐量对比",
+        "level": 3,
+        "text": "3.2 持续请求测试：同等延迟下的吞吐量对比"
+      },
+      {
+        "id": "section-3-3-在线动态组批测试-释放-gpu-并行算力",
+        "level": 3,
+        "text": "3.3 在线动态组批测试：释放 GPU 并行算力"
+      },
+      {
+        "id": "section-04-bf16-提速后-向量检索质量是否会下降",
+        "level": 2,
+        "text": "04 BF16 提速后，向量检索质量是否会下降？"
+      },
+      {
+        "id": "section-4-1-文本检索-bf16-对召回效果的影响",
+        "level": 3,
+        "text": "4.1 文本检索：BF16 对召回效果的影响"
+      },
+      {
+        "id": "section-4-2-图片分类-bf16-对图文匹配的影响",
+        "level": 3,
+        "text": "4.2 图片分类：BF16 对图文匹配的影响"
+      },
+      {
+        "id": "section-05-结论-embedding-硬件选型建议",
+        "level": 2,
+        "text": "05 结论：Embedding 硬件选型建议"
+      }
+    ],
+    "textLength": 6114,
+    "readingMinutes": 14,
+    "sourceId": "zilliz-blog",
+    "sourceUrl": "https://zilliz.com.cn/blog/gpu-embedding-benchmark-dgx-spark",
+    "ruleId": "zilliz",
+    "ruleVersion": "1",
+    "engineVersion": "radar-reader-2",
+    "contentHash": "f6f345ae61e38cab0f6c966c1e4d8de1baf29fa6596dda01d484ca1a77b418f3",
+    "fetchedAt": "2026-12-09T02:26:41.526Z",
+    "checkedAt": "2026-12-09T02:26:41.526Z",
+    "nextRetryAt": "2027-01-08T02:26:41.526Z",
+    "warnings": []
+  }
+}

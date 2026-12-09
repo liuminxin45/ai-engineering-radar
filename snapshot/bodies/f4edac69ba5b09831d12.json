@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "body": {
+    "articleId": "f4edac69ba5b09831d12",
+    "status": "ready",
+    "html": "<p>最近几天，Jev 几乎在社交网络刷屏了。</p>\n<p>相比传统完整输入-完整输出的大模型，它的特殊之处在于：给它上下文，再告诉它要判断什么，<strong>它会直接返回选择、分数或者真假判断。省掉长篇生成后，判断可以快到毫秒级，token 价格也更低。</strong></p>\n<p>\n  <span>\n    <img src=\"https://assets.zilliz.com/cms-cn/jev_agent_md_2_e9b697b9c4.gif\" alt=\"\" id=\"article-anchor-1\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：文章图片\">\n    <span></span>\n  </span>\n</p>\n<p>那么，Jev 的场景落地甜蜜点在哪里？</p>\n<p>我首先想到的是Agent场景的搜索。在线搜索对延迟和成本都很敏感，而现在的搜索系统里，不管是搜文档、给搜索结果做排序，都要直接调用大模型。如果这些判断能更快完成，Agent的在线搜索的设计也会有更多空间。</p>\n<p><strong>那么，Jev 能在多大程度上改变搜索里的模型调用？</strong></p>\n<p>基于我们的几个开源项目，我把 Jev 接进三个项目，做了一轮深度、定量测评。</p>\n<h2 id=\"section-01-agentic-search-效果持平-llm-决策更快\">01 Agentic Search：效果持平 LLM，决策更快<a class=\"heading-anchor\" href=\"#section-01-agentic-search-效果持平-llm-决策更快\" aria-label=\"链接到本节：01 Agentic Search：效果持平 LLM，决策更快\">#</a></h2><p>2025 年，OpenAI 的 Deep Research 带火了「Agentic Search」，既 Agent 一边搜索，一边根据已经拿到的信息决定下一步。</p>\n<p>比如问：某部电影的导演出生在哪座城市？</p>\n<p>第一轮只查到导演是谁，还得继续搜。找到出生地以后，就可以停了。</p>\n<p>借鉴这个概念，我们当时也推出了开源项目DeepSearcher，让 Agent 围绕私有数据反复搜索、整理信息，再回答复杂问题。</p>\n<p>\n  <span>\n    <img src=\"https://assets.zilliz.com/cms-cn/jev_agent_md_3_cc79980b30.png\" alt=\"\" id=\"article-anchor-3\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：文章图片\">\n    <span></span>\n  </span>\n</p>\n<p>这次，我们直接沿用它的测试数据，拿 100 道多跳问题，让 Jev 和 DeepSeek V4 Flash 看完全相同的搜索记录，再判断是否继续搜索。</p>\n<p>结果是：<strong>两边最终证据召回的 Recall@5 都是 93.25%，平均搜索轮数也几乎相同。</strong> 也就是说，在这个任务上，把负责停止判断的 DeepSeek V4 Flash 换成 Jev，没有影响最终的搜索质量。</p>\n<p><strong>但判断耗时从平均2.23 秒降到了 0.55 秒，</strong> API 响应速度大约提高了 4 倍；按本次实验的调用量估算，费用大约降到原来的七分之一。</p>\n<p>\n  <span>\n    <img src=\"https://assets.zilliz.com/cms-cn/jev_agent_md_4_820a290733.png\" alt=\"\" id=\"article-anchor-4\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：文章图片\">\n    <span></span>\n  </span>\n</p>\n<p>不难发现，在这类任务上，Jev 可以直接替换负责 decision routing 的通用 LLM。</p>\n<p>因为系统不是让模型回答用户问题，也不需要它生成分析过程。每轮要判断的事情始终很固定：<strong>根据当前已经拿到的证据，现在应该继续搜索，还是停止？</strong> 我们只要给定搜索状态，再返回一个结构化判断就够了。</p>\n<p>不过，停止还是继续，本质上仍然是一个相对简单的判断。</p>\n<p>接下来我们把任务变难。</p>\n<h2 id=\"section-02-agent记忆重排-jev-有明显提升-但还没追上专用-reranker\">02 Agent记忆重排：Jev 有明显提升，但还没追上专用 reranker<a class=\"heading-anchor\" href=\"#section-02-agent记忆重排-jev-有明显提升-但还没追上专用-reranker\" aria-label=\"链接到本节：02 Agent记忆重排：Jev 有明显提升，但还没追上专用 reranker\">#</a></h2><p>我们之前在公开检索数据集上测过 Jev，它和专用 reranker 的表现很接近，甚至超过它。详见：</p>\n<p><a href=\"https://zilliz.com.cn/blog/jevrerank\" target=\"_blank\" rel=\"noopener noreferrer\">实验对比｜爆火的Jev能替代Rerank模型吗？</a></p>\n<p>但公开 benchmark 的结果有一个问题：<strong>它不一定能代表模型进入真实私有业务数据后的表现。</strong></p>\n<p>所以第二组实验，我们没有继续使用公开通用检索数据，而是换成了 Coding Agent 的记忆搜索。</p>\n<p>我们做的开源项目MemSearch，可以给 Claude Code、Codex 这类 Coding Agent 提供持久记忆。在这个项目中，用户的开发对话和经验保存在 Markdown 文件里，换一次会话，也能找回之前的上下文。</p>\n<p>比如用户问：</p>\n<blockquote>\n<p>上次这个项目的集成测试连不上数据库，最后是怎么修好的？上次这个项目的集成测试连不上数据库，最后是怎么修好的？</p>\n</blockquote>\n<p>初始召回出来的记忆里，可能同时包含测试命令、数据库配置、过去的报错记录，以及真正解决过这个问题的排障记录。</p>\n<p>这些内容都可能出现“数据库”“测试”等关键词。</p>\n<p>但真正应该排在最前面的，是包含某一次故障原因和有效解决方案的那段记忆。</p>\n<p>这次我们使用 MemSearch 原有的2,172 道问题，中英文一起测试。前面的候选召回完全相同，都使用 BGE M3 dense embedding；重排阶段分别测试不重排、Jev，以及专用 reranker Voyage rerank-3。</p>\n<p>结果是：</p>\n<p><strong>不做重排时 Recall@5 为 74.71%，Jev 把它提高到了 79.41%，Voyage rerank-3 则达到了 81.87%。</strong></p>\n<p>\n  <span>\n    <img src=\"https://assets.zilliz.com/cms-cn/jev_agent_md_5_7c259c571e.png\" alt=\"\" id=\"article-anchor-6\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：文章图片\">\n    <span></span>\n  </span>\n</p>\n<p>也就是说，在特殊专用领域，Jev 确实能把更相关的记忆往前排，而且提升并不小；但<strong>无论整体结果还是把正确结果推到最前面的能力，都还没有追上 Voyage rerank-3。</strong></p>\n<p>这个差距在中英文数据里都存在。更重要的是，<strong>这一组实验里 Jev 也没有表现出明显的任务成本优势。</strong></p>\n<p>背后的原因可能在于，有些 rerank 问题需要一定的推理，里面有一些复杂的隐藏过程。Jev 对这类问题的处理和训练可能还不够。这个问题我们可以看接下来的实验，更能展现出来。</p>\n<h2 id=\"section-03-多跳图检索-超过-gpt-4o-mini-但落后于gpt-5-mini\">03 多跳图检索：超过 GPT-4o-mini，但落后于GPT-5-mini<a class=\"heading-anchor\" href=\"#section-03-多跳图检索-超过-gpt-4o-mini-但落后于gpt-5-mini\" aria-label=\"链接到本节：03 多跳图检索：超过 GPT-4o-mini，但落后于GPT-5-mini\">#</a></h2><p>第三个是我们之前做的开源项目Vector Graph RAG。它把向量检索和实体关系图结合起来，让搜索能沿着线索多走几步，找到一篇文档里凑不齐的答案。</p>\n<blockquote>\n<p>比如问：《书 A》的作者出生在哪儿？</p>\n</blockquote>\n<p>搜索先召回一批候选关系：书 A 由出版社 C 出版、作者 B 获过某个奖、书 A 的作者是 B、作者 B 出生于城市 D。它们都与书或作者有关，但对回答这个问题的价值不同。</p>\n<p>关系重排要做的，就是把有用的关系排到前面。用这个简化例子来看：</p>\n<p>\n  <span>\n    <img src=\"https://assets.zilliz.com/cms-cn/jev_agent_md_6_5e639b296c.png\" alt=\"\" id=\"article-anchor-8\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：文章图片\">\n    <span></span>\n  </span>\n</p>\n<p>出生地关系直接提供答案，书与作者的关系负责把问题连接到正确的人，两条都应该靠前。出版、获奖这些关系则可以靠后，或在筛选时去掉。</p>\n<p>系统再按排好的关系找回关联原文，把更有用的证据放到前面。这次让 Jev 接手的，就是原来由大模型完成的关系重排与筛选。</p>\n<p>\n  <span>\n    <img src=\"https://assets.zilliz.com/cms-cn/jev_agent_md_7_5c4d07c1aa.png\" alt=\"\" id=\"article-anchor-9\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：文章图片\">\n    <span></span>\n  </span>\n</p>\n<p>关系筛选一直是我们这个项目里，搜索流程中较慢的一步：候选多，输入长，还要等待大模型生成结果。这也是我们想要尝试用 Jev 替换它的原因。</p>\n<p>\n  <span>\n    <img src=\"https://assets.zilliz.com/cms-cn/jev_agent_md_8_91ef85054f.png\" alt=\"\" id=\"article-anchor-10\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：文章图片\">\n    <span></span>\n  </span>\n</p>\n<p><strong>在MuSiQue 和 HotpotQA 上各跑 500 道问题后，Jev 的结果都超过了经典的 GPT-4o-mini，但没有追平上一代的 GPT-5-mini。</strong></p>\n<p>在 HotpotQA 上，它离 GPT-5-mini 只差1 个百分点；到了更难的 MuSiQue，差距拉到了4.13 个百分点。HippoRAG 2 的历史成绩也更高。</p>\n<p>因此，我的判断是：<strong>Jev 已经能承担关系筛选，但复杂多跳的情况，我仍会选更强的生成模型</strong>。或者直接放弃 Vector Graph RAG 方案，转向 Agentic Search + Jev 方案。</p>\n<p>因为这次测试的是复杂的关系的重排序。这里召回的候选关系会有时候会很多，而且里边的关系错综复杂。大语言模型处理的好，是因为它有思考的过程。而 Jev 模型的架构天然不支持它的这种思考的方式。在这种复杂的场景下，落后也是正常。</p>\n<p>\n  <span>\n    <img src=\"https://assets.zilliz.com/cms-cn/jev_agent_md_9_42c46cbc8f.png\" alt=\"\" id=\"article-anchor-11\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：文章图片\">\n    <span></span>\n  </span>\n</p>\n<p>成本算下来，Jev 每千题约3.15 美元，接近 GPT-4o-mini 的估算成本，低于 GPT-5-mini 的6 到 9 美元。HippoRAG 2 的 API 方案还可能更便宜。</p>\n<p><strong>当然，本场景下，Jev 的也有一些优势，Jev 这个请求的时延响应是几个方案里最快的，</strong> 如果你追求极致的速度，可以接受一定的损失，它也是一个可以接受的方案。</p>\n<h2 id=\"section-04-更多思考\">04 更多思考<a class=\"heading-anchor\" href=\"#section-04-更多思考\" aria-label=\"链接到本节：04 更多思考\">#</a></h2><p>总而言之，Jev并不擅长负责推理，但比较擅长把频繁、输出简短的语义判断做得更快。除了这次测的场景，数据筛选、质量评估、语义缓存、查询路由，以及带业务条件的重排场景，都是Jev的优势场景。</p>\n<p>过去，要实现这种低成本、高效率，我们需要为不同任务分别训练、维护专用小模型；现在，工具选择、Skill 调用、浏览器操作等决策，都能交给同一个模型，通过上下文和判断标准适配，从而简化系统的架构。</p>\n<h2 id=\"section-实验细节和相关链接\">实验细节和相关链接<a class=\"heading-anchor\" href=\"#section-实验细节和相关链接\" aria-label=\"链接到本节：实验细节和相关链接\">#</a></h2><p>DeepSearcher：停止判断实验、代码与记录：</p>\n<p>https://github.com/zc277584121/deepsearcher/tree/experiment/jevsearch-stopping/evaluation/jev_stopping</p>\n<p>MemSearch：Jev 重排集成与评测：</p>\n<p>https://github.com/zilliztech/memsearch/pull/758</p>\n<p>Vector Graph RAG：Jev 关系筛选、实验与成本估算：</p>\n<p>https://github.com/zilliztech/vector-graph-rag/pull/48</p>\n<p>Jev 官方介绍：</p>\n<p>https://typesafe.ai/blog/introducing-system-one-models-and-jev</p>\n<p>Jev 接口文档：</p>\n<p>https://docs.typesafe.ai/introduction</p>\n<p>用 Jev 驱动浏览器的社区项目：</p>\n<p>https://github.com/browser-use/jev-ultrafast</p>\n",
+    "headings": [
+      {
+        "id": "section-01-agentic-search-效果持平-llm-决策更快",
+        "level": 2,
+        "text": "01 Agentic Search：效果持平 LLM，决策更快"
+      },
+      {
+        "id": "section-02-agent记忆重排-jev-有明显提升-但还没追上专用-reranker",
+        "level": 2,
+        "text": "02 Agent记忆重排：Jev 有明显提升，但还没追上专用 reranker"
+      },
+      {
+        "id": "section-03-多跳图检索-超过-gpt-4o-mini-但落后于gpt-5-mini",
+        "level": 2,
+        "text": "03 多跳图检索：超过 GPT-4o-mini，但落后于GPT-5-mini"
+      },
+      {
+        "id": "section-04-更多思考",
+        "level": 2,
+        "text": "04 更多思考"
+      },
+      {
+        "id": "section-实验细节和相关链接",
+        "level": 2,
+        "text": "实验细节和相关链接"
+      }
+    ],
+    "textLength": 3580,
+    "readingMinutes": 8,
+    "sourceId": "zilliz-blog",
+    "sourceUrl": "https://zilliz.com.cn/blog/jev-agent",
+    "ruleId": "zilliz",
+    "ruleVersion": "1",
+    "engineVersion": "radar-reader-2",
+    "contentHash": "d0454b638c8f0757fa720ecc3325374663e94a3b1a70de6c57e9a3f8ebc6cc1d",
+    "fetchedAt": "2026-12-09T02:27:00.161Z",
+    "checkedAt": "2026-12-09T02:27:00.161Z",
+    "nextRetryAt": "2027-01-08T02:27:00.161Z",
+    "warnings": []
+  }
+}

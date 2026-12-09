@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "body": {
+    "articleId": "ef03a81a2ef9f73a5937",
+    "status": "ready",
+    "html": "<p>升级到 Milvus 3.0，应该什么时候开启 Storage V3？同样是 256 个 vCPU，QueryNode 是数量多一些好，还是单节点配置高一些好？节点重启后，如何避免反复从对象存储加载数据，影响线上搜索性能？</p>\n<p>这些都是近期 Milvus 社区用户比较关心的问题。对于已经在生产环境中使用 Milvus 的团队来说，除了会关心产品新功能，如何平稳升级、合理分配资源、降低运维成本，也是日常使用中绕不开的话题。</p>\n<p>本期社区问答，我们整理了 11 月大家关注的 10 个技术问题，分享在此：</p>\n<h2 id=\"section-01-版本升级与迁移\">01 版本升级与迁移<a class=\"heading-anchor\" href=\"#section-01-版本升级与迁移\" aria-label=\"链接到本节：01 版本升级与迁移\">#</a></h2><h3 id=\"section-q1-升级到-milvus-3-0-时-应该什么时候开启-storage-v3\">Q1：升级到 Milvus 3.0 时，应该什么时候开启 Storage V3？<a class=\"heading-anchor\" href=\"#section-q1-升级到-milvus-3-0-时-应该什么时候开启-storage-v3\" aria-label=\"链接到本节：Q1：升级到 Milvus 3.0 时，应该什么时候开启 Storage V3？\">#</a></h3><p>Milvus 3.0 默认不会开启 Storage V3，需要用户手动启用。不过，我们并不建议所有用户在升级时就立即开启这项功能。具体来说：</p>\n<p>如果是在现有集群上直接升级（In-place Upgrade），建议先完成版本升级，再开启 Storage V3。</p>\n<p>这样做主要是为了给升级过程留出回滚空间。升级到 3.0 后，可以先观察业务运行情况，检查应用是否正常、数据是否一致，确认没有问题之后再开启 Storage V3。一旦开启，就无法再通过原有的方式回滚了。因此，升级前最好也做好数据备份，以备不时之需。</p>\n<p>如果采用备份恢复的方式迁移，则建议在新集群上提前开启 Storage V3。</p>\n<p>这样，在将 binlog 备份恢复到 Milvus 3.0 集群时，数据就会直接以 V3 格式写入 Segment，无需再单独进行一次格式转换。在此期间，原有集群仍然可以正常对外提供服务，等新集群验证通过后，再正式切换业务流量。</p>\n<p>开启 Storage V3 的方式也很简单，将 common.storage.useLoonFFI 设置为 true 即可。</p>\n<h3 id=\"section-q2-服务端从-milvus-2-6-升级到-3-0-后-pymilvus-也必须升级吗\">Q2：服务端从 Milvus 2.6 升级到 3.0 后，PyMilvus 也必须升级吗？<a class=\"heading-anchor\" href=\"#section-q2-服务端从-milvus-2-6-升级到-3-0-后-pymilvus-也必须升级吗\" aria-label=\"链接到本节：Q2：服务端从 Milvus 2.6 升级到 3.0 后，PyMilvus 也必须升级吗？\">#</a></h3><p>不一定要立即升级。对于数据插入、向量搜索、标量查询、集合管理等基础操作，旧版本的 PyMilvus 通常仍然可以使用。</p>\n<p>不过，从兼容性和长期使用的角度出发，我们还是建议 SDK 和服务端保持版本一致：Milvus 2.6.x 搭配 PyMilvus 2.6.x，Milvus 3.0.x 搭配 PyMilvus 3.0.x。</p>\n<p>如果已经有升级 Milvus 3.0 的计划，可以先使用目标版本的 SDK 和服务端，对应用中实际涉及的 API 调用做一次完整测试。</p>\n<h3 id=\"section-q3-已经创建好的集合-如何更换向量索引\">Q3：已经创建好的集合，如何更换向量索引？<a class=\"heading-anchor\" href=\"#section-q3-已经创建好的集合-如何更换向量索引\" aria-label=\"链接到本节：Q3：已经创建好的集合，如何更换向量索引？\">#</a></h3><p>更换向量索引并不意味着要重新导入原有数据。Milvus 支持直接基于现有数据重建索引。不过，在具体操作之前，需要先考虑一个问题：业务能否接受搜索服务暂时中断？</p>\n<p>如果业务允许短暂停机，可以安排一个维护窗口，先释放（Release）集合，再删除旧索引，在原有向量字段上创建新索引，最后重新加载集合。整个过程不会影响集合中的原始数据。</p>\n<p>如果希望尽早恢复搜索服务，也可以考虑异步构建索引，例如在 PyMilvus 的索引创建接口中设置 sync=False。不过，此时部分 Segment 可能还没有完成索引构建，搜索延迟可能会有所增加。因此，正式恢复业务流量之前，最好先测试一下搜索性能。</p>\n<p>如果线上搜索服务不能中断，则更适合采用新旧集合并行的方式。保留原有集合继续提供搜索服务，同时创建一个新的集合，导入数据、构建新索引并完成加载。</p>\n<p>这个过程中，需要保证新旧集合之间的写入和删除操作保持同步。等新集合的搜索结果和性能都验证通过后，再将客户端使用的集合别名（Alias）指向新集合，即可完成流量切换。这种方式对线上业务的影响更小，但在迁移期间需要同时维护两个集合，因此也要提前预留足够的资源。</p>\n<h2 id=\"section-02-集群运维与性能优化\">02 集群运维与性能优化<a class=\"heading-anchor\" href=\"#section-02-集群运维与性能优化\" aria-label=\"链接到本节：02 集群运维与性能优化\">#</a></h2><p>集群部署完成只是第一步。随着业务量增长，如何扩缩容、怎样分配计算资源，以及如何降低节点重启对线上业务的影响，往往才是生产环境中更复杂的问题。</p>\n<h3 id=\"section-q4-在-kubernetes-上部署-milvus-应该选择-helm-还是-milvus-operator\">Q4：在 Kubernetes 上部署 Milvus，应该选择 Helm 还是 Milvus Operator？<a class=\"heading-anchor\" href=\"#section-q4-在-kubernetes-上部署-milvus-应该选择-helm-还是-milvus-operator\" aria-label=\"链接到本节：Q4：在 Kubernetes 上部署 Milvus，应该选择 Helm 还是 Milvus Operator？\">#</a></h3><p>两种方式都可以用于部署和管理 Milvus，但它们各自适合的场景有所不同。</p>\n<p>对于生产环境，我们更推荐使用 Milvus Operator，即使你目前只有一个 Milvus 集群。</p>\n<p>因为Operator 的优势主要体现在集群的日常管理上。它会持续监控集群的实际运行状态，并根据 Milvus 自定义资源中声明的配置进行调整，让实际状态与预期状态保持一致。</p>\n<p>比如，某个租户的搜索流量增长了，需要增加对应 QueryNode 资源池的计算能力。此时只需调整该资源池的副本数量，原有的资源配置和调度策略都可以继续沿用。集群滚动升级等操作也可以由 Operator 协调完成。</p>\n<p>此外，对于 etcd、MinIO 等随 Milvus 一起部署的依赖组件，Operator 还提供了 deletionPolicy 和 pvcDeletion 等配置项。删除 Milvus 实例时，可以根据实际需要决定是否保留这些服务及其数据卷，避免误删仍然需要的数据。</p>\n<p>相比之下，Helm 的部署方式更加轻量，不需要额外引入 Milvus Controller 或自定义资源定义（CRD）。</p>\n<p>如果只是做产品评估、集群配置很少发生变化，或者团队本身已经建立了一套成熟的 Helm + GitOps 运维体系，那么继续使用 Helm 也没什么问题。Helm 同样支持组件扩缩容和集群升级。只要现有运维流程能够妥善处理这些变更，并且已经充分验证过发布及故障恢复流程，就可以将其用于生产环境。</p>\n<h3 id=\"section-q5-总共-256-个-vcpu-部署-4-个-64-核-querynode-还是-8-个-32-核-querynode-更好\">Q5：总共 256 个 vCPU，部署 4 个 64 核 QueryNode，还是 8 个 32 核 QueryNode 更好？<a class=\"heading-anchor\" href=\"#section-q5-总共-256-个-vcpu-部署-4-个-64-核-querynode-还是-8-个-32-核-querynode-更好\" aria-label=\"链接到本节：Q5：总共 256 个 vCPU，部署 4 个 64 核 QueryNode，还是 8 个 32 核 QueryNode 更好？\">#</a></h3><p>在总计算资源相同的情况下，两种部署方式的区别并不只是节点数量，还会影响集群扩缩容的灵活性，以及单个节点重启时对整体服务的影响。</p>\n<p>假设其中一个 QueryNode 需要重启，两种方案暂时损失的计算资源分别为：</p>\n<div class=\"markdown-table-wrap\"><table>\n<thead>\n<tr><th>部署方案</th><th>单节点重启时暂时不可用的 vCPU</th><th>占总计算资源的比例</th></tr>\n</thead>\n<tbody>\n<tr><td>4 × 64 vCPU</td><td>64</td><td>25%</td></tr>\n<tr><td>8 × 32 vCPU</td><td>32</td><td>12.50%</td></tr>\n</tbody>\n</table></div>\n<p>从这个角度来看，节点数量更多、单节点规格更小的方案，能够提供更灵活的扩缩容粒度，单个节点重启时暂时损失的计算资源也更少。</p>\n<p>因此，在内存和剩余计算资源都足够的前提下，我们建议优先测试 8 个 32-vCPU QueryNode 的方案。</p>\n<p>不过，这并不代表节点越多越好。每个 QueryNode 都需要有足够的内存来容纳分配给自己的 Segment 和索引。如果 32-vCPU 节点的内存比较紧张，而 64-vCPU 节点能够提供更充足的单节点内存，那么后者同样是个不错的选项。</p>\n<p>实际搜索性能还会受到副本部署方式、Segment 分布和剩余资源容量等因素的影响，不能简单地根据 CPU 数量来判断。</p>\n<p>比较稳妥的做法是，在保持数据集、索引配置、分片数量、副本数量和搜索负载一致的情况下，分别测试两种部署方案，重点关注两个场景：</p>\n<ul>\n<li><p>集群正常运行时： 能够稳定支撑的 QPS，以及 p99 搜索延迟。</p></li>\n<li><p>集群滚动重启时： QPS 和 p99 延迟的变化、搜索请求错误率，以及性能恢复到正常水平所需的时间。</p></li>\n</ul>\n<p>如果两种方案的搜索延迟差异明显，还可以进一步检查 Segment 在各个 QueryNode 上的分布情况、每次搜索涉及的 QueryNode 数量，以及单个 QueryNode 是否存在内存不足或搜索请求排队的问题。</p>\n<p>最终还是要结合自己的业务负载和实际压测结果，找到更合适的节点配置。</p>\n<h3 id=\"section-q6-给-querynode-挂载持久化存储卷-能否在重启后直接复用本地缓存\">Q6：给 QueryNode 挂载持久化存储卷，能否在重启后直接复用本地缓存？<a class=\"heading-anchor\" href=\"#section-q6-给-querynode-挂载持久化存储卷-能否在重启后直接复用本地缓存\" aria-label=\"链接到本节：Q6：给 QueryNode 挂载持久化存储卷，能否在重启后直接复用本地缓存？\">#</a></h3><p>这个问题需要先区分两种情况：重启的是容器，还是整个 Pod 被替换了。</p>\n<p>Milvus 的 QueryNode 默认以 Kubernetes Deployment 的方式运行。如果只是容器重启，QueryNode 的内存缓存虽然会丢失，但保存在 emptyDir 中的本地文件仍然存在，因为这些文件的生命周期与 Pod 一致。</p>\n<p>但如果整个 Pod 被删除并重新创建，即使新的 Pod 被调度到原来的物理节点上，也会获得一个全新的 emptyDir，无法继续使用原来的本地文件。</p>\n<p>为了让 QueryNode 在 Pod 被替换后仍有机会复用本地数据，从 v1.3.9 开始，Milvus Operator 提供了可选的 StatefulSet 部署模式，可以为每个 QueryNode Pod 分配独立的持久卷声明（PVC）。</p>\n<p>在这种模式下，只要底层存储支持，重新创建的同序号 Pod 就可以重新挂载原来的 PVC。如果使用的是本地 NVMe 存储，则需要将 Pod 调度回原来的节点。</p>\n<p>需要注意的是，能够重新挂载原来的存储卷，并不等于一定能够复用其中的缓存。</p>\n<p>实际能否复用，还取决于 Milvus 保留了哪些本地文件、新 Pod 被分配到了哪些 Segment，以及当前 Milvus 版本和索引类型对应的加载逻辑是否会利用已有文件。</p>\n<p>另外，集群缩容时，Operator 会删除不再使用的 PVC。如果之后再次扩容，新增的 QueryNode 使用的仍然是新分配的存储卷。</p>\n<h3 id=\"section-q7-如何减少-querynode-重启时的搜索延迟波动-以及对对象存储的重复读取\">Q7：如何减少 QueryNode 重启时的搜索延迟波动，以及对对象存储的重复读取？<a class=\"heading-anchor\" href=\"#section-q7-如何减少-querynode-重启时的搜索延迟波动-以及对对象存储的重复读取\" aria-label=\"链接到本节：Q7：如何减少 QueryNode 重启时的搜索延迟波动，以及对对象存储的重复读取？\">#</a></h3><p>QueryNode 重启时，用户通常比较关心两个问题：一是线上搜索性能会不会受到影响，二是节点恢复时，是否需要重新从对象存储加载大量数据。</p>\n<p>这两个问题虽然都发生在节点恢复过程中，但解决思路并不完全相同。</p>\n<p>先来看如何保障线上搜索服务的稳定性。</p>\n<p>如果需要对某个节点进行计划内维护，在排空节点（Drain）之前，应确保该节点之外至少还有一个完整且已经加载的集合副本，可以继续对外提供搜索服务。</p>\n<p>需要注意，一个集合副本可能分布在多个 QueryNode 上，因此不能仅仅确认还有其他 QueryNode 在运行，还要确认剩余节点能够提供完整的副本，并且有足够的资源支撑当前业务流量。</p>\n<p>Milvus v2.6 默认开启了 queryCoord.enableStoppingBalance。在节点正常退出的过程中，应为 QueryCoord 提供健康的目标节点，以及足够的时间来完成 Segment 和 Channel 的迁移。</p>\n<p>实际操作时，建议每次只排空一个节点，等 p99 搜索延迟恢复到正常水平后，再继续维护下一个节点。</p>\n<p>再来看节点恢复过程中，如何减少重复的数据加载。</p>\n<p>为了弄清楚不同重启方式对缓存和对象存储访问的影响，建议在相同的搜索负载下，分别测试以下三种情况：</p>\n<ul>\n<li><p>在原有 Pod 中重启容器。</p></li>\n<li><p>在原有物理节点上重新创建 Pod。</p></li>\n<li><p>将新的 Pod 调度到另一台物理节点上。 这三种情况下，本地缓存能够保留的程度并不相同。尤其是第三种，即使新的 Pod 能够重新挂载原来的 PVC，也无法继续使用原宿主机操作系统中的页缓存（Page Cache）。</p></li>\n</ul>\n<p>测试时，可以重点观察从对象存储读取的数据量、Segment 加载耗时，以及 p99 搜索延迟恢复到正常水平所需的时间。</p>\n<p>这几项指标最好结合起来看。因为即使新的 QueryNode 仍然在大量下载数据，只要其他健康副本能够正常承接流量，应用侧的 p99 搜索延迟也有可能始终保持稳定。</p>\n<p>如果使用了分层存储（Tiered Storage），还可以进一步考虑缓存预热策略。Milvus 从 2.6开始支持集群级别的预热配置，从 2.6 开始，还可以针对不同集合、字段和索引单独配置预热策略。目前，各类数据的默认预热策略如下：</p>\n<div class=\"markdown-table-wrap\"><table>\n<thead>\n<tr><th>数据类型</th><th>默认预热策略</th></tr>\n</thead>\n<tbody>\n<tr><td>向量索引</td><td>sync（同步预热）</td></tr>\n<tr><td>标量索引</td><td>sync（同步预热）</td></tr>\n<tr><td>标量字段</td><td>sync（同步预热）</td></tr>\n<tr><td>原始向量字段</td><td>disable（不预热）</td></tr>\n</tbody>\n</table></div>\n<p>如果业务经常需要在搜索结果中返回原始向量，而且对首次查询的延迟比较敏感，可以考虑将原始向量字段的预热策略也设置为 sync。</p>\n<p>这样，原本需要等到查询发生时才进行的数据读取，就可以提前到 Segment 加载阶段完成，从而减少首次查询时的额外开销。</p>\n<p>当然，提前加载也有代价：Segment 的加载时间会变长，缓存压力会增加，甚至可能提前加载一些业务根本不会访问的数据。</p>\n<p>因此，没有必要为了降低首次查询延迟，就一律对所有原始向量开启预热。根据实际查询需求来配置，通常更合适。</p>\n<h2 id=\"section-03-依赖组件维护与安全\">03 依赖组件维护与安全<a class=\"heading-anchor\" href=\"#section-03-依赖组件维护与安全\" aria-label=\"链接到本节：03 依赖组件维护与安全\">#</a></h2><p>除了 Milvus 自身的功能和性能，社区用户也比较关注底层依赖组件的维护情况。尤其是在生产环境中，一个第三方组件的镜像变更或安全漏洞，都可能涉及整个集群的运维调整。</p>\n<h3 id=\"section-q8-考虑到-minio-社区的维护情况-milvus-用户是否需要更换对象存储方案\">Q8：考虑到 MinIO 社区的维护情况，Milvus 用户是否需要更换对象存储方案？<a class=\"heading-anchor\" href=\"#section-q8-考虑到-minio-社区的维护情况-milvus-用户是否需要更换对象存储方案\" aria-label=\"链接到本节：Q8：考虑到 MinIO 社区的维护情况，Milvus 用户是否需要更换对象存储方案？\">#</a></h3><p>如果现有集群中的 MinIO 运行稳定，能够满足业务需求，目前没有必要仅仅因为社区维护方面的担忧就更换对象存储。</p>\n<p>Milvus 团队会继续维护 Helm Chart 中默认的 MinIO 镜像配置，并在镜像来源发生变化时进行相应更新。目前，Milvus Helm Chart 的 master 分支已经将 MinIO 镜像指向 milvusdb/minio。</p>\n<p>对于在离线或隔离网络环境中部署 Milvus 的用户，只需要根据实际使用的 Helm Chart 版本，将其中指定的镜像及对应 Tag 同步到内部镜像仓库即可。</p>\n<p>如果是在公有云上部署 Milvus，我们则更推荐直接使用云厂商提供的托管对象存储服务，例如 AWS S3、Google Cloud Storage 或 Azure Blob Storage。</p>\n<p>Milvus 本身就支持这些对象存储服务。对于已经使用公有云的团队来说，直接使用托管服务，也可以省去自行部署和维护 MinIO 的工作。</p>\n<h3 id=\"section-q9-nginx-的-http-2-安全漏洞-cve-2026-123633-会影响通过-grpc-使用-milvus-sdk-的用户吗\">Q9：NGINX 的 HTTP/2 安全漏洞（CVE-2026-123633），会影响通过 gRPC 使用 Milvus SDK 的用户吗？<a class=\"heading-anchor\" href=\"#section-q9-nginx-的-http-2-安全漏洞-cve-2026-123633-会影响通过-grpc-使用-milvus-sdk-的用户吗\" aria-label=\"链接到本节：Q9：NGINX 的 HTTP/2 安全漏洞（CVE-2026-123633），会影响通过 gRPC 使用 Milvus SDK 的用户吗？\">#</a></h3><p>判断是否受到这个漏洞的影响，关键于客户端的 HTTP/2 流量是否经过了 NGINX 的协议处理逻辑。具体可以分为三种情况：</p>\n<ul>\n<li><p>如果 SDK 直接连接 Milvus Proxy，流量没有经过 NGINX，自然也不会受到该 NGINX 漏洞的影响。</p></li>\n<li><p>如果中间网关仅负责四层 TCP 透传，不解析 HTTP/2 协议，同样不会触发 NGINX 的 HTTP/2 处理逻辑。</p></li>\n<li><p>如果 NGINX 作为七层代理，负责终止客户端的 HTTP/2 连接，再将请求转发给 Milvus，就需要进一步检查 Ingress Controller 中实际使用的 NGINX 版本及构建信息，确认是否存在漏洞，并根据供应商的安全公告进行修复。</p></li>\n</ul>\n<p>如果团队正在将网关从 NGINX 迁移到 Envoy，在迁移期间，也可以考虑让 SDK 通过私有网络直接连接 Milvus Proxy，或者通过内部四层 TCP 负载均衡器进行转发。</p>\n<p>不过，调整访问路径时，仍然需要保留原有的 TLS、身份认证和访问控制机制。同时，即使 Milvus 的业务流量已经不再经过 NGINX，只要受影响的 NGINX 监听端点仍然可以被访问，就依然需要进行漏洞修复。</p>\n<h3 id=\"section-q10-milvus-依赖的-pulsar-组件-应该如何处理-java-base64-安全漏洞-cve-2026-114938\">Q10：Milvus 依赖的 Pulsar 组件，应该如何处理 Java Base64 安全漏洞（CVE-2026-114938）？<a class=\"heading-anchor\" href=\"#section-q10-milvus-依赖的-pulsar-组件-应该如何处理-java-base64-安全漏洞-cve-2026-114938\" aria-label=\"链接到本节：Q10：Milvus 依赖的 Pulsar 组件，应该如何处理 Java Base64 安全漏洞（CVE-2026-114938）？\">#</a></h3><p>对于这个漏洞，不建议一看到集群中使用了 Pulsar，就直接认定所有相关组件都存在安全风险。更合适的做法是先排查实际运行环境，确认哪些组件满足漏洞触发条件。</p>\n<p>具体来说，需要检查已经启用的 Pulsar 组件，包括 Broker、BookKeeper、Proxy、AutoRecovery 和 ZooKeeper，确认它们各自使用的 JDK 供应商、具体构建版本以及 CPU 特性。</p>\n<p>该漏洞涉及的 Base64 解码逻辑，需要同时满足以下条件：</p>\n<ul>\n<li><p>使用了存在该漏洞的 JDK 版本。</p></li>\n<li><p>运行在 x86-64 架构下。</p></li>\n<li><p>JVM 可以使用 AVX-512 VBMI 指令集。 此外，实际的安全风险还取决于相关组件是否会对来自不可信来源的 Base64 数据进行解码。</p></li>\n</ul>\n<p>从长期来看，彻底解决问题的方式是升级到包含已修复 JDK 的兼容 Pulsar 镜像。如果暂时无法完成镜像升级，也可以根据所使用的 JDK 供应商发布的安全</p>\n<p>公告，采取相应的临时缓解措施。</p>\n<p>如果 JDK 供应商建议通过设置 JVM 启动参数来规避漏洞，可以在受影响组件的 JAVA_TOOL_OPTIONS 环境变量中添加相应参数。如果该变量已经存在，则直接追加参数，不要覆盖原有配置。</p>\n<p>根据 Milvus 的部署方式不同，具体配置路径也有所区别。</p>\n<p>如果使用 Milvus Operator 部署集群内置的 Pulsar，配置路径为：spec.dependencies.pulsar.inCluster.values..configData.JAVA_TOOL_OPTIONS如</p>\n<p>果使用 Milvus Helm Chart 部署内置的 Pulsar v3，配置路径为：pulsarv3..configData.JAVA_TOOL_OPTIONS</p>\n<p>修改配置后，还需要对受影响的 Pod 进行滚动重启，并逐一确认正在运行的 JVM 是否已经成功加载了新增参数。</p>\n<h2 id=\"section-尾声\">尾声<a class=\"heading-anchor\" href=\"#section-尾声\" aria-label=\"链接到本节：尾声\">#</a></h2><p>以上就是本期 Milvus 社区问答的全部内容。</p>\n<p>如果你在使用 Milvus 的过程中也遇到了类似的问题，或者有自己的实践经验想和其他开发者交流，欢迎扫描文末二维码加入我们的官方微信大群，群中会有专家24小时在线解答您的问题。</p>\n<p>\n  <span>\n    <img src=\"https://assets.zilliz.com/cms-cn/640_1_fc5b14be39.webp\" alt=\"640 (1).webp\" id=\"article-anchor-15\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：640 (1).webp\">\n    <span>640 (1).webp</span>\n  </span>\n</p>\n",
+    "headings": [
+      {
+        "id": "section-01-版本升级与迁移",
+        "level": 2,
+        "text": "01 版本升级与迁移"
+      },
+      {
+        "id": "section-q1-升级到-milvus-3-0-时-应该什么时候开启-storage-v3",
+        "level": 3,
+        "text": "Q1：升级到 Milvus 3.0 时，应该什么时候开启 Storage V3？"
+      },
+      {
+        "id": "section-q2-服务端从-milvus-2-6-升级到-3-0-后-pymilvus-也必须升级吗",
+        "level": 3,
+        "text": "Q2：服务端从 Milvus 2.6 升级到 3.0 后，PyMilvus 也必须升级吗？"
+      },
+      {
+        "id": "section-q3-已经创建好的集合-如何更换向量索引",
+        "level": 3,
+        "text": "Q3：已经创建好的集合，如何更换向量索引？"
+      },
+      {
+        "id": "section-02-集群运维与性能优化",
+        "level": 2,
+        "text": "02 集群运维与性能优化"
+      },
+      {
+        "id": "section-q4-在-kubernetes-上部署-milvus-应该选择-helm-还是-milvus-operator",
+        "level": 3,
+        "text": "Q4：在 Kubernetes 上部署 Milvus，应该选择 Helm 还是 Milvus Operator？"
+      },
+      {
+        "id": "section-q5-总共-256-个-vcpu-部署-4-个-64-核-querynode-还是-8-个-32-核-querynode-更好",
+        "level": 3,
+        "text": "Q5：总共 256 个 vCPU，部署 4 个 64 核 QueryNode，还是 8 个 32 核 QueryNode 更好？"
+      },
+      {
+        "id": "section-q6-给-querynode-挂载持久化存储卷-能否在重启后直接复用本地缓存",
+        "level": 3,
+        "text": "Q6：给 QueryNode 挂载持久化存储卷，能否在重启后直接复用本地缓存？"
+      },
+      {
+        "id": "section-q7-如何减少-querynode-重启时的搜索延迟波动-以及对对象存储的重复读取",
+        "level": 3,
+        "text": "Q7：如何减少 QueryNode 重启时的搜索延迟波动，以及对对象存储的重复读取？"
+      },
+      {
+        "id": "section-03-依赖组件维护与安全",
+        "level": 2,
+        "text": "03 依赖组件维护与安全"
+      },
+      {
+        "id": "section-q8-考虑到-minio-社区的维护情况-milvus-用户是否需要更换对象存储方案",
+        "level": 3,
+        "text": "Q8：考虑到 MinIO 社区的维护情况，Milvus 用户是否需要更换对象存储方案？"
+      },
+      {
+        "id": "section-q9-nginx-的-http-2-安全漏洞-cve-2026-123633-会影响通过-grpc-使用-milvus-sdk-的用户吗",
+        "level": 3,
+        "text": "Q9：NGINX 的 HTTP/2 安全漏洞（CVE-2026-123633），会影响通过 gRPC 使用 Milvus SDK 的用户吗？"
+      },
+      {
+        "id": "section-q10-milvus-依赖的-pulsar-组件-应该如何处理-java-base64-安全漏洞-cve-2026-114938",
+        "level": 3,
+        "text": "Q10：Milvus 依赖的 Pulsar 组件，应该如何处理 Java Base64 安全漏洞（CVE-2026-114938）？"
+      },
+      {
+        "id": "section-尾声",
+        "level": 2,
+        "text": "尾声"
+      }
+    ],
+    "textLength": 7272,
+    "readingMinutes": 17,
+    "sourceId": "zilliz-blog",
+    "sourceUrl": "https://zilliz.com.cn/blog/milvus-3-0-upgrade-querynode-tuning-cluster-ops",
+    "ruleId": "zilliz",
+    "ruleVersion": "1",
+    "engineVersion": "radar-reader-2",
+    "contentHash": "78d95b02915dbdac4a4102ca3ef428df9370a41a9871b3472f2093e80fcadf3c",
+    "fetchedAt": "2026-12-09T02:26:40.095Z",
+    "checkedAt": "2026-12-09T02:26:40.095Z",
+    "nextRetryAt": "2027-01-08T02:26:40.095Z",
+    "warnings": []
+  }
+}

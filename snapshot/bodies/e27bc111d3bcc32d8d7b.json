@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "body": {
+    "articleId": "e27bc111d3bcc32d8d7b",
+    "status": "ready",
+    "html": "\n                    \n                        \n                            <div>\n                                <p>AI 模型的训练与推理对存储系统提出了极为严苛的要求，特别是在高吞吐、高并发以及对海量小文件的高效处理方面，已成为三大主要挑战。尽管基于 Lustre 或 GPFS 的并行文件系统具备出色的性能，但其成本高昂、吞吐能力与容量强耦合，可能导致硬件资源的浪费。随着数据规模的急剧增长，这些问题变得更加突出。</p>\n<p>我们将通过一个客户从并行文件系统架构迁移至 JuiceFS 的案例，同时利用其闲置资源打造 70GB/s 吞吐，360 TB 缓存池的案例，深入探讨 JuiceFS 如何实现高效的数据处理、低成本存储与灵活的扩展能力。</p>\n<h2 id=\"section-01-早期存储架构-资源利用不足与高昂的成本\">01 早期存储架构：资源利用不足与高昂的成本<a class=\"heading-anchor\" href=\"#section-01-早期存储架构-资源利用不足与高昂的成本\" aria-label=\"链接到本节：01 早期存储架构：资源利用不足与高昂的成本\">#</a></h2>\n<p>该客户是一家从事大语言模型训练的企业，数据存储在 AWS S3 上，最初通过 AWS FSx for Lustre 提供的并行文件系统访问数据，确保计算资源能够高效地访问存储在 S3 中的数据。FSx 和类似的并行文件系统，如阿里云 CPFS、火山引擎 vePFS 通常提供协议转换、缓存加速以及文件生命周期管理这些功能。</p>\n<p>为了支撑大规模的数据处理和计算，客户采购了多台裸金属服务器，每台配备了大量的本地 NVMe 磁盘。然而，这些磁盘长时间处于闲置状态，造成了资源浪费。</p>\n                            </div>\n                        \n                    \n                        \n                        \n                        <figure>\n                            <img alt=\"原存储架构：性能优异，但成本高昂\" src=\"https://static1.juicefs.com/images/YuanCunChuJiaGou.original.png\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：原存储架构：性能优异，但成本高昂\">\n                            <figcaption>原存储架构：性能优异，但成本高昂</figcaption>\n                        </figure>\n                        \n                    \n                        \n                            <div>\n                                <p>尽管并行文件系统具有优异的性能，但其成本较高，并且吞吐性能与存储容量紧密相关。如果要获得更高的吞吐，必须购买更大容量的存储，这导致了开销的增加。考虑到未来数据量的增长，继续扩展该系统将带来巨大的成本压力。</p>\n<h2 id=\"section-02-引入-juicefs-后的新架构-提升高吞吐与扩展性\">02 引入 JuiceFS 后的新架构：提升高吞吐与扩展性<a class=\"heading-anchor\" href=\"#section-02-引入-juicefs-后的新架构-提升高吞吐与扩展性\" aria-label=\"链接到本节：02 引入 JuiceFS 后的新架构：提升高吞吐与扩展性\">#</a></h2>\n<p>在经过充分的技术选型和评估后，该客户决定从原有架构迁移到 JuiceFS，以更好地满足其高吞吐量和扩展性需求。</p>\n<h3 id=\"section-juicefs-架构特点\">JuiceFS 架构特点<a class=\"heading-anchor\" href=\"#section-juicefs-架构特点\" aria-label=\"链接到本节：JuiceFS 架构特点\">#</a></h3>\n<p>JuiceFS 采用数据和元数据分离的架构，数据存储于对象存储。企业版通过 Raft 协议构建元数据集群，社区版则支持 Redis、TiKV 等数据库作为元数据引擎。</p>\n                            </div>\n                        \n                    \n                        \n                        \n                        <figure>\n                            <img alt=\"JuiceFS 企业版架构图\" src=\"https://static1.juicefs.com/images/JuiceFS_QiYeBanJiaGou.original.png\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：JuiceFS 企业版架构图\">\n                            <figcaption>JuiceFS 企业版架构图</figcaption>\n                        </figure>\n                        \n                    \n                        \n                            <div>\n                                <p>为了提高性能，JuiceFS 将数据切块，每次更新限制为最小的 4MB，从而大幅减少文件写入的浪费，显著提升了在对象存储上的写入效率。初次使用 JuiceFS 的用户可能会担心，数据切块后是否会影响文件的可用性，或是脱离 JuiceFS 产品后，JuiceFS 的分块格式无法被正常读取，造成产品的强绑定。事实上，JuiceFS 设计将对象存储视作本地磁盘使用，避免了与文件系统的紧密耦合，同时解决了对象存储在随机写入效率上的瓶颈。此外，JuiceFS 提供接口支持轻松将数据迁移回 S3 对象存储，避免了对特定存储产品的依赖。</p>\n<h3 id=\"section-部署方案\">部署方案<a class=\"heading-anchor\" href=\"#section-部署方案\" aria-label=\"链接到本节：部署方案\">#</a></h3>\n<p>与之前的托管文件系统集中式的架构不同，基于 JuiceFS 的新架构利用每个业务节点上的客户端来提供协议转换和缓存加速功能。无论是通过 JuiceFS CSI 与 Kubernetes 集成，还是直接通过主机访问，部署完成后，业务节点便能高效地访问元数据和对象存储，极大提升了存储系统的性能与灵活性。这种架构的优势在于，可以灵活地扩展系统，避免单点故障，同时提升存储和计算资源的利用效率。</p>\n<p>此外，JuiceFS 能够充分利用闲置硬件资源，如 NVMe 本地磁盘和内存。JuiceFS 将这些闲置磁盘整合为一个分布式缓存池，从而提升缓存性能和吞吐能力。对于社区版用户，可以将缓存目录设置到分布式文件系统中，如 BeeGFS 等，以构建分布式缓存层。</p>\n<p>最终，使用 JuiceFS，该客户构建了一个 360TB 的分布式缓存池，6 台服务器提供了 600Gbps 的聚合带宽，该缓存池的瞬时吞吐已达到 10GB/s，JuiceFS 在 TCP 网络利用率方面表现出色，100Gbps 以下带宽的利用率可达 95%。若 GPU 节点没有额外磁盘资源，也可利用内存来构建缓存池。</p>\n                            </div>\n                        \n                    \n                        \n                        \n                        <figure>\n                            <img alt=\"引入 JuiceFS 后架构：利用闲置资源构建分布式缓存池\" src=\"https://static1.juicefs.com/images/YinRu_JuiceFS_HouJiaGou.original.png\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：引入 JuiceFS 后架构：利用闲置资源构建分布式缓存池\">\n                            <figcaption>引入 JuiceFS 后架构：利用闲置资源构建分布式缓存池</figcaption>\n                        </figure>\n                        \n                    \n                        \n                            <div>\n                                <h2 id=\"section-03-juicefs-读性能测试\">03 JuiceFS 读性能测试<a class=\"heading-anchor\" href=\"#section-03-juicefs-读性能测试\" aria-label=\"链接到本节：03 JuiceFS 读性能测试\">#</a></h2>\n<p>为了评估和展示 JuiceFS 使用分布式缓存后的读性能，我们进行了内部测试，使用了 JuiceFS 企业版 5.2，测试大文件顺序读性能。</p>\n<p>测试结果显示，在 100 台机器聚合成的 10Tbps 网络环境下，JuiceFS 分布式缓存的聚合吞吐量达到了 1.23 TB/s，证明在 100Gbps TCP 网络条件下，网络利用率可达到 95%以上；即使在 200Gbps 网络下，利用率也可达到约 70%。本次测试使用 100Gbps 网卡，在 TCP 环境下成功实现了较高的整体聚合吞吐率。</p>\n                            </div>\n                        \n                    \n                        \n                        \n                        <figure>\n                            <img alt=\"JuiceFS 聚合吞吐测试\" src=\"https://static1.juicefs.com/images/JuiceFS_JuHeTunTuCeShi.original.png\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：JuiceFS 聚合吞吐测试\">\n                            <figcaption>JuiceFS 聚合吞吐测试</figcaption>\n                        </figure>\n                        \n                    \n                        \n                            <div>\n                                <p>在测试过程中，我们结合了磁盘和内存资源，确保充分利用 100Gbps 网卡的带宽上限，达到每秒 12.5GB 的吞吐量。</p>\n                            </div>\n                        \n                    \n                        \n                        \n                        <figure>\n                            <img alt=\"JuiceFS CPU 利用率\" src=\"https://static1.juicefs.com/images/JuiceFS_CPU_LiYongLu.original.png\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：JuiceFS CPU 利用率\">\n                            <figcaption>JuiceFS CPU 利用率</figcaption>\n                        </figure>\n                        \n                    \n                        \n                            <div>\n                                <p>在缓存服务节点的测试中，每秒从本地磁盘读取 11GB 数据并通过网络传输到消费节点时，CPU 消耗不到一个核，平均每提供 10GB/s 带宽，仅消耗一个核。</p>\n<p>在客户端节点方面，每 GB/s 的读取仅消耗 0.8 个 CPU 核。如果要充分利用 100Gbps 网卡带宽，使用 JuiceFS FUSE 客户端存储需占用 10 个 CPU 核。TCP 网络对用户来说应用更为广泛，因此，基于 TCP 网络 的优化方案能够广泛适用于多种场景，满足不同需求。</p>\n<h2 id=\"section-04-总结\">04 总结<a class=\"heading-anchor\" href=\"#section-04-总结\" aria-label=\"链接到本节：04 总结\">#</a></h2>\n<p>本文介绍了 JuiceFS 在 AI 训练与推理场景中的应用。在这些场景中，虽然延迟和 IOPS 重要，但吞吐性能和性价比同样不可忽视。针对传统并行文件系统（PFS）成本高且吞吐量与存储容量绑定的问题，JuiceFS 提供了一种低成本、高效益的解决方案。其通过数据与元数据分离的架构，能够将业务节点上的闲置磁盘、内存和网络资源池化，按需构建高性能的分布式缓存集群，避免了容量绑定的限制。如文中案例所示，采用该方案能够将存储总拥有成本降低近十倍，同时实现高达 TB/s 级别的吞吐量，并保持较低的客户端 CPU 开销。</p>\n                            </div>\n                        \n                    \n                        \n                        <div>\n                            <h2 id=\"section-author\">Author<a class=\"heading-anchor\" href=\"#section-author\" aria-label=\"链接到本节：Author\">#</a></h2>\n                            \n                            <div>\n                                <div>\n                                    \n                                    \n                                </div>\n                                <div>\n                                    <span>蔡敏</span>\n                                    <div>Juicedata 架构师</div>\n                                </div>\n                            </div>\n                            \n                        </div>\n                        \n                    ",
+    "headings": [
+      {
+        "id": "section-01-早期存储架构-资源利用不足与高昂的成本",
+        "level": 2,
+        "text": "01 早期存储架构：资源利用不足与高昂的成本"
+      },
+      {
+        "id": "section-02-引入-juicefs-后的新架构-提升高吞吐与扩展性",
+        "level": 2,
+        "text": "02 引入 JuiceFS 后的新架构：提升高吞吐与扩展性"
+      },
+      {
+        "id": "section-juicefs-架构特点",
+        "level": 3,
+        "text": "JuiceFS 架构特点"
+      },
+      {
+        "id": "section-部署方案",
+        "level": 3,
+        "text": "部署方案"
+      },
+      {
+        "id": "section-03-juicefs-读性能测试",
+        "level": 2,
+        "text": "03 JuiceFS 读性能测试"
+      },
+      {
+        "id": "section-04-总结",
+        "level": 2,
+        "text": "04 总结"
+      },
+      {
+        "id": "section-author",
+        "level": 2,
+        "text": "Author"
+      }
+    ],
+    "textLength": 2504,
+    "readingMinutes": 6,
+    "sourceId": "juicefs-blog",
+    "sourceUrl": "https://juicefs.com/zh-cn/blog/solutions/building-high-throughput-cache-pool-resilience-with-juicefs",
+    "ruleId": "juicefs",
+    "ruleVersion": "1",
+    "engineVersion": "radar-reader-2",
+    "contentHash": "94628f35834ef02362f4be94fb3712ca42d37346bf0c2be68f02d5d74ee8dd87",
+    "fetchedAt": "2026-12-09T02:27:49.606Z",
+    "checkedAt": "2026-12-09T02:27:49.606Z",
+    "nextRetryAt": "2027-01-08T02:27:49.606Z",
+    "warnings": []
+  }
+}

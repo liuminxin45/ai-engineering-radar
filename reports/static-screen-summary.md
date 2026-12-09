@@ -1,10 +1,13 @@
 ## 纯静态筛选报告（enforce · static-screen-1）
 
-总计 **367** 篇：`keep` **243**（66.2%） · `borderline` **34**（9.3%） · `drop` **90**（24.5%）
+总计 **517** 篇：`keep` **319**（61.7%） · `borderline` **52**（10.1%） · `drop` **146**（28.2%）
 
 | 公司 | 总数 | keep | borderline | drop | 留存率 |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | alibaba | 150 | 97 | 11 | 42 | 64.7% |
+| zilliz | 50 | 41 | 8 | 1 | 82.0% |
+| emqx | 50 | 21 | 5 | 24 | 42.0% |
+| juicefs | 50 | 14 | 5 | 31 | 28.0% |
 | tencent | 39 | 25 | 5 | 9 | 64.1% |
 | baidu | 29 | 19 | 2 | 8 | 65.5% |
 | bytedance | 26 | 11 | 6 | 9 | 42.3% |
@@ -19,9 +22,9 @@
 
 | 分类 / 原因 | 数量 |
 | --- | ---: |
-| keep:符合 AI 工程落地实践 | 243 |
-| drop:AI 工程相关性不足 | 47 |
-| borderline:处于边界区间，建议人工或增量复核 | 34 |
+| keep:符合 AI 工程落地实践 | 319 |
+| drop:AI 工程相关性不足 | 103 |
+| borderline:处于边界区间，建议人工或增量复核 | 52 |
 | hard-thin-body | 15 |
 | hard-event | 10 |
 | drop:工程实操深度不足 | 7 |
@@ -30,7 +33,7 @@
 | hard-award-pr | 2 |
 | hard-promo | 1 |
 
-### 边界待复核文章（borderline · 34 篇）
+### 边界待复核文章（borderline · 52 篇）
 
 | 公司 | 标题 | ai / depth / fluff | 原因 |
 | --- | --- | --- | --- |
@@ -38,15 +41,24 @@
 | bytedance | [优化器优化优化器：字节 Creative AI 自主研究 Agent 获 Kaggle 金牌](https://www.toutiao.com/article/7714298134829990435) | 76 / 45 / 0 | 处于边界区间，建议人工或增量复核 |
 | bytedance | [飞连 × 豆包工作企业 AI 办公安全联合方案发布](https://www.toutiao.com/article/7712458269553459748) | 50 / 40 / 0 | 处于边界区间，建议人工或增量复核 |
 | bytedance | [一个向量库，两种检索：VikingDB 关键词检索实践](https://www.toutiao.com/article/7712164480108511778) | 83 / 49 / 0 | 处于边界区间，建议人工或增量复核 |
+| emqx | [用 Device Agent 为 ESP32 接入智能体：从硬件控制到语音交互](https://www.emqx.com/zh/blog/device-agent-esp32-voice-interaction) | 100 / 46 / 0 | 处于边界区间，建议人工或增量复核 |
+| zilliz | [实战分享｜用户量超3000万的搜索产品，是如何搭建搜广推系统的](https://zilliz.com.cn/blog/3000) | 46 / 80 / 0 | 处于边界区间，建议人工或增量复核 |
 | tencent | [CubeSandbox v0.8.0 发布：跨机流动再进化，调度可定制，运行可观测](https://news.qq.com/rain/a/20261123A0C77L00) | 36 / 70 / 0 | 处于边界区间，建议人工或增量复核 |
 | tencent | [我并网了，我变强了？](https://news.qq.com/rain/a/20261120A0CGCO00) | 39 / 50 / 0 | 处于边界区间，建议人工或增量复核 |
 | alibaba | [告别手动补索引：SLS 支持索引自动发现，让数据开箱即用、自由分析](https://developer.aliyun.com/article/1782210) | 40 / 68 / 0 | 处于边界区间，建议人工或增量复核 |
 | bytedance | [每两家头部手机厂商就有一家选它：火山引擎如何成为 AI 手机助手的"隐形底座"？](https://www.toutiao.com/article/7704665376298107392) | 61 / 45 / 0 | 处于边界区间，建议人工或增量复核 |
+| zilliz | [Zilliz Cloud 东京区域已全面支持 AWS、Google Cloud 和 Microsoft Azure](https://zilliz.com.cn/blog/zilliz-cloud-awsgoogle-cloud-microsoft-azure) | 48 / 46 / 0 | 处于边界区间，建议人工或增量复核 |
+| zilliz | [企业级向量数据库选型，开源Milvus 、云厂商版Milvus和Zilliz Cloud怎么选？](https://zilliz.com.cn/blog/milvus-milvuszilliz-cloud) | 66 / 44 / 0 | 处于边界区间，建议人工或增量复核 |
+| zilliz | [针对Chroma停服，Zilliz Cloud对受影响用户提供免费迁移指导与额度支持](https://zilliz.com.cn/blog/chroma-to-zilliz-cloud-migration-guide) | 42 / 64 / 0 | 处于边界区间，建议人工或增量复核 |
+| zilliz | [官宣：Milvus-backup 0.6 发布，Milvus 备份恢复提速 1.6 倍](https://zilliz.com.cn/blog/milvus-backup-06-milvus-16) | 44 / 72 / 0 | 处于边界区间，建议人工或增量复核 |
+| zilliz | [为什么我们放弃了Kafka、Pulsar，让WoodPecker承担Milvus3.0的写入工作](https://zilliz.com.cn/blog/kafkapulsarwoodpeckermilvus30) | 42 / 78 / 0 | 处于边界区间，建议人工或增量复核 |
 | vivo | [记忆不是存历史，而是治理未来行动｜KDC 系列 04](https://blog.csdn.net/vivo_tech/article/details/168752131) | 40 / 73 / 0 | 处于边界区间，建议人工或增量复核 |
 | tencent | [从0到1打造AI电影！基于WorkRally的创作实践](https://news.qq.com/rain/a/20261020A0BVMG00) | 49 / 63 / 0 | 处于边界区间，建议人工或增量复核 |
 | jd | [ScoAI：面向供应链的运筹原生决策智能](https://www.cnblogs.com/Jcloud/p/23367542) | 38 / 59 / 0 | 处于边界区间，建议人工或增量复核 |
 | tencent | [从 BERT、GPT 到 Jev：一文看懂大模型架构的演进与分化](https://news.qq.com/rain/a/20261019A0AZ0Y00) | 86 / 77 / 28 | 处于边界区间，建议人工或增量复核 |
 | bytedance | [基于火山引擎 Managed Agents 搭建你的第一个主动式个人 Agent](https://www.toutiao.com/article/7696857508157899307) | 62 / 49 / 0 | 处于边界区间，建议人工或增量复核 |
+| zilliz | [Jev 深度测评：它能颠覆 Agent 搜索吗？](https://zilliz.com.cn/blog/jev-agent) | 97 / 65 / 28 | 处于边界区间，建议人工或增量复核 |
+| zilliz | [从条件匹配到相似检索：同程旅行慧行搜索的火车换乘方案向量化实践](https://zilliz.com.cn/blog/tongcheng-travel-milvus-train-transfer-vector-search) | 47 / 56 / 0 | 处于边界区间，建议人工或增量复核 |
 | alibaba | [一本 Agent 白皮书，值得连续写两年么？](https://developer.aliyun.com/article/1764753) | 73 / 36 / 0 | 处于边界区间，建议人工或增量复核 |
 | alibaba | [剧透丨AI 原生研发组织的探索和实践](https://developer.aliyun.com/article/1764752) | 53 / 46 / 0 | 处于边界区间，建议人工或增量复核 |
 | alibaba | [玩家说“充值没到账”，日志只回了一句 BAG_FULL](https://developer.aliyun.com/article/1764747) | 43 / 66 / 30 | 处于边界区间，建议人工或增量复核 |
@@ -57,6 +69,7 @@
 | jd | [SKill测评：谁才是真正的Skill之王？](https://www.cnblogs.com/Jcloud/p/22679409) | 45 / 55 / 0 | 处于边界区间，建议人工或增量复核 |
 | alibaba | [迈向生产级 AgenticOps：STAROps 如何构建可泛化的根因定位能力](https://developer.aliyun.com/article/1758148) | 43 / 90 / 0 | 处于边界区间，建议人工或增量复核 |
 | baidu | [RLinf 精度对齐 + 百度百舸全链路优化：OpenPI PyTorch 训练吞吐提升 2.37 倍](https://blog.csdn.net/2301_82040283/article/details/163946123) | 49 / 84 / 0 | 处于边界区间，建议人工或增量复核 |
+| juicefs | [Nydus + JuiceFS：AI 推理容器镜像加载从 116 秒降至 1.4 秒](https://juicefs.com/zh-cn/blog/solutions/nydus-juicefs-ai-inference-container-image-acceleration) | 36 / 80 / 0 | 处于边界区间，建议人工或增量复核 |
 | bilibili | [IndexTTS 2.5 让声音跨越语言](https://blog.csdn.net/bilibili_TC/article/details/163824713) | 43 / 62 / 0 | 处于边界区间，建议人工或增量复核 |
 | vivo | [MagicBokeh：单步统一生成式框架实现真实感长焦虚化渲染 ／ CVPR 2026 Oral](https://blog.csdn.net/vivo_tech/article/details/163720779) | 47 / 60 / 0 | 处于边界区间，建议人工或增量复核 |
 | vivo | [从一键检测到 AI 修复：我们如何把无障碍检查做进研发流程](https://blog.csdn.net/vivo_tech/article/details/163719331) | 49 / 59 / 0 | 处于边界区间，建议人工或增量复核 |
@@ -65,18 +78,29 @@
 | vivo | [扩散模型自引导新范式 SSG：直接交换Token就能变强！ ／ CVPR 2026 Oral](https://blog.csdn.net/vivo_tech/article/details/163531909) | 74 / 37 / 0 | 处于边界区间，建议人工或增量复核 |
 | alibaba | [免费送 10 张三天通票！邀你共赴 ApacheCon 2026](https://developer.aliyun.com/article/1753207) | 41 / 56 / 0 | 处于边界区间，建议人工或增量复核 |
 | alibaba | [STAROps RUM 智能巡检实践：把体验退化提前看清楚](https://developer.aliyun.com/article/1750833) | 40 / 59 / 30 | 处于边界区间，建议人工或增量复核 |
+| juicefs | [GPFS、Alluxio、JuiceFS 怎么选？一文看懂架构与适用场景](https://juicefs.com/zh-cn/blog/engineering/gpfs-vs-alluxio-vs-juicefs-architecture) | 63 / 64 / 28 | 处于边界区间，建议人工或增量复核 |
 | alibaba | [AgentScope 2.0 生产可用，企业级 Harness 底座全解析！](https://developer.aliyun.com/article/1749475) | 98 / 59 / 28 | 处于边界区间，建议人工或增量复核 |
 | bilibili | [GPU隔离技术的分析与改进](https://blog.csdn.net/bilibili_TC/article/details/160596994) | 35 / 66 / 0 | 处于边界区间，建议人工或增量复核 |
+| emqx | [智能 AI 边缘与传统边缘：NeuronEX 如何实现 IIoT 数据管道现代化](https://www.emqx.com/zh/blog/neuronex-iiot-data-pipeline-modernization) | 46 / 81 / 0 | 处于边界区间，建议人工或增量复核 |
+| emqx | [吉利汽车：基于 EMQX 打造承载全球 300 万 + 车辆的智能网联数据中枢](https://www.emqx.com/zh/blog/emqx-intelligent-connected-data-hub-3-million-vehicles) | 47 / 52 / 0 | 处于边界区间，建议人工或增量复核 |
+| emqx | [Everything Will Flow：面向 AI 的新一代融合消息流平台 FlowMQ 正式发布](https://www.emqx.com/zh/blog/flowmq-ai-unified-messaging-platform-release) | 45 / 52 / 0 | 处于边界区间，建议人工或增量复核 |
+| emqx | [消息平台演进之路：为什么融合是必然趋势](https://www.emqx.com/zh/blog/emq-tech-day-2026-2) | 45 / 56 / 0 | 处于边界区间，建议人工或增量复核 |
 | ant | [Deepinsight x ChatBI：个人Agent助手养成计划](https://blog.csdn.net/DB_GPT/article/details/155600888) | 70 / 46 / 0 | 处于边界区间，建议人工或增量复核 |
+| juicefs | [九识智能：基于 JuiceFS 的自动驾驶多云亿级文件存储](https://juicefs.com/zh-cn/blog/user-stories/intsig-juicefs-autonomous-driving-multi-cloud-storage) | 38 / 66 / 0 | 处于边界区间，建议人工或增量复核 |
+| juicefs | [从 MLPerf Storage v2.0 看 AI 训练中的存储性能与扩展能力](https://juicefs.com/zh-cn/blog/engineering/juicefs-mlperf-storage-v2-ai-training-storage-performance) | 40 / 84 / 0 | 处于边界区间，建议人工或增量复核 |
+| juicefs | [稿定科技：多云架构下的 AI 存储挑战与 JuiceFS 实践](https://juicefs.com/zh-cn/blog/user-stories/gaoding-ai-storage-challenges-multi-cloud-juicefs) | 40 / 60 / 0 | 处于边界区间，建议人工或增量复核 |
 
-### 已拦截文章（drop · 90 篇）
+### 已拦截文章（drop · 146 篇）
 
 | 公司 | 标题 | gate / 分数 | 原因 |
 | --- | --- | --- | --- |
 | tencent | [最高提速4.2倍！腾讯混元开源新一代草稿模型DFly2](https://news.qq.com/rain/a/20261204A0C0IR00) | hard-model-release | 标题为纯模型/开源项目发布或跑分宣传，非 AI 工程落地实践 |
+| emqx | [从云平台绑定到多云部署：EMQX 助力出海车企全球车联网布局](https://www.emqx.com/zh/blog/emqx-global-connected-car-deployment) | 4/60/0 | AI 工程相关性不足（ai=4 < 35） |
 | vivo | [从堆内存 91% 告警到高可用搜索：商城订单系统 Elasticsearch 重构之路](https://blog.csdn.net/vivo_tech/article/details/171799948) | 6/86/0 | AI 工程相关性不足（ai=6 < 35） |
+| juicefs | [4300万请求零崩溃：基于 JuiceFS 的 WordPress 高并发加速实践](https://juicefs.com/zh-cn/blog/user-stories/wordpress-high-concurrency-acceleration-with-juicefs) | 2/84/0 | AI 工程相关性不足（ai=2 < 35） |
 | bytedance | [直播预告｜字节跳动 ByteKMP 技术沙龙：从基建优化到业务落地](https://www.toutiao.com/article/7712813768966668810) | hard-event | 标题为直播预告、沙龙或活动报名通告 |
 | bytedance | [让 SSD 读懂业务优先级——NeoHint 的设计与实践](https://www.toutiao.com/article/7712798327888216576) | 16/70/0 | AI 工程相关性不足（ai=16 < 35） |
+| emqx | [FlowMQ AMQP：兼容 RabbitMQ 的高可用队列与多协议融合解决方案](https://www.emqx.com/zh/blog/flowmq-amqp) | 12/63/0 | AI 工程相关性不足（ai=12 < 35） |
 | alibaba | [概率、插座与 5000 个爱因斯坦：专访阿里云研发副总裁周琦](https://developer.aliyun.com/article/1790927) | hard-interview-pr | 标题为专访对话、人物报道或联合方案/产品上线通稿 |
 | alibaba | [排查提效 50%：淘大集新核心系统的观测护航之路](https://developer.aliyun.com/article/1790928) | 23/74/0 | AI 工程相关性不足（ai=23 < 35） |
 | vivo | [春节流量洪峰下的运维组织战：SRE 团队的春节保障实录](https://blog.csdn.net/vivo_tech/article/details/171418054) | 14/75/0 | AI 工程相关性不足（ai=14 < 35） |
@@ -84,18 +108,24 @@
 | alibaba | [让 Agent 成为企业生产力丨Alibaba Cloud AgentCore 企业智能体构建与治理沙龙·上海站精彩回顾 & PPT 下载](https://developer.aliyun.com/article/1790248) | hard-event | 标题为直播预告、沙龙或活动报名通告 |
 | alibaba | [阿里云云原生四项 AI 应用工程化实荣获“鼎新杯”优秀案例](https://developer.aliyun.com/article/1790257) | hard-award-pr | 标题为获奖喜报或厂商公关宣传 |
 | baidu | [云厂商首家！百度百舸第一时间适配具身智能评测平台 Mind2Act World](https://blog.csdn.net/2301_82040283/article/details/171374039) | hard-award-pr | 标题为获奖喜报或厂商公关宣传 |
+| juicefs | [缓存命中率 99.96%，小文件数量减少 99.92%：启智机器人 JuiceFS 生产实践](https://juicefs.com/zh-cn/blog/user-stories/juicefs-at-qizhi-robot-production-practice) | 20/80/0 | AI 工程相关性不足（ai=20 < 35） |
 | baidu | [百度正式开源 ERNIE 5.5 Flash Preview，同步完成昆仑芯 Day0 适配](https://blog.csdn.net/2301_82040283/article/details/171312391) | hard-model-release | 标题为纯模型/开源项目发布或跑分宣传，非 AI 工程落地实践 |
+| emqx | [EMQX 6.3 ESSENTIAL 模式：轻量级高可用边缘 MQTT Broker 部署方案](https://www.emqx.com/zh/blog/emqx-6.3-essential-mode) | 5/93/0 | AI 工程相关性不足（ai=5 < 35） |
+| juicefs | [美国自然历史博物馆 x JuiceFS：PB 级科研存储实践](https://juicefs.com/zh-cn/blog/user-stories/amnh-powers-research-computing-with-juicefs) | 5/52/0 | AI 工程相关性不足（ai=5 < 35） |
 | alibaba | [阿里云微服务引擎 MSE 及 API 网关 2026 年 9 月产品动态](https://developer.aliyun.com/article/1785229) | hard-thin-body | 正文过短（22 字）且无代码块，缺乏工程实现细节 |
 | bytedance | [让算力说同一种管理语言：共建 XPU 带外管理标准](https://www.toutiao.com/article/7709087489671168522) | 29/32/0 | AI 工程相关性不足（ai=29 < 35） |
 | tencent | [登上GitHub Trending｜腾讯开源 LoopForge](https://news.qq.com/rain/a/20261117A0AQ0O00) | hard-model-release | 标题为纯模型/开源项目发布或跑分宣传，非 AI 工程落地实践 |
+| emqx | [光伏储能平台：从自建平台平滑迁移到 EMQX Cloud](https://www.emqx.com/zh/blog/solar-energy-storage-platform-migration-to-emqx-cloud) | 2/72/0 | AI 工程相关性不足（ai=2 < 35） |
 | tencent | [码住！WorkBuddy压箱底的7个值得装的Skill](https://news.qq.com/rain/a/20261112A0BJFM00) | hard-thin-body | 正文过短（219 字）且无代码块，缺乏工程实现细节 |
 | alibaba | [STAROps 前端排障实战：从 React 报错到源码定位与修复验证](https://developer.aliyun.com/article/1782814) | 2/69/0 | AI 工程相关性不足（ai=2 < 35） |
 | jd | [双11囤Token火了：京东搜索量暴涨7倍，AI生产力成新刚需](https://www.cnblogs.com/Jcloud/p/23632506) | 85/28/30 | 工程实操深度不足（depth=28 < 35） |
 | alibaba | [阿里云可观测 2026 年 9 月产品动态](https://developer.aliyun.com/article/1782259) | 39/18/0 | 工程实操深度不足（depth=18 < 35） |
 | meituan | [美团 LongCat-2.5 正式开源：从看见，到抵达](https://tech.meituan.com/2026/11/10/Meituan-LongCat-2.5-Open-Source.html) | hard-model-release | 标题为纯模型/开源项目发布或跑分宣传，非 AI 工程落地实践 |
+| emqx | [FlowMQ Kafka：低成本存储与无感扩容解决方案](https://www.emqx.com/zh/blog/flowmq-kafka-storage-scaling) | 2/60/0 | AI 工程相关性不足（ai=2 < 35） |
 | baidu | [上海交大 × 百度百舸开源 WAVE-0：无需大规模视频预训练，257M 潜空间世界模型让 π₀.₅ 真机平均成功率接近翻倍](https://blog.csdn.net/2301_82040283/article/details/170046037) | 30/79/0 | AI 工程相关性不足（ai=30 < 35） |
 | tencent | [腾讯混元发布 Hy4，首次成为最强开源模型之一](https://news.qq.com/rain/a/20261104A07HBZ00) | hard-model-release | 标题为纯模型/开源项目发布或跑分宣传，非 AI 工程落地实践 |
 | tencent | [从直板到折叠屏：腾讯Kuikly如何适配 iPhone Duo？](https://news.qq.com/rain/a/20261102A0AY0M00) | 0/73/0 | AI 工程相关性不足（ai=0 < 35） |
+| juicefs | [从 Meta 的工程实践看 EB 级 AI 存储架构](https://juicefs.com/zh-cn/blog/engineering/meta-ai-storage-architecture) | 30/82/0 | AI 工程相关性不足（ai=30 < 35） |
 | meituan | [美团正式发布 LongCat-2.5：面向智能体任务的原生多模态模型](https://tech.meituan.com/2026/11/02/Meituan-LongCat-2.5.html) | hard-model-release | 标题为纯模型/开源项目发布或跑分宣传，非 AI 工程落地实践 |
 | baidu | [Visa持卡人请查收！你的专属Token福利来了！](https://blog.csdn.net/2301_82040283/article/details/169465827) | hard-promo | 标题命中福利促销或购买/注册引流 |
 | alibaba | [云效工作项智能优化：先澄清，再开工](https://developer.aliyun.com/article/1776498) | 25/46/0 | AI 工程相关性不足（ai=25 < 35） |
@@ -107,8 +137,12 @@
 | alibaba | [云效智能评审：让团队规则持续生效](https://developer.aliyun.com/article/1774221) | 20/58/0 | AI 工程相关性不足（ai=20 < 35） |
 | vivo | [域名埋点零侵入实时校验实践：基于代理转发与规则驱动的工具设计](https://blog.csdn.net/vivo_tech/article/details/168746978) | 17/74/0 | AI 工程相关性不足（ai=17 < 35） |
 | bytedance | [720P 直升 8K，解密 2026 抖音美好奇妙夜巨幕超分黑科技](https://www.toutiao.com/article/7698774232104305188) | 8/24/0 | AI 工程相关性不足（ai=8 < 35） |
+| juicefs | [面向 EB 级 AI 存储：JuiceFS 企业版架构演进](https://juicefs.com/zh-cn/blog/engineering/juicefs-enterprise-architecture-eb-scale-ai-storage) | 25/70/0 | AI 工程相关性不足（ai=25 < 35） |
+| zilliz | [Jev让判断比生成更便宜之后，我用它“复活”了8200多Star的GPTCache](https://zilliz.com.cn/blog/jev8200stargptcache) | 34/59/0 | AI 工程相关性不足（ai=34 < 35） |
 | baidu | [百万小时具身数据，先过数据管线这一关：百度百舸 Egocentric 视频相机轨迹恢复加速实践](https://blog.csdn.net/2301_82040283/article/details/168028257) | 19/80/0 | AI 工程相关性不足（ai=19 < 35） |
 | bytedance | [豆包手机、AI音乐、3D数字人......这些技术博士在字节都做了什么？](https://www.toutiao.com/article/7696517105679729192) | hard-thin-body | 正文过短（275 字）且无代码块，缺乏工程实现细节 |
+| emqx | [NeuronEX 4.0 发布：回归工业连接本质，打造新一代工业连接服务器](https://www.emqx.com/zh/blog/emqx-neuron-v-4-0-release-notes) | 18/55/0 | AI 工程相关性不足（ai=18 < 35） |
+| juicefs | [地平线 EB 级存储工程实践](https://juicefs.com/zh-cn/blog/user-stories/horizon-eb-scale-storage-practice) | 11/64/0 | AI 工程相关性不足（ai=11 < 35） |
 | dewu | [发一张图，它居然"跃"出屏幕了？一文读懂得物 3D 空间图片技术实践](https://developer.cloud.tencent.com/article/2756439) | 20/81/28 | AI 工程相关性不足（ai=20 < 35） |
 | baidu | [百度沧海·存储：新一代技术架构体系设计与实践](https://blog.csdn.net/2301_82040283/article/details/166787790) | 4/60/0 | AI 工程相关性不足（ai=4 < 35） |
 | tencent | [好看的2026中秋红包封面来抢！！](https://news.qq.com/rain/a/20260924A0CGM800) | hard-thin-body | 正文过短（113 字）且无代码块，缺乏工程实现细节 |
@@ -117,6 +151,7 @@
 | alibaba | [云栖剧透丨四场论坛，看清智能体走进生产的关键路径](https://developer.aliyun.com/article/1764749) | hard-thin-body | 正文过短（0 字）且无代码块，缺乏工程实现细节 |
 | baidu | [《百度天池超节点系统架构设计规范》正式开放下载](https://blog.csdn.net/2301_82040283/article/details/165852941) | 22/64/0 | AI 工程相关性不足（ai=22 < 35） |
 | tencent | [看完我的AGENTS.md，你将看到我和不说人话且over-engineering的模型搏斗的这一生](https://news.qq.com/rain/a/20260916A0BUHJ00) | 25/40/0 | AI 工程相关性不足（ai=25 < 35） |
+| juicefs | [卓驭：基于 JuiceFS 百 PB 级智驾数据存储架构演进](https://juicefs.com/zh-cn/blog/user-stories/zhuoyu-pb-scale-autonomous-driving-storage-architecture-evolution) | 33/78/0 | AI 工程相关性不足（ai=33 < 35） |
 | tencent | [iPhone Duo来了，腾讯 Kuikly 助 App 从容适配](https://news.qq.com/rain/a/20260910A060HQ00) | 4/50/0 | AI 工程相关性不足（ai=4 < 35） |
 | vivo | [SmartPhotoCrafter: 先思考后修图，统一理解-生成的图像优化新范式](https://blog.csdn.net/vivo_tech/article/details/164818128) | 24/60/0 | AI 工程相关性不足（ai=24 < 35） |
 | vivo | [软件不是从数据开始，而是从现实开始 ／ KDC 系列 01](https://blog.csdn.net/vivo_tech/article/details/164814736) | 25/74/0 | AI 工程相关性不足（ai=25 < 35） |
@@ -132,12 +167,14 @@
 | alibaba | [来聊聊，怎么让 AI Agent 用实时数据做决策](https://developer.aliyun.com/article/1760411) | hard-thin-body | 正文过短（438 字）且无代码块，缺乏工程实现细节 |
 | alibaba | [智能体构建与进化——Agent 开源开发者沙龙·上海站精彩回顾 & PPT 下载](https://developer.aliyun.com/article/1760418) | hard-event | 标题为直播预告、沙龙或活动报名通告 |
 | alibaba | [存算分离不只是弹性：一份 Kafka 数据如何同时服务当下与未来](https://developer.aliyun.com/article/1760416) | 4/59/0 | AI 工程相关性不足（ai=4 < 35） |
+| juicefs | [如何通过 S3 和 WebDAV 协议访问 JuiceFS？](https://juicefs.com/zh-cn/blog/usage-tips/juicefs-s3-webdav-gateway-guide) | 2/37/0 | AI 工程相关性不足（ai=2 < 35） |
 | jd | [上游给空、下游拿到 -1，我把故障一直追到了 commons-beanutils 的构造函数](https://www.cnblogs.com/Jcloud/p/22722919) | 27/78/0 | AI 工程相关性不足（ai=27 < 35） |
 | vivo | [VINS-120K: 基于大规模4K数据集的超高清图像编辑 ／ CVPR 2026](https://blog.csdn.net/vivo_tech/article/details/164114672) | 31/55/0 | AI 工程相关性不足（ai=31 < 35） |
 | alibaba | [重新思考 Apache RocketMQ 云上高可用：基于协议级 Fencing 的秒级接管实践](https://developer.aliyun.com/article/1758161) | 9/64/0 | AI 工程相关性不足（ai=9 < 35） |
 | alibaba | [Agent 评估与优化三城巡演丨北京站精彩回顾 & PPT 下载](https://developer.aliyun.com/article/1758180) | hard-event | 标题为直播预告、沙龙或活动报名通告 |
 | alibaba | [快上车，Agent 评估和优化开发者沙龙三城联动](https://developer.aliyun.com/article/1758143) | hard-thin-body | 正文过短（232 字）且无代码块，缺乏工程实现细节 |
 | alibaba | [还在给 AI “喂冷饭”？8.28 上海沙龙：带你跨越 AI 实时上下文鸿沟](https://developer.aliyun.com/article/1758157) | 42/32/0 | 工程实操深度不足（depth=32 < 35） |
+| emqx | [如何基于 EMQX 统一管理百万级水务基础设施终端](https://www.emqx.com/zh/blog/emqx-water-iot-management) | 4/56/0 | AI 工程相关性不足（ai=4 < 35） |
 | alibaba | [阿里云联合 Datadog，补齐 Go 可观测性最后短板](https://developer.aliyun.com/article/1756570) | 16/64/0 | AI 工程相关性不足（ai=16 < 35） |
 | alibaba | [智能体构建与进化——Agent 开源开发者沙龙·广州站精彩回顾 & PPT 下载](https://developer.aliyun.com/article/1756568) | hard-event | 标题为直播预告、沙龙或活动报名通告 |
 | alibaba | [8.28 上海见丨AI 实时数据沙龙报名中](https://developer.aliyun.com/article/1756571) | hard-event | 标题为直播预告、沙龙或活动报名通告 |
@@ -150,16 +187,56 @@
 | alibaba | [凌晨告警不再慌！SysOM 巡检 Skill 一键锁定根因](https://developer.aliyun.com/article/1753136) | 34/75/0 | AI 工程相关性不足（ai=34 < 35） |
 | alibaba | [RocketMQ 高可用创新论文入选 ACM FSE：无需复制业务数据，实现有状态服务秒级接管](https://developer.aliyun.com/article/1753193) | 9/55/0 | AI 工程相关性不足（ai=9 < 35） |
 | alibaba | [国内首批，阿里云 STAROps 通过《智能原生软件工程》系列标准认证](https://developer.aliyun.com/article/1753195) | hard-thin-body | 正文过短（381 字）且无代码块，缺乏工程实现细节 |
+| juicefs | [腾讯云 x JuiceFS：基于 FoundationDB 的企业级统一存储实践](https://juicefs.com/zh-cn/blog/user-stories/tencent-cloud-juicefs-foundationdb-enterprise-unified-storage) | 13/72/0 | AI 工程相关性不足（ai=13 < 35） |
 | alibaba | [亚太唯一！阿里云跻身 Gartner 可观测魔力象限“挑战者”象限](https://developer.aliyun.com/article/1751531) | 34/40/0 | AI 工程相关性不足（ai=34 < 35） |
 | alibaba | [Higress 推出 Serverless 企业版，对比开源成本降低 90%，认证性能提升 30 倍](https://developer.aliyun.com/article/1751516) | 21/83/0 | AI 工程相关性不足（ai=21 < 35） |
 | alibaba | [阿里云 AgentTeams 7月第二周产品动态](https://developer.aliyun.com/article/1750826) | hard-thin-body | 正文过短（0 字）且无代码块，缺乏工程实现细节 |
+| emqx | [面向大型数据中心基础设施监控的多层级 MQTT 架构](https://www.emqx.com/zh/blog/mqtt-architecture-for-large-scale-data-center-infrastructure-monitoring) | 6/70/0 | AI 工程相关性不足（ai=6 < 35） |
+| emqx | [EMQX MQTT Streams 和 NATS JetStream 对比：谁更适合持久化设备遥测](https://www.emqx.com/zh/blog/comparing-emqx-mqtt-streams-and-nats-jetstream) | 0/63/0 | AI 工程相关性不足（ai=0 < 35） |
+| emqx | [面向全球园区智慧楼宇管理的分布式边缘 MQTT 架构方案](https://www.emqx.com/zh/blog/distributed-edge-mqtt-architecture-smart-building) | 25/65/0 | AI 工程相关性不足（ai=25 < 35） |
 | alibaba | [WAIC 2026 阿里云主题论坛倒计时！](https://developer.aliyun.com/article/1748659) | 55/27/0 | 工程实操深度不足（depth=27 < 35） |
+| juicefs | [支撑亿级文件规模：途虎养车 JuiceFS + Ceph RADOS 存储优化实践](https://juicefs.com/zh-cn/blog/user-stories/tuhu-juicefs-ceph-rados-storage-optimization) | 31/80/0 | AI 工程相关性不足（ai=31 < 35） |
 | dewu | [得物 OceanBase 落地实践](https://developer.cloud.tencent.com/article/2705644) | 25/80/0 | AI 工程相关性不足（ai=25 < 35） |
+| juicefs | [JuiceFS 社区版 1.4 发布：让海量数据管理更低成本、更高效、更可控](https://juicefs.com/zh-cn/blog/release-notes/juicefs-v14-ga) | 31/64/0 | AI 工程相关性不足（ai=31 < 35） |
+| emqx | [OPC DA 与 OPC UA 的比较与选择指南](https://www.emqx.com/zh/blog/opc-ua-vs-opc-da) | 8/59/0 | AI 工程相关性不足（ai=8 < 35） |
+| emqx | [基于 EMQX 实现偏远矿区重型设备车队的实时监控](https://www.emqx.com/zh/blog/emqx-real-time-monitoring-heavy-equipment-fleet-remote-mining) | 6/51/0 | AI 工程相关性不足（ai=6 < 35） |
+| emqx | [社交新势力 Jagat 携手 EMQ 开启全球化新篇章](https://www.emqx.com/zh/blog/jagat-migrates-to-oci-with-emqx) | 0/46/0 | AI 工程相关性不足（ai=0 < 35） |
+| emqx | [OPC UA 协议：特性、工作原理及其与 MQTT 的结合](https://www.emqx.com/zh/blog/opc-ua-protocol) | 25/60/0 | AI 工程相关性不足（ai=25 < 35） |
+| juicefs | [JuiceFS PB 级数据同步优化：断点续传、安全与带宽控制](https://juicefs.com/zh-cn/blog/engineering/juicefs-sync-enhancements-checkpoint-encryption-ratelimit) | 10/78/0 | AI 工程相关性不足（ai=10 < 35） |
+| emqx | [以可靠的 MQTT 设备通信，驱动全球数字标牌网络](https://www.emqx.com/zh/blog/reliable-mqtt-device-communication-digital-signage-networks) | 4/52/0 | AI 工程相关性不足（ai=4 < 35） |
+| emqx | [统一命名空间治理：EMQX 原生 MQTT 能力，守护你的数据质量](https://www.emqx.com/zh/blog/native-mqtt-governance-for-uns) | 2/68/0 | AI 工程相关性不足（ai=2 < 35） |
+| emqx | [工业物联网数据桥接教程：OPC UA 桥接到 MQTT](https://www.emqx.com/zh/blog/bridging-opc-ua-data-to-mqtt-for-iiot) | 20/69/0 | AI 工程相关性不足（ai=20 < 35） |
+| emqx | [面向临床环境海量互联医疗设备的企业级 MQTT 基础设施](https://www.emqx.com/zh/blog/mqtt-medical-device-fleets) | 16/69/0 | AI 工程相关性不足（ai=16 < 35） |
+| juicefs | [JuiceFS 1.4｜大规模元数据操作优化：批量删除、克隆与 Redis 缓存全解析](https://juicefs.com/zh-cn/blog/engineering/juicefs-massive-metadata-optimization) | 4/78/28 | AI 工程相关性不足（ai=4 < 35） |
+| emqx | [NeuronEX 3.9.0 发布：迁移工具上线、Microsoft Fabric 集成与 OPC UA Part 9 报警](https://www.emqx.com/zh/blog/emqx-neuron-v-3-9-0-release-notes) | 4/59/0 | AI 工程相关性不足（ai=4 < 35） |
+| juicefs | [降低数据存储成本：JuiceFS v1.4 分层存储设计解析](https://juicefs.com/zh-cn/blog/engineering/juicefs-v1-4-tiered-storage-design-reduce-cost) | 2/68/0 | AI 工程相关性不足（ai=2 < 35） |
+| emqx | [驱动配置迁移工具上线官网：从 Kepware 与 Litmus Edge 平滑切换到 NeuronEX](https://www.emqx.com/zh/blog/migration-from-kepware-and-litmus-edge-to-neuronex) | 2/59/30 | AI 工程相关性不足（ai=2 < 35） |
+| juicefs | [分布式架构下配额设计：JuiceFS 的实现与典型案例](https://juicefs.com/zh-cn/blog/engineering/juicefs-distributed-quota-design-and-case-studies) | 10/73/0 | AI 工程相关性不足（ai=10 < 35） |
+| juicefs | [浅析 Amazon S3 Files：工作机制、性能边界与 JuiceFS 对比](https://juicefs.com/zh-cn/blog/engineering/amazon-s3-files-vs-juicefs) | 10/72/0 | AI 工程相关性不足（ai=10 < 35） |
+| emqx | [跨越 OT 与 IT 的鸿沟：15 分钟实现 NeuronEX 与 Azure Fabric 联动](https://www.emqx.com/zh/blog/bridge-ot-it-neuronex-azure-fabric-integration) | 26/72/0 | AI 工程相关性不足（ai=26 < 35） |
 | bilibili | [使用Compose Navigation3进行屏幕适配](https://blog.csdn.net/bilibili_TC/article/details/159769265) | 0/69/0 | AI 工程相关性不足（ai=0 < 35） |
+| emqx | [商米：使用 EMQX 连接全球数百万实体商业终端](https://www.emqx.com/zh/blog/emqx-connecting-millions-of-commercial-terminals) | 2/64/0 | AI 工程相关性不足（ai=2 < 35） |
+| juicefs | [ARM 架构 JuiceFS 性能优化：基于 MLPerf 的实践与调优](https://juicefs.com/zh-cn/blog/engineering/arm-juicefs-performance-optimization-mlperf-tuning) | 19/84/0 | AI 工程相关性不足（ai=19 < 35） |
+| emqx | [AWS 中东可用区遇袭：EMQX Cloud 如何保障 IoT 消息服务连续性](https://www.emqx.com/zh/blog/aws-middle-east-outage-emqx-cloud-iot-continuity) | 9/42/0 | AI 工程相关性不足（ai=9 < 35） |
 | bilibili | [从“截图大法”到真实交互：B站专栏视频卡的技术革命](https://blog.csdn.net/bilibili_TC/article/details/158929047) | 10/92/0 | AI 工程相关性不足（ai=10 < 35） |
+| emqx | [S3 正在吞噬一切：AI 时代的基础软件架构革命](https://www.emqx.com/zh/blog/s3-ai-era-infrastructure-revolution) | 34/80/0 | AI 工程相关性不足（ai=34 < 35） |
 | ant | [DB-GPT 0.7.5 版本更新：基于 Falcon 评测集的Text2SQL评测体系全面升级，支持LLM/Agent两种评测模式和多环境评测](https://blog.csdn.net/DB_GPT/article/details/158068105) | 100/32/0 | 工程实操深度不足（depth=32 < 35） |
+| juicefs | [韩国国民搜索 NAVER：使用 JuiceFS 打通 Hadoop 与 Kubernetes 存储实践](https://juicefs.com/zh-cn/blog/user-stories/naver-juicefs-hadoop-kubernetes-storage) | 8/92/0 | AI 工程相关性不足（ai=8 < 35） |
+| juicefs | [海量小文件 + 多云协同：地瓜机器人 JuiceFS 存储优化之路](https://juicefs.com/zh-cn/blog/user-stories/horizon-robotics-juicefs-small-file-multi-cloud-optimization) | 27/80/0 | AI 工程相关性不足（ai=27 < 35） |
+| juicefs | [仅两台缓存节点，如何支撑 1.45TB/s 大吞吐业务 #JuiceFS 优化实践](https://juicefs.com/zh-cn/blog/solutions/how-2-cache-nodes-support-tbs-throughput) | 2/90/0 | AI 工程相关性不足（ai=2 < 35） |
+| juicefs | [3D-AIGC 存储架构演进：从 NFS、GlusterFS 到 JuiceFS](https://juicefs.com/zh-cn/blog/user-stories/3d-aigc-storage-evolution-juicefs) | 30/78/0 | AI 工程相关性不足（ai=30 < 35） |
 | bilibili | [2025年哔哩哔哩技术精选技术干货](https://blog.csdn.net/bilibili_TC/article/details/156462674) | 25/58/0 | AI 工程相关性不足（ai=25 < 35） |
+| juicefs | [JuiceFS 2025：迈入千亿文件规模，开源第五年持续高速增长](https://juicefs.com/zh-cn/blog/company/2025-recap-artificial-intelligence-storage) | 18/60/0 | AI 工程相关性不足（ai=18 < 35） |
+| juicefs | [JuiceFS + MinIO：Ariste AI 量化投资高性能存储实践](https://juicefs.com/zh-cn/blog/user-stories/juicefs-minio-ariste-ai-quant-storage) | 28/56/0 | AI 工程相关性不足（ai=28 < 35） |
+| juicefs | [JuiceFS sync 原理解析与性能优化，企业级数据同步利器](https://juicefs.com/zh-cn/blog/engineering/juicefs-sync-principle-performance-optimization) | 4/60/0 | AI 工程相关性不足（ai=4 < 35） |
+| juicefs | [NAS、对象存储与 JuiceFS：百亿量化基金的存储选型实践](https://juicefs.com/zh-cn/blog/solutions/quant-fund-storage-selection-nas-object-juicefs) | 13/72/0 | AI 工程相关性不足（ai=13 < 35） |
 | ant | [官宣：Ray 正式加入 PyTorch 基金会](https://blog.csdn.net/DB_GPT/article/details/154191879) | 27/46/0 | AI 工程相关性不足（ai=27 < 35） |
 | ant | [Ray Forward 2025 定档 12 月 20 日北京！议题征集通道已开放](https://blog.csdn.net/DB_GPT/article/details/154189495) | hard-event | 标题为直播预告、沙龙或活动报名通告 |
 | ant | [活动速递｜VeloxCon China 将于12月13日在北京举办，议题征集已开放！](https://blog.csdn.net/DB_GPT/article/details/154125614) | hard-event | 标题为直播预告、沙龙或活动报名通告 |
+| juicefs | [深入解析 JuiceFS 垃圾回收机制](https://juicefs.com/zh-cn/blog/engineering/juicefs-gc-mechanism) | 0/68/0 | AI 工程相关性不足（ai=0 < 35） |
+| juicefs | [实现 TB 级聚合带宽，JuiceFS 分布式缓存网络优化实践](https://juicefs.com/zh-cn/blog/engineering/tb-bandwidth-juicefs-distributed-cache-optimization) | 16/75/0 | AI 工程相关性不足（ai=16 < 35） |
+| juicefs | [JuiceFS writeback：写加速机制与适用场景解析](https://juicefs.com/zh-cn/blog/solutions/juicesfs-writeback-analysis) | 11/58/0 | AI 工程相关性不足（ai=11 < 35） |
+| juicefs | [3000 台 JuiceFS Windows 客户端性能评估](https://juicefs.com/zh-cn/blog/solutions/juicefs-windows--performance-test) | 0/79/0 | AI 工程相关性不足（ai=0 < 35） |
+| juicefs | [JuiceFS on Windows: 首个 Beta 版的探索与优化之路](https://juicefs.com/zh-cn/blog/engineering/juicefs-on-windows-beta) | 2/60/0 | AI 工程相关性不足（ai=2 < 35） |
+| juicefs | [从资源闲置到弹性高吞吐，JuiceFS 如何构建 70GB/s 吞吐的缓存池？](https://juicefs.com/zh-cn/blog/solutions/building-high-throughput-cache-pool-resilience-with-juicefs) | 6/76/0 | AI 工程相关性不足（ai=6 < 35） |
 | jd | [DDD落地实践-架构师眼中的餐厅 ／ 京东云技术团队](https://www.cnblogs.com/Jcloud/p/17942507) | 9/59/0 | AI 工程相关性不足（ai=9 < 35） |

@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "body": {
+    "articleId": "b6b239d23f6b295c01f5",
+    "status": "ready",
+    "html": "\n                    \n                        \n                            <div>\n                                <p>随着 AI Agent 开始大规模走向真实业务流程，系统面临的并发压力正从模型本身向底层运行时迅速蔓延。近期，我们在和客户及云厂商共建 Agent Sandbox 平台时，经常听到一个极具挑战的目标：<strong>让单集群的沙箱规模冲刺百万级。如果每个沙箱都独立挂载，平台每增加一个沙箱，文件系统就要多接入一个客户端。沙箱开得又快又多，那它背后的数据能不能跟得上？</strong></p>\n<p>拿并行评测来说，同一台机器上的多个沙箱往往要读同一份模型和数据集。如果各自挂载，每个客户端都要占用 CPU 和内存，还可能从对象存储反复读取同一份文件。如果共用宿主机上的客户端，多个沙箱就能复用缓存，但一个客户端发生故障也可能影响多个任务。为了在并发规模扩大时平衡资源开销与故障隔离，我们将深入不同的底层计算形态，从轻量 MicroVM 到托管 Serverless 容器，分析其文件系统挂载与接入架构的演化路径。</p>\n<h2 id=\"section-01-agent-场景存储挑战\">01 Agent 场景存储挑战<a class=\"heading-anchor\" href=\"#section-01-agent-场景存储挑战\" aria-label=\"链接到本节：01 Agent 场景存储挑战\">#</a></h2>\n<p>Agent 需要在隔离环境中执行模型生成的代码。有客户做强化学习时，会从同一份快照启动数百个甚至数千个沙箱，让任务在相同的初始环境里分别试错，再给结果打分。沙箱可以成批拉起，训练和评测所需的文件也得及时就位。</p>\n<p>每个沙箱启动时要读取数据集、代码、依赖和模型权重，运行时会写下日志、执行轨迹和中间文件。沙箱销毁后，评测系统还要读取轨迹，筛选出的结果可以用于后续训练。</p>\n                            </div>\n                        \n                    \n                        \n                        \n                        <figure>\n                            <img alt=\"图 1｜Agent Sandbox 生命周期与数据流转\" src=\"https://static1.juicefs.com/images/Agent_Sandbox_ShengMingZhouQiYuShuJuLiuZhuan.original.png\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：图 1｜Agent Sandbox 生命周期与数据流转\">\n                            <figcaption>图 1｜Agent Sandbox 生命周期与数据流转</figcaption>\n                        </figure>\n                        \n                    \n                        \n                            <div>\n                                <p><strong>因此，Sandbox 是短命的，数据却是长命的</strong>。这类场景对存储提出了几项要求：</p>\n<ul>\n<li>承受成批创建、销毁沙箱时集中的挂载和元数据请求。  </li>\n<li>允许任务共用输入数据，按任务控制目录访问，并限制单个任务故障的影响范围。  </li>\n<li>兼顾存储成本和任务启动速度。模型和数据集放在对象存储里，容量可以按需扩展。但一批沙箱同时启动时，如果每个都回到对象存储读同一份模型，就像“一万个人各自去远仓库搬同一本书”。</li>\n</ul>\n<p>JuiceFS 将文件数据保存在对象存储中，由独立的元数据引擎管理目录和文件属性。客户端挂载后，业务程序就能通过 POSIX 接口读写文件。模型和数据集读进缓存后，后续请求可以就近读取。写日志和执行轨迹时，每个沙箱一次只写一小段，并发起来也会产生大量请求。对于允许批量提交的记录，我们正在和业务团队尝试把多次小写入合成一次，像寄快递一样“攒够一箱再发”。</p>\n                            </div>\n                        \n                    \n                        \n                        \n                        <figure>\n                            <img alt=\"图 2｜JuiceFS 元数据与数据分离架构\" src=\"https://static1.juicefs.com/images/JuiceFS_YuanShuJuYuShuJuFenLiJiaGou.original.png\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：图 2｜JuiceFS 元数据与数据分离架构\">\n                            <figcaption>图 2｜JuiceFS 元数据与数据分离架构</figcaption>\n                        </figure>\n                        \n                    \n                        \n                            <div>\n                                <p>有了共享文件系统，关键在于如何在不同的隔离环境中实现高效挂载。目前平台主要有两种计算环境形态：一种是基于 MicroVM 的强隔离环境；另一种则是基于 Serverless 容器的托管环境。接下来，我们首先分析 MicroVM 场景下的存储挂载实践。</p>\n<h2 id=\"section-02-殊途同归-microvm-中的三种挂载方式\">02 殊途同归：MicroVM 中的三种挂载方式<a class=\"heading-anchor\" href=\"#section-02-殊途同归-microvm-中的三种挂载方式\" aria-label=\"链接到本节：02 殊途同归：MicroVM 中的三种挂载方式\">#</a></h2>\n<p>假设一台宿主机上同时运行 100 个 MicroVM，都要读取同一份数据集。需要为它们启动 100 个 JuiceFS 客户端吗？最直接的做法是在每台虚拟机（Guest）里独立挂载，每个沙箱各用一个客户端。</p>\n<p>如果希望这些沙箱共用一个客户端和一份缓存，可以把 JuiceFS 挂载在宿主机上。但 Guest 有独立内核，宿主机上的挂载目录不会自动出现在 Guest 里。我们接触的团队用了两种办法让 Guest 访问这个目录。使用 Kata Containers 的客户通过 virtio-fs 把目录透传给 Guest，另一家做沙箱服务的客户则通过 NFS 导出目录，让 Guest 走网络访问。</p>\n<h3 id=\"section-①-sandbox-内独立挂载\">① Sandbox 内独立挂载<a class=\"heading-anchor\" href=\"#section-①-sandbox-内独立挂载\" aria-label=\"链接到本节：① Sandbox 内独立挂载\">#</a></h3>\n<p>每个 MicroVM 运行一个随沙箱启停的 JuiceFS 客户端，通过 VPC 访问元数据服务和对象存储。各沙箱使用独立的 Token 访问授权目录，一个客户端进程退出，其他沙箱的客户端仍可运行。代价是每个沙箱启动时都要完成一次挂载。有客户要求在 1 秒内挂好，大量沙箱同时启动还会集中建立元数据连接。</p>\n                            </div>\n                        \n                    \n                        \n                        \n                        <figure>\n                            <img alt=\"图 3｜MicroVM 内独立运行 JuiceFS 客户端\" src=\"https://static1.juicefs.com/images/MicroVM_NeiDuLiYunXing_JuiceFS_KeHuDuan.original.png\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：图 3｜MicroVM 内独立运行 JuiceFS 客户端\">\n                            <figcaption>图 3｜MicroVM 内独立运行 JuiceFS 客户端</figcaption>\n                        </figure>\n                        \n                    \n                        \n                            <div>\n                                <h3 id=\"section-②-kata-runtime-virtio-fs-透传\">② Kata Runtime + virtio-fs 透传<a class=\"heading-anchor\" href=\"#section-②-kata-runtime-virtio-fs-透传\" aria-label=\"链接到本节：② Kata Runtime + virtio-fs 透传\">#</a></h3>\n<p>有客户在 Kata Containers 环境中把 JuiceFS 挂载到宿主机，由宿主机上的 virtiofsd 通过 virtio-fs 将目录共享给 Guest。同一节点的多个 Guest 因此可以复用 JuiceFS 客户端和缓存。</p>\n<p>这条路径要求底层虚拟化支持 virtio-fs。读请求到达宿主机的 JuiceFS 客户端前，还要经过 Guest 的 virtio-fs 转发。两层文件系统对延迟和吞吐的影响，需要用实际业务负载验证。</p>\n                            </div>\n                        \n                    \n                        \n                        \n                        <figure>\n                            <img alt=\"图 4｜宿主机通过 virtio-fs 向 MicroVM 透传文件系统\" src=\"https://static1.juicefs.com/images/TongGuo_virtio-fs_Xiang_MicroVM_TouChuanWenJian.original.png\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：图 4｜宿主机通过 virtio-fs 向 MicroVM 透传文件系统\">\n                            <figcaption>图 4｜宿主机通过 virtio-fs 向 MicroVM 透传文件系统</figcaption>\n                        </figure>\n                        \n                    \n                        \n                            <div>\n                                <h3 id=\"section-③-宿主机-juicefs-nfs-共享\">③ 宿主机 JuiceFS + NFS 共享<a class=\"heading-anchor\" href=\"#section-③-宿主机-juicefs-nfs-共享\" aria-label=\"链接到本节：③ 宿主机 JuiceFS + NFS 共享\">#</a></h3>\n<p>宿主机也可以通过 NFS 导出 JuiceFS 目录，让 Guest 经由网络挂载。这样仍能共用宿主机上的客户端和缓存，前提是 Guest 能通过受控的网络通路访问 NFS 服务。</p>\n<p>PPIO 是一家提供模型 API、Agent 沙箱和托管服务的云基础设施厂商，也是 我们的客户。它在 Agentic Cloud 中采用了这种方式。我问过他们，“隔离这么强，宿主机和 guest 网络还能通？”</p>\n<p>PPIO 团队解释，在他们的部署中，宿主机是 Guest 访问公网的网关，负责网络地址转换（NAT），Guest 本来就有到宿主机的网络通路，NFS 可以利用这条通路。每个 Guest 仍有独立内核，每个 Firecracker 实例也有独立的网络命名空间（netns）。平台需要限制各 Guest 可访问的导出目录，并验证并发读写时 NFS 链路的性能。</p>\n                            </div>\n                        \n                    \n                        \n                        \n                        <figure>\n                            <img alt=\"图 5｜宿主机 JuiceFS + NFS 共享架构\" src=\"https://static1.juicefs.com/images/JuiceFS__NFS_GongXiangJiaGou.original.png\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：图 5｜宿主机 JuiceFS + NFS 共享架构\">\n                            <figcaption>图 5｜宿主机 JuiceFS + NFS 共享架构</figcaption>\n                        </figure>\n                        \n                    \n                        \n                            <div>\n                                <h2 id=\"section-03-无主之地的解法-容器中的-sidecar-挂载\">03 无主之地的解法：容器中的 Sidecar 挂载<a class=\"heading-anchor\" href=\"#section-03-无主之地的解法-容器中的-sidecar-挂载\" aria-label=\"链接到本节：03 无主之地的解法：容器中的 Sidecar 挂载\">#</a></h2>\n<p>前面讨论的 virtio-fs 和 NFS 方案，都依赖于平台对宿主机节点的掌控力，以便在宿主机上挂载 JuiceFS 并透传给 MicroVM。然而，随着云原生架构向 Serverless 容器（如托管 Pod）演进，用户通常无法管理底层节点或部署常规 CSI Node 组件。在这种无宿主机控制权的环境下，文件系统的接入架构又该如何演进？</p>\n<p>阿里云 ACS 提供 Serverless 容器环境，用户无法在节点上部署常规的 CSI Node 组件。ACS Agent Sandbox 因此将 JuiceFS 客户端放在业务 Pod 内。</p>\n<p>创建 Pod 时，JuiceFS CSI Controller 通过 Webhook 注入挂载容器（Sidecar）。Sidecar 执行 FUSE 挂载，业务容器通过共享挂载点读写文件。Pod 销毁后，写入 JuiceFS 的文件仍可供后续任务使用。这种接法下，每个挂载 JuiceFS 的 Sandbox Pod 都有自己的客户端。</p>\n                            </div>\n                        \n                    \n                        \n                        \n                        <figure>\n                            <img alt=\"图 6｜ACS Agent Sandbox 通过 CSI Sidecar 挂载 JuiceFS\" src=\"https://static1.juicefs.com/images/ACS_Agent_Sandbox_TongGuo_CSI_Sidecar_GuaZai_Ju.original.png\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：图 6｜ACS Agent Sandbox 通过 CSI Sidecar 挂载 JuiceFS\">\n                            <figcaption>图 6｜ACS Agent Sandbox 通过 CSI Sidecar 挂载 JuiceFS</figcaption>\n                        </figure>\n                        \n                    \n                        \n                            <div>\n                                <p>另一类评测任务需要在 Pod 里再建一层沙箱。有客户希望给每个测试用例单独分配 CPU 和内存。按他们的方案，创建这些轻量沙箱的进程需要 SYS_ADMIN 权限。为了把这项权限限制在 Pod 内，可以启用 Kubernetes 的用户命名空间（User Namespace）。这样，进程在 Pod 内可以用 root 身份创建沙箱，映射到宿主机上只是普通用户。</p>\n<p>同一个进程在 Pod 内外有不同的用户 ID，读写挂载卷时，系统怎样判断它是不是文件的属主、有没有写权限？为此，Kubernetes 要求这类 Pod 使用的卷都支持 idmap 挂载，也就是在挂载层把“容器里的用户 ID”翻译成“宿主机上的用户 ID”。Linux 从 6.12 起为 FUSE 提供了这种挂载能力。我们正在和客户联调 JuiceFS，验证容器里看到的文件属主和实际读写权限是否符合预期。</p>\n<h2 id=\"section-04-规模化挑战与未来方向\">04 规模化挑战与未来方向<a class=\"heading-anchor\" href=\"#section-04-规模化挑战与未来方向\" aria-label=\"链接到本节：04 规模化挑战与未来方向\">#</a></h2>\n<p>无论是 MicroVM 内独立挂载，还是 Serverless 容器中通过 Sidecar 注入，独立客户端模式都会随着实例规模扩大而大幅增加 CPU 和内存开销。<strong>打个比方，现在是“每个房间一个前台”，而未来的演进方向是做成“每栋楼一个前台”</strong>。在可管理节点的 Kubernetes 集群中，我们正探索利用 CSI Mount Pod 让同节点沙箱复用客户端与缓存；而在 MicroVM 环境下，则需要进一步优化宿主机与 Guest 之间的共享通路。</p>\n<p>但在实现客户端与缓存共享的同时，如何做到“坏任务别影响别人”成了新的难题。当某个沙箱任务卡住或发生故障时，其他任务仍应能正常读写，且共享缓存服务不能中断。此外，在多租户共享同一套存储底座的场景下，系统还必须具备按租户精细化控制目录权限、按任务精准追踪资源占用的能力。</p>\n<p>这些对隔离与权限的要求，正是由 Agent 工作流的独特属性决定的。在我们接触过的场景中，单个 Agent 任务产生的脚本和日志体积往往不大，但对随机读取性能、并发挂载效率以及严格的权限隔离有着极高的要求。</p>\n<p>虽然 Agent 存储目前还不是传统意义上的“兵家必争之地”，但随着百万级 Sandbox 并发运行时代的到来，如何在保障数据高效共享的同时将故障影响限制在最小范围，仍是值得持续深入探索的核心课题。</p>\n                            </div>\n                        \n                    \n                        \n                        <div>\n                            <h2 id=\"section-author\">Author<a class=\"heading-anchor\" href=\"#section-author\" aria-label=\"链接到本节：Author\">#</a></h2>\n                            \n                            <div>\n                                <div>\n                                    \n                                    \n                                </div>\n                                <div>\n                                    <span>蔡敏</span>\n                                    <div>Juicedata 架构师</div>\n                                </div>\n                            </div>\n                            \n                        </div>\n                        \n                    ",
+    "headings": [
+      {
+        "id": "section-01-agent-场景存储挑战",
+        "level": 2,
+        "text": "01 Agent 场景存储挑战"
+      },
+      {
+        "id": "section-02-殊途同归-microvm-中的三种挂载方式",
+        "level": 2,
+        "text": "02 殊途同归：MicroVM 中的三种挂载方式"
+      },
+      {
+        "id": "section-①-sandbox-内独立挂载",
+        "level": 3,
+        "text": "① Sandbox 内独立挂载"
+      },
+      {
+        "id": "section-②-kata-runtime-virtio-fs-透传",
+        "level": 3,
+        "text": "② Kata Runtime + virtio-fs 透传"
+      },
+      {
+        "id": "section-③-宿主机-juicefs-nfs-共享",
+        "level": 3,
+        "text": "③ 宿主机 JuiceFS + NFS 共享"
+      },
+      {
+        "id": "section-03-无主之地的解法-容器中的-sidecar-挂载",
+        "level": 2,
+        "text": "03 无主之地的解法：容器中的 Sidecar 挂载"
+      },
+      {
+        "id": "section-04-规模化挑战与未来方向",
+        "level": 2,
+        "text": "04 规模化挑战与未来方向"
+      },
+      {
+        "id": "section-author",
+        "level": 2,
+        "text": "Author"
+      }
+    ],
+    "textLength": 3873,
+    "readingMinutes": 9,
+    "sourceId": "juicefs-blog",
+    "sourceUrl": "https://juicefs.com/zh-cn/blog/solutions/agent-sandbox-storage-architectures",
+    "ruleId": "juicefs",
+    "ruleVersion": "1",
+    "engineVersion": "radar-reader-2",
+    "contentHash": "f77099a39a71bcb34615a46e9e2edbd626342c5fbef968357d1a9511720ac235",
+    "fetchedAt": "2026-12-09T02:26:39.915Z",
+    "checkedAt": "2026-12-09T02:26:39.915Z",
+    "nextRetryAt": "2027-01-08T02:26:39.915Z",
+    "warnings": []
+  }
+}

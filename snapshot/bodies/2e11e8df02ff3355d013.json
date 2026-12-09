@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "body": {
+    "articleId": "2e11e8df02ff3355d013",
+    "status": "ready",
+    "html": "<p>在 AI 检索系统中，Embedding 可以帮助我们快速找到语义相近的内容。但从 <code>TEXT_MATCH</code>、BM25 等词法检索，到 reranking、答案生成、高亮和审计，系统仍然需要保存并访问原始文本。</p>\n<p>也是因此，如何让<strong>原始文本可以和索引一起被存储、检索和管理，也是现代数据库建设中的关键命题。</strong></p>\n<p>早期，行业普遍采用向量数据库 + 外部存储的解耦架构来解决这一问题：向量数据库仅存放 Embedding 和简单的 Metadata，而长文档正文、代码段或日志则存放在 S3、MongoDB 或 Elasticsearch 中。</p>\n<p>在这种架构中，一旦我们需要更新或删除文档，就必须同时操作外部存储与向量数据库。然而，在分布式网络下，这种方式极易引发数据不一致，导致向量检索命中但取不到正文（或者取错版本）。与此同时，混合检索又进一步放大了这个问题：如果原始文本不在向量数据库内，BM25 倒排索引的构建与全文本过滤就必须依赖外部组件，链路冗长且难以保证原子性。</p>\n<p>既然如此，为什么不直接把正文放进数据库中？</p>\n<p>原因在于，如果只是简单地将巨量原始文本作为普通字符串列塞进向量数据库，却仍然按照普通内联字符串处理，大 Payload 又会进入内存、flush、compaction 和 IO 的每一个环节：<strong>百 KB 到数 MB 的长文本会迅速挤爆内存缓冲区，并在数据合并重构（Compaction）时引发极其严重的磁盘与网络写放大。</strong></p>\n<p>Milvus 3.0 引入 <code>DataType.TEXT</code> 和 LOB 存储路径，所要解决的，就是这个问题：<strong>让长文本像稠密向量、稀疏向量和标量字段一样，成为 Milvus 中的一等公民，并纳入对象存储的完整生命周期管理。</strong></p>\n<p>具体来说</p>\n<ul>\n<li><code>TEXT</code> 可以用来存储文档正文、RAG chunk、日志、源代码、对话等较长的文本内容。</li>\n<li>同一个 <code>TEXT</code> 字段可以与 analyzer、<code>text_match</code>、BM25、稠密向量以及混合搜索配合使用。</li>\n<li>较短的文本仍然直接存放在 Segment 中；较大的文本则转为 LOB 文件，并在 Segment 中保存引用。</li>\n<li>Compaction 时，如果现有 LOB 文件仍然值得保留，可以直接复用，而不必重新写入全部正文。</li>\n<li>DataCoord 中的 LOB GC 会根据 Manifest 的引用关系和安全时间窗口，清理已经失去引用的孤儿文件。</li>\n</ul>\n<h2 id=\"section-为什么不能把text-当成一个更大的-varchar\">为什么不能把TEXT 当成一个更大的 VARCHAR<a class=\"heading-anchor\" href=\"#section-为什么不能把text-当成一个更大的-varchar\" aria-label=\"链接到本节：为什么不能把TEXT 当成一个更大的 VARCHAR\">#</a></h2><p>先区分两个容易混淆的概念。</p>\n<p>对于标签、状态、名称、类别、ID 等短元数据，<code>VARCHAR</code> 依然是更合适的选择。</p>\n<p><code>TEXT</code> 则适合面向更长的内容，例如：RAG chunk 文本；文档正文；源代码；日志；客服或支持对话；多语言文本；需要参与全文检索或混合检索的字段。</p>\n<p>例如，我们可以这样定义 Schema：</p>\n<pre><code class=\"language-python\">schema.add_field(\n    field_name=<span>\"content\"</span>,\n    datatype=DataType.TEXT,\n    nullable=<span>True</span>,\n    enable_analyzer=<span>True</span>,\n    enable_match=<span>True</span>,\n    analyzer_params={<span>\"tokenizer\"</span>: <span>\"standard\"</span>},\n)\n</code></pre>\n<p>这里的 <code>content</code> 不仅可以正常写入和返回，还可以参与 analyzer、<code>text_match</code>、BM25 等文本检索能力。</p>\n<p>这意味着从数据模型来看，正文终于可以和向量、标量字段放在同一个 Collection 里。</p>\n<p>但这马上带来了下一个问题：</p>\n<p><strong>为什么 Milvus 还需要为 <code>TEXT</code> 单独设计 LOB，而不是继续像普通 Segment 列一样保存它？</strong> 原因主要有四个：</p>\n<h3 id=\"section-1-growing-segment-的内存压力会迅速放大\">1、Growing Segment 的内存压力会迅速放大<a class=\"heading-anchor\" href=\"#section-1-growing-segment-的内存压力会迅速放大\" aria-label=\"链接到本节：1、Growing Segment 的内存压力会迅速放大\">#</a></h3><p>Milvus 要让刚写入的数据立即可查，QueryNode 中的 Growing Segment 就必须能够访问最近写入的数据。</p>\n<p>对于普通标量字段，这部分数据通常不大。</p>\n<p>但如果一行数据携带几百 KB 甚至数 MB 的正文，情况就完全不同了。此时决定内存占用的可能不再是向量，而是文本 Payload 本身。</p>\n<h3 id=\"section-2-写入链路可能重复保存同一份大文本\">2、写入链路可能重复保存同一份大文本<a class=\"heading-anchor\" href=\"#section-2-写入链路可能重复保存同一份大文本\" aria-label=\"链接到本节：2、写入链路可能重复保存同一份大文本\">#</a></h3><p>传统写入链路可以简化为：</p>\n<pre><code>WAL <span>-&gt;</span> StreamingNode write buffer <span>-&gt;</span> object storage\n</code></pre>\n<p>与此同时，为了查询 Growing Data，QueryNode 本身也需要访问刚写入的数据。</p>\n<p>于是，对于大文本来说，一个明显的问题出现了：如果 StreamingNode 为了等待 flush 再保留一份完整 Payload，而查询侧已经持有一份，相当于同一份正文在内存中被重复保存。</p>\n<h3 id=\"section-3-compaction-带来的写放大\">3、Compaction 带来的写放大<a class=\"heading-anchor\" href=\"#section-3-compaction-带来的写放大\" aria-label=\"链接到本节：3、Compaction 带来的写放大\">#</a></h3><p>Compaction 的目的通常是整理 Segment、处理删除记录并重组数据。</p>\n<p>但如果长文本和其他字段始终捆绑在同一个 Segment 文件中，哪怕真正发生变化的只有少数几行，Compaction 仍然可能不得不重新搬运大量完全没有变化的正文。</p>\n<p>例如，一个 Segment 中有几 GB 的原始文本，而这次 Compaction 实际只删除了其中很少一部分记录。</p>\n<p>理想状态下，我们只需要更新这些记录的引用关系。如果正文完全内联，则可能不得不把几 GB 数据重新写一遍。</p>\n<h3 id=\"section-4-与文本无关的查询也承担了额外i-o\">4、与文本无关的查询也承担了额外I/O<a class=\"heading-anchor\" href=\"#section-4-与文本无关的查询也承担了额外i-o\" aria-label=\"链接到本节：4、与文本无关的查询也承担了额外I/O\">#</a></h3><p>并不是每一次向量搜索都需要返回全文。很多查询只需要向量、主键、标量过滤字段，或者少量指定的输出字段。如果大文本始终内联在 Segment 列文件中，这些文件会因为正文而变得更大，即便一次查询根本不会访问这些内容。</p>\n<p>基于以上背景，<strong>如何让大文本进入 Milvus，又尽量不干扰原有的向量和标量数据路径，正是我们引入LOB 存储的原因。</strong></p>\n<h2 id=\"section-混合存储-短文本内联-大文本走-lob\">混合存储：短文本内联，大文本走 LOB<a class=\"heading-anchor\" href=\"#section-混合存储-短文本内联-大文本走-lob\" aria-label=\"链接到本节：混合存储：短文本内联，大文本走 LOB\">#</a></h2><p>为了在“读取性能”与“存储开销”之间取得最佳平衡，Milvus 3.0 并没有把所有 <code>TEXT</code> 都无条件拆成独立文件，而是在存储底层通过混合存储布局引入了动态的分层处理机制。</p>\n<p>系统会根据文本 Payload 体积自动切换保存策略：如果一段文本本身很短，把它放在 Segment 里直接读取通常更简单；只有当 Payload 足够大时，才把它从主数据路径中拆出去。</p>\n<p>（当前默认阈值为64 KiB，具体参数可配置）</p>\n<pre><code>small <span>TEXT</span> value -&gt; inline bytes\nlarge <span>TEXT</span> value -&gt; LOB file + reference\n</code></pre>\n<p>也就是说，<code>TEXT</code> 是应用层的数据类型，而 inline 和 LOB 是底层根据 Payload 大小采用的两种存储方式。</p>\n<p>从概念上可以理解成：</p>\n<pre><code>segment manifest\n  <span>normal</span> column groups:\n    pk, vector, scalar fields\n  TEXT reference column:\n    row <span>1</span> -&gt; inline bytes\n    row <span>2</span> -&gt; LOB <span>ref</span>(file_id, row_offset)\n    row <span>3</span> -&gt; LOB <span>ref</span>(file_id, row_offset)\n\npartition-level lobs/\n  {field_id}/_data/{file_id}<span>.vx</span>\n</code></pre>\n<p>如此一来，小文本继续保持 Inline 状态，直接保存在 Segment 中，因此常规读取仍然轻量；大文本则移到独立的 LOB 文件中，Segment 只保留对应引用。</p>\n<p>内存中的 Growing Segment 和写缓冲区不必再常驻巨量 Payload，显著降低了内存压力。同时也为后续的 LOB 文件复用和生命周期管理提供了基础。</p>\n<h2 id=\"section-compaction-能复用正文-就不要重新写一遍\">Compaction：能复用正文，就不要重新写一遍<a class=\"heading-anchor\" href=\"#section-compaction-能复用正文-就不要重新写一遍\" aria-label=\"链接到本节：Compaction：能复用正文，就不要重新写一遍\">#</a></h2><p>数据落盘以后，Segment 仍然会发生删除和 Compaction。如果每次 Compaction 又把所有 LOB 重写一遍，会造成较大的I/O 放大。</p>\n<p>假设一个 Segment 中保存了大量文档。现在其中 5% 的记录被删除，需要进行 Compaction。</p>\n<p>对于主键、标量和向量数据，生成一个新的 Segment 很正常。但对于几百 MB 甚至几 GB 的正文来说，如果剩下 95% 的内容实际上完全没有变化，再复制一次就没有太大意义。</p>\n<p>LOB 将文本 Payload 从普通 Segment 文件中拆出去之后，Milvus 就可以实现让<strong>新的 Segment 可以被重新组织引用，而原来的 LOB 文件继续使用。</strong></p>\n<p>当然，并不是所有情况下都值得复用。如果一个 LOB 文件中绝大多数记录已经被删除，继续保留整个文件反而会浪费空间。</p>\n<p>因此， Milvus 引入了一个重要指标：<strong>hole ratio</strong>。</p>\n<pre><code><span>hole_ratio</span> = unused_lob_rows_or_bytes / total_lob_rows_or_bytes\n</code></pre>\n<p>它描述的是一个 LOB 文件中已经不再使用的数据比例。</p>\n<p>根据实际情况，Compaction 可以采取不同策略：</p>\n<ul>\n<li><code>REUSE_ALL</code>：如果 hole ratio 较低，继续使用已有 LOB 文件，只复制或更新引用。</li>\n<li><code>REWRITE_ALL</code>：如果 hole ratio 较高，只把仍然有效的文本重新写入新的 LOB 文件。</li>\n<li><code>SKIP</code>：对于仅处理删除数据的 L0 compaction，不需要移动 LOB 文件。</li>\n</ul>\n<p>这样就避免了一个典型的写放大场景：明明只删除了少数几行，却不得不重新写入数 MB，甚至数 GB 的文档内容。</p>\n<h2 id=\"section-read-path-对查询层保持透明\">Read Path：对查询层保持透明<a class=\"heading-anchor\" href=\"#section-read-path-对查询层保持透明\" aria-label=\"链接到本节：Read Path：对查询层保持透明\">#</a></h2><p>把 TEXT 分成 inline 和 LOB 两种布局，会让存储层复杂一些。</p>\n<p>但这种复杂度不应该暴露给应用。</p>\n<p>在Milvus3.0中，查询执行层仍然是按照行读取字段。至于这一行文本究竟直接存在 Segment 中，还是要从 LOB 中获取，由底层存储层处理：</p>\n<pre><code><span>if</span> reference <span>is</span> <span>inline</span>:\n    <span>return</span> <span>inline</span> bytes\n<span>else</span>:\n    decode file_id + row_offset\n    read from LOB Vortex file\n</code></pre>\n<p>当一次查询需要读取多条 LOB 数据时，Milvus 还可以先按照 <code>file_id</code> 对引用进行分组。这样，同一个 LOB 文件对应的请求可以复用 Reader，再根据不同的 <code>row_offset</code> 找到对应文本，而不是每读取一行都重新打开文件。</p>\n<p>从用户和应用程序的角度看，<code>TEXT</code> 依然可以像普通字段一样出现在搜索结果中，不需要修改原有业务逻辑。</p>\n<h2 id=\"section-gc-文件要能复用-也要能够安全删除\">GC：文件要能复用，也要能够安全删除<a class=\"heading-anchor\" href=\"#section-gc-文件要能复用-也要能够安全删除\" aria-label=\"链接到本节：GC：文件要能复用，也要能够安全删除\">#</a></h2><p>一旦 LOB 文件可以脱离单个 Segment 独立存在，新的问题也随之出现：</p>\n<p><strong>什么时候可以确定一个 LOB 文件已经没有任何人需要，可以安全删除？</strong></p>\n<p>这里不能简单地看“最近有没有 Segment 使用它”。这与分布式系统中的提交顺序有关。LOB 文件会先写入对象存储，随后对应的 Segment Manifest 才会提交并变得可见。</p>\n<p>因此，如果一个节点恰好在 LOB 文件写入之后、Manifest 提交之前崩溃，对象存储中就可能残留没有任何引用的孤儿文件。</p>\n<p>Milvus 在 DataCoord 中提供了专门的 LOB GC 来处理这类情况：</p>\n<ol>\n<li>扫描仍然有效的 Segment Manifest 和引用 Binlog。</li>\n<li>构建当前可达的 LOB <code>file_id</code> 集合。</li>\n<li>枚举对象存储中的 LOB 文件。</li>\n<li>删除已经没有引用、并且早于安全时间窗口的文件。</li>\n</ol>\n<p>安全时间窗口的作用，是避免误删仍处于 flush 或 compaction 过程中的文件——这些文件的数据可能已经写入，但元数据尚未来得及提交。</p>\n<p>这样，即使发生节点崩溃、重试或部分写入，LOB 文件的生命周期仍然可以被安全管理。</p>\n<h2 id=\"section-对用户来说-text-仍然是普通字段\">对用户来说，TEXT 仍然是普通字段<a class=\"heading-anchor\" href=\"#section-对用户来说-text-仍然是普通字段\" aria-label=\"链接到本节：对用户来说，TEXT 仍然是普通字段\">#</a></h2><p>前面讨论了很多底层机制，但这些机制有一个共同目标：<strong>不要把存储复杂度传递给使用 Milvus 的应用。</strong></p>\n<p>应用不需要判断某条 TEXT 是 inline 还是 LOB，也不需要自己创建、维护或者删除 LOB 文件。</p>\n<p>正常定义字段即可。</p>\n<h3 id=\"section-存储并返回-text\">存储并返回 TEXT<a class=\"heading-anchor\" href=\"#section-存储并返回-text\" aria-label=\"链接到本节：存储并返回 TEXT\">#</a></h3><pre><code><span>schema</span>.add_field<span>(</span>field_name<span>=</span><span>\"id\"</span>, datatype<span>=</span>DataType.INT64, is_primary<span>=</span><span>True</span><span>)</span>\n<span>schema</span>.add_field<span>(</span>field_name<span>=</span><span>\"content\"</span>, datatype<span>=</span>DataType.TEXT, nullable<span>=</span><span>True</span><span>)</span>\n<span>schema</span>.add_field<span>(</span>field_name<span>=</span><span>\"embedding\"</span>, datatype<span>=</span>DataType.FLOAT_VECTOR, dim<span>=</span><span>768</span><span>)</span>\nclient.insert<span>(</span>\n    collection_name<span>=</span><span>\"docs\"</span>,\n    data<span>=</span><span>[</span>\n        <span>{</span>\n            <span>\"id\"</span><span>:</span> <span>1</span>,\n            <span>\"content\"</span><span>:</span> <span>\"A long document body ...\"</span>,\n            <span>\"embedding\"</span><span>:</span> embedding,\n        <span>}</span>\n    <span>]</span>,\n<span>)</span>\n</code></pre>\n<p>搜索时可以像其他字段一样返回正文：</p>\n<pre><code class=\"language-python\">client.search(\n    collection_name=<span>\"docs\"</span>,\n    data=[query_embedding],\n    anns_field=<span>\"embedding\"</span>,\n    limit=<span>10</span>,\n    output_fields=[<span>\"content\"</span>],\n)\n</code></pre>\n<h3 id=\"section-使用-text-match\">使用 <code>text_match</code><a class=\"heading-anchor\" href=\"#section-使用-text-match\" aria-label=\"链接到本节：使用 text_match\">#</a></h3><p>如果字段启用了对应的 analyzer 和 match 能力，还可以直接进行文本匹配：</p>\n<pre><code class=\"language-python\">client.query(\n    collection_name=<span>\"docs\"</span>,\n    <span>filter</span>=<span>'text_match(content, \"vector database\")'</span>,\n    output_fields=[<span>\"id\"</span>, <span>\"content\"</span>],\n)\n</code></pre>\n<h3 id=\"section-使用-bm25-全文搜索\">使用 BM25 全文搜索<a class=\"heading-anchor\" href=\"#section-使用-bm25-全文搜索\" aria-label=\"链接到本节：使用 BM25 全文搜索\">#</a></h3><p>同一个 <code>TEXT</code> 字段也可以作为 BM25 Function 的输入：</p>\n<pre><code><span>schema</span>.add_field<span>(</span>field_name<span>=</span><span>\"content_sparse\"</span>, datatype<span>=</span>DataType.SPARSE_FLOAT_VECTOR<span>)</span>\n\n<span>schema</span>.add_function<span>(</span>Function<span>(</span>\n    name<span>=</span><span>\"content_bm25\"</span>,\n    function_type<span>=</span>FunctionType.BM25,\n    input_field_names<span>=</span><span>[</span><span>\"content\"</span><span>]</span>,\n    output_field_names<span>=</span><span>[</span><span>\"content_sparse\"</span><span>]</span>,\n<span>)</span><span>)</span>\nindex_params.add_index<span>(</span>\n    field_name<span>=</span><span>\"content_sparse\"</span>,\n    index_type<span>=</span><span>\"SPARSE_INVERTED_INDEX\"</span>,\n    metric_type<span>=</span><span>\"BM25\"</span>,\n<span>)</span>\nclient.search<span>(</span>\n    collection_name<span>=</span><span>\"docs\"</span>,\n    data<span>=</span><span>[</span><span>\"vector database full text search\"</span><span>]</span>,\n    anns_field<span>=</span><span>\"content_sparse\"</span>,\n    search_params<span>=</span><span>{</span><span>\"metric_type\"</span><span>:</span> <span>\"BM25\"</span><span>}</span>,\n    limit<span>=</span><span>10</span>,\n    output_fields<span>=</span><span>[</span><span>\"content\"</span><span>]</span>,\n<span>)</span>\n</code></pre>\n<p>总而言之，TEXT 是用户的数据类型，LOB 是 Milvus 的存储策略。用户管理的是文本字段，而不是 LOB 文件。</p>\n<h2 id=\"section-从内联字符串到-text-lob-到底改变了什么\">从内联字符串到 TEXT + LOB，到底改变了什么？<a class=\"heading-anchor\" href=\"#section-从内联字符串到-text-lob-到底改变了什么\" aria-label=\"链接到本节：从内联字符串到 TEXT + LOB，到底改变了什么？\">#</a></h2><p>回到文章开头的问题。Milvus 过去并非完全不能保存字符串。只不过，我们还需要考虑，<strong>当字符串变成长文档之后，如何避免它一路放大 Growing Data、写缓冲区、Compaction 和对象存储的成本。</strong></p>\n<p><code>TEXT + LOB</code> 的设计，本质上是把大文本 Payload从 Segment 主数据路径中拆出来，同时又不改变上层的数据模型。</p>\n<div class=\"markdown-table-wrap\"><table>\n<thead>\n<tr><th>问题</th><th>传统内联文本</th><th>Milvus 3.0 TEXT + LOB</th></tr>\n</thead>\n<tbody>\n<tr><td>长文档存储</td><td>文本直接保存在 Segment 列文件中</td><td>大 Payload 独立存放在 LOB 文件中</td></tr>\n<tr><td>按需加载</td><td>加载 Segment 时整列正文一次性读入内存，大文本挤占内存缓冲</td><td>加载时只读引用列（每行约 24B），查询命中哪行才读哪行，避免大文本进入主数据路径</td></tr>\n<tr><td>写缓冲区压力</td><td>QueryNode 和 StreamingNode 可能同时缓存同一份 Payload</td><td>Growing Segment Direct Flush，避免重复缓存大文本 Payload</td></tr>\n<tr><td>CGO 开销</td><td>此前的原型实现可能逐行跨越语言边界</td><td>C++ 原生写入链路只需一次粗粒度调用</td></tr>\n<tr><td>Compaction</td><td>文本 Payload 会随着 Segment 文件一起被重写</td><td>条件允许时直接复用 LOB 文件</td></tr>\n<tr><td>孤儿文件清理</td><td>大文件与普通 Segment 文件混在一起，难以区分和管理</td><td>通过 Manifest 可达性 + LOB GC 安全清理</td></tr>\n</tbody>\n</table></div>\n<p>对很多需要混合检索的系统来说，它意味着应用不再需要为了不同的检索方式，把同一份文本拆到多套存储和索引系统中分别维护。这样一来，向量、文本和 Metadata 可以围绕同一条数据完成写入、更新、查询和删除，整个检索链路也会更简单。</p>\n",
+    "headings": [
+      {
+        "id": "section-为什么不能把text-当成一个更大的-varchar",
+        "level": 2,
+        "text": "为什么不能把TEXT 当成一个更大的 VARCHAR"
+      },
+      {
+        "id": "section-1-growing-segment-的内存压力会迅速放大",
+        "level": 3,
+        "text": "1、Growing Segment 的内存压力会迅速放大"
+      },
+      {
+        "id": "section-2-写入链路可能重复保存同一份大文本",
+        "level": 3,
+        "text": "2、写入链路可能重复保存同一份大文本"
+      },
+      {
+        "id": "section-3-compaction-带来的写放大",
+        "level": 3,
+        "text": "3、Compaction 带来的写放大"
+      },
+      {
+        "id": "section-4-与文本无关的查询也承担了额外i-o",
+        "level": 3,
+        "text": "4、与文本无关的查询也承担了额外I/O"
+      },
+      {
+        "id": "section-混合存储-短文本内联-大文本走-lob",
+        "level": 2,
+        "text": "混合存储：短文本内联，大文本走 LOB"
+      },
+      {
+        "id": "section-compaction-能复用正文-就不要重新写一遍",
+        "level": 2,
+        "text": "Compaction：能复用正文，就不要重新写一遍"
+      },
+      {
+        "id": "section-read-path-对查询层保持透明",
+        "level": 2,
+        "text": "Read Path：对查询层保持透明"
+      },
+      {
+        "id": "section-gc-文件要能复用-也要能够安全删除",
+        "level": 2,
+        "text": "GC：文件要能复用，也要能够安全删除"
+      },
+      {
+        "id": "section-对用户来说-text-仍然是普通字段",
+        "level": 2,
+        "text": "对用户来说，TEXT 仍然是普通字段"
+      },
+      {
+        "id": "section-存储并返回-text",
+        "level": 3,
+        "text": "存储并返回 TEXT"
+      },
+      {
+        "id": "section-使用-text-match",
+        "level": 3,
+        "text": "使用 text_match"
+      },
+      {
+        "id": "section-使用-bm25-全文搜索",
+        "level": 3,
+        "text": "使用 BM25 全文搜索"
+      },
+      {
+        "id": "section-从内联字符串到-text-lob-到底改变了什么",
+        "level": 2,
+        "text": "从内联字符串到 TEXT + LOB，到底改变了什么？"
+      }
+    ],
+    "textLength": 7062,
+    "readingMinutes": 16,
+    "sourceId": "zilliz-blog",
+    "sourceUrl": "https://zilliz.com.cn/blog/milvus-3-0-text-lob-long-text-storage",
+    "ruleId": "zilliz",
+    "ruleVersion": "1",
+    "engineVersion": "radar-reader-2",
+    "contentHash": "2881155d8378b1f174e8b3a801a3b2ed5e8f1ae0362fdd75806636290c4dba38",
+    "fetchedAt": "2026-12-09T02:27:11.844Z",
+    "checkedAt": "2026-12-09T02:27:11.844Z",
+    "nextRetryAt": "2027-01-08T02:27:11.844Z",
+    "warnings": []
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "body": {
+    "articleId": "d37a5d964fbdabfa76cc",
+    "status": "ready",
+    "html": "<p>过去几年，RAG 系统的主流做法是将文档切分成文本块，通过 Embedding 模型生成向量并存入向量数据库。当用户提出问题时，系统根据向量相似度检索相关内容，再交给大模型生成答案。</p>\n<p>但开源项目 PageIndex 提出，传统向量检索存在两个问题：语义相似的文本未必包含回答问题所需的信息，固定长度的文本切块也可能破坏原有的上下文。</p>\n<p>在原文基础上，直接利用文档结构进行检索，为文档建立类似目录的树状索引，让大模型根据问题自主选择章节、读取原文、寻找证据。整个过程无需 Embedding 和向量数据库，或许是一个更优解？</p>\n<p><strong>但问题是，模型自主搜索的过程也需要消耗计算资源。如果省掉向量检索，让大模型直接寻找证据，那么，整个系统的准确率、速度和成本会发生怎样的变化？</strong></p>\n<p>我们使用 QASPER 数据集中的 100 道论文问答题，对 PageIndex、基于 Milvus 的多种检索方案以及整文直读三种路径，进行了对比实验，得出</p>\n<ul>\n<li><p><strong>向量检索找到了更多证据。</strong> Dense 的完整证据覆盖率达到 98.75%，PageIndex 为 81.25%。缩小证据预算后，Dense 依然领先。</p></li>\n<li><p><strong>更多证据不一定会带来明显的答案效果提升。</strong> Dense 比 PageIndex 多覆盖了 17.5 个百分点的完整证据，答案 F1 却只高出 0.40 个百分点。</p></li>\n<li><p><strong>PageIndex 读取的原文更少，整体推理开销却更高。</strong> 计入搜索过程中的模型调用后，PageIndex 的累计输入 Token 达到 Dense 的 3.17 倍，离线索引构建和在线查询也更加耗时。</p></li>\n</ul>\n<h2 id=\"section-01-pageindex-如何在没有-embedding-的情况下检索文档\">01 PageIndex 如何在没有 Embedding 的情况下检索文档？<a class=\"heading-anchor\" href=\"#section-01-pageindex-如何在没有-embedding-的情况下检索文档\" aria-label=\"链接到本节：01 PageIndex 如何在没有 Embedding 的情况下检索文档？\">#</a></h2><p>假设我们正在阅读一篇机器学习论文，想知道作者使用了哪些数据集，以及这些数据集是如何划分的。</p>\n<p>传统向量检索通过文本切块向量化做语义匹配，虽能召回语义相关内容，一篇论文可能在引言、相关工作中介绍、实验章节都有和数据集相关的内容，<strong>但实际上只有实验章节包含直接证据。</strong></p>\n<p>PageIndex会 模拟人工 “先查目录定位章节再精读” 的思路，将文档构建为包含章节标题、摘要与原文位置的层级索引树；模型先通过目录节点筛选出高概率包含答案的章节（如实验模块下的数据集部分）再读取内容，从而有效缩小检索范围。</p>\n<p><strong>相应的，PageIndex 的搜索效果取决于两个因素：文档树能否提供足够的线索，以及模型能否根据这些线索找到正确的页面。</strong> 有时候问题指向细粒度的参数、数据比例等细节时，章节标题与摘要通常不含这类信息，模型就容易出现页面错选或提前终止搜索的情况，导致关键信息遗漏。</p>\n<h2 id=\"section-02-实验设计-分别评估证据检索与答案生成\">02 实验设计：分别评估证据检索与答案生成<a class=\"heading-anchor\" href=\"#section-02-实验设计-分别评估证据检索与答案生成\" aria-label=\"链接到本节：02 实验设计：分别评估证据检索与答案生成\">#</a></h2><p>RAG 系统答错一道题，通常有两种原因：检索阶段遗漏了关键信息，或者作答模型没有正确利用已经找到的信息。因此，本次实验分别评估证据覆盖率、最终作答表现和运行开销。</p>\n<h3 id=\"section-2-1测试数据\">2.1测试数据<a class=\"heading-anchor\" href=\"#section-2-1测试数据\" aria-label=\"链接到本节：2.1测试数据\">#</a></h3><p>实验使用QASPER v0.3。这是一个面向学术论文问答的数据集，包含问题、参考答案以及支持答案的原文证据段落。</p>\n<p>正式测试集包含 51 篇英文论文和 100 道问题：其中单段证据题和多段证据题各 40 道，无答案题 20 道。另外使用 12 篇论文、20 道题进行开发调试。</p>\n<p>\n  <span>\n    <img src=\"https://assets.zilliz.com/cms-cn/embeddingragpageindexmilvus_md_1_175145fed1.png\" alt=\"\" id=\"article-anchor-4\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：文章图片\">\n    <span></span>\n  </span>\n</p>\n<p>全部 63 篇论文共包含 3,419 个段落，重建为文本 PDF 后通过回读一致性检查。文档长度为 2–20 页，中位数为 6 页。</p>\n<p>每道题均提前指定所属论文，检索系统无法访问参考答案和标注证据。<strong>本轮实验只考察文档内部的检索能力，不涉及跨文档检索。</strong></p>\n<h3 id=\"section-2-2实验对比方案\">2.2实验对比方案<a class=\"heading-anchor\" href=\"#section-2-2实验对比方案\" aria-label=\"链接到本节：2.2实验对比方案\">#</a></h3><p>\n  <span>\n    <img src=\"https://assets.zilliz.com/cms-cn/embeddingragpageindexmilvus_md_2_5ba6e604e1.png\" alt=\"\" id=\"article-anchor-6\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：文章图片\">\n    <span></span>\n  </span>\n</p>\n<p>Milvus 3.0.1：文本按 512 个单位进行无重叠切分，生成 768 维向量，Embedding 阶段禁用截断。Dense 使用 FLAT 精确搜索，排除近似向量搜索带来的召回损失。</p>\n<p>\n  <span>\n    <img src=\"https://assets.zilliz.com/cms-cn/embeddingragpageindexmilvus_md_3_95602c9682.png\" alt=\"\" id=\"article-anchor-7\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：文章图片\">\n    <span></span>\n  </span>\n</p>\n<p>混合检索每路最多召回 50 个候选，通过 RRF（倒数排名融合，根据候选在各路结果中的排名计算综合得分）合并结果。LLM 重排使用 4B 模型处理前 30 个候选，输入上限为 12,000 个单位。</p>\n<p>在一次请求中限定目标论文并完成 RRF 融合，核心调用如下：</p>\n<pre><code><span># Milvus 3.0.1: Dense + BM25 + RRF 混合检索</span>\n<span>expr</span> = f<span>'doc_id == \"{doc_id}\"'</span>\ndense_req = AnnSearchRequest(\n    data=[query_vec], anns_field=<span>\"dense_vec\"</span>,\n    param={<span>\"metric_type\"</span>: <span>\"COSINE\"</span>}, <span>limit</span>=50, <span>expr</span>=<span>expr</span>\n)\nbm25_req = AnnSearchRequest(\n    data=[query_text], anns_field=<span>\"sparse_bm25\"</span>,\n    param={<span>\"metric_type\"</span>: <span>\"BM25\"</span>}, <span>limit</span>=50, <span>expr</span>=<span>expr</span>\n)\nres = collection.hybrid_search(\n    reqs=[dense_req, bm25_req], rerank=RRFRanker(k=60),\n    <span>limit</span>=50, output_fields=[<span>\"chunk_id\"</span>, <span>\"para_id\"</span>, <span>\"section_title\"</span>, <span>\"text\"</span>]\n)\n</code></pre>\n<p>PageIndex 0.2.10：提前生成章节树和节点摘要，每个摘要最多 60 词。查询时由 Agent 自主调用目录和页面读取工具，每题最多搜索 10 轮、240 秒。下面是工具链示意，页码由 Agent 选择，并非每题固定读取两页：</p>\n<pre><code><span># PageIndex 0.2.10: 目录树推理 + 按页读取原文</span>\n<span># Agent 内部循环调用以下两个原生工具（最多 10 轮 / 240 秒）</span>\n<span>tree</span> = agent_tools.get_document_structure(doc_id=doc_id)\n<span>pages_text</span> = agent_tools.get_page_content(doc_id=doc_id, pages=[<span>2</span>, <span>3</span>])\n<span># 读到的原文页装入同样的 6000 cl100k 预算，交同一作答模型处理</span>\n<span>evidence_pack</span> = pack_evidence(pages_text, max_units=<span>6000</span>)\n<span>answer_json</span> = unified_llm_answer(question, evidence_pack, max_tokens=<span>256</span>)\n</code></pre>\n<p>所有方案均将检索到的原文整理成证据包，使用相同的提示词，交给同一个 4B 参数量的语言模型作答。证据包使用 cl100k_base 分词器计算长度，上限为 6,000 个单位，包含证据标识和分隔符。</p>\n<p>整文直读作为额外的对照组，仅测试完整正文能够装入预算的 60 道题，其中可答题为 50 道，用于观察模型在获得全文后能否正确作答。</p>\n<h2 id=\"section-03-实验结果-证据找得更全-回答不一定同步变好\">03 实验结果：证据找得更全，回答不一定同步变好<a class=\"heading-anchor\" href=\"#section-03-实验结果-证据找得更全-回答不一定同步变好\" aria-label=\"链接到本节：03 实验结果：证据找得更全，回答不一定同步变好\">#</a></h2><p>我们使用两个指标评估 80 道可答题的检索表现：</p>\n<ul>\n<li><p>完整证据覆盖率：有多少题的证据包包含至少一套完整的人工标注证据，缺少任何必要段落均视为覆盖失败。</p></li>\n<li><p>段落 Recall（召回率）：人工标注的证据段落中，有多少被完整找回。</p></li>\n</ul>\n<p>最终结果如下，在 80 道可答题中，Dense 找齐了 79 道题的标准证据，完整覆盖率为 98.75%；PageIndex 找齐了 65 道，为 81.25%。这里的完整覆盖，指证据包包含至少一套完整标注证据，段落残缺不算命中。</p>\n<p>\n  <span>\n    <img src=\"https://assets.zilliz.com/cms-cn/embeddingragpageindexmilvus_md_4_15de87791a.png\" alt=\"\" id=\"article-anchor-9\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：文章图片\">\n    <span></span>\n  </span>\n</p>\n<p>单段题上，四条 Milvus 路线全部达到 100%，PageIndex 为 82.50%。需要拼接多段证据时，Dense 仍有 97.50%，PageIndex 为 80.00%。作为对比，BM25 也有 92.50% 的整体覆盖率。</p>\n<p>以 46 篇可答题所属论文为簇，做 2000 次配对 bootstrap，PageIndex 相对 RRF 的覆盖率差值为 -16.25 个百分点，95% 置信区间为 [-24.69, -8.22]。</p>\n<p>但到了作答环节，差距就没有这么大了。Dense 比 PageIndex 多覆盖了 17.5 个百分点的标准证据，答案词面 F1 却只高出 0.40 个百分点：32.12% 对 31.72%。这里的 F1 衡量答案文本重合度，不等于语义正确率。</p>\n<p>\n  <span>\n    <img src=\"https://assets.zilliz.com/cms-cn/embeddingragpageindexmilvus_md_5_0e3a1a39f2.png\" alt=\"\" id=\"article-anchor-10\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：文章图片\">\n    <span></span>\n  </span>\n</p>\n<p>把整文直读能装下的 50 道可答题单独拿出来，可以在相同子集上比较。下表同时列出了全量 80 道可答题的段落指标，以及拿到完整证据后仍然拒答的题数：</p>\n<p>\n  <span>\n    <img src=\"https://assets.zilliz.com/cms-cn/embeddingragpageindexmilvus_md_6_1039d33486.png\" alt=\"\" id=\"article-anchor-11\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：文章图片\">\n    <span></span>\n  </span>\n</p>\n<p>可以看到，整文直读在这 50 题上完整覆盖了标准证据，F1 仍只有 32.33%。全量可答题中，Dense 有 20 题、两条混合路线各有 26 题已经拿到完整证据，却仍然拒答。这些失败，单靠继续提高召回率解决不了。</p>\n<p>比如，论文 1809.00530 中有一道题，问源域和目标域分别是什么。证据在第 4 页，但 PageIndex 只读了第 2、3 页便拒答。Dense 找齐了 p0030、p0031，作答模型却只输出 source domain，漏掉了 Book、Electronics、Beauty、Music 四个目标领域。前者漏在取证，后者漏在作答。</p>\n<p>另一道典型问题来自论文 1707.06806，问实验用了哪些浅层方法。两路都包含第 3 页的标准证据 p0024，Dense 路线仍然拒答，PageIndex 读取第 3、4 页后，却答出了 Support Vector Machine with linear kernel。</p>\n<p><strong>也就是说，在检索环节 Dense可以交付更多标准证据，但更完整的检索，并不一定直接对应更准确的回答质量。</strong></p>\n<h2 id=\"section-04-结果复核-向量检索是不是只是读得更多\">04 结果复核：向量检索是不是只是读得更多<a class=\"heading-anchor\" href=\"#section-04-结果复核-向量检索是不是只是读得更多\" aria-label=\"链接到本节：04 结果复核：向量检索是不是只是读得更多\">#</a></h2><p>接下来我们看看上下文长度，整体来说，Dense 的召回质量更高，但它给作答模型的原文也更多。Dense 的证据包长度中位数约为 PageIndex 的两倍，且有 51 道题直接装入了整篇正文，PageIndex 只有 10 道。</p>\n<p>\n  <span>\n    <img src=\"https://assets.zilliz.com/cms-cn/embeddingragpageindexmilvus_md_7_e3b80b3e34.png\" alt=\"\" id=\"article-anchor-13\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：文章图片\">\n    <span></span>\n  </span>\n</p>\n<p>从段落 Precision（精确率，即返回段落中人工标注证据的占比）来看，PageIndex 为 9.23%，高于 Dense 的 5.73%、BM25 的 7.99% 和两条混合检索路线的 5.68%。未被标注的段落也可能提供有用的上下文，但从标准证据的占比来看，PageIndex 交付的内容更加集中。</p>\n<p>为了检验 Dense 在较短上下文中的表现，我们将各方案已经生成的证据包按原有顺序截取至 1,500 和 3,000 个单位，重新计算完整证据覆盖率。</p>\n<p>\n  <span>\n    <img src=\"https://assets.zilliz.com/cms-cn/embeddingragpageindexmilvus_md_8_8606c6a4ae.png\" alt=\"\" id=\"article-anchor-14\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：文章图片\">\n    <span></span>\n  </span>\n</p>\n<p>收紧到 1500 单位后，Dense 仍为 76.25%，PageIndex 为 43.75%；3000 单位时，两者分别为 91.25% 和 77.50%。这说明 Dense 的优势无法并不来自于读取量，其证据包中靠前的内容也包含了更多标准证据。</p>\n<h2 id=\"section-05-实验成本-pageindex-省掉向量-却增加了模型调用\">05 实验成本：PageIndex 省掉向量，却增加了模型调用<a class=\"heading-anchor\" href=\"#section-05-实验成本-pageindex-省掉向量-却增加了模型调用\" aria-label=\"链接到本节：05 实验成本：PageIndex 省掉向量，却增加了模型调用\">#</a></h2><p>PageIndex 最终交给作答模型的证据包更短，但算上前面的多轮搜索推理，100 题累计输入 Token 达到 Dense 的 3.17 倍。</p>\n<p>\n  <span>\n    <img src=\"https://assets.zilliz.com/cms-cn/embeddingragpageindexmilvus_md_9_35ad9f562b.png\" alt=\"\" id=\"article-anchor-16\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：文章图片\">\n    <span></span>\n  </span>\n</p>\n<p>差别从离线准备就开始了。63 篇论文向量化并写入 Milvus，用时约 11.3 分钟；PageIndex 建树、生成摘要用了约 94.4 分钟，期间调用模型 545 次。不做向量索引，并不意味着不需要索引准备。</p>\n<p>在线查询时，PageIndex 搜索推理的 p50 为 28.35 秒，Dense 检索为 0.09 秒。前者需要模型反复看目录、选页和读原文，因此，虽然最后交付的证据少，累计输入 Token 却约为 149 万，Dense 约为 47 万。</p>\n<p>\n  <span>\n    <img src=\"https://assets.zilliz.com/cms-cn/embeddingragpageindexmilvus_md_10_cbc705fbe1.png\" alt=\"\" id=\"article-anchor-17\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：文章图片\">\n    <span></span>\n  </span>\n</p>\n<p>给混合检索增加同模型重排，也带来了额外开销。检索推理 p50 从 0.09 秒增至 18.51 秒，输入 Token 从约 47.4 万增至 81.0 万，完整证据覆盖率仍为 97.50%。答案 F1 从 25.61% 升至 29.75%，但仍低于 Dense 的 32.12%；在本轮配置下，多加一道重排并不一定更划算。</p>\n<h2 id=\"section-06-写在最后\">06 写在最后<a class=\"heading-anchor\" href=\"#section-06-写在最后\" aria-label=\"链接到本节：06 写在最后\">#</a></h2><p>关于PageIndex 能否取代向量数据库，我的个人经验是构建 RAG 或 Agent 知识库时，可以考虑先通过向量检索或混合检索定位相关文档，再让 Agent 利用文档树深入搜索；对于能够直接放入上下文的短文档，也可以评估整文直读是否已经足够。</p>\n",
+    "headings": [
+      {
+        "id": "section-01-pageindex-如何在没有-embedding-的情况下检索文档",
+        "level": 2,
+        "text": "01 PageIndex 如何在没有 Embedding 的情况下检索文档？"
+      },
+      {
+        "id": "section-02-实验设计-分别评估证据检索与答案生成",
+        "level": 2,
+        "text": "02 实验设计：分别评估证据检索与答案生成"
+      },
+      {
+        "id": "section-2-1测试数据",
+        "level": 3,
+        "text": "2.1测试数据"
+      },
+      {
+        "id": "section-2-2实验对比方案",
+        "level": 3,
+        "text": "2.2实验对比方案"
+      },
+      {
+        "id": "section-03-实验结果-证据找得更全-回答不一定同步变好",
+        "level": 2,
+        "text": "03 实验结果：证据找得更全，回答不一定同步变好"
+      },
+      {
+        "id": "section-04-结果复核-向量检索是不是只是读得更多",
+        "level": 2,
+        "text": "04 结果复核：向量检索是不是只是读得更多"
+      },
+      {
+        "id": "section-05-实验成本-pageindex-省掉向量-却增加了模型调用",
+        "level": 2,
+        "text": "05 实验成本：PageIndex 省掉向量，却增加了模型调用"
+      },
+      {
+        "id": "section-06-写在最后",
+        "level": 2,
+        "text": "06 写在最后"
+      }
+    ],
+    "textLength": 5102,
+    "readingMinutes": 12,
+    "sourceId": "zilliz-blog",
+    "sourceUrl": "https://zilliz.com.cn/blog/pageindex-vs-milvus-rag-without-embeddings",
+    "ruleId": "zilliz",
+    "ruleVersion": "1",
+    "engineVersion": "radar-reader-2",
+    "contentHash": "6d28640a927d313fb1909ce54ec9d781cc126c2eac1545e1fade3411a5ae4e50",
+    "fetchedAt": "2026-12-09T02:26:42.218Z",
+    "checkedAt": "2026-12-09T02:26:42.218Z",
+    "nextRetryAt": "2027-01-08T02:26:42.218Z",
+    "warnings": []
+  }
+}

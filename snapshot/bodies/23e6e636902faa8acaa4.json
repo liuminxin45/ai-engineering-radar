@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "body": {
+    "articleId": "23e6e636902faa8acaa4",
+    "status": "ready",
+    "html": "<p>最近半年，数据库行业的剧烈变化，让不少团队开始重新审视自己的产品选型。</p>\n<p>产品侧来看，作为向量数据库的代表性玩家，Chroma近日官宣 Cloud 服务将在接下来的两个月内逐步停止读写；一家业内颇有口碑的传统数据库玩家，也在近期被爆出重大数据安全风险。</p>\n<p>需求侧来看，AI时代，大量用户与企业数据可能出现极端的冷热分布，流量峰谷以及对云服务的需求的比以往来的更加频繁。</p>\n<p>供需的双重变化影响下，最近有不少用户频繁在我们的后台咨询：要如何从其他产品迁移到Milvus 和 Zilliz Cloud ？开源 Milvus 和 Zilliz Cloud 还有云厂商版本的Milvus又有什么区别？如何使用这几款产品？</p>\n<p>我们的建议是：</p>\n<p><strong>纯开源Milvus</strong>：适合超级大团队有深度定制化需求，或者mini团队做向量数据库初探。\n<strong>Zilliz Cloud（Milvus原厂自研的商业化版本）</strong>：成本敏感型团队、业务高速增长团队，没有几十人运维支持的团队（针对大型项目）、对安全以及性能有更高要求的团队。</p>\n<p><strong>云厂商版本Milvus</strong>：由于缺少原厂运维，多数情况下不推荐，除非小规模数据量的非核心业务，云厂商将其作为针对主营业务的赠送福利。</p>\n<p>接下来，本篇文章将重点回答：<strong>三个版本的产品分别能解决你的什么问题，什么场景下应该如何使用它们，以及在这背后我们的思考。</strong></p>\n<h2 id=\"section-01-选型逻辑-milvus与zilliz-cloud怎么选\">01 选型逻辑：Milvus与Zilliz Cloud怎么选？<a class=\"heading-anchor\" href=\"#section-01-选型逻辑-milvus与zilliz-cloud怎么选\" aria-label=\"链接到本节：01 选型逻辑：Milvus与Zilliz Cloud怎么选？\">#</a></h2><p>对很多开发者来说，Milvus可能是大家接触的第一个开源向量数据库产品，它的知名度够高，市面上也有大量的开发教程。</p>\n<p>相应的，对大部分个人开发者来说，学习向量数据库、验证应用原型，或者研究索引与分布式系统，都可以从开源Milvus开始。</p>\n<p>此外，如果企业有明确的内核定制需求，深度集成内部基础设施，并且拥有相应的平台团队，Milvus 同样可以作为长期技术基础。</p>\n<p><strong>相应的，团队需要承担更多的运维工作及对应的容量、性能、安全、升级和故障恢复风险。如果这些能力已经存在，且能够cover未来的增长，Milvus 是一个合理的选择。</strong></p>\n<p><strong>但长期来看，Agent 的爆发会大幅增加用户对开源数据库产品运维以及资源规划的难度。</strong></p>\n<p>设想一个平台拥有一万个租户，每个租户都对应十个Agent，每个Agent又都有独立记忆，任一时刻却只有少量租户活跃。按租户预留资源，会产生大量闲置；让所有租户共享固定资源，又需要处理突发访问、相互干扰和成本归属。</p>\n<p>极端的波峰波谷，与冷热数据分布，使得云计算成为了大势所趋。</p>\n<p>但一个开源产品的设计中，通用才是第一要义。这也注定了它不可能把某个云厂商的配额、计费、实例生命周期、region 可用性这些与资源调度、成本设计相关的内容写进内核。</p>\n<p>因此，我们基于Milvus推出了全托管的企业版本Zilliz Cloud ，又将Zilliz Cloud 进化为了如今的vector Lakebase形态，能够集数据管理、任务调度以及资源分配、冷热调度于一体。</p>\n<p><strong>也是因此，对于那些数据规模大、性能要求高、海量租户、访问间歇长、数据冷热分布极端的负载，以及不想增加过多运维负担的团队，不妨优先考虑 Zilliz Cloud。它能够为您带来更极致的性能、更低的成本以及Zero-Ops的产品体验。</strong></p>\n<h2 id=\"section-02-milvus与zilliz-cloud分别能提供什么服务\">02 Milvus与Zilliz Cloud分别能提供什么服务？<a class=\"heading-anchor\" href=\"#section-02-milvus与zilliz-cloud分别能提供什么服务\" aria-label=\"链接到本节：02 Milvus与Zilliz Cloud分别能提供什么服务？\">#</a></h2><p><strong>开源版Milvus、以及Zilliz Cloud 企业版，</strong> 其核心区别总结如下（云厂商自建版Milvus根据实际厂商不同，略有区别，运维由云厂商承担）：</p>\n<p>\n  <span>\n    <img src=\"https://assets.zilliz.com/cms-cn/milvus_milvuszilliz_cloud_md_2_eb4882767f.png\" alt=\"\" id=\"article-anchor-3\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：文章图片\">\n    <span></span>\n  </span>\n</p>\n<p>\n  <span>\n    <img src=\"https://assets.zilliz.com/cms-cn/milvus_milvuszilliz_cloud_md_3_a081b5b190.png\" alt=\"\" id=\"article-anchor-4\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：文章图片\">\n    <span></span>\n  </span>\n</p>\n<p>\n  <span>\n    <img src=\"https://assets.zilliz.com/cms-cn/milvus_milvuszilliz_cloud_md_4_d58578c1ba.png\" alt=\"\" id=\"article-anchor-5\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：文章图片\">\n    <span></span>\n  </span>\n</p>\n<p>\n  <span>\n    <img src=\"https://assets.zilliz.com/cms-cn/milvus_milvuszilliz_cloud_md_5_10bcc730c0.png\" alt=\"\" id=\"article-anchor-6\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：文章图片\">\n    <span></span>\n  </span>\n</p>\n<h2 id=\"section-03-开通教程\">03 开通教程<a class=\"heading-anchor\" href=\"#section-03-开通教程\" aria-label=\"链接到本节：03 开通教程\">#</a></h2><p>正式选型前，需要先把数据量、冷热分布和延迟要求做一遍清晰梳理。比如，持续在线的服务，应重点测试目标并发下的召回与延迟；Agent Memory 应加入冷租户唤醒、集中访问和租户相互影响的测试；训练数据任务则需要观察吞吐、结果质量和整体费用。</p>\n<p><strong>确定服务形态后，再选择部署方式、部署地域和开通渠道。</strong></p>\n<p>选择开源 Milvus，可以从 Milvus 官方部署文档开始（https://milvus.io/docs/zh/install-overview.md），根据需求部署 Lite、Standalone 或 Distributed；</p>\n<p>选择 Zilliz Cloud，则可以直接进入 Zilliz Cloud 控制台（https://cloud.zilliz.com.cn/login）注册账号并创建服务。</p>\n<p>\n  <span>\n    <img src=\"https://assets.zilliz.com/cms-cn/milvus_milvuszilliz_cloud_md_6_fa0e7d5471.png\" alt=\"\" id=\"article-anchor-8\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：文章图片\">\n    <span></span>\n  </span>\n</p>\n<p>对于已经使用公有云、希望沿用现有采购和结算流程的团队，也可以通过对应的云市场（目前已支持AWS、GCP、Azure、阿里云）订阅。</p>\n<p>\n  <span>\n    <img src=\"https://assets.zilliz.com/cms-cn/milvus_milvuszilliz_cloud_md_7_09e2087771.jpeg\" alt=\"\" id=\"article-anchor-9\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：文章图片\">\n    <span></span>\n  </span>\n</p>\n<p><strong>搜索时应使用完整产品名“Zilliz Cloud”。</strong> 仅搜索“Milvus”，可能进入云厂商提供的其他托管产品。这些产品有各自的版本、功能和支持范围，与 Zilliz Cloud有较大区别；前文介绍的原厂增强能力，也需要在具体产品中逐项确认，避免采购后才发现所需功能或迁移方式不受支持，以及运维风险。</p>\n<p>以阿里云为例，可以按以下流程开通（其他云厂商开通流程类似）：</p>\n<p><strong>订阅产品。</strong> 在阿里云云市场搜索“Zilliz Cloud”，或直接进入Zilliz Cloud 商品页，点击“立即开通”完成订阅。</p>\n<p>\n  <span>\n    <img src=\"https://assets.zilliz.com/cms-cn/milvus_milvuszilliz_cloud_md_8_68a0de60f9.png\" alt=\"\" id=\"article-anchor-10\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：文章图片\">\n    <span></span>\n  </span>\n</p>\n<p><strong>绑定组织。</strong> 在云市场控制台的“已购买服务”中找到 Zilliz Cloud，通过“免登”入口进入，登录或注册 Zilliz Cloud 账号，选择需要绑定的组织并确认支付授权。</p>\n<p><strong>确认结算渠道。</strong> 在 Zilliz Cloud 的“账单概览”中，检查是否已显示阿里云云市场扣费渠道。</p>\n<p><strong>创建并连接服务。</strong> 在 Zilliz Cloud 中选择阿里云及适合的部署地域，核对所需功能后创建资源，再获取 Endpoint 和凭证，通过兼容版本的 Milvus SDK 接入应用。订阅与组织绑定的具体操作可参考官方指南。</p>\n<p>这样，应用与数据库可以部署在原有云服务上，采购结算沿用原有账户，数据库能力和服务则由 Zilliz Cloud 原厂提供。</p>\n<p>如需迁移教程教程，可参考：https://docs.zilliz.com.cn/docs/via-endpoint</p>\n",
+    "headings": [
+      {
+        "id": "section-01-选型逻辑-milvus与zilliz-cloud怎么选",
+        "level": 2,
+        "text": "01 选型逻辑：Milvus与Zilliz Cloud怎么选？"
+      },
+      {
+        "id": "section-02-milvus与zilliz-cloud分别能提供什么服务",
+        "level": 2,
+        "text": "02 Milvus与Zilliz Cloud分别能提供什么服务？"
+      },
+      {
+        "id": "section-03-开通教程",
+        "level": 2,
+        "text": "03 开通教程"
+      }
+    ],
+    "textLength": 2500,
+    "readingMinutes": 6,
+    "sourceId": "zilliz-blog",
+    "sourceUrl": "https://zilliz.com.cn/blog/milvus-milvuszilliz-cloud",
+    "ruleId": "zilliz",
+    "ruleVersion": "1",
+    "engineVersion": "radar-reader-2",
+    "contentHash": "ae2a6ee1b33742fdaa169de171260a4607cd35434b53abca7ab4f48487e523be",
+    "fetchedAt": "2026-12-09T02:26:52.598Z",
+    "checkedAt": "2026-12-09T02:26:52.598Z",
+    "nextRetryAt": "2027-01-08T02:26:52.598Z",
+    "warnings": []
+  }
+}

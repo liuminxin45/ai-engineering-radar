@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "body": {
+    "articleId": "7b6a8e0083a5b20bca28",
+    "status": "ready",
+    "html": "\n                    \n                        \n                            <div>\n                                <p>稿定科技（gaoding.com）是一家专注于为企业和个人提供视觉内容创新方案的科技公司，致力于打造全新的设计方式，帮助更多用户轻松掌控设计，创造价值。</p>\n<p>随着 AI 技术的加速发展，数据存储和管理成为支撑公司创新与发展的关键基础设施。最初，“稿定”的 AI 训练数据主要依赖公有云厂商提供的对象存储和 NAS 服务。但随着业务快速发展，单一云厂商的 GPU 资源已无法满足需求，“稿定”逐步转向多云架构，以获取更灵活的计算资源。但这也带来了新的技术难题：如何在多个云环境中统一管理训练数据，实现高效、低成本的跨云读写访问。 </p>\n<p>JuiceFS 正是在这一背景下被引入，其出色的多云兼容性、灵活的挂载机制与完善的工具支持，帮助“稿定”快速打通了不同云环境间的数据访问通路。<strong>目前，JuiceFS 管理了其训练数据和模型库，极大简化了模型数据在多云环境下的管理流程</strong>，高效的缓存机制显著加快了训练过程中的数据加载，同时加速了模型推理阶段的挂载响应，为业务带来了实质性的性能与效率提升。</p>\n<h2 id=\"section-01-训练场景的存储挑战-数据规模-性能与多云难题\">01 训练场景的存储挑战：数据规模、性能与多云难题<a class=\"heading-anchor\" href=\"#section-01-训练场景的存储挑战-数据规模-性能与多云难题\" aria-label=\"链接到本节：01 训练场景的存储挑战：数据规模、性能与多云难题\">#</a></h2>\n<p>随着人工智能业务的迅速发展，稿定运维体系面临诸多新挑战，其中存储无疑是最为关键的环节之一。AI 模型训练通常包含五个主要步骤，而每个环节几乎都离不开数据存储的支持。</p>\n<ol>\n<li>数据处理： 根据需求从各种渠道收集并存储原始数据。</li>\n<li>数据清洗与加工： 对收集到的数据进行清洗、裁剪和预处理。</li>\n<li>模型训练： 基于处理好的数据和算法模型进行训练。</li>\n<li>模型产出与验证： 训练完成后生成模型，并对其进行基本的性能和质量验证。</li>\n<li>推理服务： 模型验证无误后，部署上线提供推理服务。</li>\n</ol>\n<p>在这一过程中，模型训练环节面临的存储挑战最大，呈现出下三大特点：</p>\n<p><strong>数据规模庞大</strong>： 相较于常规工作中常见的几十 GB 甚至一两 TB 的数据，AI 训练数据往往体量巨大，小则几十 GB，大则可达几十 TB 甚至上百 TB。</p>\n<p><strong>数据读取性能要求极高</strong>： 模型训练离不开昂贵的 GPU 资源。如果数据读取性能不佳，导致 GPU 使用率低下，将造成巨大的资源浪费。</p>\n<p><strong>热数据管理需求</strong>： 模型训练通常会对同一批数据进行多次迭代使用。这意味着当前使用的数据很可能在不久的将来会被再次访问，因此希望能够将这些数据缓存起来，以提高后续读取速度。</p>\n<p>若采用常规存储方案作为训练数据存储，将面临诸多问题：对于本地磁盘，采购和维护大容量磁盘成本较高，且单块磁盘容量有限，需多个磁盘支持大规模数据存储。此外，数据与计算紧密绑定，任务必须调度到数据所在的服务器，缺乏调度灵活性。</p>\n<p>对象存储的最大优势是低廉的存储成本，并且公有云厂商提供的 CSI（容器存储接口）使得挂载更加便捷。然而，尽管成本低，读写性能较差，无法满足大规模数据训练对高性能存储的需求。</p>\n<p>公有云 NAS 是许多训练数据存储的常见解决方案，但存在几个问题：操作效率较低，尤其在数据删除和拷贝时速度较慢；权限管理功能不够细粒化，权限控制存在不足；数据统计困难，难以准确计算目录下的数据量。虽然像阿里云 CPFS 等高级 NAS 服务能够提升性能，但其成本明显增加。</p>\n<p>除了上述存储方案的局限性，我们还面临更大的挑战：单一公有云厂商已无法提供足够的 GPU 资源。由于全球芯片供应紧张，获取高性能 GPU 越发困难，这迫使我们考虑采用多云策略。然而，多云环境带来了新的存储难题：如何在不同云厂商之间共享训练数据？每家云厂商的 NAS 服务差异较大，若要自行解决数据共享和同步问题，将是一个复杂且耗时的工程。</p>\n<p>因此，我们不得不重新审视和规划所需的存储架构，以期能够满足在多云环境下进行 AI 训练的严苛需求。</p>\n<h2 id=\"section-02-为什么选择-juicefs\">02 为什么选择 JuiceFS？<a class=\"heading-anchor\" href=\"#section-02-为什么选择-juicefs\" aria-label=\"链接到本节：02 为什么选择 JuiceFS？\">#</a></h2>\n<p>经过一系列选型，我们最终选择了 JuiceFS 作为存储解决方案，主要基于以下考量：</p>\n<ol>\n<li>\n<p><strong>多云架构支持</strong>： JuiceFS 能够无缝对接大多数公有云平台。通过其数据跨区域复制或镜像文件系统功能，我们能便捷地实现多云或多区域之间的数据共享，解决了跨区域数据管理和同步的复杂性。</p>\n</li>\n<li>\n<p><strong>卓越的数据读取能力</strong>： 借助 JuiceFS 独特的分布式多级缓存机制，它能够提供极其出色的数据读取性能，这对于对 IOPS 和吞吐量要求极高的 AI 训练场景至关重要。</p>\n</li>\n<li>\n<p><strong>核心数据管理能力</strong>：</p>\n<ul>\n<li>权限控制： 尽管 JuiceFS 的权限控制是基于 Token 级别的，但已完全能够满足我们的日常业务需求。</li>\n<li>回收站功能： 提供了回收站机制，当数据被误删除时，能够快速进行恢复，有效保障了数据安全。</li>\n</ul>\n</li>\n<li>\n<p><strong>完善的工具链</strong>： JuiceFS 提供了一套相对完整的工具链，极大便利了我们的运维与管理</p>\n<ul>\n<li>CSI  支持： 对我们而言，CSI 至关重要，它使得 JuiceFS 在 Kubernetes 环境下的部署和使用变得非常简便。</li>\n<li>监控体系： JuiceFS 提供了丰富的监控信息，使我们能够方便快捷地排查问题。</li>\n<li>命令行工具：JuiceFS 的命令行工具功能强大且易于使用，特别是其中的克隆功能。数据处理前，通常需要进行备份，而传统的拷贝方式速度较慢。相比之下，JuiceFS 的克隆功能能够在秒级完成大数据量（如 1TB 或 2TB）的处理，显著提高了工作效率。</li>\n</ul>\n</li>\n</ol>\n                            </div>\n                        \n                    \n                        \n                        \n                        <figure>\n                            <img alt=\"JuiceFS 企业版架构\" src=\"https://static1.juicefs.com/images/JuiceFS_QiYeBanJiaGou.original.png\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：JuiceFS 企业版架构\">\n                            <figcaption>JuiceFS 企业版架构</figcaption>\n                        </figure>\n                        \n                    \n                        \n                            <div>\n                                <p>以下是我们在选型过程中对 JuiceFS 和某 NAS 方案进行的性能比较测试，主要模拟日常 AI 训练中常见的图片数据。我们使用了随机生成的 1 万个文件，大小从 200KB 到 3MB 不等，总计 10K 数据。</p>\n                            </div>\n                        \n                    \n                        \n                        \n                        <figure>\n                            <img alt=\"性能测试：JuiceFS vs 高性能 NAS\" src=\"https://static1.juicefs.com/images/JuiceFS_vs_GaoXingNeng_NAS.original.png\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：性能测试：JuiceFS vs 高性能 NAS\">\n                            <figcaption>性能测试：JuiceFS vs 高性能 NAS</figcaption>\n                        </figure>\n                        \n                    \n                        \n                            <div>\n                                <p>测试结果显示：</p>\n<ul>\n<li>有数据缓存的情况下，JuiceFS 的读取性能遥遥领先。</li>\n<li>没有缓存的情况下，其性能可能会略低于 NAS。</li>\n</ul>\n<p>但在实际  AI 训练任务中，所用的数据通常是预知的，我们可以在训练任务开始前进行数据预热，从而确保数据已建立缓存。在这种情况下，JuiceFS 的读取性能优势将得以充分发挥。在多点并行写入场景下，JuiceFS 的性能也优于 NAS。</p>\n<h2 id=\"section-03-多云模型数据存储实践\">03 多云模型数据存储实践<a class=\"heading-anchor\" href=\"#section-03-多云模型数据存储实践\" aria-label=\"链接到本节：03 多云模型数据存储实践\">#</a></h2>\n<p>多云需求是我们架构中的关键问题之一，因此在此我们对其进行详细介绍。最初，我们的模型数据存储方案主要包括两种方式：</p>\n<p><strong>第一种是将模型上传至对象存储</strong>。在打包镜像时：一是将模型直接打包进镜像。由于部分模型体积较大，可能达到十几 GB，这会导致镜像体积增加至 20 多GB，进而造成镜像拉取缓慢，甚至超时。二是在服务容器启动时通过链接获取模型。如果服务有多个实例，下载时间将大幅增加，可能导致效率低下。我们曾有一个服务采用此方式，十几个实例的滚动更新需超过一个小时。无论采用哪种方式，都会在K8s集群中存储多份模型数据，造成存储资源的浪费。</p>\n<p><strong>第二种方案是将模型存储到 NAS，服务容器挂载 NAS 使用</strong>。此方案存在两个问题：其一，由于业务部署在国内外多个区域及不同云厂商，需要手动管理多个区域的模型数据同步；其二， NAS 的模型加载性能一般，容易导致业务请求超时。实际测试表明，每次加载模型所需时间大致相同。</p>\n<p><strong>引入 JuiceFS 后，我们使用其镜像文件系统功能来建设多地域模型存储架构</strong>。如下图所示，该架构中，左侧是源文件系统，右侧对应多个镜像文件系统。我们只需将模型导入到源文件系统，其他区域的镜像文件系统便会自动同步这些模型数据。即使模型数据尚未完全同步过来，业务访问时也会自动回源读取。整个数据管理流程大为简化，且缓存后的模型数据加载速度提高，JuiceFS 的加载性能约为传统 NAS 的三倍。</p>\n                            </div>\n                        \n                    \n                        \n                        \n                        <figure>\n                            <img alt=\"多地域模型存储架构\" src=\"https://static1.juicefs.com/images/GaoDing.original.png\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：多地域模型存储架构\">\n                            <figcaption>多地域模型存储架构</figcaption>\n                        </figure>\n                        \n                    \n                        \n                            <div>\n                                <p>通过引入JuiceFS，我们有效简化了跨云数据共享的复杂性，减轻了多云环境中的存储压力。此外，JuiceFS提升了数据读取性能，显著提高了GPU利用率，从而优化了整体训练过程。通过优化存储架构并充分利用闲置资源，我们降低了存储成本和人工管理成本，提升了运维效率。希望我们的实践经验能为社区用户在多云存储架构优化方面提供一些参考。</p>\n<h2 id=\"section-视频回顾\">视频回顾<a class=\"heading-anchor\" href=\"#section-视频回顾\" aria-label=\"链接到本节：视频回顾\">#</a></h2>\n                            </div>\n                        \n                    \n                        \n                            \n                        \n                    \n                        \n                        <div>\n                            <h2 id=\"section-author\">Author<a class=\"heading-anchor\" href=\"#section-author\" aria-label=\"链接到本节：Author\">#</a></h2>\n                            \n                            <div>\n                                <div>\n                                    \n                                    \n                                </div>\n                                <div>\n                                    <span>可加</span>\n                                    <div>稿定科技运维开发工程师</div>\n                                </div>\n                            </div>\n                            \n                        </div>\n                        \n                    ",
+    "headings": [
+      {
+        "id": "section-01-训练场景的存储挑战-数据规模-性能与多云难题",
+        "level": 2,
+        "text": "01 训练场景的存储挑战：数据规模、性能与多云难题"
+      },
+      {
+        "id": "section-02-为什么选择-juicefs",
+        "level": 2,
+        "text": "02 为什么选择 JuiceFS？"
+      },
+      {
+        "id": "section-03-多云模型数据存储实践",
+        "level": 2,
+        "text": "03 多云模型数据存储实践"
+      },
+      {
+        "id": "section-视频回顾",
+        "level": 2,
+        "text": "视频回顾"
+      },
+      {
+        "id": "section-author",
+        "level": 2,
+        "text": "Author"
+      }
+    ],
+    "textLength": 3272,
+    "readingMinutes": 8,
+    "sourceId": "juicefs-blog",
+    "sourceUrl": "https://juicefs.com/zh-cn/blog/user-stories/gaoding-ai-storage-challenges-multi-cloud-juicefs",
+    "ruleId": "juicefs",
+    "ruleVersion": "1",
+    "engineVersion": "radar-reader-2",
+    "contentHash": "cf1ed0b6eb29430c7b7ac68a799a246b14ca32ceb7f5c9642722d1d6547c024c",
+    "fetchedAt": "2026-12-09T02:27:45.512Z",
+    "checkedAt": "2026-12-09T02:27:45.512Z",
+    "nextRetryAt": "2027-01-08T02:27:45.512Z",
+    "warnings": []
+  }
+}

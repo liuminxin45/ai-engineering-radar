@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "body": {
+    "articleId": "a3f940a4ad738f763d0c",
+    "status": "ready",
+    "html": "<img width=\"1520\" height=\"684\" alt=\"工业物联网数据桥接教程：OPC UA 桥接到 MQTT\" loading=\"lazy\" src=\"https://assets.emqx.com/images/249c112480139235e0734afa066b12b2.png?x-image-process=image%2Fresize,w_1472,h_662%2Fformat,webp\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：工业物联网数据桥接教程：OPC UA 桥接到 MQTT\"><div><div><p>在本文中，我们将利用 EMQX Neuron 和 EMQX 提供从 OPC UA 到 MQTT 的桥接解决方案。</p><p><a href=\"https://www.emqx.com/zh/products/emqx-neuron\" target=\"_blank\" rel=\"noopener noreferrer\">EMQX Neuron</a> 是一款云原生的工业连接网关，集 <strong>100+ 协议采集、边缘流式分析与 AI 集成</strong> 于一体，以低延迟、轻量部署的方式将工厂 OT 数据标准化并桥接至 EMQX 及主流云平台，为 AI-Ready 智能制造提供边缘数据基础设施。</p><p>EMQXneuron 部署在工业现场边缘，承担「<strong>采集 - 分析 - 交付</strong>」一体化能力：</p><ul><li><strong>采集</strong>：支持 <strong>100+ 工业协议</strong>（Modbus、OPC UA、Siemens S7、CNC 等），毫秒级高频采集，单节点可支撑大规模点位接入；支持设备反控与多源数据集成（MES/ERP/数据库/视频等）。</li><li><strong>分析</strong>：内置基于 SQL 的<strong>边缘流式计算引擎</strong>，实现过滤、清洗、聚合、告警与多源融合；支持 Python/Go/JavaScript 插件及 ONNX 等 <strong>AI/ML 边缘推理</strong>，并集成 LLM 辅助的规则编写能力。</li><li><strong>转发</strong>：通过 MQTT、Sparkplug B、Kafka、WebSocket 等北向接口，将处理后的数据对接 <strong>EMQX</strong> 及 Azure、AWS、Microsoft Fabric、Snowflake 等现代数据与 AI 平台；与 EMQX 协同可构建企业级 <strong>UNS（统一命名空间）</strong> 架构。</li></ul><p>相比传统仅做协议转换的连接软件，EMQX Neuron 强调 <strong>软件定义、云原生部署</strong>（Linux/Docker/K8s，内存占用约 200MB 级）、<strong>边缘智能化</strong>与 <strong>更低 TCO 的多站点复制能力</strong>，形成「边缘采集 - 云端管理 - 统一语义」的完整 EMQ 工业数据栈。</p><p><a href=\"https://www.emqx.com/zh/products/emqx\" target=\"_blank\" rel=\"noopener noreferrer\">EMQX</a> 是一款大规模可扩展的云原生分布式物联网 MQTT 消息服务器。作为全球最具扩展性的 MQTT 消息服务器，EMQX 可为海量物联网设备提供高效可靠的连接，实现消息和事件流的高性能实时移动和处理，帮助用户快速构建关键业务的物联网平台与应用。</p><p>EMQX Neuron 的南向 OPC UA 驱动程序可采集和汇总 OPC UA 数据源，将其转换为 MQTT 协议，并传输到 EMQX MQTT Broker。然后，后者将其分发到各种分布式应用程序。</p><p>OPC UA 是工业自动化场景中的跨平台通信标准，支持统一的数据建模、安全通信与可靠订阅，常用于 PLC、SCADA、MES 与边缘网关之间的数据互联。结合 MQTT，OPC UA 可负责工业现场数据采集与语义建模，MQTT 则用于轻量化、可扩展的数据分发。更多协议特性、工作原理及与 MQTT 的结合方式，可参考 <a href=\"https://www.emqx.com/zh/blog/opc-ua-protocol\" target=\"_blank\" rel=\"noopener noreferrer\">OPC UA 协议详解</a>。</p><p>本文我们将演示使用 EMQX Neuron 从 Prosys OPC UA Simulator 收集数据，将收集到的数据上传到本地构建的 EMQX MQTT Broker（mqtt://192.168.10.174:1883），最后使用 MQTTX 订阅主题查看数据的变化。</p><div><div class=\"markdown-table-wrap\"><table><thead><tr><th><strong>应用</strong></th><th><strong>IP 地址</strong></th><th><strong>端口</strong></th></tr></thead><tbody><tr><td>Prosys OPC UA Simulation Server</td><td>192.168.10.174</td><td>53530</td></tr><tr><td>EMQX Neuron</td><td>192.168.10.174</td><td>7000</td></tr><tr><td>EMQX</td><td>192.168.10.174</td><td>1883</td></tr><tr><td>MQTTX</td><td></td><td></td></tr></tbody></table></div></div><h2 id=\"section-安装-opc-ua-模拟器\"><a href=\"#section-安装-opc-ua-模拟器\"><span></span>安装 OPC UA 模拟器</a><a class=\"heading-anchor\" href=\"#section-安装-opc-ua-模拟器\" aria-label=\"链接到本节：安装 OPC UA 模拟器\">#</a></h2><p>安装包可从 <a href=\"https://www.prosysopc.com/products/opc-ua-simulation-server/\" target=\"_blank\" rel=\"noopener noreferrer\">Prosys OPC 网站</a>下载。安装完成后，运行 Prosys OPC UA Simulation。确保 EMQX Neuron 与模拟器运行在同一局域网内。</p><p>点击 <strong>Objects-&gt;Objects::FolderType-&gt;Simulation::FolderType</strong> 查看数据，并选择 Counter::BaseDataVariableType.</p><p><img alt=\"img\" loading=\"lazy\" aria-haspopup=\"dialog\" aria-expanded=\"false\" src=\"https://assets.emqx.com/images/5a4d4723a45d66d48327d45be58fd1e1.png?x-image-process=image%2Fresize,w_1536%2Fformat,webp\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：img\"></p><h2 id=\"section-启动-emqx\"><a href=\"#section-启动-emqx\"><span></span>启动 EMQX</a><a class=\"heading-anchor\" href=\"#section-启动-emqx\" aria-label=\"链接到本节：启动 EMQX\">#</a></h2><p>执行以下命令安装并运行 EMQX 容器。有关如何安装 EMQX 容器的更多信息，请访问<a href=\"https://docs.emqx.com/zh/emqx/v5.0/deploy/install.html\" target=\"_blank\" rel=\"noopener noreferrer\">安装指南</a>。</p><div><pre><code>docker pull emqx/emqx-enterprise:6.2.2\ndocker run -d --name emqx-enterprise -p 1883:1883 -p 8083:8083 -p 8084:8084 -p 8883:8883 -p 18083:18083 emqx/emqx-enterprise:6.2.2\n</code></pre></div><h2 id=\"section-设置-neuron\"><a href=\"#section-设置-neuron\"><span></span>设置 Neuron</a><a class=\"heading-anchor\" href=\"#section-设置-neuron\" aria-label=\"链接到本节：设置 Neuron\">#</a></h2><p>Neuron 提供多种安装方法，您可以在<a href=\"https://docs.emqx.com/zh/neuronex/latest/installation/introduction.html\" target=\"_blank\" rel=\"noopener noreferrer\">安装指南</a>中详细查看。本示例使用容器化部署，以便尽快开始体验 Neuron。执行以下命令安装并运行 Neuron 容器。</p><div><pre><code>docker pull emqx/neuronex:3.9.1\ndocker run -d --name neuronex -p 8085:8085 --log-opt max-size=100m --privileged=true emqx/neuronex:3.9.1\n\n</code></pre></div><p>打开网络浏览器，输入运行 Neuron 的网关地址和端口号，进入管理控制台页面。默认端口号为8085。通过浏览器访问 <code>http://localhost:8085</code>（可以用实际 IP 地址代替 localhost）。</p><h3 id=\"section-步骤-1-登录\"><a href=\"#section-步骤-1-登录\"><span></span>步骤 1：登录</a><a class=\"heading-anchor\" href=\"#section-步骤-1-登录\" aria-label=\"链接到本节：步骤 1：登录\">#</a></h3><p>页面打开后，进入登录界面，使用初始用户名和密码（初始用户名：admin，初始密码：0000）登录。</p><h3 id=\"section-步骤-2-添加南向设备\"><a href=\"#section-步骤-2-添加南向设备\"><span></span>步骤 2：添加南向设备</a><a class=\"heading-anchor\" href=\"#section-步骤-2-添加南向设备\" aria-label=\"链接到本节：步骤 2：添加南向设备\">#</a></h3><p>在<strong>配置</strong>菜单中选择<strong>南向设备</strong>，进入到南向设备界面，点击<strong>添加设备</strong>新增设备。</p><ul><li>名称：填写设备名称，例如 opcua-195-prosys。</li><li>插件：下拉框选择 <strong>OPC UA</strong> 插件。</li></ul><h3 id=\"section-步骤-3-设置南向设备参数\"><a href=\"#section-步骤-3-设置南向设备参数\"><span></span>步骤 3：设置南向设备参数</a><a class=\"heading-anchor\" href=\"#section-步骤-3-设置南向设备参数\" aria-label=\"链接到本节：步骤 3：设置南向设备参数\">#</a></h3><p>添加南向设备后自动进入设备配置界面，填写参数并提交。</p><ul><li>端点 URL：填写 OPC UA Simulation Server 的连接地址，如：opc.tcp://192.168.10.174:53530/OPCUA/SimulationServer。</li><li>用户名：默认不用填写。</li><li>密码：默认不用填写。</li><li>证书：默认不用上传。</li><li>密钥：默认不用上传。</li></ul><p>确保 Prosys OPC UA Simulation Server 已经切换到 Expert Mode （<strong>Option-&gt;Switch to Expert Mode</strong>），点击 <strong>Certificates</strong> 将左侧列表中的 NeuronClient@localhost 设置为 Trusted。</p><p><img alt=\"Click Certificates\" loading=\"lazy\" aria-haspopup=\"dialog\" aria-expanded=\"false\" src=\"https://assets.emqx.com/images/18303ffbc9c775f0cbcb30243db9a401.png?x-image-process=image%2Fresize,w_1536%2Fformat,webp\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：Click Certificates\"></p><h3 id=\"section-步骤-4-在设备卡片中创建组\"><a href=\"#section-步骤-4-在设备卡片中创建组\"><span></span>步骤 4：在设备卡片中创建组</a><a class=\"heading-anchor\" href=\"#section-步骤-4-在设备卡片中创建组\" aria-label=\"链接到本节：步骤 4：在设备卡片中创建组\">#</a></h3><p>点击设备节点卡片任意空白处，进入组列表管理界面，点击 <strong>创建</strong> ，弹出 <strong>创建组</strong> 的对话框。填写参数并提交：</p><ul><li>组名称：填写组名称，例如 group-1。</li><li>间隔：默认1000。</li></ul><h3 id=\"section-步骤-5-在组中添加数据点位\"><a href=\"#section-步骤-5-在组中添加数据点位\"><span></span>步骤 5：在组中添加数据点位</a><a class=\"heading-anchor\" href=\"#section-步骤-5-在组中添加数据点位\" aria-label=\"链接到本节：步骤 5：在组中添加数据点位\">#</a></h3><p>进入点列表管理界面，点击<strong>创建</strong>，填写点参数并提交：</p><ul><li>名称：填写点位名称，例如，Counter。</li><li>属性：下拉选择点位属性，例如，Read，Write。</li><li>类型：下拉选择数据类型，例如，INT32。</li><li>地址：填写驱动地址，例如，3!1001。3代表 OPC UA 模拟器中数据点的 Namespace，1001代表数据点的 Node ID。</li><li>描述、乘系数、精度不填。</li></ul><p>除手动创建点位外，Neuron 还支持 OPC UA 点位扫描功能，可自动浏览并发现 OPC UA Server 中的可用节点。用户可以在扫描结果中直接勾选需要采集的点位，快速生成采集配置，从而减少手动填写节点地址和数据类型的工作量，提升 OPC UA 数据接入效率。更多操作说明请参考 <a href=\"https://docs.emqx.com/zh/neuronex/latest/configuration/south-devices/opc-ua/browse.html\" target=\"_blank\" rel=\"noopener noreferrer\">OPC UA 点位浏览文档</a>。</p><p><img alt=\"image.png\" loading=\"lazy\" aria-haspopup=\"dialog\" aria-expanded=\"false\" src=\"https://assets.emqx.com/images/9c860c9909643bda633d77114a9d3aca.png?x-image-process=image%2Fresize,w_1536%2Fformat,webp\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：image.png\"></p><h3 id=\"section-步骤-6-数据监控中查看采集数据\"><a href=\"#section-步骤-6-数据监控中查看采集数据\"><span></span>步骤 6：数据监控中查看采集数据</a><a class=\"heading-anchor\" href=\"#section-步骤-6-数据监控中查看采集数据\" aria-label=\"链接到本节：步骤 6：数据监控中查看采集数据\">#</a></h3><p>选择<strong>监控</strong>→<strong>数据监控</strong>，进入数据监控界面，查看已创建点位读取到的数值，如下图所示。</p><ul><li>南向设备：下拉框选择想要查看的南向设备，例如，选择已创建的 opcua-195-prosys。</li><li>组名称：下拉框选择想要查看所选南向设备下的组，例如，选择已创建的 group-1。</li><li>选择完成，页面将会展示读取到的组中所有点位的值。</li></ul><p><img alt=\"image.png\" loading=\"lazy\" aria-haspopup=\"dialog\" aria-expanded=\"false\" src=\"https://assets.emqx.com/images/d440f843390c82bdb3915eed8d9d0d0d.png?x-image-process=image%2Fresize,w_1536%2Fformat,webp\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：image.png\"></p><h3 id=\"section-步骤-7-为应用程序添加北向插件模块\"><a href=\"#section-步骤-7-为应用程序添加北向插件模块\"><span></span>步骤 7：为应用程序添加北向插件模块</a><a class=\"heading-anchor\" href=\"#section-步骤-7-为应用程序添加北向插件模块\" aria-label=\"链接到本节：步骤 7：为应用程序添加北向插件模块\">#</a></h3><p>在<strong>配置</strong>菜单中选择<strong>北向应用</strong>，点击<strong>添加应用</strong>。</p><ul><li>名称：填写应用名称，例如，MQTT。</li><li>Plugin：下拉框选择 MQTT 插件。</li></ul><h3 id=\"section-步骤-8-设置北向应用参数\"><a href=\"#section-步骤-8-设置北向应用参数\"><span></span>步骤 8：设置北向应用参数</a><a class=\"heading-anchor\" href=\"#section-步骤-8-设置北向应用参数\" aria-label=\"链接到本节：步骤 8：设置北向应用参数\">#</a></h3><ul><li>客户端 ID：注意此 ID 要相互独立，重复 ID 会导致客户端被踢除。例如设置为，MQTT1999。</li><li>QoS 等级：默认为 0。</li><li>上报数据格式：默认为 Values-format。</li><li>写请求主题：默认为/neuron/MQTT/write/req。</li><li>写响应主题：默认为/neuron/MQTT/write/resp。</li><li>离线缓存：默认关闭。</li><li>服务器地址：填写本地安装的 EMQX MQTT Broker 地址，地址为192.168.10.174，即您实际的 IP 地址。</li><li>服务器端口：默认1883。</li><li>用户名、密码：不填。</li><li>SSL：默认关闭。</li></ul><h3 id=\"section-步骤-9-订阅南向点位组\"><a href=\"#section-步骤-9-订阅南向点位组\"><span></span>步骤 9：订阅南向点位组</a><a class=\"heading-anchor\" href=\"#section-步骤-9-订阅南向点位组\" aria-label=\"链接到本节：步骤 9：订阅南向点位组\">#</a></h3><p>转到订阅组列表，然后单击<strong>添加订阅</strong>。</p><ul><li>南向设备：下拉框选择已创建的南向设备，例如 opcua-195-prosys。</li><li>组：下拉框选择所要订阅的组，例如 group-1。</li><li>主题：MQTT 主题，本例中默认为/neuron/MQTT/group-1。接下来在 MQTTX 中订阅此主题并接收消息。</li></ul><h2 id=\"section-使用-mqttx-查看数据\"><a href=\"#section-使用-mqttx-查看数据\"><span></span>使用 MQTTX 查看数据</a><a class=\"heading-anchor\" href=\"#section-使用-mqttx-查看数据\" aria-label=\"链接到本节：使用 MQTTX 查看数据\">#</a></h2><p>可进入 <a href=\"https://mqttx.app/zh\" target=\"_blank\" rel=\"noopener noreferrer\">MQTTX 官网</a>下载 MQTT X 并安装。安装好后启动 MQTTX 后添加连接，Host 设置为 <code>mqtt://192.168.10.174</code>，Port 设置为 <code>1883</code>，订阅主题 <code>/neuron/MQTT/group-1</code>，就可以接收到 OPC UA 端传输过来的数据了。</p><p><img alt=\"MQTTX\" loading=\"lazy\" aria-haspopup=\"dialog\" aria-expanded=\"false\" src=\"https://assets.emqx.com/images/f72e055d59d5728b079df244ebdb6f0f.png?x-image-process=image%2Fresize,w_1536%2Fformat,webp\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：MQTTX\"></p><h2 id=\"section-结语\"><a href=\"#section-结语\"><span></span>结语</a><a class=\"heading-anchor\" href=\"#section-结语\" aria-label=\"链接到本节：结语\">#</a></h2><p>OPC UA 协议实现了设备之间的通信和数据交换，而 MQTT 则提供了一种高效、灵活和安全的消息传递机制。通过利用这两种协议的优势，该集成可将设备数据无缝传输到云端，从而促进高效、安全的远程监控。从设备和流程中获取实时信息的能力使企业能够优化运营、提高生产率并确保最高质量水平。采用这种创新方法不仅能提高工业系统的整体效率，还能为更智能的数据驱动型决策铺平道路，推动各行业走向更加互联和繁荣的未来。</p><p>如果希望进一步体验 EMQX Neuron 的 OPC UA 数据接入能力，可以下载产品并结合官方文档完成安装、配置与集成验证。</p><p><strong>下载 EMQX Neuron：</strong><a href=\"https://www.emqx.com/zh/downloads-and-install/neuronex\" target=\"_blank\" rel=\"noopener noreferrer\">下载 EMQX Neuron</a></p><p><strong>EMQX Neuron 完整文档：</strong><a href=\"https://docs.emqx.com/zh/neuronex/latest/\" target=\"_blank\" rel=\"noopener noreferrer\">EMQX Neuron 文档</a></p><section>\n    <div>\n        咨询 EMQ 技术专家\n    </div>\n    <a href=\"https://www.emqx.com/zh/contact?product=solutions\" target=\"_blank\" rel=\"noopener noreferrer\">联系我们 →</a></section></div></div>",
+    "headings": [
+      {
+        "id": "section-安装-opc-ua-模拟器",
+        "level": 2,
+        "text": "安装 OPC UA 模拟器"
+      },
+      {
+        "id": "section-启动-emqx",
+        "level": 2,
+        "text": "启动 EMQX"
+      },
+      {
+        "id": "section-设置-neuron",
+        "level": 2,
+        "text": "设置 Neuron"
+      },
+      {
+        "id": "section-步骤-1-登录",
+        "level": 3,
+        "text": "步骤 1：登录"
+      },
+      {
+        "id": "section-步骤-2-添加南向设备",
+        "level": 3,
+        "text": "步骤 2：添加南向设备"
+      },
+      {
+        "id": "section-步骤-3-设置南向设备参数",
+        "level": 3,
+        "text": "步骤 3：设置南向设备参数"
+      },
+      {
+        "id": "section-步骤-4-在设备卡片中创建组",
+        "level": 3,
+        "text": "步骤 4：在设备卡片中创建组"
+      },
+      {
+        "id": "section-步骤-5-在组中添加数据点位",
+        "level": 3,
+        "text": "步骤 5：在组中添加数据点位"
+      },
+      {
+        "id": "section-步骤-6-数据监控中查看采集数据",
+        "level": 3,
+        "text": "步骤 6：数据监控中查看采集数据"
+      },
+      {
+        "id": "section-步骤-7-为应用程序添加北向插件模块",
+        "level": 3,
+        "text": "步骤 7：为应用程序添加北向插件模块"
+      },
+      {
+        "id": "section-步骤-8-设置北向应用参数",
+        "level": 3,
+        "text": "步骤 8：设置北向应用参数"
+      },
+      {
+        "id": "section-步骤-9-订阅南向点位组",
+        "level": 3,
+        "text": "步骤 9：订阅南向点位组"
+      },
+      {
+        "id": "section-使用-mqttx-查看数据",
+        "level": 2,
+        "text": "使用 MQTTX 查看数据"
+      },
+      {
+        "id": "section-结语",
+        "level": 2,
+        "text": "结语"
+      }
+    ],
+    "textLength": 4195,
+    "readingMinutes": 10,
+    "sourceId": "emqx-blog",
+    "sourceUrl": "https://www.emqx.com/zh/blog/bridging-opc-ua-data-to-mqtt-for-iiot",
+    "ruleId": "emqx",
+    "ruleVersion": "1",
+    "engineVersion": "radar-reader-2",
+    "contentHash": "49d07c96b89c8ace0702d8c0977eabcaee05707e62cc09b624b5cdfda0ff7aba",
+    "fetchedAt": "2026-12-09T02:27:19.540Z",
+    "checkedAt": "2026-12-09T02:27:19.540Z",
+    "nextRetryAt": "2027-01-08T02:27:19.540Z",
+    "warnings": []
+  }
+}

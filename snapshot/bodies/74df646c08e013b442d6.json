@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "body": {
+    "articleId": "74df646c08e013b442d6",
+    "status": "ready",
+    "html": "<img width=\"1520\" height=\"684\" alt=\"AI 如何走出聊天窗口：用 ESP32、MQTT 与 EMQX Cloud 构建 Physical AI\" loading=\"lazy\" src=\"https://assets.emqx.com/images/27df616793e8d7fe524efe2ccd9e93da.png?x-image-process=image%2Fresize,w_1472,h_662%2Fformat,webp\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：AI 如何走出聊天窗口：用 ESP32、MQTT 与 EMQX Cloud 构建 Physical AI\"><div><div><h2 id=\"section-引言\"><a href=\"#section-引言\"><span></span>引言</a><a class=\"heading-anchor\" href=\"#section-引言\" aria-label=\"链接到本节：引言\">#</a></h2><p>用大模型生成一段 ESP32 代码，只需要几秒钟，但代码生成之后呢？</p><p>谁来确认传感器接对了？谁来找到正确的串口、安装依赖、完成编译和烧录？设备连不上无线网络时怎么办？消息究竟有没有到达 Broker？看板里的数字，来自真实传感器，还是一段模拟数据？</p><p><strong>这就是生成式 AI 与 Physical AI 之间的距离。</strong>前者产出内容，后者改变现实。</p><p>跨过这段距离并不需要更聪明的模型，而是需要一份可以被 AI 复用的硬件操作经验，以及一条被验证过的完整链路：从物理传感器，到安全的 MQTT 传输，再到可查询的云端数据。</p><p><strong>本文将借助开源项目</strong> <a href=\"https://github.com/emqx/thing-loom\" target=\"_blank\" rel=\"noopener noreferrer\"><strong>ThingLoom</strong></a> <strong>，通过一个可以在桌面上跑通的最小案例——ESP32 + 传感器 + MQTT +</strong> <a href=\"https://www.emqx.com/en/cloud\" target=\"_blank\" rel=\"noopener noreferrer\"><strong>EMQX Cloud</strong></a><strong>——说明 Physical AI 到底需要什么，以及一个原型如何顺畅地成长为生产系统。</strong></p><h2 id=\"section-会写代码的-ai-为什么触碰不到真实世界\"><a href=\"#section-会写代码的-ai-为什么触碰不到真实世界\"><span></span>会写代码的 AI：为什么触碰不到真实世界</a><a class=\"heading-anchor\" href=\"#section-会写代码的-ai-为什么触碰不到真实世界\" aria-label=\"链接到本节：会写代码的 AI：为什么触碰不到真实世界\">#</a></h2><p>大语言模型非常擅长生成示例代码，但物理世界存在大量场景化、非标准化问题，不会因为代码「看起来正确」就配合运行，例如：</p><ul><li>同一款传感器在不同开发板上可能使用不同引脚；</li><li>USB 线可能只供电、不传输数据；</li><li>无线网络可能只支持 2.4 GHz 频段；</li><li>证书、系统时间或 MQTT 权限中的任何一个细节，都可能让连接静默失败；</li><li>真实硬件可能会产生漂移、噪声和偶发读数错误。</li></ul><p><strong>面向硬件的 AI Agent 不能只考虑输出代码，还需要观察环境、调用工具、处理反馈，并继续行动，形成自动化的工作流：</strong></p><div><pre><code>自然语言需求理解 → 硬件与本地环境检测 → 最小项目生成 → 固件编译与烧录 → 设备串口数据读取 → 云端消息校验 → 异常修正/任务完成\n</code></pre></div><p>这一流程让 AI 从内容生成器，变成能够执行和验证任务的协作者。</p><p>传统技术教程普遍存在「分段有效、整体失效」的问题：代码能够编译，不代表硬件能够工作；串口出现读数，不代表消息已经到达云端；看板能够打开，也不代表它展示的是真实设备数据。</p><p>要让这个工作流真正运行起来，还需要回答两个问题：<strong>数据如何离开设备？经验如何被复用？</strong></p><p>下一节先解决前者——用 MQTT 把数据从传感器送到云端，再用 ThingLoom 打通整条链路。</p><h2 id=\"section-最小闭环-从一句话到一条真实消息\"><a href=\"#section-最小闭环-从一句话到一条真实消息\"><span></span>最小闭环：从一句话到一条真实消息</a><a class=\"heading-anchor\" href=\"#section-最小闭环-从一句话到一条真实消息\" aria-label=\"链接到本节：最小闭环：从一句话到一条真实消息\">#</a></h2><h3 id=\"section-mqtt-emqx-cloud-连接物理世界与数字世界的桥\"><a href=\"#section-mqtt-emqx-cloud-连接物理世界与数字世界的桥\"><span></span>MQTT + EMQX Cloud：连接物理世界与数字世界的桥</a><a class=\"heading-anchor\" href=\"#section-mqtt-emqx-cloud-连接物理世界与数字世界的桥\" aria-label=\"链接到本节：MQTT + EMQX Cloud：连接物理世界与数字世界的桥\">#</a></h3><p>传感器产生的是局部、连续、带时间属性的数据；AI 和应用运行在电脑或云端。要连接两边，需要一种轻量、异步、适合不稳定网络的消息协议。MQTT 作为物联网的事实标准，完美承接物理数据上云的核心需求。</p><p>在这条链路中，各方分工非常清晰：</p><ul><li><strong>ESP32 设备端</strong>：作为消息发布者，采集温湿度、照度等物理数据，标准化上报至指定 MQTT 主题；</li><li><strong>MQTT Broker</strong>：负责设备身份认证、TLS/mTLS 加密传输、权限管控与消息路由；</li><li><a href=\"https://mqttx.app/zh\" target=\"_blank\" rel=\"noopener noreferrer\"><strong>MQTTX</strong></a>：作为独立订阅校验工具，脱离设备端与应用端，客观验证消息传输有效性；</li><li><strong>Dashboard/上层应用</strong>：订阅同一条 MQTT 消息流，把真实环境变化呈现给用户；</li><li><strong>其他数据服务</strong>：消费历史消息，完成数据存储、分析、告警与智能迭代。</li></ul><p>这种解耦非常关键：设备不需要知道未来会接入哪些 AI 模型、数据库或应用；上层系统也不必理解每一种传感器的电气细节。双方只需要围绕 MQTT 消息协作。</p><p><a href=\"https://github.com/emqx/emqx\" target=\"_blank\" rel=\"noopener noreferrer\"><strong>EMQX</strong></a> <strong>作为一款开源的分布式 MQTT Broker，为 Physical AI 落地提供核心能力支撑：</strong></p><ul><li>完整支持 MQTT 3.1.1 与 MQTT 5.0，覆盖 QoS、遗嘱消息、共享订阅等特性；</li><li>支持 TLS / mTLS 加密传输和多种认证与授权方式，让每台设备拥有独立身份；</li><li>内置规则引擎与数据集成能力，可以将消息直接转发到数据库、消息队列和分析系统；</li><li>支持集群横向扩展，适配从单块开发板到大规模设备集群的全场景接入需求。</li></ul><h3 id=\"section-一句话触发的完整链路\"><a href=\"#section-一句话触发的完整链路\"><span></span>一句话触发的完整链路</a><a class=\"heading-anchor\" href=\"#section-一句话触发的完整链路\" aria-label=\"链接到本节：一句话触发的完整链路\">#</a></h3><p><a href=\"https://github.com/emqx/thing-loom\" target=\"_blank\" rel=\"noopener noreferrer\"><strong>ThingLoom</strong></a> 是一个面向智能家居和 IoT 的 AI Agent 硬件开发项目：用户只需用自然语言描述需求，它就能引导完成传感器接线、自动生成并烧录 ESP32 固件、配置安全 MQTT 通信、验证真实设备数据，并最终生成可实时查看的 Dashboard——把原本需要处理硬件、Wi-Fi、MQTT、TLS 和云服务的一整套复杂流程，压缩成「一句话到真实联网设备」的端到端体验。</p><p>目前，ThingLoom 已完成两条经过实机验证的成熟方案：<strong>ESP32-C6 + DHT22 温湿度传感器</strong>，以及 <strong>ESP32-C6 + BH1750FVI 环境光传感器</strong>。</p><p>以最常用的「温湿度传感器」为例，用户只需要说一句话，AI Agent 会自动完成全流程操作：</p><div><pre><code>一句自然语言需求\n  -&gt; 确认 ESP32 型号与传感器接线\n  -&gt; 生成并烧录固件\n  -&gt; 创建一次性 MQTT 环境\n  -&gt; 通过 MQTTS 加密发布遥测数据\n  -&gt; 使用 MQTTX 独立订阅验证消息\n  -&gt; 打开实时浏览器看板\n</code></pre></div><p>整套流程核心价值不在于使用 AI 写代码，而是通过 AI 把代码、工具、硬件和云服务连接了起来：它需要读取真实串口、处理编译错误、确认网络连接，并等待一条来自物理传感器的有效消息。</p><p>ThingLoom 为这条链路定下了一个朴素的完成标准：<strong>只有真实设备发布了有效消息，并被独立验证接收，任务才算完成。</strong></p><p>当这个闭环成立，AI 就不再只存在于聊天窗口里——它拥有了感知真实世界的入口。</p><p>下一节我们将介绍支撑闭环的两大工具，让 AI 从实践中得到经验。</p><h2 id=\"section-实践经验与可靠基础设施\"><a href=\"#section-实践经验与可靠基础设施\"><span></span>实践经验与可靠基础设施</a><a class=\"heading-anchor\" href=\"#section-实践经验与可靠基础设施\" aria-label=\"链接到本节：实践经验与可靠基础设施\">#</a></h2><h3 id=\"section-agent-skill-可复用的硬件操作经验\"><a href=\"#section-agent-skill-可复用的硬件操作经验\"><span></span>Agent Skill：可复用的硬件操作经验</a><a class=\"heading-anchor\" href=\"#section-agent-skill-可复用的硬件操作经验\" aria-label=\"链接到本节：Agent Skill：可复用的硬件操作经验\">#</a></h3><p>让 Agent 操作真实设备，不能只依赖模型临场猜测。不同传感器的电压、引脚、驱动库和校验方式都有差异。ThingLoom 使用 Agent Skill 保存经过验证的操作经验：</p><ul><li>支持哪些开发板和传感器；</li><li>应该如何接线；</li><li>使用什么固件模板和依赖；</li><li>如何安全保存无线网络与 MQTT 凭据；</li><li>如何编译、烧录和读取串口；</li><li>哪条真实消息能够证明链路完成。</li></ul><p>Skill 不是一个庞大的通用硬件框架，而是一份<strong>可以被 Agent 执行的实验记录</strong>：每条路径都来自真实设备，并且能被下一个人重复验证。</p><h3 id=\"section-zero-emqx-开箱即用的基础设施体验\"><a href=\"#section-zero-emqx-开箱即用的基础设施体验\"><span></span>Zero EMQX：开箱即用的基础设施体验</a><a class=\"heading-anchor\" href=\"#section-zero-emqx-开箱即用的基础设施体验\" aria-label=\"链接到本节：Zero EMQX：开箱即用的基础设施体验\">#</a></h3><p>传统物联网开发的最大痛点：创意验证前，需花费大量时间部署、配置、运维 MQTT 服务器，时间成本极高，大幅提升了 Physical AI 的入门门槛。</p><p>为解决该问题，ThingLoom 默认使用托管在 EMQX Cloud 上的 <strong>Zero EMQX</strong>，彻底简化原型验证流程：Agent 通过一次请求即可获得隔离的 MQTT 命名空间、独立设备凭据、TLS 接入地址和过期时间，无需人工运维。命名空间会按照 TTL 自动回收，适合教程、原型、演示和 Agent 实验等场景。</p><p>开发者无需提前部署 Broker、配置网络与权限，只需要专注验证<strong>真实传感器能否成功发布第一条消息。</strong></p><blockquote><p><strong>重要说明</strong>：Zero EMQX 是一次性体验环境，仅适用于原型验证、Demo 演示等场景，无 SLA 保障、资源自动回收，严禁承载生产级业务流量。长期稳定运行需迁移至正式部署版本——后文会专门讨论这条从原型到生产的迁移路径。</p></blockquote><p>Agent Skill 提供了经验，Zero EMQX 提供了环境——两样齐备，就可以动手了。</p><h2 id=\"section-五分钟快速上手-从零搭建-physical-ai-感知设备\"><a href=\"#section-五分钟快速上手-从零搭建-physical-ai-感知设备\"><span></span>五分钟快速上手：从零搭建 Physical AI 感知设备</a><a class=\"heading-anchor\" href=\"#section-五分钟快速上手-从零搭建-physical-ai-感知设备\" aria-label=\"链接到本节：五分钟快速上手：从零搭建 Physical AI 感知设备\">#</a></h2><p>初次搭建，所需器材均为通用基础硬件，入门门槛极低：</p><ul><li>一块受支持的 ESP32 开发板和 USB 数据线（注意不是仅供电的充电线）；</li><li>一个 DHT22、BH1750FVI 或其他受支持的传感器；</li><li>杜邦线；</li><li>可用的 2.4 GHz 无线网络；</li><li>能够运行 Agent Skill 和 Arduino CLI 的电脑。</li></ul><p>不需要提前部署 MQTT Broker 或数据库。准备好硬件后，首先拉取 ThingLoom 开源项目，根据需求选择对应传感器方案：</p><h3 id=\"section-温湿度监测方案-dht22\"><a href=\"#section-温湿度监测方案-dht22\"><span></span><strong>温湿度监测方案（DHT22）</strong></a><a class=\"heading-anchor\" href=\"#section-温湿度监测方案-dht22\" aria-label=\"链接到本节：温湿度监测方案（DHT22）\">#</a></h3><div><pre><code>git clone https://github.com/emqx/thing-loom.git\ncd thing-loom/dht22\ncodex\n</code></pre></div><p>然后通过一句自然语言指令，即可启动全流程自动化部署：</p><div><pre><code>帮我构建一个温湿度监控器\n</code></pre></div><h3 id=\"section-环境光监测方案-bh1750fvi\"><a href=\"#section-环境光监测方案-bh1750fvi\"><span></span><strong>环境光监测方案（BH1750FVI）</strong></a><a class=\"heading-anchor\" href=\"#section-环境光监测方案-bh1750fvi\" aria-label=\"链接到本节：环境光监测方案（BH1750FVI）\">#</a></h3><div><pre><code>cd thing-loom/bh1750\ncodex\n</code></pre></div><p>输入自然语言指令：</p><div><pre><code>帮我构建一个环境光监控器\n</code></pre></div><p>当第一条来自物理世界的消息出现在 Dashboard 上，你得到的不只是一个传感器项目，而是一种新的构建方式：<strong>人负责表达意图，AI 负责完成复杂链路，MQTT 负责连接物理与数字世界。</strong></p><blockquote><p>注：codex 为 ThingLoom 配套 AI 交互工具，用于触发 Agent 自动化工作流，无需额外复杂配置。</p></blockquote><p><img alt=\"image.png\" loading=\"lazy\" aria-haspopup=\"dialog\" aria-expanded=\"false\" src=\"https://assets.emqx.com/images/136baa9c0b86e44c18fae588cf035379.png?x-image-process=image%2Fresize,w_1536%2Fformat,webp\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：image.png\"></p><h2 id=\"section-从原型到生产-无缝迁移-无需重构设备链路\"><a href=\"#section-从原型到生产-无缝迁移-无需重构设备链路\"><span></span>从原型到生产：无缝迁移，无需重构设备链路</a><a class=\"heading-anchor\" href=\"#section-从原型到生产-无缝迁移-无需重构设备链路\" aria-label=\"链接到本节：从原型到生产：无缝迁移，无需重构设备链路\">#</a></h2><p>完成第一条真实读数后，项目通常会出现新的需求：持久凭据、稳定运行、访问控制、监控告警、更高容量，以及历史数据。</p><p>很多物联网原型项目落地后，面临「无法量产、无法长期运行」的问题，核心原因是原型环境与生产环境架构割裂、需要全盘重构。</p><p><a href=\"https://www.emqx.com/zh/cloud\" target=\"_blank\" rel=\"noopener noreferrer\">EMQX Cloud</a> 提供两种适配不同阶段的生产部署形态，无缝承接项目的全生命周期：</p><div><div class=\"markdown-table-wrap\"><table><thead><tr><th></th><th><strong>Serverless</strong></th><th><strong>Dedicated Flex</strong></th></tr></thead><tbody><tr><td><strong>计费方式</strong></td><td>按使用量计费</td><td>独享资源规格</td></tr><tr><td><strong>适合阶段</strong></td><td>开发者、小型项目、快速起步</td><td>核心业务场景、规模化生产</td></tr><tr><td><strong>资源隔离</strong></td><td>共享云端底座</td><td>独享专属资源</td></tr><tr><td><strong>网络与容量</strong></td><td>标准接入能力</td><td>更高容量、私有网络</td></tr><tr><td><strong>可用性</strong></td><td>面向开发与验证环境</td><td>提供企业级 SLA</td></tr></tbody></table></div></div><p><strong>迁移流程极简：</strong>仅需在 EMQX Cloud 创建对应部署、生成长期有效设备凭据、替换云端接入地址即可。传感器仍然发布相同的业务数据，变化的只是承载它的 MQTT 环境——设备模型、Topic 设计和上层应用完全无需改动。</p><h2 id=\"section-emqx-tables-时序数据是智能的基础\"><a href=\"#section-emqx-tables-时序数据是智能的基础\"><span></span>EMQX Tables：<strong>时序数据是智能的基础</strong></a><a class=\"heading-anchor\" href=\"#section-emqx-tables-时序数据是智能的基础\" aria-label=\"链接到本节：EMQX Tables：时序数据是智能的基础\">#</a></h2><p>实时数据可视化只是 Physical AI 的基础能力，真正的智能价值源于<strong>时序数据的持续积累与深度分析</strong>。</p><ul><li>卧室夜间是否越来越干燥？</li><li>阳台每天获得多少小时有效光照？</li><li>设备何时开始出现异常波动？</li></ul><p>这些问题需要保存和分析历史遥测数据，以获得适配场景的优化策略。</p><p><a href=\"https://www.emqx.com/en/cloud/emqx-tables\" target=\"_blank\" rel=\"noopener noreferrer\">EMQX Tables</a> 是原生集成在 EMQX Cloud 中的全托管 IoT 时序数据库服务，可以把 MQTT 设备数据直接从 Topic 写入时序存储，无需单独部署和运维 InfluxDB、TimescaleDB 等外部数据库；它支持自动推断数据结构、规则引擎/数据 Sink 高效写入，并可直接连接 Grafana、Metabase 等可视化工具。</p><blockquote><p>注：EMQX Tables 即将在中国站上线</p></blockquote><p><strong>Physical AI 完整的生产级数据链路如下：</strong></p><div><pre><code>ESP32 传感器采集 → EMQX Cloud Broker 加密传输 → 规则引擎数据转发 → EMQX Tables 时序存储 → 数据查询、图表可视化、异常告警、AI 智能应用\n</code></pre></div><p>ThingLoom 实现了「传感器到实时看板」的闭环，EMQX Tables 自动化接入能力即将上线，整套生产级解决方案逐步成型。</p><p>从传感器到实时看板，从原型到生产，从实时数据到历史存储——这条链路的每一环都有对应的工具和产品。但更重要的是，这条链路本身是开放的。</p><h2 id=\"section-开放生态-physical-ai-比传统智能家居更值得期待\"><a href=\"#section-开放生态-physical-ai-比传统智能家居更值得期待\"><span></span>开放生态：Physical AI 比传统智能家居更值得期待</a><a class=\"heading-anchor\" href=\"#section-开放生态-physical-ai-比传统智能家居更值得期待\" aria-label=\"链接到本节：开放生态：Physical AI 比传统智能家居更值得期待\">#</a></h2><p>传统智能家居产品的使用边界由厂商预先决定：支持哪些设备、采集哪些数据、具备哪些自动化能力，均由厂商提前定义，用户只能被动使用，无法自主拓展场景。</p><p>开放的 Physical AI 彻底颠覆了这一模式——<strong>把构建设备的能力交给使用者和社区</strong>。</p><p>用户不用再等待某个厂商支持手里的传感器，而是可以把已经验证的硬件流程贡献为新的 Skill。下一个人只需要提出同样的需求，就能复用你的接线、固件、消息传输和验证经验。</p><p>这带来了三个根本变化：</p><ul><li><strong>从配置产品变成表达需求</strong>：用户先说想解决什么问题，Agent 再执行技术步骤。</li><li><strong>从生成代码变成验证结果</strong>：成功的标准是真实硬件消息，而不是一段看起来正确的程序。</li><li><strong>从封闭设备变成开放能力</strong>：每个经过验证的 Skill，都成为社区共同拥有的新积木。</li></ul><p>Physical AI 不会由一家公司、一次性定义完成。现实世界里有太多开发板、传感器、执行器和独特场景，真正可扩展的方式是让社区共同验证和分享。每新增一个 Skill 都会持续迭代设备适配方案，不断丰富 Physical AI 的落地场景。</p><h2 id=\"section-常见问题-faq\"><a href=\"#section-常见问题-faq\"><span></span>常见问题（FAQ）</a><a class=\"heading-anchor\" href=\"#section-常见问题-faq\" aria-label=\"链接到本节：常见问题（FAQ）\">#</a></h2><p><strong>Q：Physical AI 和传统生成式 AI 有什么区别？</strong></p><p>生成式 AI 输出数字内容，正确性依赖人工判断，存在模型幻觉风险；Physical AI 输出可验证的物理世界感知结果，真实设备发布消息、云端接收消息并独立校验，落地结果客观可信。</p><p><strong>Q：为什么 Physical AI 优先选择 MQTT，而不是 HTTP？</strong></p><p>HTTP 为请求响应模式，不适用于低功耗、弱网络、高频分发的物联网场景。MQTT 基于发布/订阅模型，具备轻量、低延迟、断线重连、一对多消息分发能力，可实现设备与上层应用、看板、存储系统的完全解耦，是物理数据上云的最优协议。</p><p><strong>Q：没有 MQTT 或嵌入式开发基础，能否完成整套项目部署？</strong></p><p>可以。ThingLoom 的 Agent Skill 已封装接线、依赖安装、固件编译/烧录、凭据配置、消息校验的全流程复杂操作，用户仅需准备硬件、输入自然语言需求即可。</p><p><strong>Q：如何实现传感器历史数据的存储与分析？</strong></p><p>通过 EMQX Cloud 规则引擎，将 MQTT 实时消息自动转发至 EMQX Tables 全托管时序数据库，支持 SQL/PromQL 灵活查询、历史数据复盘、可视化图表搭建与异常告警，快速实现数据智能化应用。</p><p><strong>Q：EMQX 和 EMQX Cloud 有什么区别？</strong></p><p>EMQX 是开源 MQTT Broker，允许本地自主部署、自主运维；EMQX Cloud 是 EMQ 官方支持的全托管云服务，无需手动运维集群，提供 Serverless、Dedicated Flex 两种部署形态，适配不同规模的物联网与 Physical AI 场景。</p><h2 id=\"section-结语-开启-ai-的物理世界感知\"><a href=\"#section-结语-开启-ai-的物理世界感知\"><span></span>结语：开启 AI 的物理世界感知</a><a class=\"heading-anchor\" href=\"#section-结语-开启-ai-的物理世界感知\" aria-label=\"链接到本节：结语：开启 AI 的物理世界感知\">#</a></h2><p>AI 的终极价值，从来不是生成无限的数字内容，而是赋能物理世界的智能化升级。</p><p>Physical AI 无需从复杂的机器人、工业设备起步，一块 ESP32、一个传感器、一句自然语言指令，就能完成 AI 从数字到物理的跨越。</p><p>ThingLoom + EMQX Cloud 的组合，搭建了目前最短、最可靠的 Physical AI 落地路径：人负责表达需求，AI 负责执行全链路复杂操作，MQTT 与云端服务负责承载可信的数据流转。</p><p>欢迎试用 <a href=\"https://github.com/emqx/thing-loom\" target=\"_blank\" rel=\"noopener noreferrer\">ThingLoom</a> 开源项目并点亮一颗 Star，参与 Physical AI 生态共建。</p><p>欢迎部署 <a href=\"https://www.emqx.com/zh/cloud\" target=\"_blank\" rel=\"noopener noreferrer\">EMQX Cloud</a>，从第一条真实物理数据上云开始，让 AI 走出聊天窗口。</p><section>\n    <div>\n        咨询 EMQ 技术专家\n    </div>\n    <a href=\"https://www.emqx.com/zh/contact?product=solutions\" target=\"_blank\" rel=\"noopener noreferrer\">联系我们 →</a></section></div></div>",
+    "headings": [
+      {
+        "id": "section-引言",
+        "level": 2,
+        "text": "引言"
+      },
+      {
+        "id": "section-会写代码的-ai-为什么触碰不到真实世界",
+        "level": 2,
+        "text": "会写代码的 AI：为什么触碰不到真实世界"
+      },
+      {
+        "id": "section-最小闭环-从一句话到一条真实消息",
+        "level": 2,
+        "text": "最小闭环：从一句话到一条真实消息"
+      },
+      {
+        "id": "section-mqtt-emqx-cloud-连接物理世界与数字世界的桥",
+        "level": 3,
+        "text": "MQTT + EMQX Cloud：连接物理世界与数字世界的桥"
+      },
+      {
+        "id": "section-一句话触发的完整链路",
+        "level": 3,
+        "text": "一句话触发的完整链路"
+      },
+      {
+        "id": "section-实践经验与可靠基础设施",
+        "level": 2,
+        "text": "实践经验与可靠基础设施"
+      },
+      {
+        "id": "section-agent-skill-可复用的硬件操作经验",
+        "level": 3,
+        "text": "Agent Skill：可复用的硬件操作经验"
+      },
+      {
+        "id": "section-zero-emqx-开箱即用的基础设施体验",
+        "level": 3,
+        "text": "Zero EMQX：开箱即用的基础设施体验"
+      },
+      {
+        "id": "section-五分钟快速上手-从零搭建-physical-ai-感知设备",
+        "level": 2,
+        "text": "五分钟快速上手：从零搭建 Physical AI 感知设备"
+      },
+      {
+        "id": "section-温湿度监测方案-dht22",
+        "level": 3,
+        "text": "温湿度监测方案（DHT22）"
+      },
+      {
+        "id": "section-环境光监测方案-bh1750fvi",
+        "level": 3,
+        "text": "环境光监测方案（BH1750FVI）"
+      },
+      {
+        "id": "section-从原型到生产-无缝迁移-无需重构设备链路",
+        "level": 2,
+        "text": "从原型到生产：无缝迁移，无需重构设备链路"
+      },
+      {
+        "id": "section-emqx-tables-时序数据是智能的基础",
+        "level": 2,
+        "text": "EMQX Tables：时序数据是智能的基础"
+      },
+      {
+        "id": "section-开放生态-physical-ai-比传统智能家居更值得期待",
+        "level": 2,
+        "text": "开放生态：Physical AI 比传统智能家居更值得期待"
+      },
+      {
+        "id": "section-常见问题-faq",
+        "level": 2,
+        "text": "常见问题（FAQ）"
+      },
+      {
+        "id": "section-结语-开启-ai-的物理世界感知",
+        "level": 2,
+        "text": "结语：开启 AI 的物理世界感知"
+      }
+    ],
+    "textLength": 6062,
+    "readingMinutes": 14,
+    "sourceId": "emqx-blog",
+    "sourceUrl": "https://www.emqx.com/zh/blog/esp32-mqtt-emqx-cloud-physical-ai",
+    "ruleId": "emqx",
+    "ruleVersion": "1",
+    "engineVersion": "radar-reader-2",
+    "contentHash": "a1b6b5ad124c7b84b22ebea115c77dbd733d1abcd39570b18c8f0a38574d6969",
+    "fetchedAt": "2026-12-09T02:27:08.640Z",
+    "checkedAt": "2026-12-09T02:27:08.640Z",
+    "nextRetryAt": "2027-01-08T02:27:08.640Z",
+    "warnings": []
+  }
+}

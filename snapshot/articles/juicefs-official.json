@@ -1,0 +1,2005 @@
+{
+  "schemaVersion": 1,
+  "articles": [
+    {
+      "id": "0768682f8146f21299ad",
+      "publisherId": "juicefs-official",
+      "companyId": "juicefs",
+      "contentType": "blog",
+      "title": "探索 LanceDB 在多种存储方案下的查询效率",
+      "canonicalUrl": "https://juicefs.com/zh-cn/blog/solutions/lancedb-query-performance-across-storage-solutions",
+      "author": "白伯纯",
+      "language": "zh-CN",
+      "publishedAt": "2025-07-29T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.274Z",
+      "updatedAt": "2026-12-09T02:26:32.274Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "juicefs-blog",
+          "externalId": "solutions/lancedb-query-performance-across-storage-solutions",
+          "url": "https://juicefs.com/zh-cn/blog/solutions/lancedb-query-performance-across-storage-solutions",
+          "listingHash": "656ffba65e83476146826c575d3e150ca2d493252fd8500b3ee4450be232da0d"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "insufficient",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "缺少短摘要且标题没有明确营销信号，暂不标记；待补充材料复核。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "11893ab16bf1826263f9",
+      "publisherId": "juicefs-official",
+      "companyId": "juicefs",
+      "contentType": "blog",
+      "title": "共绩科技：跨云弹性推理场景下，模型分发如何跟上算力调度",
+      "canonicalUrl": "https://juicefs.com/zh-cn/blog/user-stories/gongji-tech-cross-cloud-elastic-inference-model-distribution",
+      "author": "许钟子珩",
+      "language": "zh-CN",
+      "publishedAt": "2026-05-26T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.274Z",
+      "updatedAt": "2026-12-09T02:26:32.274Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "juicefs-blog",
+          "externalId": "user-stories/gongji-tech-cross-cloud-elastic-inference-model-distribution",
+          "url": "https://juicefs.com/zh-cn/blog/user-stories/gongji-tech-cross-cloud-elastic-inference-model-distribution",
+          "listingHash": "e46f3fd7cfa869dc8c823205edec65ffc4c63af2d9532667a983e6f5d5d0357e"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "insufficient",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "缺少短摘要且标题没有明确营销信号，暂不标记；待补充材料复核。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "16e429bf5dd68a1cff77",
+      "publisherId": "juicefs-official",
+      "companyId": "juicefs",
+      "contentType": "blog",
+      "title": "一文解锁 JuiceFS 在 AI 场景中的性能优化",
+      "canonicalUrl": "https://juicefs.com/zh-cn/blog/engineering/juicefs-ai-workload-performance-optimization",
+      "author": "莫飞虎",
+      "language": "zh-CN",
+      "publishedAt": "2026-04-02T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.274Z",
+      "updatedAt": "2026-12-09T02:26:32.274Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "juicefs-blog",
+          "externalId": "engineering/juicefs-ai-workload-performance-optimization",
+          "url": "https://juicefs.com/zh-cn/blog/engineering/juicefs-ai-workload-performance-optimization",
+          "listingHash": "4204ea4f944080c35b4ed3087dc2cf4af139e95fc87cec2582e45ddce2a736b4"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "insufficient",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "缺少短摘要且标题没有明确营销信号，暂不标记；待补充材料复核。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "175cff4f955b8683992e",
+      "publisherId": "juicefs-official",
+      "companyId": "juicefs",
+      "contentType": "blog",
+      "title": "JuiceFS 2025：迈入千亿文件规模，开源第五年持续高速增长",
+      "canonicalUrl": "https://juicefs.com/zh-cn/blog/company/2025-recap-artificial-intelligence-storage",
+      "author": "Juicedata Team",
+      "language": "zh-CN",
+      "publishedAt": "2025-12-30T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.274Z",
+      "updatedAt": "2026-12-09T02:26:32.274Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "juicefs-blog",
+          "externalId": "company/2025-recap-artificial-intelligence-storage",
+          "url": "https://juicefs.com/zh-cn/blog/company/2025-recap-artificial-intelligence-storage",
+          "listingHash": "a3a9165e9162acc4971f54ce4a1c69f3037423ecee9b5a49e55a67b1bf0ea1ba"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "insufficient",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "缺少短摘要且标题没有明确营销信号，暂不标记；待补充材料复核。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "273e09d0c2a70689504e",
+      "publisherId": "juicefs-official",
+      "companyId": "juicefs",
+      "contentType": "blog",
+      "title": "腾讯云 x JuiceFS：基于 FoundationDB 的企业级统一存储实践",
+      "canonicalUrl": "https://juicefs.com/zh-cn/blog/user-stories/tencent-cloud-juicefs-foundationdb-enterprise-unified-storage",
+      "author": "何良均",
+      "language": "zh-CN",
+      "publishedAt": "2026-07-30T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.274Z",
+      "updatedAt": "2026-12-09T02:26:32.274Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "juicefs-blog",
+          "externalId": "user-stories/tencent-cloud-juicefs-foundationdb-enterprise-unified-storage",
+          "url": "https://juicefs.com/zh-cn/blog/user-stories/tencent-cloud-juicefs-foundationdb-enterprise-unified-storage",
+          "listingHash": "b00b49bf88b8826b1aa5f9149037a352118edd1f14bd66d608d8855ff356a3e9"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "insufficient",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "缺少短摘要且标题没有明确营销信号，暂不标记；待补充材料复核。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "2cd396109efc9e40929c",
+      "publisherId": "juicefs-official",
+      "companyId": "juicefs",
+      "contentType": "blog",
+      "title": "NAS、对象存储与 JuiceFS：百亿量化基金的存储选型实践",
+      "canonicalUrl": "https://juicefs.com/zh-cn/blog/solutions/quant-fund-storage-selection-nas-object-juicefs",
+      "author": "蔡敏",
+      "language": "zh-CN",
+      "publishedAt": "2025-11-19T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.274Z",
+      "updatedAt": "2026-12-09T02:26:32.274Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "juicefs-blog",
+          "externalId": "solutions/quant-fund-storage-selection-nas-object-juicefs",
+          "url": "https://juicefs.com/zh-cn/blog/solutions/quant-fund-storage-selection-nas-object-juicefs",
+          "listingHash": "a17ad529d88f5f2fa4e509c6fa14f7c57b56156c326e530b9a5d55a7e77a3546"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "insufficient",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "缺少短摘要且标题没有明确营销信号，暂不标记；待补充材料复核。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "2da3077903e8ff0f6540",
+      "publisherId": "juicefs-official",
+      "companyId": "juicefs",
+      "contentType": "blog",
+      "title": "JuiceFS on Windows: 首个 Beta 版的探索与优化之路",
+      "canonicalUrl": "https://juicefs.com/zh-cn/blog/engineering/juicefs-on-windows-beta",
+      "author": "陈杰",
+      "language": "zh-CN",
+      "publishedAt": "2025-08-03T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.274Z",
+      "updatedAt": "2026-12-09T02:26:32.274Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "juicefs-blog",
+          "externalId": "engineering/juicefs-on-windows-beta",
+          "url": "https://juicefs.com/zh-cn/blog/engineering/juicefs-on-windows-beta",
+          "listingHash": "07578702710e6e272d142e825ab065ee4d19fb058fe273c137d1f43f89b4fb02"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "insufficient",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "缺少短摘要且标题没有明确营销信号，暂不标记；待补充材料复核。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "412e237caaec6ebf8d51",
+      "publisherId": "juicefs-official",
+      "companyId": "juicefs",
+      "contentType": "blog",
+      "title": "Agent 一切状态皆文件：哈啰 AI 基建中的 JuiceFS 存储实践",
+      "canonicalUrl": "https://juicefs.com/zh-cn/blog/user-stories/agent-state-as-file-juicefs-storage-practice",
+      "author": "高杨",
+      "language": "zh-CN",
+      "publishedAt": "2026-08-10T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.274Z",
+      "updatedAt": "2026-12-09T02:26:32.274Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "juicefs-blog",
+          "externalId": "user-stories/agent-state-as-file-juicefs-storage-practice",
+          "url": "https://juicefs.com/zh-cn/blog/user-stories/agent-state-as-file-juicefs-storage-practice",
+          "listingHash": "e4f367e8bf965423197da046e7a88ab7e0cdb41a653fe518a417e08f3283a5a4"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "insufficient",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "缺少短摘要且标题没有明确营销信号，暂不标记；待补充材料复核。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "4888dac0c3e333ea8a82",
+      "publisherId": "juicefs-official",
+      "companyId": "juicefs",
+      "contentType": "blog",
+      "title": "分布式架构下配额设计：JuiceFS 的实现与典型案例",
+      "canonicalUrl": "https://juicefs.com/zh-cn/blog/engineering/juicefs-distributed-quota-design-and-case-studies",
+      "author": "许誉超",
+      "language": "zh-CN",
+      "publishedAt": "2026-04-22T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.274Z",
+      "updatedAt": "2026-12-09T02:26:32.274Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "juicefs-blog",
+          "externalId": "engineering/juicefs-distributed-quota-design-and-case-studies",
+          "url": "https://juicefs.com/zh-cn/blog/engineering/juicefs-distributed-quota-design-and-case-studies",
+          "listingHash": "7777d771be9f9220989f85c9e0e3efcd24a8a1db38398883e53847c922b4328e"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "insufficient",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "缺少短摘要且标题没有明确营销信号，暂不标记；待补充材料复核。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "4d809c035f1210bc182b",
+      "publisherId": "juicefs-official",
+      "companyId": "juicefs",
+      "contentType": "blog",
+      "title": "JuiceFS sync 原理解析与性能优化，企业级数据同步利器",
+      "canonicalUrl": "https://juicefs.com/zh-cn/blog/engineering/juicefs-sync-principle-performance-optimization",
+      "author": "执剑",
+      "language": "zh-CN",
+      "publishedAt": "2025-11-25T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.274Z",
+      "updatedAt": "2026-12-09T02:26:32.274Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "juicefs-blog",
+          "externalId": "engineering/juicefs-sync-principle-performance-optimization",
+          "url": "https://juicefs.com/zh-cn/blog/engineering/juicefs-sync-principle-performance-optimization",
+          "listingHash": "1de0c469ae65f94d77640d08d722b5d9b30cedd67c5838d9646b671d9d3ffa44"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "insufficient",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "缺少短摘要且标题没有明确营销信号，暂不标记；待补充材料复核。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "54aae20f159aadc1ce6e",
+      "publisherId": "juicefs-official",
+      "companyId": "juicefs",
+      "contentType": "blog",
+      "title": "九识智能：基于 JuiceFS 的自动驾驶多云亿级文件存储",
+      "canonicalUrl": "https://juicefs.com/zh-cn/blog/user-stories/intsig-juicefs-autonomous-driving-multi-cloud-storage",
+      "author": "邓君宇",
+      "language": "zh-CN",
+      "publishedAt": "2025-09-23T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.274Z",
+      "updatedAt": "2026-12-09T02:26:32.274Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "juicefs-blog",
+          "externalId": "user-stories/intsig-juicefs-autonomous-driving-multi-cloud-storage",
+          "url": "https://juicefs.com/zh-cn/blog/user-stories/intsig-juicefs-autonomous-driving-multi-cloud-storage",
+          "listingHash": "b4dcc9425f8fa9340c8c514912479eb8e50eb893e15e97c73cafbb92aee9a90a"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "insufficient",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "缺少短摘要且标题没有明确营销信号，暂不标记；待补充材料复核。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "551db04d7efc39ff4378",
+      "publisherId": "juicefs-official",
+      "companyId": "juicefs",
+      "contentType": "blog",
+      "title": "美国自然历史博物馆 x JuiceFS：PB 级科研存储实践",
+      "canonicalUrl": "https://juicefs.com/zh-cn/blog/user-stories/amnh-powers-research-computing-with-juicefs",
+      "author": "Joe Zhou",
+      "language": "zh-CN",
+      "publishedAt": "2026-11-18T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.274Z",
+      "updatedAt": "2026-12-09T02:26:32.274Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "juicefs-blog",
+          "externalId": "user-stories/amnh-powers-research-computing-with-juicefs",
+          "url": "https://juicefs.com/zh-cn/blog/user-stories/amnh-powers-research-computing-with-juicefs",
+          "listingHash": "f21a99cd8c2fb56e46427ac9c78f2def784009702afb33c54392c8f6b18b375a"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "insufficient",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "缺少短摘要且标题没有明确营销信号，暂不标记；待补充材料复核。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "5c0939acfe33a3cdf3f8",
+      "publisherId": "juicefs-official",
+      "companyId": "juicefs",
+      "contentType": "blog",
+      "title": "AI 战略下架构演进：小米基于 JuiceFS 的统一存储实践",
+      "canonicalUrl": "https://juicefs.com/zh-cn/blog/user-stories/xiaomi-unified-ai-storage-practice-juicefs",
+      "author": "王成伟",
+      "language": "zh-CN",
+      "publishedAt": "2026-05-11T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.274Z",
+      "updatedAt": "2026-12-09T02:26:32.274Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "juicefs-blog",
+          "externalId": "user-stories/xiaomi-unified-ai-storage-practice-juicefs",
+          "url": "https://juicefs.com/zh-cn/blog/user-stories/xiaomi-unified-ai-storage-practice-juicefs",
+          "listingHash": "d8934b1a631a4ecd4c7e50e9218ebe9b4dd868f923572c7361927e91658700e5"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "insufficient",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "缺少短摘要且标题没有明确营销信号，暂不标记；待补充材料复核。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "5ffeaa6c2cde2d618632",
+      "publisherId": "juicefs-official",
+      "companyId": "juicefs",
+      "contentType": "blog",
+      "title": "星辰征途 42 倍小文件性能提升、85% 吞吐增长：多云 AI 场景下的 JuiceFS 存储实践",
+      "canonicalUrl": "https://juicefs.com/zh-cn/blog/user-stories/juicefs-multi-cloud-ai-massive-throughput-growth",
+      "author": "朱广彬",
+      "language": "zh-CN",
+      "publishedAt": "2026-06-11T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.274Z",
+      "updatedAt": "2026-12-09T02:26:32.274Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "juicefs-blog",
+          "externalId": "user-stories/juicefs-multi-cloud-ai-massive-throughput-growth",
+          "url": "https://juicefs.com/zh-cn/blog/user-stories/juicefs-multi-cloud-ai-massive-throughput-growth",
+          "listingHash": "3c7bef8a5237b9a1b595894ebd7dace2a73500eeff8d63e1db2b1efa23a22541"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "insufficient",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "缺少短摘要且标题没有明确营销信号，暂不标记；待补充材料复核。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "66c7f3b1d973cfe802c2",
+      "publisherId": "juicefs-official",
+      "companyId": "juicefs",
+      "contentType": "blog",
+      "title": "降低数据存储成本：JuiceFS v1.4 分层存储设计解析",
+      "canonicalUrl": "https://juicefs.com/zh-cn/blog/engineering/juicefs-v1-4-tiered-storage-design-reduce-cost",
+      "author": "执剑",
+      "language": "zh-CN",
+      "publishedAt": "2026-05-21T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.274Z",
+      "updatedAt": "2026-12-09T02:26:32.274Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "juicefs-blog",
+          "externalId": "engineering/juicefs-v1-4-tiered-storage-design-reduce-cost",
+          "url": "https://juicefs.com/zh-cn/blog/engineering/juicefs-v1-4-tiered-storage-design-reduce-cost",
+          "listingHash": "51331c0c5eb8390139c02930165712dbc0329ca04ff6fcdf2eacec98cb8e7d2b"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "insufficient",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "缺少短摘要且标题没有明确营销信号，暂不标记；待补充材料复核。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "6db68075bf9a1b417c1c",
+      "publisherId": "juicefs-official",
+      "companyId": "juicefs",
+      "contentType": "blog",
+      "title": "JuiceFS + MinIO：Ariste AI 量化投资高性能存储实践",
+      "canonicalUrl": "https://juicefs.com/zh-cn/blog/user-stories/juicefs-minio-ariste-ai-quant-storage",
+      "author": "高玉堂",
+      "language": "zh-CN",
+      "publishedAt": "2025-12-07T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.274Z",
+      "updatedAt": "2026-12-09T02:26:32.274Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "juicefs-blog",
+          "externalId": "user-stories/juicefs-minio-ariste-ai-quant-storage",
+          "url": "https://juicefs.com/zh-cn/blog/user-stories/juicefs-minio-ariste-ai-quant-storage",
+          "listingHash": "f7aa2a45aa3f91809a6fd13c1a6122bb6c5ca18fde2298ed1a3abc42f6ddc9cc"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "insufficient",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "缺少短摘要且标题没有明确营销信号，暂不标记；待补充材料复核。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "746ccdec2e17baf74192",
+      "publisherId": "juicefs-official",
+      "companyId": "juicefs",
+      "contentType": "blog",
+      "title": "实现 TB 级聚合带宽，JuiceFS 分布式缓存网络优化实践",
+      "canonicalUrl": "https://juicefs.com/zh-cn/blog/engineering/tb-bandwidth-juicefs-distributed-cache-optimization",
+      "author": "莫飞虎",
+      "language": "zh-CN",
+      "publishedAt": "2025-09-02T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.274Z",
+      "updatedAt": "2026-12-09T02:26:32.274Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "juicefs-blog",
+          "externalId": "engineering/tb-bandwidth-juicefs-distributed-cache-optimization",
+          "url": "https://juicefs.com/zh-cn/blog/engineering/tb-bandwidth-juicefs-distributed-cache-optimization",
+          "listingHash": "0a868a04ff97afb99b8f5de142dd2b4ed7806522b6b10b3c6d624a4f2fdc9a62"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "insufficient",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "缺少短摘要且标题没有明确营销信号，暂不标记；待补充材料复核。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "752f08f9a29a26904f05",
+      "publisherId": "juicefs-official",
+      "companyId": "juicefs",
+      "contentType": "blog",
+      "title": "基于 JuiceFS 构建 AI 推理：多模态复杂 I/O、跨云与多租户支持",
+      "canonicalUrl": "https://juicefs.com/zh-cn/blog/solutions/juicefs-ai-inference-multi-modal-cross-cloud-multi-tenant",
+      "author": "李少杰",
+      "language": "zh-CN",
+      "publishedAt": "2025-10-16T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.274Z",
+      "updatedAt": "2026-12-09T02:26:32.274Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "juicefs-blog",
+          "externalId": "solutions/juicefs-ai-inference-multi-modal-cross-cloud-multi-tenant",
+          "url": "https://juicefs.com/zh-cn/blog/solutions/juicefs-ai-inference-multi-modal-cross-cloud-multi-tenant",
+          "listingHash": "ff52ec3f7d15928960322a6737ba5e380551db5c0e4269d96c8b90a720fd24d6"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "insufficient",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "缺少短摘要且标题没有明确营销信号，暂不标记；待补充材料复核。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "7b6a8e0083a5b20bca28",
+      "publisherId": "juicefs-official",
+      "companyId": "juicefs",
+      "contentType": "blog",
+      "title": "稿定科技：多云架构下的 AI 存储挑战与 JuiceFS 实践",
+      "canonicalUrl": "https://juicefs.com/zh-cn/blog/user-stories/gaoding-ai-storage-challenges-multi-cloud-juicefs",
+      "author": "可加",
+      "language": "zh-CN",
+      "publishedAt": "2025-08-07T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.274Z",
+      "updatedAt": "2026-12-09T02:26:32.274Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "juicefs-blog",
+          "externalId": "user-stories/gaoding-ai-storage-challenges-multi-cloud-juicefs",
+          "url": "https://juicefs.com/zh-cn/blog/user-stories/gaoding-ai-storage-challenges-multi-cloud-juicefs",
+          "listingHash": "10818db520317b0c9a6e6bdf02c9a2e2cbfb3d1fd2a0b737d02d95d3d8244223"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "insufficient",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "缺少短摘要且标题没有明确营销信号，暂不标记；待补充材料复核。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "87eeeb368885b2aeee59",
+      "publisherId": "juicefs-official",
+      "companyId": "juicefs",
+      "contentType": "blog",
+      "title": "缓存命中率 99.96%，小文件数量减少 99.92%：启智机器人 JuiceFS 生产实践",
+      "canonicalUrl": "https://juicefs.com/zh-cn/blog/user-stories/juicefs-at-qizhi-robot-production-practice",
+      "author": "曹宏飞",
+      "language": "zh-CN",
+      "publishedAt": "2026-11-24T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.274Z",
+      "updatedAt": "2026-12-09T02:26:32.274Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "juicefs-blog",
+          "externalId": "user-stories/juicefs-at-qizhi-robot-production-practice",
+          "url": "https://juicefs.com/zh-cn/blog/user-stories/juicefs-at-qizhi-robot-production-practice",
+          "listingHash": "3a44195348b179c6acd3d32a4874f8ecce0f83cce9e5150618d93c74bb6de294"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "insufficient",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "缺少短摘要且标题没有明确营销信号，暂不标记；待补充材料复核。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "88d7cc52ce146b1012e8",
+      "publisherId": "juicefs-official",
+      "companyId": "juicefs",
+      "contentType": "blog",
+      "title": "仅两台缓存节点，如何支撑 1.45TB/s 大吞吐业务 #JuiceFS 优化实践",
+      "canonicalUrl": "https://juicefs.com/zh-cn/blog/solutions/how-2-cache-nodes-support-tbs-throughput",
+      "author": "蔡敏",
+      "language": "zh-CN",
+      "publishedAt": "2026-01-15T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.274Z",
+      "updatedAt": "2026-12-09T02:26:32.274Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "juicefs-blog",
+          "externalId": "solutions/how-2-cache-nodes-support-tbs-throughput",
+          "url": "https://juicefs.com/zh-cn/blog/solutions/how-2-cache-nodes-support-tbs-throughput",
+          "listingHash": "696b0575decf66e3911dcf5c24ad89998baa580b57d827cfd7ad1f6e577140d5"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "insufficient",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "缺少短摘要且标题没有明确营销信号，暂不标记；待补充材料复核。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "9e79837abcfe398c1596",
+      "publisherId": "juicefs-official",
+      "companyId": "juicefs",
+      "contentType": "blog",
+      "title": "JuiceFS PB 级数据同步优化：断点续传、安全与带宽控制",
+      "canonicalUrl": "https://juicefs.com/zh-cn/blog/engineering/juicefs-sync-enhancements-checkpoint-encryption-ratelimit",
+      "author": "张旭辉",
+      "language": "zh-CN",
+      "publishedAt": "2026-06-17T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.274Z",
+      "updatedAt": "2026-12-09T02:26:32.274Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "juicefs-blog",
+          "externalId": "engineering/juicefs-sync-enhancements-checkpoint-encryption-ratelimit",
+          "url": "https://juicefs.com/zh-cn/blog/engineering/juicefs-sync-enhancements-checkpoint-encryption-ratelimit",
+          "listingHash": "2adab1b4b7c7ff9b3a561152c9f7d88862105a0899f21ba2ef48c9c8c85c2bb9"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "insufficient",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "缺少短摘要且标题没有明确营销信号，暂不标记；待补充材料复核。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "a1119031151eb72a7a90",
+      "publisherId": "juicefs-official",
+      "companyId": "juicefs",
+      "contentType": "blog",
+      "title": "Agent Sandbox 规模化：JuiceFS 探索与实践",
+      "canonicalUrl": "https://juicefs.com/zh-cn/blog/solutions/scaling-agent-sandboxes-juicefs-practice",
+      "author": "于清淼",
+      "language": "zh-CN",
+      "publishedAt": "2026-09-01T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.274Z",
+      "updatedAt": "2026-12-09T02:26:32.274Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "juicefs-blog",
+          "externalId": "solutions/scaling-agent-sandboxes-juicefs-practice",
+          "url": "https://juicefs.com/zh-cn/blog/solutions/scaling-agent-sandboxes-juicefs-practice",
+          "listingHash": "b63dd7b061837923e681223c7df97cadd49c9bf2ce3caea6fa2d95a3ff28f177"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "insufficient",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "缺少短摘要且标题没有明确营销信号，暂不标记；待补充材料复核。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "a23285fc09844070e8d2",
+      "publisherId": "juicefs-official",
+      "companyId": "juicefs",
+      "contentType": "blog",
+      "title": "面向 EB 级 AI 存储：JuiceFS 企业版架构演进",
+      "canonicalUrl": "https://juicefs.com/zh-cn/blog/engineering/juicefs-enterprise-architecture-eb-scale-ai-storage",
+      "author": "高昌健",
+      "language": "zh-CN",
+      "publishedAt": "2026-10-19T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.274Z",
+      "updatedAt": "2026-12-09T02:26:32.274Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "juicefs-blog",
+          "externalId": "engineering/juicefs-enterprise-architecture-eb-scale-ai-storage",
+          "url": "https://juicefs.com/zh-cn/blog/engineering/juicefs-enterprise-architecture-eb-scale-ai-storage",
+          "listingHash": "b2db0e7c8cfd558efcc730c828333306c307bb54603fba813035b23da6b540aa"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "insufficient",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "缺少短摘要且标题没有明确营销信号，暂不标记；待补充材料复核。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "a2404f1e5fbefba6bc01",
+      "publisherId": "juicefs-official",
+      "companyId": "juicefs",
+      "contentType": "blog",
+      "title": "有了 Lance，还需要 JuiceFS 吗？",
+      "canonicalUrl": "https://juicefs.com/zh-cn/blog/solutions/lance-juicefs",
+      "author": "蔡敏",
+      "language": "zh-CN",
+      "publishedAt": "2026-11-04T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.274Z",
+      "updatedAt": "2026-12-09T02:26:32.274Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "juicefs-blog",
+          "externalId": "solutions/lance-juicefs",
+          "url": "https://juicefs.com/zh-cn/blog/solutions/lance-juicefs",
+          "listingHash": "fd668564e5c545d7bfaf510f85d91915b306b7d91515af645b628f1af60b2e52"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "insufficient",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "缺少短摘要且标题没有明确营销信号，暂不标记；待补充材料复核。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "a24d558196165334703b",
+      "publisherId": "juicefs-official",
+      "companyId": "juicefs",
+      "contentType": "blog",
+      "title": "JuiceFS 企业版 5.4：从千亿文件到百万客户端",
+      "canonicalUrl": "https://juicefs.com/zh-cn/blog/release-notes/juicefs-enterprise-edition-v54",
+      "author": "Juicedata Team",
+      "language": "zh-CN",
+      "publishedAt": "2026-09-27T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.274Z",
+      "updatedAt": "2026-12-09T02:26:32.274Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "juicefs-blog",
+          "externalId": "release-notes/juicefs-enterprise-edition-v54",
+          "url": "https://juicefs.com/zh-cn/blog/release-notes/juicefs-enterprise-edition-v54",
+          "listingHash": "b4a52181c77e811be6c5ff87290680eca3288ca83553b26217a9a059a90c15df"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "insufficient",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "缺少短摘要且标题没有明确营销信号，暂不标记；待补充材料复核。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "a45a55d22a84979f5127",
+      "publisherId": "juicefs-official",
+      "companyId": "juicefs",
+      "contentType": "blog",
+      "title": "3000 台 JuiceFS Windows 客户端性能评估",
+      "canonicalUrl": "https://juicefs.com/zh-cn/blog/solutions/juicefs-windows--performance-test",
+      "author": "蔡敏",
+      "language": "zh-CN",
+      "publishedAt": "2025-08-05T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.274Z",
+      "updatedAt": "2026-12-09T02:26:32.274Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "juicefs-blog",
+          "externalId": "solutions/juicefs-windows--performance-test",
+          "url": "https://juicefs.com/zh-cn/blog/solutions/juicefs-windows--performance-test",
+          "listingHash": "84f91b4478b6b3a83a12316281c63f5242abc65e23a77210423425d8b3f225d0"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "insufficient",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "缺少短摘要且标题没有明确营销信号，暂不标记；待补充材料复核。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "a4dd5513f560fc59ef57",
+      "publisherId": "juicefs-official",
+      "companyId": "juicefs",
+      "contentType": "blog",
+      "title": "地平线 EB 级存储工程实践",
+      "canonicalUrl": "https://juicefs.com/zh-cn/blog/user-stories/horizon-eb-scale-storage-practice",
+      "author": "李航",
+      "language": "zh-CN",
+      "publishedAt": "2026-10-12T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.274Z",
+      "updatedAt": "2026-12-09T02:26:32.274Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "juicefs-blog",
+          "externalId": "user-stories/horizon-eb-scale-storage-practice",
+          "url": "https://juicefs.com/zh-cn/blog/user-stories/horizon-eb-scale-storage-practice",
+          "listingHash": "da265ebe418daf8b4822d9ecd05f72caa04ecac49953145fa5a59fb86a89f3c0"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "insufficient",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "缺少短摘要且标题没有明确营销信号，暂不标记；待补充材料复核。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "ad731eaba3c497b6dc5a",
+      "publisherId": "juicefs-official",
+      "companyId": "juicefs",
+      "contentType": "blog",
+      "title": "ARM 架构 JuiceFS 性能优化：基于 MLPerf 的实践与调优",
+      "canonicalUrl": "https://juicefs.com/zh-cn/blog/engineering/arm-juicefs-performance-optimization-mlperf-tuning",
+      "author": "刘新良",
+      "language": "zh-CN",
+      "publishedAt": "2026-03-26T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.274Z",
+      "updatedAt": "2026-12-09T02:26:32.274Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "juicefs-blog",
+          "externalId": "engineering/arm-juicefs-performance-optimization-mlperf-tuning",
+          "url": "https://juicefs.com/zh-cn/blog/engineering/arm-juicefs-performance-optimization-mlperf-tuning",
+          "listingHash": "d667311e1d23cbaba5488b602c30ab8ab42dfad94b1adc66b6c5ca0023be6e3c"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "insufficient",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "缺少短摘要且标题没有明确营销信号，暂不标记；待补充材料复核。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "add50403ae3ccac04fed",
+      "publisherId": "juicefs-official",
+      "companyId": "juicefs",
+      "contentType": "blog",
+      "title": "JuiceFS writeback：写加速机制与适用场景解析",
+      "canonicalUrl": "https://juicefs.com/zh-cn/blog/solutions/juicesfs-writeback-analysis",
+      "author": "蔡敏",
+      "language": "zh-CN",
+      "publishedAt": "2025-08-24T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.274Z",
+      "updatedAt": "2026-12-09T02:26:32.274Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "juicefs-blog",
+          "externalId": "solutions/juicesfs-writeback-analysis",
+          "url": "https://juicefs.com/zh-cn/blog/solutions/juicesfs-writeback-analysis",
+          "listingHash": "e266491cdca59e7c3ee4a6fe003b9d571d1533b64c54a21cd97087c975efe458"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "insufficient",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "缺少短摘要且标题没有明确营销信号，暂不标记；待补充材料复核。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "b25605ac58d471d9cfe6",
+      "publisherId": "juicefs-official",
+      "companyId": "juicefs",
+      "contentType": "blog",
+      "title": "浅析 Amazon S3 Files：工作机制、性能边界与 JuiceFS 对比",
+      "canonicalUrl": "https://juicefs.com/zh-cn/blog/engineering/amazon-s3-files-vs-juicefs",
+      "author": "蔡敏",
+      "language": "zh-CN",
+      "publishedAt": "2026-04-13T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.274Z",
+      "updatedAt": "2026-12-09T02:26:32.274Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "juicefs-blog",
+          "externalId": "engineering/amazon-s3-files-vs-juicefs",
+          "url": "https://juicefs.com/zh-cn/blog/engineering/amazon-s3-files-vs-juicefs",
+          "listingHash": "04583f307dca425f9c681157bd17abeced9d7f8e660a114ffbaf36e1fbb0f5b6"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "insufficient",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "缺少短摘要且标题没有明确营销信号，暂不标记；待补充材料复核。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "b30295e278b8540787f8",
+      "publisherId": "juicefs-official",
+      "companyId": "juicefs",
+      "contentType": "blog",
+      "title": "4300万请求零崩溃：基于 JuiceFS 的 WordPress 高并发加速实践",
+      "canonicalUrl": "https://juicefs.com/zh-cn/blog/user-stories/wordpress-high-concurrency-acceleration-with-juicefs",
+      "author": "SAQER（X：@SAQERPRESS）",
+      "language": "zh-CN",
+      "publishedAt": "2026-11-30T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.274Z",
+      "updatedAt": "2026-12-09T02:26:32.274Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "juicefs-blog",
+          "externalId": "user-stories/wordpress-high-concurrency-acceleration-with-juicefs",
+          "url": "https://juicefs.com/zh-cn/blog/user-stories/wordpress-high-concurrency-acceleration-with-juicefs",
+          "listingHash": "9807bcc55d47c551e10c218c0c5a5bdebd4aba8a2f813efae69b8d2f7f7a5e61"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "insufficient",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "缺少短摘要且标题没有明确营销信号，暂不标记；待补充材料复核。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "b32b6e18691a6d5f025b",
+      "publisherId": "juicefs-official",
+      "companyId": "juicefs",
+      "contentType": "blog",
+      "title": "JuiceFS 企业版 5.3 特性详解：单文件系统支持超 5,000 亿文件，首次引入 RDMA",
+      "canonicalUrl": "https://juicefs.com/zh-cn/blog/release-notes/juicefs-enterprise-5-3-500b-files-rdma-support",
+      "author": "Sandy",
+      "language": "zh-CN",
+      "publishedAt": "2026-01-28T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.274Z",
+      "updatedAt": "2026-12-09T02:26:32.274Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "juicefs-blog",
+          "externalId": "release-notes/juicefs-enterprise-5-3-500b-files-rdma-support",
+          "url": "https://juicefs.com/zh-cn/blog/release-notes/juicefs-enterprise-5-3-500b-files-rdma-support",
+          "listingHash": "8410054488753436f49979d979b417107e1dc5d31c80d2b617ed01faa04943fb"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "insufficient",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "缺少短摘要且标题没有明确营销信号，暂不标记；待补充材料复核。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "b5fc964f111cd41531f2",
+      "publisherId": "juicefs-official",
+      "companyId": "juicefs",
+      "contentType": "blog",
+      "title": "韩国国民搜索 NAVER：使用 JuiceFS 打通 Hadoop 与 Kubernetes 存储实践",
+      "canonicalUrl": "https://juicefs.com/zh-cn/blog/user-stories/naver-juicefs-hadoop-kubernetes-storage",
+      "author": "Nam Kyung-wan",
+      "language": "zh-CN",
+      "publishedAt": "2026-02-11T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.274Z",
+      "updatedAt": "2026-12-09T02:26:32.274Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "juicefs-blog",
+          "externalId": "user-stories/naver-juicefs-hadoop-kubernetes-storage",
+          "url": "https://juicefs.com/zh-cn/blog/user-stories/naver-juicefs-hadoop-kubernetes-storage",
+          "listingHash": "ddfa3fa7880773b3b7a6a9570e50be9a9aa2342fb249f1443c9e5f1a0217b6eb"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "insufficient",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "缺少短摘要且标题没有明确营销信号，暂不标记；待补充材料复核。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "b6b239d23f6b295c01f5",
+      "publisherId": "juicefs-official",
+      "companyId": "juicefs",
+      "contentType": "blog",
+      "title": "“短命”沙箱与“长命”数据：规模化 Agent 架构实践",
+      "canonicalUrl": "https://juicefs.com/zh-cn/blog/solutions/agent-sandbox-storage-architectures",
+      "author": "蔡敏",
+      "language": "zh-CN",
+      "publishedAt": "2026-12-02T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.274Z",
+      "updatedAt": "2026-12-09T02:26:32.274Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "juicefs-blog",
+          "externalId": "solutions/agent-sandbox-storage-architectures",
+          "url": "https://juicefs.com/zh-cn/blog/solutions/agent-sandbox-storage-architectures",
+          "listingHash": "2d6aaf1f7c6d53ec615344c56a4373b1fb8b85bbb920ab4688a47cf3f10f50f7"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "insufficient",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "缺少短摘要且标题没有明确营销信号，暂不标记；待补充材料复核。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "baec51208b7e4e9c78f7",
+      "publisherId": "juicefs-official",
+      "companyId": "juicefs",
+      "contentType": "blog",
+      "title": "卓驭：基于 JuiceFS 百 PB 级智驾数据存储架构演进",
+      "canonicalUrl": "https://juicefs.com/zh-cn/blog/user-stories/zhuoyu-pb-scale-autonomous-driving-storage-architecture-evolution",
+      "author": "韩姜",
+      "language": "zh-CN",
+      "publishedAt": "2026-09-15T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.274Z",
+      "updatedAt": "2026-12-09T02:26:32.274Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "juicefs-blog",
+          "externalId": "user-stories/zhuoyu-pb-scale-autonomous-driving-storage-architecture-evolution",
+          "url": "https://juicefs.com/zh-cn/blog/user-stories/zhuoyu-pb-scale-autonomous-driving-storage-architecture-evolution",
+          "listingHash": "afd97f9a81ffc3f578991608d9b279fa3be0abf5503d547b460f9d373c0d6367"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "insufficient",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "缺少短摘要且标题没有明确营销信号，暂不标记；待补充材料复核。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "c49162a9ac31cb58abe1",
+      "publisherId": "juicefs-official",
+      "companyId": "juicefs",
+      "contentType": "blog",
+      "title": "从 Meta 的工程实践看 EB 级 AI 存储架构",
+      "canonicalUrl": "https://juicefs.com/zh-cn/blog/engineering/meta-ai-storage-architecture",
+      "author": "Joe Zhou",
+      "language": "zh-CN",
+      "publishedAt": "2026-11-01T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.274Z",
+      "updatedAt": "2026-12-09T02:26:32.274Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "juicefs-blog",
+          "externalId": "engineering/meta-ai-storage-architecture",
+          "url": "https://juicefs.com/zh-cn/blog/engineering/meta-ai-storage-architecture",
+          "listingHash": "68306867ccee1f6a9a66dcf214b9d598d6cf44f676d38f78a10b45e1d5ed98cd"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "insufficient",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "缺少短摘要且标题没有明确营销信号，暂不标记；待补充材料复核。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "cac48e084cb551ea0390",
+      "publisherId": "juicefs-official",
+      "companyId": "juicefs",
+      "contentType": "blog",
+      "title": "3D-AIGC 存储架构演进：从 NFS、GlusterFS 到 JuiceFS",
+      "canonicalUrl": "https://juicefs.com/zh-cn/blog/user-stories/3d-aigc-storage-evolution-juicefs",
+      "author": "李威宇",
+      "language": "zh-CN",
+      "publishedAt": "2026-01-04T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.274Z",
+      "updatedAt": "2026-12-09T02:26:32.274Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "juicefs-blog",
+          "externalId": "user-stories/3d-aigc-storage-evolution-juicefs",
+          "url": "https://juicefs.com/zh-cn/blog/user-stories/3d-aigc-storage-evolution-juicefs",
+          "listingHash": "2390c150f9e2fb964465d4ceabe0a625e3f8bada944e46cd2f02d1d73bfb6564"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "insufficient",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "缺少短摘要且标题没有明确营销信号，暂不标记；待补充材料复核。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "cc9314b27fe6a92c5055",
+      "publisherId": "juicefs-official",
+      "companyId": "juicefs",
+      "contentType": "blog",
+      "title": "JuiceFS 1.4｜大规模元数据操作优化：批量删除、克隆与 Redis 缓存全解析",
+      "canonicalUrl": "https://juicefs.com/zh-cn/blog/engineering/juicefs-massive-metadata-optimization",
+      "author": "许誉超",
+      "language": "zh-CN",
+      "publishedAt": "2026-06-02T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.274Z",
+      "updatedAt": "2026-12-09T02:26:32.274Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "juicefs-blog",
+          "externalId": "engineering/juicefs-massive-metadata-optimization",
+          "url": "https://juicefs.com/zh-cn/blog/engineering/juicefs-massive-metadata-optimization",
+          "listingHash": "e1782c84a60631ba6c2485257610197f45df607dc5cc308a6f4cbf253002f673"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "insufficient",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "缺少短摘要且标题没有明确营销信号，暂不标记；待补充材料复核。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "d7f2e593cb595c3759e0",
+      "publisherId": "juicefs-official",
+      "companyId": "juicefs",
+      "contentType": "blog",
+      "title": "Nydus + JuiceFS：AI 推理容器镜像加载从 116 秒降至 1.4 秒",
+      "canonicalUrl": "https://juicefs.com/zh-cn/blog/solutions/nydus-juicefs-ai-inference-container-image-acceleration",
+      "author": "李少杰",
+      "language": "zh-CN",
+      "publishedAt": "2026-08-18T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.274Z",
+      "updatedAt": "2026-12-09T02:26:32.274Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "juicefs-blog",
+          "externalId": "solutions/nydus-juicefs-ai-inference-container-image-acceleration",
+          "url": "https://juicefs.com/zh-cn/blog/solutions/nydus-juicefs-ai-inference-container-image-acceleration",
+          "listingHash": "95a286e453264fed0fae0aeec79dbf316c15c30aabcbc7c44c28da918e9744f6"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "insufficient",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "缺少短摘要且标题没有明确营销信号，暂不标记；待补充材料复核。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "d869444437bfc5ccaa77",
+      "publisherId": "juicefs-official",
+      "companyId": "juicefs",
+      "contentType": "blog",
+      "title": "从 MLPerf Storage v2.0 看 AI 训练中的存储性能与扩展能力",
+      "canonicalUrl": "https://juicefs.com/zh-cn/blog/engineering/juicefs-mlperf-storage-v2-ai-training-storage-performance",
+      "author": "莫飞虎",
+      "language": "zh-CN",
+      "publishedAt": "2025-09-16T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.274Z",
+      "updatedAt": "2026-12-09T02:26:32.274Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "juicefs-blog",
+          "externalId": "engineering/juicefs-mlperf-storage-v2-ai-training-storage-performance",
+          "url": "https://juicefs.com/zh-cn/blog/engineering/juicefs-mlperf-storage-v2-ai-training-storage-performance",
+          "listingHash": "ab1dfc7bd5f29220aaf2f46a419ae055c2260c5a45cbb901adccbc57e289640a"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "insufficient",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "缺少短摘要且标题没有明确营销信号，暂不标记；待补充材料复核。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "dde015990ed6aec4fd12",
+      "publisherId": "juicefs-official",
+      "companyId": "juicefs",
+      "contentType": "blog",
+      "title": "GPFS、Alluxio、JuiceFS 怎么选？一文看懂架构与适用场景",
+      "canonicalUrl": "https://juicefs.com/zh-cn/blog/engineering/gpfs-vs-alluxio-vs-juicefs-architecture",
+      "author": "蔡敏",
+      "language": "zh-CN",
+      "publishedAt": "2026-07-22T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.274Z",
+      "updatedAt": "2026-12-09T02:26:32.274Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "juicefs-blog",
+          "externalId": "engineering/gpfs-vs-alluxio-vs-juicefs-architecture",
+          "url": "https://juicefs.com/zh-cn/blog/engineering/gpfs-vs-alluxio-vs-juicefs-architecture",
+          "listingHash": "db1e370515037cf5b84821dcb26abcbdfe85fc44f2e5da1acd60df0e9293059d"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "insufficient",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "缺少短摘要且标题没有明确营销信号，暂不标记；待补充材料复核。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "de75a49a6e666997445a",
+      "publisherId": "juicefs-official",
+      "companyId": "juicefs",
+      "contentType": "blog",
+      "title": "JuiceFS 社区版 1.4 发布：让海量数据管理更低成本、更高效、更可控",
+      "canonicalUrl": "https://juicefs.com/zh-cn/blog/release-notes/juicefs-v14-ga",
+      "author": "Juicedata Team",
+      "language": "zh-CN",
+      "publishedAt": "2026-07-06T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.274Z",
+      "updatedAt": "2026-12-09T02:26:32.274Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "juicefs-blog",
+          "externalId": "release-notes/juicefs-v14-ga",
+          "url": "https://juicefs.com/zh-cn/blog/release-notes/juicefs-v14-ga",
+          "listingHash": "c58ec8683bda8d38116754bce7bea99b4ae3435c5a847e8409fb7d6417b2fc1c"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "insufficient",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "缺少短摘要且标题没有明确营销信号，暂不标记；待补充材料复核。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "e27bc111d3bcc32d8d7b",
+      "publisherId": "juicefs-official",
+      "companyId": "juicefs",
+      "contentType": "blog",
+      "title": "从资源闲置到弹性高吞吐，JuiceFS 如何构建 70GB/s 吞吐的缓存池？",
+      "canonicalUrl": "https://juicefs.com/zh-cn/blog/solutions/building-high-throughput-cache-pool-resilience-with-juicefs",
+      "author": "蔡敏",
+      "language": "zh-CN",
+      "publishedAt": "2025-07-24T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.274Z",
+      "updatedAt": "2026-12-09T02:26:32.274Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "juicefs-blog",
+          "externalId": "solutions/building-high-throughput-cache-pool-resilience-with-juicefs",
+          "url": "https://juicefs.com/zh-cn/blog/solutions/building-high-throughput-cache-pool-resilience-with-juicefs",
+          "listingHash": "943ab02b4fd80a5ffd53e165c5a57b07925abf1beb2ac899122037e5a167f009"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "insufficient",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "缺少短摘要且标题没有明确营销信号，暂不标记；待补充材料复核。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "e61025b1c202ffd87174",
+      "publisherId": "juicefs-official",
+      "companyId": "juicefs",
+      "contentType": "blog",
+      "title": "HeyGen：如何让全球 10+ GPU 集群训练不再等待数据？",
+      "canonicalUrl": "https://juicefs.com/zh-cn/blog/user-stories/heygen-global-gpu-clusters-ai-data-supply",
+      "author": "袁杰威",
+      "language": "zh-CN",
+      "publishedAt": "2026-10-27T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.274Z",
+      "updatedAt": "2026-12-09T02:26:32.274Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "juicefs-blog",
+          "externalId": "user-stories/heygen-global-gpu-clusters-ai-data-supply",
+          "url": "https://juicefs.com/zh-cn/blog/user-stories/heygen-global-gpu-clusters-ai-data-supply",
+          "listingHash": "9996aaaa7389d6b3ce6f14dadb8e2355390c7853cffd756dcc39a577bde417c3"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "insufficient",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "缺少短摘要且标题没有明确营销信号，暂不标记；待补充材料复核。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "e83f7bd12cf5aaa84e9b",
+      "publisherId": "juicefs-official",
+      "companyId": "juicefs",
+      "contentType": "blog",
+      "title": "深入解析 JuiceFS 垃圾回收机制",
+      "canonicalUrl": "https://juicefs.com/zh-cn/blog/engineering/juicefs-gc-mechanism",
+      "author": "许誉超",
+      "language": "zh-CN",
+      "publishedAt": "2025-10-29T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.274Z",
+      "updatedAt": "2026-12-09T02:26:32.274Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "juicefs-blog",
+          "externalId": "engineering/juicefs-gc-mechanism",
+          "url": "https://juicefs.com/zh-cn/blog/engineering/juicefs-gc-mechanism",
+          "listingHash": "dee2cd4e8e79aebdacd2383faf181dae245882527ccfcbf24e17472238c94ebe"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "insufficient",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "缺少短摘要且标题没有明确营销信号，暂不标记；待补充材料复核。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "e990b9dc448c632f9a6c",
+      "publisherId": "juicefs-official",
+      "companyId": "juicefs",
+      "contentType": "blog",
+      "title": "支撑亿级文件规模：途虎养车 JuiceFS + Ceph RADOS 存储优化实践",
+      "canonicalUrl": "https://juicefs.com/zh-cn/blog/user-stories/tuhu-juicefs-ceph-rados-storage-optimization",
+      "author": "杨海堂",
+      "language": "zh-CN",
+      "publishedAt": "2026-07-14T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.274Z",
+      "updatedAt": "2026-12-09T02:26:32.274Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "juicefs-blog",
+          "externalId": "user-stories/tuhu-juicefs-ceph-rados-storage-optimization",
+          "url": "https://juicefs.com/zh-cn/blog/user-stories/tuhu-juicefs-ceph-rados-storage-optimization",
+          "listingHash": "95a39b535e9e08a6695ad8ae50bcbad299ee612f797f79ce7e1156dfdd29049a"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "insufficient",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "缺少短摘要且标题没有明确营销信号，暂不标记；待补充材料复核。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "f55d6617faf708ca797e",
+      "publisherId": "juicefs-official",
+      "companyId": "juicefs",
+      "contentType": "blog",
+      "title": "多模态“卷王”阶跃星辰：如何利用 JuiceFS 打造高效经济的大模型存储平台",
+      "canonicalUrl": "https://juicefs.com/zh-cn/blog/user-stories/stepfun-ai-use-juicefs-create-multimodal-learning-storage-platform",
+      "author": "缪昌新",
+      "language": "zh-CN",
+      "publishedAt": "2025-07-22T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.274Z",
+      "updatedAt": "2026-12-09T02:26:32.274Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "juicefs-blog",
+          "externalId": "user-stories/stepfun-ai-use-juicefs-create-multimodal-learning-storage-platform",
+          "url": "https://juicefs.com/zh-cn/blog/user-stories/stepfun-ai-use-juicefs-create-multimodal-learning-storage-platform",
+          "listingHash": "9a03c1307d2a1ae05c1a5ebc5f77b4a5c0259e3f4e024852a16e79fac10b102e"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "insufficient",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "缺少短摘要且标题没有明确营销信号，暂不标记；待补充材料复核。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "f78f70931c5f41ac5567",
+      "publisherId": "juicefs-official",
+      "companyId": "juicefs",
+      "contentType": "blog",
+      "title": "海量小文件 + 多云协同：地瓜机器人 JuiceFS 存储优化之路",
+      "canonicalUrl": "https://juicefs.com/zh-cn/blog/user-stories/horizon-robotics-juicefs-small-file-multi-cloud-optimization",
+      "author": "赵晗",
+      "language": "zh-CN",
+      "publishedAt": "2026-02-05T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.274Z",
+      "updatedAt": "2026-12-09T02:26:32.274Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "juicefs-blog",
+          "externalId": "user-stories/horizon-robotics-juicefs-small-file-multi-cloud-optimization",
+          "url": "https://juicefs.com/zh-cn/blog/user-stories/horizon-robotics-juicefs-small-file-multi-cloud-optimization",
+          "listingHash": "11436161520dbfec493f31571ffbce6ce8f7e7eac06eca5d9f3791e276c0ae4f"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "insufficient",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "缺少短摘要且标题没有明确营销信号，暂不标记；待补充材料复核。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "f79bd4c885b2cd2110e2",
+      "publisherId": "juicefs-official",
+      "companyId": "juicefs",
+      "contentType": "blog",
+      "title": "如何通过 S3 和 WebDAV 协议访问 JuiceFS？",
+      "canonicalUrl": "https://juicefs.com/zh-cn/blog/usage-tips/juicefs-s3-webdav-gateway-guide",
+      "author": "执剑",
+      "language": "zh-CN",
+      "publishedAt": "2026-08-27T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.274Z",
+      "updatedAt": "2026-12-09T02:26:32.274Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "juicefs-blog",
+          "externalId": "usage-tips/juicefs-s3-webdav-gateway-guide",
+          "url": "https://juicefs.com/zh-cn/blog/usage-tips/juicefs-s3-webdav-gateway-guide",
+          "listingHash": "79a0782d4ed8de007afa321da2ade0316afecf58388328cb941ba34c3752095c"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "insufficient",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "缺少短摘要且标题没有明确营销信号，暂不标记；待补充材料复核。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    }
+  ]
+}

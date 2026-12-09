@@ -1,0 +1,2057 @@
+{
+  "schemaVersion": 1,
+  "articles": [
+    {
+      "id": "0ba29ffca0de90ea5e3d",
+      "publisherId": "emqx-official",
+      "companyId": "emqx",
+      "contentType": "blog",
+      "title": "跨越 OT 与 IT 的鸿沟：15 分钟实现 NeuronEX 与 Azure Fabric 联动",
+      "canonicalUrl": "https://www.emqx.com/zh/blog/bridge-ot-it-neuronex-azure-fabric-integration",
+      "author": "Neuron Team产品",
+      "description": "本文将教你如何利用 NeuronEX 工业边缘网关软件与 Microsoft Fabric 下一代统一数据分析平台，在 15 分钟内搭建一套从设备采集、边缘处理到云端存储的完整数据管道。",
+      "language": "zh-CN",
+      "publishedAt": "2026-04-09T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.687Z",
+      "updatedAt": "2026-12-09T02:26:32.687Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "emqx-blog",
+          "externalId": "bridge-ot-it-neuronex-azure-fabric-integration",
+          "url": "https://www.emqx.com/zh/blog/bridge-ot-it-neuronex-azure-fabric-integration",
+          "listingHash": "ddfcc7a9ddc5abcbe0d1012a75cd887b24e0da3b5403936f6da46989551c24b5"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "unmarked",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "标题摘要未命中试运行标记规则；不代表全文已经审查。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "0bb37b3cc64efef6ca4c",
+      "publisherId": "emqx-official",
+      "companyId": "emqx",
+      "contentType": "blog",
+      "title": "EMQ Device Agent：AI 赋能家庭储能方案",
+      "canonicalUrl": "https://www.emqx.com/zh/blog/emq-device-agent-ai-powered-home-energy-storage",
+      "author": "EMQX Team产品",
+      "description": "EMQ Device Agent 支持使用自然语言快速开发储能智能体，将推理运行在云端，实现自然语言交互、小时级策略优化与云端热更新，在控制硬件成本的前提下，将产品迭代周期从周级缩短至天级。",
+      "language": "zh-CN",
+      "publishedAt": "2026-07-16T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.687Z",
+      "updatedAt": "2026-12-09T02:26:32.687Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "emqx-blog",
+          "externalId": "emq-device-agent-ai-powered-home-energy-storage",
+          "url": "https://www.emqx.com/zh/blog/emq-device-agent-ai-powered-home-energy-storage",
+          "listingHash": "84b9e76eac3ee0ef20ad1da71ae322994f2eec7cf625f3c513a08a021e3da115"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "unmarked",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "标题摘要未命中试运行标记规则；不代表全文已经审查。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "0ffc9c52cbb3043e8916",
+      "publisherId": "emqx-official",
+      "companyId": "emqx",
+      "contentType": "blog",
+      "title": "EMQX MQTT Streams 和 NATS JetStream 对比：谁更适合持久化设备遥测",
+      "canonicalUrl": "https://www.emqx.com/zh/blog/comparing-emqx-mqtt-streams-and-nats-jetstream",
+      "author": "EMQX Team产品",
+      "description": "对比 EMQX MQTT Streams 与 NATS JetStream 的持久化消息流能力，解析两者在数据回放、实时状态、设备接入、消息可靠性和物联网场景中的架构差异，帮助企业选择适合大规模 IoT 数据流处理的方案。",
+      "language": "zh-CN",
+      "publishedAt": "2026-07-21T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.687Z",
+      "updatedAt": "2026-12-09T02:26:32.687Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "emqx-blog",
+          "externalId": "comparing-emqx-mqtt-streams-and-nats-jetstream",
+          "url": "https://www.emqx.com/zh/blog/comparing-emqx-mqtt-streams-and-nats-jetstream",
+          "listingHash": "7ab9e38a67ff20abad99591f4a4edbc71f33338ef3768438e563ae7911bba60a"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "unmarked",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "标题摘要未命中试运行标记规则；不代表全文已经审查。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "147a5c2381f93dbedb54",
+      "publisherId": "emqx-official",
+      "companyId": "emqx",
+      "contentType": "blog",
+      "title": "Device Agent 0.3.0 发布：新增自然语言构建工作流与智能体个性化设置",
+      "canonicalUrl": "https://www.emqx.com/zh/blog/device-agent-0-3-0-release-notes",
+      "author": "EMQX Team产品",
+      "description": "Device Agent 0.3.0 新增自然语言工作流、设备智能体个性化、模拟器事件上报及 VSS 智能座舱示例，进一步提升设备自动化处理与调试效率。",
+      "language": "zh-CN",
+      "publishedAt": "2026-07-15T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.687Z",
+      "updatedAt": "2026-12-09T02:26:32.687Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "emqx-blog",
+          "externalId": "device-agent-0-3-0-release-notes",
+          "url": "https://www.emqx.com/zh/blog/device-agent-0-3-0-release-notes",
+          "listingHash": "7f61cfd6e829be3fe54a7186f3e951bb1906c8eb44485cdf377142558b998b94"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "unmarked",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "标题摘要未命中试运行标记规则；不代表全文已经审查。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "153f872c04ffd7ba88b8",
+      "publisherId": "emqx-official",
+      "companyId": "emqx",
+      "contentType": "blog",
+      "title": "Everything Will Flow：面向 AI 的新一代融合消息流平台 FlowMQ 正式发布",
+      "canonicalUrl": "https://www.emqx.com/zh/blog/flowmq-ai-unified-messaging-platform-release",
+      "author": "EMQX Team",
+      "description": "FlowMQ 是 EMQ 从零开始打造的新一代融合消息产品。它在一个系统内提供包括 Subscription（实时推送）、Stream（数据流）和 Queue（队列）在内的多种消息能力，同时原生支持 MQTT、Kafka 和 AMQP 等主流消息协议接入，以及不同协议之间的直接互通。",
+      "language": "zh-CN",
+      "publishedAt": "2026-03-26T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.687Z",
+      "updatedAt": "2026-12-09T02:26:32.687Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "emqx-blog",
+          "externalId": "flowmq-ai-unified-messaging-platform-release",
+          "url": "https://www.emqx.com/zh/blog/flowmq-ai-unified-messaging-platform-release",
+          "listingHash": "8de15158a7f7b01ae231496b8859da201c921badf7f9ca3e3b30baaf41a6b23c"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "unmarked",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "标题摘要未命中试运行标记规则；不代表全文已经审查。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "16889f7f6b3e846c640c",
+      "publisherId": "emqx-official",
+      "companyId": "emqx",
+      "contentType": "blog",
+      "title": "智能 AI 边缘与传统边缘：NeuronEX 如何实现 IIoT 数据管道现代化",
+      "canonicalUrl": "https://www.emqx.com/zh/blog/neuronex-iiot-data-pipeline-modernization",
+      "author": "Neuron Team产品",
+      "description": "工业AI边缘计算新范式：通过NeuronEX实现数据清洗、降噪与智能上报，显著提升模型准确性并降低云端成本。",
+      "language": "zh-CN",
+      "publishedAt": "2026-04-22T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.687Z",
+      "updatedAt": "2026-12-09T02:26:32.687Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "emqx-blog",
+          "externalId": "neuronex-iiot-data-pipeline-modernization",
+          "url": "https://www.emqx.com/zh/blog/neuronex-iiot-data-pipeline-modernization",
+          "listingHash": "2f6fb1675910fb8385b5d3112dc88b0b9c71686d5c2773219c047585132dc96a"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "unmarked",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "标题摘要未命中试运行标记规则；不代表全文已经审查。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "169c7a38057d25c2b2b0",
+      "publisherId": "emqx-official",
+      "companyId": "emqx",
+      "contentType": "blog",
+      "title": "FlowMQ Kafka：低成本存储与无感扩容解决方案",
+      "canonicalUrl": "https://www.emqx.com/zh/blog/flowmq-kafka-storage-scaling",
+      "author": "EMQX Team",
+      "description": "本文重点介绍 FlowMQ 的 Kafka 协议实现。FlowMQ 不仅兼容标准 Kafka 协议，还提供更优的架构与解决方案。目前支持 S3 和 RLog 两种存储后端，分别面向云环境的低成本存储和本地场景的低延迟存储。",
+      "language": "zh-CN",
+      "publishedAt": "2026-11-09T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.687Z",
+      "updatedAt": "2026-12-09T02:26:32.687Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "emqx-blog",
+          "externalId": "flowmq-kafka-storage-scaling",
+          "url": "https://www.emqx.com/zh/blog/flowmq-kafka-storage-scaling",
+          "listingHash": "c759e0b4f24f75cae22d9c03e71b1b618e044dbcc05e3801f20e0a148f832fe3"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "unmarked",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "标题摘要未命中试运行标记规则；不代表全文已经审查。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "17826c4c1ec39fbe8617",
+      "publisherId": "emqx-official",
+      "companyId": "emqx",
+      "contentType": "blog",
+      "title": "光伏储能平台：从自建平台平滑迁移到 EMQX Cloud",
+      "canonicalUrl": "https://www.emqx.com/zh/blog/solar-energy-storage-platform-migration-to-emqx-cloud",
+      "author": "EMQX Cloud Team应用案例",
+      "description": "在保障业务连续性的同时，提升设备数据传输的可靠性，为光伏与储能业务的持续增长提供稳定支撑。",
+      "language": "zh-CN",
+      "publishedAt": "2026-11-12T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.687Z",
+      "updatedAt": "2026-12-09T02:26:32.687Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "emqx-blog",
+          "externalId": "solar-energy-storage-platform-migration-to-emqx-cloud",
+          "url": "https://www.emqx.com/zh/blog/solar-energy-storage-platform-migration-to-emqx-cloud",
+          "listingHash": "017ba23d3aabb0a0d060f0109b656fda1122984bf9bf67f3491310ddc2fd2505"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "unmarked",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "标题摘要未命中试运行标记规则；不代表全文已经审查。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "17d27c8287e93a6c0ce8",
+      "publisherId": "emqx-official",
+      "companyId": "emqx",
+      "contentType": "blog",
+      "title": "OPC UA 协议：特性、工作原理及其与 MQTT 的结合",
+      "canonicalUrl": "https://www.emqx.com/zh/blog/opc-ua-protocol",
+      "author": "Neuron Team工",
+      "description": "OPC UA 是一个独立于平台、面向服务、开放和安全的通信架构。它被设计用来实现不同供应商的工业自动化设备、系统和软件应用的互操作性。",
+      "language": "zh-CN",
+      "publishedAt": "2026-06-19T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.687Z",
+      "updatedAt": "2026-12-09T02:26:32.687Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "emqx-blog",
+          "externalId": "opc-ua-protocol",
+          "url": "https://www.emqx.com/zh/blog/opc-ua-protocol",
+          "listingHash": "ac7c31b135fc96a82ee52634b9efda0737a19db06201900bd1683fb2d2a0d249"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "unmarked",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "标题摘要未命中试运行标记规则；不代表全文已经审查。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "17eb54ce65a71cb09a3b",
+      "publisherId": "emqx-official",
+      "companyId": "emqx",
+      "contentType": "blog",
+      "title": "Microduck × Device Agent：为机器小鸭子增加云端大脑（下）",
+      "canonicalUrl": "https://www.emqx.com/zh/blog/microduck-and-device-agent-part-2",
+      "author": "JianBo HeAI",
+      "description": "本文将探讨如何将 Microduck 和 Device Agent 集成，通过 Device Agent 中集成的 LLM，ASR 和 TTS 等 AI 服务，进一步为其提供面向用户的智能交互与自动化能力。",
+      "language": "zh-CN",
+      "publishedAt": "2026-09-21T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.687Z",
+      "updatedAt": "2026-12-09T02:26:32.687Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "emqx-blog",
+          "externalId": "microduck-and-device-agent-part-2",
+          "url": "https://www.emqx.com/zh/blog/microduck-and-device-agent-part-2",
+          "listingHash": "08e8138c362f9b6bf53b083bfaa82042cb2091e1c498091bdfb1371c23fec817"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "unmarked",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "标题摘要未命中试运行标记规则；不代表全文已经审查。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "1868aa7ed09d1f40ac5a",
+      "publisherId": "emqx-official",
+      "companyId": "emqx",
+      "contentType": "blog",
+      "title": "NeuronEX 4.0 发布：回归工业连接本质，打造新一代工业连接服务器",
+      "canonicalUrl": "https://www.emqx.com/zh/blog/emqx-neuron-v-4-0-release-notes",
+      "author": "Neuron Team",
+      "description": "NeuronEX 4.0 现已正式发布：新增 Brother 和 Mazak 数控机床驱动，优化 Beckhoff ADS、Siemens 和 EtherNet/IP 驱动，并简化标签列表的创建流程。",
+      "language": "zh-CN",
+      "publishedAt": "2026-10-13T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.687Z",
+      "updatedAt": "2026-12-09T02:26:32.687Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "emqx-blog",
+          "externalId": "emqx-neuron-v-4-0-release-notes",
+          "url": "https://www.emqx.com/zh/blog/emqx-neuron-v-4-0-release-notes",
+          "listingHash": "ec6e1629506ff227713fd45562de43ba9bdc99a552ad0690ce0cca8d4292b7a2"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "unmarked",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "标题摘要未命中试运行标记规则；不代表全文已经审查。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "19b7f5c85e512c87baad",
+      "publisherId": "emqx-official",
+      "companyId": "emqx",
+      "contentType": "blog",
+      "title": "面向大型数据中心基础设施监控的多层级 MQTT 架构",
+      "canonicalUrl": "https://www.emqx.com/zh/blog/mqtt-architecture-for-large-scale-data-center-infrastructure-monitoring",
+      "author": "EMQX Team应用案例",
+      "description": "EMQX 搭建基于 MQTT Sparkplug B 的混合云工业物联网监控架构，助力全球数据中心实现百万级测点实时采集、多层级 SCADA 数据汇聚与低延迟基础设施监控，支撑大规模数字化运维升级。",
+      "language": "zh-CN",
+      "publishedAt": "2026-07-22T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.687Z",
+      "updatedAt": "2026-12-09T02:26:32.687Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "emqx-blog",
+          "externalId": "mqtt-architecture-for-large-scale-data-center-infrastructure-monitoring",
+          "url": "https://www.emqx.com/zh/blog/mqtt-architecture-for-large-scale-data-center-infrastructure-monitoring",
+          "listingHash": "fbd88d51ae9d28a8d967dd5faaa6a6c68bfb7f8f1075c726fe6d07945b61b9cd"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "unmarked",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "标题摘要未命中试运行标记规则；不代表全文已经审查。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "1a261514e4ab441cc3d2",
+      "publisherId": "emqx-official",
+      "companyId": "emqx",
+      "contentType": "blog",
+      "title": "S3 正在吞噬一切：AI 时代的基础软件架构革命",
+      "canonicalUrl": "https://www.emqx.com/zh/blog/s3-ai-era-infrastructure-revolution",
+      "author": "Bin Wa",
+      "description": "探索新一代数据基础软件为何全面采用 S3 原生架构，从向量数据库、时序数据库到搜索引擎，实现计算存储分离、低成本、高弹性，解锁无限存储与海量消息处理新范式。",
+      "language": "zh-CN",
+      "publishedAt": "2026-03-11T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.687Z",
+      "updatedAt": "2026-12-09T02:26:32.687Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "emqx-blog",
+          "externalId": "s3-ai-era-infrastructure-revolution",
+          "url": "https://www.emqx.com/zh/blog/s3-ai-era-infrastructure-revolution",
+          "listingHash": "2a2dba72fff082cc5018f80de7063124b31d864e5ef75be6544004ecec61a188"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "unmarked",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "标题摘要未命中试运行标记规则；不代表全文已经审查。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "1ccf1ef130ff02f05258",
+      "publisherId": "emqx-official",
+      "companyId": "emqx",
+      "contentType": "blog",
+      "title": "Device Agent 0.4.0 发布：新增 A2A 编排、定时任务管理与 Webhook",
+      "canonicalUrl": "https://www.emqx.com/zh/blog/device-agent-0-4-0",
+      "author": "EMQX Team产品",
+      "description": "Device Agent 0.4.0 现已发布。 新增基于 A2A 的多智能体编排，提供场景和任务两种用法：场景保存并重复运行一套协作流程，任务直接处理一次性协作需求。",
+      "language": "zh-CN",
+      "publishedAt": "2026-07-29T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.687Z",
+      "updatedAt": "2026-12-09T02:26:32.687Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "emqx-blog",
+          "externalId": "device-agent-0-4-0",
+          "url": "https://www.emqx.com/zh/blog/device-agent-0-4-0",
+          "listingHash": "d711e0492e8040a65353097734fa706966a38972ce7c465dfbcc01692268b84e"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "unmarked",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "标题摘要未命中试运行标记规则；不代表全文已经审查。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "23ed5246ff48ce593312",
+      "publisherId": "emqx-official",
+      "companyId": "emqx",
+      "contentType": "blog",
+      "title": "以可靠的 MQTT 设备通信，驱动全球数字标牌网络",
+      "canonicalUrl": "https://www.emqx.com/zh/blog/reliable-mqtt-device-communication-digital-signage-networks",
+      "author": "EMQX Team应用案例",
+      "description": "EMQX 助力全球数字标牌解决方案提供商在 GCP 上构建安全可靠的 MQTT 架构，通过多区域集群、单设备认证、细粒度 ACL 和自动灾备能力，实现数千台智能显示屏与电子价签的全球化管理与高效内容分发。",
+      "language": "zh-CN",
+      "publishedAt": "2026-06-17T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.687Z",
+      "updatedAt": "2026-12-09T02:26:32.687Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "emqx-blog",
+          "externalId": "reliable-mqtt-device-communication-digital-signage-networks",
+          "url": "https://www.emqx.com/zh/blog/reliable-mqtt-device-communication-digital-signage-networks",
+          "listingHash": "00fc95d9e43058c0a1c776a21d8fb19ddeb0397aaec4959d40f75b29998cc57c"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "unmarked",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "标题摘要未命中试运行标记规则；不代表全文已经审查。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "2572e0ff92b7ab8944ee",
+      "publisherId": "emqx-official",
+      "companyId": "emqx",
+      "contentType": "blog",
+      "title": "EMQX 6.2 新特性：A2A over MQTT 智能体发现与协作",
+      "canonicalUrl": "https://www.emqx.com/zh/blog/emqx-6-2-0-release-notes",
+      "author": "EMQX Team产品",
+      "description": "EMQX 6.2 现已正式发布！新版本在 MQTT 之上原生支持 A2A 协议，让 AI 智能体无需任何额外基础设施，即可直接通过 Broker 完成注册、发现和协作。",
+      "language": "zh-CN",
+      "publishedAt": "2026-04-27T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.687Z",
+      "updatedAt": "2026-12-09T02:26:32.687Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "emqx-blog",
+          "externalId": "emqx-6-2-0-release-notes",
+          "url": "https://www.emqx.com/zh/blog/emqx-6-2-0-release-notes",
+          "listingHash": "a52438b75eeb09cf5816daa2d507f0f9ad47aa8cc51ccdb2271e70da9737732f"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "unmarked",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "标题摘要未命中试运行标记规则；不代表全文已经审查。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "347c2c623cf7b4056bcc",
+      "publisherId": "emqx-official",
+      "companyId": "emqx",
+      "contentType": "blog",
+      "title": "驱动配置迁移工具上线官网：从 Kepware 与 Litmus Edge 平滑切换到 NeuronEX",
+      "canonicalUrl": "https://www.emqx.com/zh/blog/migration-from-kepware-and-litmus-edge-to-neuronex",
+      "author": "Neuron Team产品",
+      "description": "了解如何通过 NeuronEX 驱动配置迁移工具，将 Kepware 与 Litmus Edge 的设备、驱动和 Tag 配置快速转换并导入，缩短工业边缘数采平台切换周期。",
+      "language": "zh-CN",
+      "publishedAt": "2026-05-11T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.687Z",
+      "updatedAt": "2026-12-09T02:26:32.687Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "emqx-blog",
+          "externalId": "migration-from-kepware-and-litmus-edge-to-neuronex",
+          "url": "https://www.emqx.com/zh/blog/migration-from-kepware-and-litmus-edge-to-neuronex",
+          "listingHash": "773e53180121b6781ea636b9269586635951472debaac176a27475314c846cd0"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "unmarked",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "标题摘要未命中试运行标记规则；不代表全文已经审查。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "35f88ca8c06905e89c67",
+      "publisherId": "emqx-official",
+      "companyId": "emqx",
+      "contentType": "blog",
+      "title": "EMQ Device Agent：让两轮车从「连得上」到「会思考」",
+      "canonicalUrl": "https://www.emqx.com/zh/blog/emq-device-agent-smart-two-wheeler",
+      "author": "EMQX Team产品",
+      "description": "本文将面向两轮车行业的业务与 IT 决策者、架构师，系统介绍 EMQ 端到端解决方案如何帮助车企完成从连接到智能的跃迁。",
+      "language": "zh-CN",
+      "publishedAt": "2026-08-13T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.687Z",
+      "updatedAt": "2026-12-09T02:26:32.687Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "emqx-blog",
+          "externalId": "emq-device-agent-smart-two-wheeler",
+          "url": "https://www.emqx.com/zh/blog/emq-device-agent-smart-two-wheeler",
+          "listingHash": "01255fee44b208962e7428d54091613bf20d651a8a0eb95468b7427f819e4038"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "unmarked",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "标题摘要未命中试运行标记规则；不代表全文已经审查。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "389e09f0512175890de1",
+      "publisherId": "emqx-official",
+      "companyId": "emqx",
+      "contentType": "blog",
+      "title": "统一命名空间治理：EMQX 原生 MQTT 能力，守护你的数据质量",
+      "canonicalUrl": "https://www.emqx.com/zh/blog/native-mqtt-governance-for-uns",
+      "author": "Zaiming (Stone) Shi工业物联网",
+      "description": "EMQX 6.2 推出 UNS（统一命名空间）治理插件，在 Broker 层实现 MQTT 主题治理与 JSON Schema 校验，强制执行 ISA-95 数据契约，防止脏数据污染数据湖，提升工业物联网数据质量、可观测性与统一命名空间落地效率。",
+      "language": "zh-CN",
+      "publishedAt": "2026-06-16T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.687Z",
+      "updatedAt": "2026-12-09T02:26:32.687Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "emqx-blog",
+          "externalId": "native-mqtt-governance-for-uns",
+          "url": "https://www.emqx.com/zh/blog/native-mqtt-governance-for-uns",
+          "listingHash": "ae9a639ce2a62842362a2f9283b1f6be64027fd000a5cc73455999d10f84d805"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "unmarked",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "标题摘要未命中试运行标记规则；不代表全文已经审查。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "3b0f5c9309a943104762",
+      "publisherId": "emqx-official",
+      "companyId": "emqx",
+      "contentType": "blog",
+      "title": "EMQX 6.3 ESSENTIAL 模式：轻量级高可用边缘 MQTT Broker 部署方案",
+      "canonicalUrl": "https://www.emqx.com/zh/blog/emqx-6.3-essential-mode",
+      "author": "EMQX Team产品",
+      "description": "了解 EMQX Enterprise 6.3 的 ESSENTIAL 模式，通过功能门控按需启用 MQTT Broker 功能，空载启动内存可低于 100 MB，支持边缘网关轻量化部署与高可用集群。",
+      "language": "zh-CN",
+      "publishedAt": "2026-11-19T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.687Z",
+      "updatedAt": "2026-12-09T02:26:32.687Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "emqx-blog",
+          "externalId": "emqx-6.3-essential-mode",
+          "url": "https://www.emqx.com/zh/blog/emqx-6.3-essential-mode",
+          "listingHash": "d5fdd025d8fda31e2accd67277dc5ef90548892971f01180127a38b6a46a77f7"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "unmarked",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "标题摘要未命中试运行标记规则；不代表全文已经审查。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "4824f8c608db9af9e131",
+      "publisherId": "emqx-official",
+      "companyId": "emqx",
+      "contentType": "blog",
+      "title": "面向临床环境海量互联医疗设备的企业级 MQTT 基础设施",
+      "canonicalUrl": "https://www.emqx.com/zh/blog/mqtt-medical-device-fleets",
+      "author": "E",
+      "description": "了解 EMQX 企业版如何为互联医疗设备构建高可靠、可合规、可扩展的 MQTT 消息基础设施，保障生命关键数据 QoS 2 投递、本地化部署与百万级设备接入。",
+      "language": "zh-CN",
+      "publishedAt": "2026-06-11T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.687Z",
+      "updatedAt": "2026-12-09T02:26:32.687Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "emqx-blog",
+          "externalId": "mqtt-medical-device-fleets",
+          "url": "https://www.emqx.com/zh/blog/mqtt-medical-device-fleets",
+          "listingHash": "c01ad77643c196460ca48b16fde7247f85ea37665855485b4fb9ba4187ca076b"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "unmarked",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "标题摘要未命中试运行标记规则；不代表全文已经审查。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "4d7f636331cb5ba0bb25",
+      "publisherId": "emqx-official",
+      "companyId": "emqx",
+      "contentType": "blog",
+      "title": "社交新势力 Jagat 携手 EMQ 开启全球化新篇章",
+      "canonicalUrl": "https://www.emqx.com/zh/blog/jagat-migrates-to-oci-with-emqx",
+      "author": "EMQX Team应用案例",
+      "description": "近日，全球领先的移动社交平台 Jagat 完成了一项重要的基础设施战略升级：将底层云架构从现有的某全球云服务提供商，迁移至 Oracle Cloud Infrastructure（OCI），并继续选择 EMQX 作为其核心 MQTT 数据平台。",
+      "language": "zh-CN",
+      "publishedAt": "2026-06-23T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.687Z",
+      "updatedAt": "2026-12-09T02:26:32.687Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "emqx-blog",
+          "externalId": "jagat-migrates-to-oci-with-emqx",
+          "url": "https://www.emqx.com/zh/blog/jagat-migrates-to-oci-with-emqx",
+          "listingHash": "25b90e34039a55a2164897541451be73c3bbb77482175bb68aba25db69ec1d7b"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "unmarked",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "标题摘要未命中试运行标记规则；不代表全文已经审查。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "4dc5314b026612bfe9d0",
+      "publisherId": "emqx-official",
+      "companyId": "emqx",
+      "contentType": "blog",
+      "title": "用 Device Agent 为 ESP32 接入智能体：从硬件控制到语音交互",
+      "canonicalUrl": "https://www.emqx.com/zh/blog/device-agent-esp32-voice-interaction",
+      "author": "EMQX",
+      "description": "基于 ESP32 与 Device Agent，将麦克风、扬声器、屏幕和传感器接入智能体，让硬件具备自然语言交互与任务执行能力。",
+      "language": "zh-CN",
+      "publishedAt": "2026-11-24T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.687Z",
+      "updatedAt": "2026-12-09T02:26:32.687Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "emqx-blog",
+          "externalId": "device-agent-esp32-voice-interaction",
+          "url": "https://www.emqx.com/zh/blog/device-agent-esp32-voice-interaction",
+          "listingHash": "e678325e2bcb904c5439bf9979692140599fee935d84370126980782243cf552"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "unmarked",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "标题摘要未命中试运行标记规则；不代表全文已经审查。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "5e7f0c28ecc4efa241d1",
+      "publisherId": "emqx-official",
+      "companyId": "emqx",
+      "contentType": "blog",
+      "title": "使用 EMQX 构建 Physical AI 智能体网络：规模化解决 A2A 协议挑战",
+      "canonicalUrl": "https://www.emqx.com/zh/blog/physical-ai-agent-network-a2a-protocol",
+      "author": "EMQX Team",
+      "description": "探索 EMQX 基于 MQTT 的事件驱动 A2A 架构，解决生产级智能工厂中数百 AI 智能体协同、发现、长时任务与安全管理的挑战。",
+      "language": "zh-CN",
+      "publishedAt": "2026-03-11T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.687Z",
+      "updatedAt": "2026-12-09T02:26:32.687Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "emqx-blog",
+          "externalId": "physical-ai-agent-network-a2a-protocol",
+          "url": "https://www.emqx.com/zh/blog/physical-ai-agent-network-a2a-protocol",
+          "listingHash": "fe521849f3414ae941231b39d4c9de6c1a9b86aafc3ad85cee467fb716b903e2"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "unmarked",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "标题摘要未命中试运行标记规则；不代表全文已经审查。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "619a6ff366dacec44178",
+      "publisherId": "emqx-official",
+      "companyId": "emqx",
+      "contentType": "blog",
+      "title": "如何基于 EMQX 统一管理百万级水务基础设施终端",
+      "canonicalUrl": "https://www.emqx.com/zh/blog/emqx-water-iot-management",
+      "author": "E",
+      "description": "通过部署 EMQX 企业版与 NeuronEX，实现 SCADA、PLC 和 IoT 设备统一接入、多工业协议转换为 MQTT、百万级连接及智慧水务基础设施现代化。",
+      "language": "zh-CN",
+      "publishedAt": "2026-08-19T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.687Z",
+      "updatedAt": "2026-12-09T02:26:32.687Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "emqx-blog",
+          "externalId": "emqx-water-iot-management",
+          "url": "https://www.emqx.com/zh/blog/emqx-water-iot-management",
+          "listingHash": "52b9aef206c7056b74a298f1aa5c5c8f7e8fdc70a747de481badbe95791ae175"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "unmarked",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "标题摘要未命中试运行标记规则；不代表全文已经审查。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "67d52632063a03347259",
+      "publisherId": "emqx-official",
+      "companyId": "emqx",
+      "contentType": "blog",
+      "title": "EMQ Device Agent 工业方案：打通工厂智能化最后一公里，释放设备数据价值",
+      "canonicalUrl": "https://www.emqx.com/zh/blog/emq-device-agent-industrial-solution",
+      "author": "EMQX",
+      "description": "本文将结合工厂的真实约束，聊聊工业设备智能体应该怎么建，以及 EMQ Device Agent 在这个场景下的实践方案。",
+      "language": "zh-CN",
+      "publishedAt": "2026-08-11T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.687Z",
+      "updatedAt": "2026-12-09T02:26:32.687Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "emqx-blog",
+          "externalId": "emq-device-agent-industrial-solution",
+          "url": "https://www.emqx.com/zh/blog/emq-device-agent-industrial-solution",
+          "listingHash": "f0af17bd95ec4a9c520f46b9c81e6ebfa79b95935692507f8151d46e0cec2c33"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "unmarked",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "标题摘要未命中试运行标记规则；不代表全文已经审查。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "690178a6654c1dd32c36",
+      "publisherId": "emqx-official",
+      "companyId": "emqx",
+      "contentType": "blog",
+      "title": "Microduck × Device Agent：为机器小鸭子增加云端大脑（上）",
+      "canonicalUrl": "https://www.emqx.com/zh/blog/microduck-and-device-agent-part-1",
+      "author": "JianBo HeAI",
+      "description": "Microduck 是一台面向 Physical AI、强化学习和机器人开发的小型双足机器人，它可以通过强化学习策略行走、转向并完成多种动作，实现一些非常有趣的功能。本系列文章将介绍如何利用 Device Agent 来扩展 Microduck，通过 MQTT 为其接入云端运行的 LLM，Web 或者手机端应用等，实现更加复杂、有趣的边云协作场景。",
+      "language": "zh-CN",
+      "publishedAt": "2026-09-09T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.687Z",
+      "updatedAt": "2026-12-09T02:26:32.687Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "emqx-blog",
+          "externalId": "microduck-and-device-agent-part-1",
+          "url": "https://www.emqx.com/zh/blog/microduck-and-device-agent-part-1",
+          "listingHash": "cebd3759ecd61a8256810fade92ca8381e699b2c771bd29dd500e413f02c9ff7"
+        }
+      ],
+      "duplicateCandidates": [
+        "17eb54ce65a71cb09a3b"
+      ],
+      "advertorial": {
+        "status": "unmarked",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "标题摘要未命中试运行标记规则；不代表全文已经审查。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "704323bf4249f2fc198a",
+      "publisherId": "emqx-official",
+      "companyId": "emqx",
+      "contentType": "blog",
+      "title": "NeuronEX 3.9.0 发布：迁移工具上线、Microsoft Fabric 集成与 OPC UA Part 9 报警",
+      "canonicalUrl": "https://www.emqx.com/zh/blog/emqx-neuron-v-3-9-0-release-notes",
+      "author": "EMQX Team产品",
+      "description": "此外，3.9.0 版本还在点位配置、Kafka 连接器、Azure IoT Hub 离线缓存、标准产品包内容等多个方面进行了功能增强，进一步提升了平台的易用性、完整性与稳定性。",
+      "language": "zh-CN",
+      "publishedAt": "2026-05-27T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.687Z",
+      "updatedAt": "2026-12-09T02:26:32.687Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "emqx-blog",
+          "externalId": "emqx-neuron-v-3-9-0-release-notes",
+          "url": "https://www.emqx.com/zh/blog/emqx-neuron-v-3-9-0-release-notes",
+          "listingHash": "0353bdb14a8dbd3627934284d4977da215eccd9bed2c8a30a74769bff53443c1"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "unmarked",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "标题摘要未命中试运行标记规则；不代表全文已经审查。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "70888fe87663b5454523",
+      "publisherId": "emqx-official",
+      "companyId": "emqx",
+      "contentType": "blog",
+      "title": "基于 EMQX 实现偏远矿区重型设备车队的实时监控",
+      "canonicalUrl": "https://www.emqx.com/zh/blog/emqx-real-time-monitoring-heavy-equipment-fleet-remote-mining",
+      "author": "EMQX Team应用案例",
+      "description": "本案例充分展示了 EMQX 企业版在恶劣环境中作为大规模设备监控的关键任务基础设施的能力。借助 EMQX，这家全球矿业集团构建了一个韧性十足的数字化底座，能够在世界最恶劣的环境中稳定运行。",
+      "language": "zh-CN",
+      "publishedAt": "2026-06-29T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.687Z",
+      "updatedAt": "2026-12-09T02:26:32.687Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "emqx-blog",
+          "externalId": "emqx-real-time-monitoring-heavy-equipment-fleet-remote-mining",
+          "url": "https://www.emqx.com/zh/blog/emqx-real-time-monitoring-heavy-equipment-fleet-remote-mining",
+          "listingHash": "50624e6f62e4ecb1baaabab5deca03ab0f68beb3e16245bd0033842da2aa006d"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "unmarked",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "标题摘要未命中试运行标记规则；不代表全文已经审查。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "72fcbbb963e20c5d53e9",
+      "publisherId": "emqx-official",
+      "companyId": "emqx",
+      "contentType": "blog",
+      "title": "Device Agent：设备智能体工程分析与实践",
+      "canonicalUrl": "https://www.emqx.com/zh/blog/device-agent-engineering-analysis-and-practice",
+      "author": "EMQX TeamAI",
+      "description": "Device Agent 通过 AI 原生智能体生成、统一设备模型与 A2A 协议，降低物联网设备智能化开发和跨系统协作复杂度。",
+      "language": "zh-CN",
+      "publishedAt": "2026-05-19T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.687Z",
+      "updatedAt": "2026-12-09T02:26:32.687Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "emqx-blog",
+          "externalId": "device-agent-engineering-analysis-and-practice",
+          "url": "https://www.emqx.com/zh/blog/device-agent-engineering-analysis-and-practice",
+          "listingHash": "7016e7de27c115d507c64698ee4467218a845ea4e1aed347da3b779fda4ff317"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "unmarked",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "标题摘要未命中试运行标记规则；不代表全文已经审查。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "7450d38dacffd1ffa3ed",
+      "publisherId": "emqx-official",
+      "companyId": "emqx",
+      "contentType": "blog",
+      "title": "从云平台绑定到多云部署：EMQX 助力出海车企全球车联网布局",
+      "canonicalUrl": "https://www.emqx.com/zh/blog/emqx-global-connected-car-deployment",
+      "author": "EMQX Team车联网",
+      "description": "了解 EMQX 如何以标准 MQTT 接入和区域独立部署，帮助车企摆脱云平台绑定，支撑全球车联网业务拓展。",
+      "language": "zh-CN",
+      "publishedAt": "2026-12-03T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.687Z",
+      "updatedAt": "2026-12-09T02:26:32.687Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "emqx-blog",
+          "externalId": "emqx-global-connected-car-deployment",
+          "url": "https://www.emqx.com/zh/blog/emqx-global-connected-car-deployment",
+          "listingHash": "c8d22fa16b098c0126e4c64b880d1ac45e572ae3adcd643da50e740aa43795c0"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "unmarked",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "标题摘要未命中试运行标记规则；不代表全文已经审查。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "74df646c08e013b442d6",
+      "publisherId": "emqx-official",
+      "companyId": "emqx",
+      "contentType": "blog",
+      "title": "AI 如何走出聊天窗口：用 ESP32、MQTT 与 EMQX Cloud 构建 Physical AI",
+      "canonicalUrl": "https://www.emqx.com/zh/blog/esp32-mqtt-emqx-cloud-physical-ai",
+      "author": "Dekun Tao集成",
+      "description": "本文将借助开源项目 ThingLoom ，通过一个可以在桌面上跑通的最小案例——ESP32 + 传感器 + MQTT + EMQX Cloud——说明 Physical AI 到底需要什么，以及一个原型如何顺畅地成长为生产系统。",
+      "language": "zh-CN",
+      "publishedAt": "2026-08-31T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.687Z",
+      "updatedAt": "2026-12-09T02:26:32.687Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "emqx-blog",
+          "externalId": "esp32-mqtt-emqx-cloud-physical-ai",
+          "url": "https://www.emqx.com/zh/blog/esp32-mqtt-emqx-cloud-physical-ai",
+          "listingHash": "8cb85326f79722afd64fc969a3ffaa6ca103949dc97f4a5aba7584085d2d9dc2"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "unmarked",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "标题摘要未命中试运行标记规则；不代表全文已经审查。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "7a902604033a365d0ea1",
+      "publisherId": "emqx-official",
+      "companyId": "emqx",
+      "contentType": "blog",
+      "title": "Tier0：EMQX + UNS 重构工业数据集成，让工业 AI 落地成本直降 60%",
+      "canonicalUrl": "https://www.emqx.com/zh/blog/tier0-emqx-uns-industrial-data-integration-ai-cost-reduction-60",
+      "author": "EMQX Team",
+      "description": "在 EMQ Tech Day 2026 上，Tier0 带来了《工业数据集成的未来，统一命名空间 UNS》专题分享，深度解析工业数据集成的行业痛点，并基于 EMQX 与统一命名空间（UNS）方案打造全新技术产品，为工业 AI 落地提供标准化、实时化的统一数据底座。",
+      "language": "zh-CN",
+      "publishedAt": "2026-04-08T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.687Z",
+      "updatedAt": "2026-12-09T02:26:32.687Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "emqx-blog",
+          "externalId": "tier0-emqx-uns-industrial-data-integration-ai-cost-reduction-60",
+          "url": "https://www.emqx.com/zh/blog/tier0-emqx-uns-industrial-data-integration-ai-cost-reduction-60",
+          "listingHash": "e96563170afdb83f39d33e1aaca1d4cea9b6748943d60e7c338f286d848955a3"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "unmarked",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "标题摘要未命中试运行标记规则；不代表全文已经审查。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "7b6f6a2691a3d2ffaed7",
+      "publisherId": "emqx-official",
+      "companyId": "emqx",
+      "contentType": "blog",
+      "title": "Device Agent：让每一台设备都拥有一个 AI 智能体",
+      "canonicalUrl": "https://www.emqx.com/zh/blog/device-agent-ai",
+      "author": "Rocky JinAI",
+      "description": "本文将系统介绍 Device Agent 的设计理念、核心能力与技术架构，阐释如何通过自然语言驱动的设备建模、多模态交互、技能扩展与去中心化协作能力，将每一台物理设备快速转化为具备理解、决策与协同能力的 AI 智能体。",
+      "language": "zh-CN",
+      "publishedAt": "2026-06-02T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.687Z",
+      "updatedAt": "2026-12-09T02:26:32.687Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "emqx-blog",
+          "externalId": "device-agent-ai",
+          "url": "https://www.emqx.com/zh/blog/device-agent-ai",
+          "listingHash": "8f99422608ea0953ccd15fa5925911375a6a51f0427a716a800eae37f3bb383d"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "unmarked",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "标题摘要未命中试运行标记规则；不代表全文已经审查。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "7ff3d994ae9d7f5d299b",
+      "publisherId": "emqx-official",
+      "companyId": "emqx",
+      "contentType": "blog",
+      "title": "AWS 中东可用区遇袭：EMQX Cloud 如何保障 IoT 消息服务连续性",
+      "canonicalUrl": "https://www.emqx.com/zh/blog/aws-middle-east-outage-emqx-cloud-iot-continuity",
+      "author": "EMQX C",
+      "description": "本文将复盘 EMQX Cloud 在本次事件中的应急响应过程，并深度拆解 EMQX 在云原生 IoT 消息服务中的高可用设计。",
+      "language": "zh-CN",
+      "publishedAt": "2026-03-17T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.687Z",
+      "updatedAt": "2026-12-09T02:26:32.687Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "emqx-blog",
+          "externalId": "aws-middle-east-outage-emqx-cloud-iot-continuity",
+          "url": "https://www.emqx.com/zh/blog/aws-middle-east-outage-emqx-cloud-iot-continuity",
+          "listingHash": "8b4bd298e7bf3f99378a81c471cdc166663819879fb3931f095e3bd1297c3b0a"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "unmarked",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "标题摘要未命中试运行标记规则；不代表全文已经审查。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "90ea717cb0b365a0fa6b",
+      "publisherId": "emqx-official",
+      "companyId": "emqx",
+      "contentType": "blog",
+      "title": "Device Agent 0.5.0 发布：新增 IoT 平台集成、Jev 决策与企业平台",
+      "canonicalUrl": "https://www.emqx.com/zh/blog/device-agent-0-5-0",
+      "author": "EMQX Team产品",
+      "description": "Device Agent 0.5.0 正式发布，新增 IoT 平台集成、可视化工作流、Jev 决策、长期记忆、语音交互与 A2A 多智能体协作，并提供企业级运行监控、AI 额度及 License 授权管理，助力设备智能化与自动化升级。",
+      "language": "zh-CN",
+      "publishedAt": "2026-10-20T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.687Z",
+      "updatedAt": "2026-12-09T02:26:32.687Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "emqx-blog",
+          "externalId": "device-agent-0-5-0",
+          "url": "https://www.emqx.com/zh/blog/device-agent-0-5-0",
+          "listingHash": "9c660733ee789b9551f1ac9b10a1f242299e3c5930a71133c17921f3a032f6c8"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "unmarked",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "标题摘要未命中试运行标记规则；不代表全文已经审查。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "939d5281e06bbf13c5b9",
+      "publisherId": "emqx-official",
+      "companyId": "emqx",
+      "contentType": "blog",
+      "title": "EMQX Enterprise 6.3.0 发布：全新功能开关与安全加固，按需灵活部署",
+      "canonicalUrl": "https://www.emqx.com/zh/blog/emqx-6-3-0-release-notes",
+      "author": "EMQX Team产品",
+      "description": "EMQX Enterprise 6.3.0 正式发布，带来轻量化部署、安全加固、数据集成扩展、多租户与可观测性增强，以及网络与资源管理优化，助力企业构建更安全、高效、灵活的 MQTT 基础设施。",
+      "language": "zh-CN",
+      "publishedAt": "2026-09-07T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.687Z",
+      "updatedAt": "2026-12-09T02:26:32.687Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "emqx-blog",
+          "externalId": "emqx-6-3-0-release-notes",
+          "url": "https://www.emqx.com/zh/blog/emqx-6-3-0-release-notes",
+          "listingHash": "69b730394f3217493870f7c232fd63d7ee63460119d4ab96c316dfc75e989de7"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "unmarked",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "标题摘要未命中试运行标记规则；不代表全文已经审查。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "a3f940a4ad738f763d0c",
+      "publisherId": "emqx-official",
+      "companyId": "emqx",
+      "contentType": "blog",
+      "title": "工业物联网数据桥接教程：OPC UA 桥接到 MQTT",
+      "canonicalUrl": "https://www.emqx.com/zh/blog/bridging-opc-ua-data-to-mqtt-for-iiot",
+      "author": "Neuron Team工业物联网",
+      "description": "本文我们将演示使用 EMQX Neuron 从 Prosys OPC UA Simulator 收集数据，将收集到的数据上传到本地构建的 EMQX MQTT Broker，最后使用 MQTTX 订阅主题查看数据的变化。",
+      "language": "zh-CN",
+      "publishedAt": "2026-06-14T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.687Z",
+      "updatedAt": "2026-12-09T02:26:32.687Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "emqx-blog",
+          "externalId": "bridging-opc-ua-data-to-mqtt-for-iiot",
+          "url": "https://www.emqx.com/zh/blog/bridging-opc-ua-data-to-mqtt-for-iiot",
+          "listingHash": "d174983609223c63e494def58bb95825dc21e2b8fcf66524a82d213160203250"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "unmarked",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "标题摘要未命中试运行标记规则；不代表全文已经审查。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "b063703819b2a4dd06de",
+      "publisherId": "emqx-official",
+      "companyId": "emqx",
+      "contentType": "blog",
+      "title": "消息平台演进之路：为什么融合是必然趋势",
+      "canonicalUrl": "https://www.emqx.com/zh/blog/emq-tech-day-2026-2",
+      "author": "EMQX Team",
+      "description": "探索统一消息平台如何打破企业消息系统烟囱化，实现跨协议互通、IoT 与 AI Agent 数据实时协同，降低成本、提升弹性与可靠性——了解 EMQ Tech Day 2026 的全新消息基础设施方案。",
+      "language": "zh-CN",
+      "publishedAt": "2026-03-08T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.687Z",
+      "updatedAt": "2026-12-09T02:26:32.687Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "emqx-blog",
+          "externalId": "emq-tech-day-2026-2",
+          "url": "https://www.emqx.com/zh/blog/emq-tech-day-2026-2",
+          "listingHash": "d3aa3a5cf1b3361ea8372129a4d7d36958e89ca6e5dd4915617e5991f8ae5c01"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "unmarked",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "标题摘要未命中试运行标记规则；不代表全文已经审查。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "bc54dc944cf2ab904cca",
+      "publisherId": "emqx-official",
+      "companyId": "emqx",
+      "contentType": "blog",
+      "title": "OPC DA 与 OPC UA 的比较与选择指南",
+      "canonicalUrl": "https://www.emqx.com/zh/blog/opc-ua-vs-opc-da",
+      "author": "Neuron Team工业物联网",
+      "description": "本文将提供关于 OPC DA 和 OPC UA 的全面指南，帮助读者根据特定的工业需求做出明智的选择，从而有效减少不必要的成本。",
+      "language": "zh-CN",
+      "publishedAt": "2026-07-05T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.687Z",
+      "updatedAt": "2026-12-09T02:26:32.687Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "emqx-blog",
+          "externalId": "opc-ua-vs-opc-da",
+          "url": "https://www.emqx.com/zh/blog/opc-ua-vs-opc-da",
+          "listingHash": "dc7fd5df0164776c31ced999c34889fa53da3aab4d6feca75748257bf9156109"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "unmarked",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "标题摘要未命中试运行标记规则；不代表全文已经审查。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "bdb8d31ff5385676cda0",
+      "publisherId": "emqx-official",
+      "companyId": "emqx",
+      "contentType": "blog",
+      "title": "面向全球园区智慧楼宇管理的分布式边缘 MQTT 架构方案",
+      "canonicalUrl": "https://www.emqx.com/zh/blog/distributed-edge-mqtt-architecture-smart-building",
+      "author": "EMQX Team应用案例",
+      "description": "一家全球楼宇科技与工业自动化龙头企业，基于 EMQX Edge 搭建分布式边缘计算平台，汇聚全球数千栋建筑的传感器与设备数据。",
+      "language": "zh-CN",
+      "publishedAt": "2026-07-16T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.687Z",
+      "updatedAt": "2026-12-09T02:26:32.687Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "emqx-blog",
+          "externalId": "distributed-edge-mqtt-architecture-smart-building",
+          "url": "https://www.emqx.com/zh/blog/distributed-edge-mqtt-architecture-smart-building",
+          "listingHash": "07b35ab7411c2bb1fedf183b6643c362ead86442c2168bb1d26efb8caa9209b1"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "unmarked",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "标题摘要未命中试运行标记规则；不代表全文已经审查。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "c23d9d404ed59b9f5033",
+      "publisherId": "emqx-official",
+      "companyId": "emqx",
+      "contentType": "blog",
+      "title": "绿色能源 + AI：Device Agent 构建预测性智慧能源管理",
+      "canonicalUrl": "https://www.emqx.com/zh/blog/green-energy-ai-device-agent-predictive-energy-management",
+      "author": "EMQX Team产品",
+      "description": "本文将分享我们如何基于 EMQ Device Agent 与 IoT 平台，为家庭储能场景构建一套理解自然语言指令、预测未来用电趋势、计算最优充放电策略的智慧能源管理方案，并给出预测算法的工程落地细节与实测数据。",
+      "language": "zh-CN",
+      "publishedAt": "2026-07-30T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.687Z",
+      "updatedAt": "2026-12-09T02:26:32.687Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "emqx-blog",
+          "externalId": "green-energy-ai-device-agent-predictive-energy-management",
+          "url": "https://www.emqx.com/zh/blog/green-energy-ai-device-agent-predictive-energy-management",
+          "listingHash": "8bbf6933b732f8287a82edf49d7e5f128f3546066379a213142f4bff0d0fa26c"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "unmarked",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "标题摘要未命中试运行标记规则；不代表全文已经审查。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "d43a066d426acdd9743b",
+      "publisherId": "emqx-official",
+      "companyId": "emqx",
+      "contentType": "blog",
+      "title": "EMQ Device Agent：基于多智能体协作架构的智能座舱方案",
+      "canonicalUrl": "https://www.emqx.com/zh/blog/emq-device-agent-smart-cockpit",
+      "author": "EMQX Team产品",
+      "description": "EMQ Device Agent 基于多智能体协作架构，通过自然语言开发、工作流编排与 A2A over MQTT，实现智能座舱能力的高效集成、灵活协作和轻量化车端部署。",
+      "language": "zh-CN",
+      "publishedAt": "2026-07-15T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.687Z",
+      "updatedAt": "2026-12-09T02:26:32.687Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "emqx-blog",
+          "externalId": "emq-device-agent-smart-cockpit",
+          "url": "https://www.emqx.com/zh/blog/emq-device-agent-smart-cockpit",
+          "listingHash": "192f10fbf7a56db732783c4cb3badcc0f1617f90e0ad3d749fe2322d63b5ef68"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "unmarked",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "标题摘要未命中试运行标记规则；不代表全文已经审查。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "d54b73c5d2d7bb7dfe02",
+      "publisherId": "emqx-official",
+      "companyId": "emqx",
+      "contentType": "blog",
+      "title": "吉利汽车：基于 EMQX 打造承载全球 300 万 + 车辆的智能网联数据中枢",
+      "canonicalUrl": "https://www.emqx.com/zh/blog/emqx-intelligent-connected-data-hub-3-million-vehicles",
+      "author": "EMQX Team",
+      "description": "从国内 300w+ 车辆的稳定连接，到全球多地区的本地化部署，从全业务场景的高效支撑，到 Physical AI 的创新探索，EMQX 始终以智能原生、边缘 AI、安全合规、多云支持等核心能力，帮助吉利应对车联网建设中的多重难题，实现从「连接」到「智能」的全链路升级。",
+      "language": "zh-CN",
+      "publishedAt": "2026-04-02T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.687Z",
+      "updatedAt": "2026-12-09T02:26:32.687Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "emqx-blog",
+          "externalId": "emqx-intelligent-connected-data-hub-3-million-vehicles",
+          "url": "https://www.emqx.com/zh/blog/emqx-intelligent-connected-data-hub-3-million-vehicles",
+          "listingHash": "1af323b330144c3463690c2bcfc4c7f0809ad1cca162abb41a45ae0ed48c4ce6"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "unmarked",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "标题摘要未命中试运行标记规则；不代表全文已经审查。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "d57e7c818e04df4fd929",
+      "publisherId": "emqx-official",
+      "companyId": "emqx",
+      "contentType": "blog",
+      "title": "A2A over MQTT：依托 EMQX 构建生产级智能体协同网络",
+      "canonicalUrl": "https://www.emqx.com/zh/blog/a2a-over-mqtt",
+      "author": "EMQX TeamAI",
+      "description": "了解 A2A over MQTT 如何解决跨运行时 AI Agent 协同难题，实现 Agent 自动发现、任务通信、状态流转、负载均衡与企业级智能体互操作。",
+      "language": "zh-CN",
+      "publishedAt": "2026-06-11T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.687Z",
+      "updatedAt": "2026-12-09T02:26:32.687Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "emqx-blog",
+          "externalId": "a2a-over-mqtt",
+          "url": "https://www.emqx.com/zh/blog/a2a-over-mqtt",
+          "listingHash": "5c06bcdacc97299e7c1833c8d94c5583f1af86c2a233c44803e320a8feedb0b0"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "unmarked",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "标题摘要未命中试运行标记规则；不代表全文已经审查。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "d6c67d5687f1e66c813e",
+      "publisherId": "emqx-official",
+      "companyId": "emqx",
+      "contentType": "blog",
+      "title": "通过 A2A over MQTT 与 EMQX 构建物联网多 Agent 协作新模式",
+      "canonicalUrl": "https://www.emqx.com/zh/blog/a2a-over-mqtt-with-emqx",
+      "author": "EMQX TeamAI",
+      "description": "了解 A2A over MQTT 如何结合 EMQX 与 MQTT 5，实现物联网场景中的多 Agent 发现、任务协作、状态跟踪与结果交付。",
+      "language": "zh-CN",
+      "publishedAt": "2026-11-08T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.687Z",
+      "updatedAt": "2026-12-09T02:26:32.687Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "emqx-blog",
+          "externalId": "a2a-over-mqtt-with-emqx",
+          "url": "https://www.emqx.com/zh/blog/a2a-over-mqtt-with-emqx",
+          "listingHash": "22078ad02fdeb2dc0bc6b181c5eb9c881112768614020034b7678dc63deedb74"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "unmarked",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "标题摘要未命中试运行标记规则；不代表全文已经审查。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "d9b7c8a0e65e731f2be4",
+      "publisherId": "emqx-official",
+      "companyId": "emqx",
+      "contentType": "blog",
+      "title": "商米：使用 EMQX 连接全球数百万实体商业终端",
+      "canonicalUrl": "https://www.emqx.com/zh/blog/emqx-connecting-millions-of-commercial-terminals",
+      "author": "EMQX Team",
+      "description": "商米基于 EMQX 从开源到商业的平滑升级实践，是企业的全球化连接方案从基础适配向深度匹配的典型范例，更是 EMQX 产品生态满足企业不同发展阶段需求的价值体现。",
+      "language": "zh-CN",
+      "publishedAt": "2026-04-02T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.687Z",
+      "updatedAt": "2026-12-09T02:26:32.687Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "emqx-blog",
+          "externalId": "emqx-connecting-millions-of-commercial-terminals",
+          "url": "https://www.emqx.com/zh/blog/emqx-connecting-millions-of-commercial-terminals",
+          "listingHash": "327807afd47d5515456c8df7c154997dff05a98c7b3b26835399d6d052263feb"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "unmarked",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "标题摘要未命中试运行标记规则；不代表全文已经审查。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "dc34b88d8bb00041ae32",
+      "publisherId": "emqx-official",
+      "companyId": "emqx",
+      "contentType": "blog",
+      "title": "解锁设备智能：EMQ 联合进迭时空打造工业 AI 解决方案",
+      "canonicalUrl": "https://www.emqx.com/zh/blog/emqx-industrial-ai-solution",
+      "author": "EMQX Team应用案例",
+      "description": "EMQ 联合进迭时空基于 RISC-V K3 打造工业 AI 视觉质检方案，结合边缘推理、EMQX 工业数据连接与 Device Agent，实现智能检测、产线控制和自然语言交互。",
+      "language": "zh-CN",
+      "publishedAt": "2026-11-02T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.687Z",
+      "updatedAt": "2026-12-09T02:26:32.687Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "emqx-blog",
+          "externalId": "emqx-industrial-ai-solution",
+          "url": "https://www.emqx.com/zh/blog/emqx-industrial-ai-solution",
+          "listingHash": "ec928d8c8879f85db12c486760081393c6a29b2bd37827df5a16b2644047a5b7"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "unmarked",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "标题摘要未命中试运行标记规则；不代表全文已经审查。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "df4f0e8cf0a5c57ff27a",
+      "publisherId": "emqx-official",
+      "companyId": "emqx",
+      "contentType": "blog",
+      "title": "FlowMQ AMQP：兼容 RabbitMQ 的高可用队列与多协议融合解决方案",
+      "canonicalUrl": "https://www.emqx.com/zh/blog/flowmq-amqp",
+      "author": "EMQX Team",
+      "description": "FlowMQ AMQP 兼容 AMQP 0-9-1 协议，提供磁盘化持久队列、集群原生高可用、多副本复制与多协议融合能力，助力 RabbitMQ 平滑迁移，降低消息系统资源与运维成本。",
+      "language": "zh-CN",
+      "publishedAt": "2026-11-26T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.687Z",
+      "updatedAt": "2026-12-09T02:26:32.687Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "emqx-blog",
+          "externalId": "flowmq-amqp",
+          "url": "https://www.emqx.com/zh/blog/flowmq-amqp",
+          "listingHash": "31d74a5076164c9adfed3fa2e8a9ea022309ed85562103fbf5b5453bdc6690ac"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "unmarked",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "标题摘要未命中试运行标记规则；不代表全文已经审查。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
+      "id": "f68dd10905098b11bf1c",
+      "publisherId": "emqx-official",
+      "companyId": "emqx",
+      "contentType": "blog",
+      "title": "Device Agent 如何重构工业设备运维和管理",
+      "canonicalUrl": "https://www.emqx.com/zh/blog/device-agent-industrial-equipment-operations",
+      "author": "EMQX Team工业物联网",
+      "description": "本文介绍 EMQ Device Agent 的架构与核心能力，涵盖设备接入、知识图谱和故障处理闭环，帮助提升工业设备运维效率。",
+      "language": "zh-CN",
+      "publishedAt": "2026-12-02T16:00:00.000Z",
+      "discoveredAt": "2026-12-09T02:26:32.687Z",
+      "updatedAt": "2026-12-09T02:26:32.687Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-09T02:26:38.845Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "emqx-blog",
+          "externalId": "device-agent-industrial-equipment-operations",
+          "url": "https://www.emqx.com/zh/blog/device-agent-industrial-equipment-operations",
+          "listingHash": "b9d17da540f6e968c2dad51a66b67cc5933685c8d665d69e04ed5c3e1d48f050"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "unmarked",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "标题摘要未命中试运行标记规则；不代表全文已经审查。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    }
+  ]
+}
