@@ -2,20 +2,50 @@
   "schemaVersion": 1,
   "version": "static-screen-1",
   "mode": "enforce",
-  "generatedAt": "2026-12-09T12:47:09.120Z",
+  "generatedAt": "2026-12-10T15:24:00.077Z",
   "stats": {
-    "total": 528,
-    "keep": 324,
+    "total": 534,
+    "keep": 326,
     "borderline": 54,
-    "drop": 150,
+    "drop": 154,
     "overridden": 0
   },
   "byCompany": {
     "tencent": {
-      "total": 40,
+      "total": 41,
       "keep": 25,
       "borderline": 6,
+      "drop": 10
+    },
+    "baidu": {
+      "total": 30,
+      "keep": 20,
+      "borderline": 2,
+      "drop": 8
+    },
+    "dewu": {
+      "total": 26,
+      "keep": 23,
+      "borderline": 0,
+      "drop": 3
+    },
+    "vivo": {
+      "total": 27,
+      "keep": 14,
+      "borderline": 4,
       "drop": 9
+    },
+    "meituan": {
+      "total": 17,
+      "keep": 14,
+      "borderline": 1,
+      "drop": 2
+    },
+    "bytedance": {
+      "total": 27,
+      "keep": 11,
+      "borderline": 6,
+      "drop": 10
     },
     "alibaba": {
       "total": 158,
@@ -35,41 +65,11 @@
       "borderline": 6,
       "drop": 31
     },
-    "bytedance": {
-      "total": 26,
-      "keep": 11,
-      "borderline": 6,
-      "drop": 9
-    },
     "zilliz": {
       "total": 50,
       "keep": 41,
       "borderline": 8,
       "drop": 1
-    },
-    "baidu": {
-      "total": 29,
-      "keep": 19,
-      "borderline": 2,
-      "drop": 8
-    },
-    "vivo": {
-      "total": 26,
-      "keep": 14,
-      "borderline": 4,
-      "drop": 8
-    },
-    "dewu": {
-      "total": 25,
-      "keep": 23,
-      "borderline": 0,
-      "drop": 2
-    },
-    "meituan": {
-      "total": 16,
-      "keep": 13,
-      "borderline": 1,
-      "drop": 2
     },
     "jd": {
       "total": 16,
@@ -91,9 +91,9 @@
     }
   },
   "byReason": {
+    "drop:AI 工程相关性不足": 109,
+    "keep:符合 AI 工程落地实践": 326,
     "borderline:处于边界区间，建议人工或增量复核": 54,
-    "keep:符合 AI 工程落地实践": 324,
-    "drop:AI 工程相关性不足": 105,
     "drop:工程实操深度不足": 8,
     "hard-award-pr": 3,
     "hard-model-release": 6,
@@ -103,6 +103,298 @@
     "hard-promo": 1
   },
   "entries": [
+    {
+      "id": "fd7a8ead3b26ab03f698",
+      "companyId": "tencent",
+      "publisherId": "tencent-official",
+      "title": "哪些话一出现，鹅厂员工就知道是AI写的？",
+      "canonicalUrl": "https://news.qq.com/rain/a/20261210A0CSVS00",
+      "publishedAt": "2026-12-10T09:50:22.000Z",
+      "effectiveDecision": "drop",
+      "result": {
+        "decision": "drop",
+        "gate": null,
+        "reason": "AI 工程相关性不足（ai=26 < 35）",
+        "basis": "full-body",
+        "scores": {
+          "aiRelevance": 26,
+          "engineeringDepth": 59,
+          "fluffPenalty": 0
+        },
+        "metrics": {
+          "textLength": 1854,
+          "headingCount": 6,
+          "preCount": 0,
+          "codeChars": 0,
+          "tableCount": 22,
+          "imgCount": 28,
+          "bodyStatus": "ready"
+        },
+        "evidence": [
+          {
+            "zone": "depth",
+            "text": "我们"
+          },
+          {
+            "zone": "depth",
+            "text": "不足"
+          },
+          {
+            "zone": "depth",
+            "text": "go"
+          }
+        ],
+        "version": "static-screen-1"
+      }
+    },
+    {
+      "id": "560e437fb339374894d2",
+      "companyId": "baidu",
+      "publisherId": "baidu-official",
+      "title": "Wan2.2 5M 超长视频序列训练，百度百舸 PCIe 平台的 AI Infra 优化实践",
+      "canonicalUrl": "https://blog.csdn.net/2301_82040283/article/details/172184782",
+      "publishedAt": "2026-12-10T08:19:26.000Z",
+      "effectiveDecision": "keep",
+      "result": {
+        "decision": "keep",
+        "gate": null,
+        "reason": "符合 AI 工程落地实践（高相关 + 有工程深度 + 低水文）",
+        "basis": "full-body",
+        "scores": {
+          "aiRelevance": 66,
+          "engineeringDepth": 80,
+          "fluffPenalty": 0
+        },
+        "metrics": {
+          "textLength": 6685,
+          "headingCount": 15,
+          "preCount": 0,
+          "codeChars": 0,
+          "tableCount": 0,
+          "imgCount": 11,
+          "bodyStatus": "ready"
+        },
+        "evidence": [
+          {
+            "zone": "ai",
+            "text": "AI 工程信号: 微调, Token, 具身智能"
+          },
+          {
+            "zone": "depth",
+            "text": "通过系统性的 AI Infra 优化和高扩展性集群架构"
+          },
+          {
+            "zone": "depth",
+            "text": "线上"
+          },
+          {
+            "zone": "depth",
+            "text": "挑战"
+          },
+          {
+            "zone": "depth",
+            "text": "配置"
+          },
+          {
+            "zone": "metric",
+            "text": "耗时降低约 22.9%"
+          }
+        ],
+        "version": "static-screen-1"
+      }
+    },
+    {
+      "id": "170e2511019b94975e8d",
+      "companyId": "dewu",
+      "publisherId": "dewu-tech",
+      "title": "得物 Text2SQL 的 HITL 实战：从一次选表看暂停与恢复",
+      "canonicalUrl": "https://developer.cloud.tencent.com/article/2807270",
+      "publishedAt": "2026-12-10T03:22:10.000Z",
+      "effectiveDecision": "drop",
+      "result": {
+        "decision": "drop",
+        "gate": null,
+        "reason": "AI 工程相关性不足（ai=34 < 35）",
+        "basis": "full-body",
+        "scores": {
+          "aiRelevance": 34,
+          "engineeringDepth": 73,
+          "fluffPenalty": 0
+        },
+        "metrics": {
+          "textLength": 7750,
+          "headingCount": 19,
+          "preCount": 2,
+          "codeChars": 1015,
+          "tableCount": 0,
+          "imgCount": 12,
+          "bodyStatus": "ready"
+        },
+        "evidence": [
+          {
+            "zone": "ai",
+            "text": "AI 工程信号: Agent, 知识工程, Memory, LangGraph, Computer Use"
+          },
+          {
+            "zone": "depth",
+            "text": "我们"
+          },
+          {
+            "zone": "depth",
+            "text": "取舍"
+          },
+          {
+            "zone": "depth",
+            "text": "SQL"
+          }
+        ],
+        "version": "static-screen-1"
+      }
+    },
+    {
+      "id": "42fd65f2d4c7176f679a",
+      "companyId": "vivo",
+      "publisherId": "vivo-tech",
+      "title": "基于 AI 赋能的应急响应中心实现：从告警风暴到故障快速闭环",
+      "canonicalUrl": "https://blog.csdn.net/vivo_tech/article/details/172165187",
+      "publishedAt": "2026-12-10T02:15:27.000Z",
+      "effectiveDecision": "drop",
+      "result": {
+        "decision": "drop",
+        "gate": null,
+        "reason": "AI 工程相关性不足（ai=28 < 35）",
+        "basis": "full-body",
+        "scores": {
+          "aiRelevance": 28,
+          "engineeringDepth": 59,
+          "fluffPenalty": 0
+        },
+        "metrics": {
+          "textLength": 4455,
+          "headingCount": 12,
+          "preCount": 0,
+          "codeChars": 0,
+          "tableCount": 0,
+          "imgCount": 11,
+          "bodyStatus": "ready"
+        },
+        "evidence": [
+          {
+            "zone": "depth",
+            "text": "团队"
+          },
+          {
+            "zone": "depth",
+            "text": "痛点"
+          },
+          {
+            "zone": "depth",
+            "text": "配置"
+          }
+        ],
+        "version": "static-screen-1"
+      }
+    },
+    {
+      "id": "c2a8378d3f8c8ad400be",
+      "companyId": "meituan",
+      "publisherId": "meituan-official",
+      "title": "让 Agent “看懂”业务数据：本体（Ontology）在搜索运营中的探索与实践",
+      "canonicalUrl": "https://tech.meituan.com/2026/12/10/Agent-Ontology-in-meituan.html",
+      "publishedAt": "2026-12-09T16:00:00.000Z",
+      "effectiveDecision": "keep",
+      "result": {
+        "decision": "keep",
+        "gate": null,
+        "reason": "符合 AI 工程落地实践（高相关 + 有工程深度 + 低水文）",
+        "basis": "full-body",
+        "scores": {
+          "aiRelevance": 87,
+          "engineeringDepth": 80,
+          "fluffPenalty": 0
+        },
+        "metrics": {
+          "textLength": 6874,
+          "headingCount": 14,
+          "preCount": 0,
+          "codeChars": 0,
+          "tableCount": 0,
+          "imgCount": 15,
+          "bodyStatus": "ready"
+        },
+        "evidence": [
+          {
+            "zone": "ai",
+            "text": "AI 工程信号: Agent, 知识工程, Prompt, 提示词, Workflow"
+          },
+          {
+            "zone": "depth",
+            "text": "设计了核心实体与实体关系，每条关系都声明了关联键与适用场景，并挂载物理表索引"
+          },
+          {
+            "zone": "depth",
+            "text": "定位"
+          },
+          {
+            "zone": "depth",
+            "text": "消融"
+          },
+          {
+            "zone": "depth",
+            "text": "配置"
+          },
+          {
+            "zone": "metric",
+            "text": "从 31.7% 提升至 85"
+          }
+        ],
+        "version": "static-screen-1"
+      }
+    },
+    {
+      "id": "0f8502d9f9143f856c58",
+      "companyId": "bytedance",
+      "publisherId": "bytedance-official",
+      "title": "EUCC认证背后：字节跳动服务器的安全建设之路",
+      "canonicalUrl": "https://www.toutiao.com/article/7717313191486816811",
+      "publishedAt": "2026-12-09T14:36:48.000Z",
+      "effectiveDecision": "drop",
+      "result": {
+        "decision": "drop",
+        "gate": null,
+        "reason": "AI 工程相关性不足（ai=4 < 35）",
+        "basis": "full-body",
+        "scores": {
+          "aiRelevance": 4,
+          "engineeringDepth": 49,
+          "fluffPenalty": 0
+        },
+        "metrics": {
+          "textLength": 3540,
+          "headingCount": 0,
+          "preCount": 0,
+          "codeChars": 0,
+          "tableCount": 0,
+          "imgCount": 4,
+          "bodyStatus": "ready"
+        },
+        "evidence": [
+          {
+            "zone": "depth",
+            "text": "采用业务平面、管理平面与硬件可信根协同工作的架构"
+          },
+          {
+            "zone": "depth",
+            "text": "我们"
+          },
+          {
+            "zone": "depth",
+            "text": "rust"
+          }
+        ],
+        "version": "static-screen-1"
+      }
+    },
     {
       "id": "87a5cf4fb1843db936ef",
       "companyId": "tencent",

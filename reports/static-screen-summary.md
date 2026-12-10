@@ -1,6 +1,6 @@
 ## 纯静态筛选报告（enforce · static-screen-1）
 
-总计 **528** 篇：`keep` **324**（61.4%） · `borderline` **54**（10.2%） · `drop` **150**（28.4%）
+总计 **534** 篇：`keep` **326**（61.0%） · `borderline` **54**（10.1%） · `drop` **154**（28.8%）
 
 | 公司 | 总数 | keep | borderline | drop | 留存率 |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -8,22 +8,22 @@
 | emqx | 51 | 21 | 5 | 25 | 41.2% |
 | juicefs | 51 | 14 | 6 | 31 | 27.5% |
 | zilliz | 50 | 41 | 8 | 1 | 82.0% |
-| tencent | 40 | 25 | 6 | 9 | 62.5% |
-| baidu | 29 | 19 | 2 | 8 | 65.5% |
-| bytedance | 26 | 11 | 6 | 9 | 42.3% |
-| vivo | 26 | 14 | 4 | 8 | 53.8% |
-| dewu | 25 | 23 | 0 | 2 | 92.0% |
+| tencent | 41 | 25 | 6 | 10 | 61.0% |
+| baidu | 30 | 20 | 2 | 8 | 66.7% |
+| vivo | 27 | 14 | 4 | 9 | 51.9% |
+| bytedance | 27 | 11 | 6 | 10 | 40.7% |
+| dewu | 26 | 23 | 0 | 3 | 88.5% |
 | bilibili | 20 | 15 | 2 | 3 | 75.0% |
 | ant | 20 | 15 | 1 | 4 | 75.0% |
-| meituan | 16 | 13 | 1 | 2 | 81.3% |
+| meituan | 17 | 14 | 1 | 2 | 82.4% |
 | jd | 16 | 11 | 2 | 3 | 68.8% |
 
 ### 判定原因分布
 
 | 分类 / 原因 | 数量 |
 | --- | ---: |
-| keep:符合 AI 工程落地实践 | 324 |
-| drop:AI 工程相关性不足 | 105 |
+| keep:符合 AI 工程落地实践 | 326 |
+| drop:AI 工程相关性不足 | 109 |
 | borderline:处于边界区间，建议人工或增量复核 | 54 |
 | hard-thin-body | 15 |
 | hard-event | 10 |
@@ -92,10 +92,14 @@
 | juicefs | [从 MLPerf Storage v2.0 看 AI 训练中的存储性能与扩展能力](https://juicefs.com/zh-cn/blog/engineering/juicefs-mlperf-storage-v2-ai-training-storage-performance) | 40 / 84 / 0 | 处于边界区间，建议人工或增量复核 |
 | juicefs | [稿定科技：多云架构下的 AI 存储挑战与 JuiceFS 实践](https://juicefs.com/zh-cn/blog/user-stories/gaoding-ai-storage-challenges-multi-cloud-juicefs) | 40 / 60 / 0 | 处于边界区间，建议人工或增量复核 |
 
-### 已拦截文章（drop · 150 篇）
+### 已拦截文章（drop · 154 篇）
 
 | 公司 | 标题 | gate / 分数 | 原因 |
 | --- | --- | --- | --- |
+| tencent | [哪些话一出现，鹅厂员工就知道是AI写的？](https://news.qq.com/rain/a/20261210A0CSVS00) | 26/59/0 | AI 工程相关性不足（ai=26 < 35） |
+| dewu | [得物 Text2SQL 的 HITL 实战：从一次选表看暂停与恢复](https://developer.cloud.tencent.com/article/2807270) | 34/73/0 | AI 工程相关性不足（ai=34 < 35） |
+| vivo | [基于 AI 赋能的应急响应中心实现：从告警风暴到故障快速闭环](https://blog.csdn.net/vivo_tech/article/details/172165187) | 28/59/0 | AI 工程相关性不足（ai=28 < 35） |
+| bytedance | [EUCC认证背后：字节跳动服务器的安全建设之路](https://www.toutiao.com/article/7717313191486816811) | 4/49/0 | AI 工程相关性不足（ai=4 < 35） |
 | emqx | [HiveMQ Cloud Serverless 即将停服：迁移至 EMQX Cloud 的实用指南](https://www.emqx.com/zh/blog/migrate-hivemq-cloud-serverless-to-emqx-cloud) | 0/42/0 | AI 工程相关性不足（ai=0 < 35） |
 | alibaba | [用户说 App“下不了单”：用 Session Replay 看清流程卡在哪一步](https://developer.aliyun.com/article/1796409) | 0/64/0 | AI 工程相关性不足（ai=0 < 35） |
 | alibaba | [阿里云可观测 2026 年 10 月产品动态](https://developer.aliyun.com/article/1796435) | 44/18/0 | 工程实操深度不足（depth=18 < 35） |

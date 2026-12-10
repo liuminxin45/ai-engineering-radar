@@ -20,7 +20,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-09T12:47:00.516Z"
+        "classifiedAt": "2026-12-10T15:23:35.902Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -60,7 +60,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-09T12:47:00.516Z"
+        "classifiedAt": "2026-12-10T15:23:35.902Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -100,7 +100,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-09T12:47:00.516Z"
+        "classifiedAt": "2026-12-10T15:23:35.902Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -142,7 +142,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-09T12:47:00.516Z"
+        "classifiedAt": "2026-12-10T15:23:35.902Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -182,7 +182,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-09T12:47:00.516Z"
+        "classifiedAt": "2026-12-10T15:23:35.902Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -222,7 +222,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-09T12:47:00.516Z"
+        "classifiedAt": "2026-12-10T15:23:35.902Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -262,7 +262,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-09T12:47:00.516Z"
+        "classifiedAt": "2026-12-10T15:23:35.902Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -302,7 +302,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-09T12:47:00.516Z"
+        "classifiedAt": "2026-12-10T15:23:35.902Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -324,6 +324,46 @@
       "duplicateCandidates": []
     },
     {
+      "id": "560e437fb339374894d2",
+      "publisherId": "baidu-official",
+      "companyId": "baidu",
+      "contentType": "blog",
+      "title": "Wan2.2 5M 超长视频序列训练，百度百舸 PCIe 平台的 AI Infra 优化实践",
+      "canonicalUrl": "https://blog.csdn.net/2301_82040283/article/details/172184782",
+      "author": "2301_82040283",
+      "description": "当序列长度从数万、数十万 Token 增长到 500 万（5M）Token，训练面临的挑战也随之发生变化。模型参数能否放进显存，已经不足以决定训练能否顺利进行。本次实践以视频生成模型为对象，把训练序列扩展到 5M Token，相当于一段 16 分钟的 720P 视频。在这个长度下，训练的瓶颈集中在激活显存、注意力计算和跨卡通信三处。百度百舸先从显存和计算开销的估算出发，选定混合序列并行，再逐项处理注意力重计算、GPU 执行间隙和跨机通信。",
+      "publishedAt": "2026-12-10T08:19:26.000Z",
+      "discoveredAt": "2026-12-10T15:23:33.000Z",
+      "updatedAt": "2026-12-10T15:23:33.000Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-10T15:23:35.902Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "baidu-cloud-csdn-candidate",
+          "externalId": "https://blog.csdn.net/2301_82040283/article/details/172184782",
+          "url": "https://blog.csdn.net/2301_82040283/article/details/172184782",
+          "listingHash": "b5ce61221c25266310b0c925f2a48b5d91ddcbedd6491cfa4fe5c0c4222d2e69"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "unmarked",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "标题摘要未命中试运行标记规则；不代表全文已经审查。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
       "id": "592bd441d7fe1960a6ff",
       "publisherId": "baidu-official",
       "companyId": "baidu",
@@ -342,7 +382,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-09T12:47:00.516Z"
+        "classifiedAt": "2026-12-10T15:23:35.902Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -382,7 +422,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-09T12:47:00.516Z"
+        "classifiedAt": "2026-12-10T15:23:35.902Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -422,7 +462,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-09T12:47:00.516Z"
+        "classifiedAt": "2026-12-10T15:23:35.902Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -462,7 +502,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-09T12:47:00.516Z"
+        "classifiedAt": "2026-12-10T15:23:35.902Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -502,7 +542,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-09T12:47:00.516Z"
+        "classifiedAt": "2026-12-10T15:23:35.902Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -542,7 +582,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-09T12:47:00.516Z"
+        "classifiedAt": "2026-12-10T15:23:35.902Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -582,7 +622,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-09T12:47:00.516Z"
+        "classifiedAt": "2026-12-10T15:23:35.902Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -621,7 +661,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-09T12:47:00.516Z"
+        "classifiedAt": "2026-12-10T15:23:35.902Z"
       },
       "advertorial": {
         "status": "suspected",
@@ -666,7 +706,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-09T12:47:00.516Z"
+        "classifiedAt": "2026-12-10T15:23:35.902Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -706,7 +746,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-09T12:47:00.516Z"
+        "classifiedAt": "2026-12-10T15:23:35.902Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -746,7 +786,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-09T12:47:00.516Z"
+        "classifiedAt": "2026-12-10T15:23:35.902Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -786,7 +826,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-09T12:47:00.516Z"
+        "classifiedAt": "2026-12-10T15:23:35.902Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -826,7 +866,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-09T12:47:00.516Z"
+        "classifiedAt": "2026-12-10T15:23:35.902Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -866,7 +906,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-09T12:47:00.516Z"
+        "classifiedAt": "2026-12-10T15:23:35.902Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -906,7 +946,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-09T12:47:00.516Z"
+        "classifiedAt": "2026-12-10T15:23:35.902Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -946,7 +986,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-09T12:47:00.516Z"
+        "classifiedAt": "2026-12-10T15:23:35.902Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -986,7 +1026,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-09T12:47:00.516Z"
+        "classifiedAt": "2026-12-10T15:23:35.902Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -1026,7 +1066,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-09T12:47:00.516Z"
+        "classifiedAt": "2026-12-10T15:23:35.902Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -1066,7 +1106,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-09T12:47:00.516Z"
+        "classifiedAt": "2026-12-10T15:23:35.902Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -1106,7 +1146,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-09T12:47:00.516Z"
+        "classifiedAt": "2026-12-10T15:23:35.902Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -1146,7 +1186,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-09T12:47:00.516Z"
+        "classifiedAt": "2026-12-10T15:23:35.902Z"
       },
       "advertorial": {
         "status": "unmarked",

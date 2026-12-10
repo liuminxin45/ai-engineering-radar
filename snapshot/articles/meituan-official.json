@@ -19,7 +19,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-09T12:47:00.515Z"
+        "classifiedAt": "2026-12-10T15:23:35.902Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -58,7 +58,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-09T12:47:00.515Z"
+        "classifiedAt": "2026-12-10T15:23:35.902Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -97,7 +97,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-09T12:47:00.515Z"
+        "classifiedAt": "2026-12-10T15:23:35.902Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -136,7 +136,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-09T12:47:00.515Z"
+        "classifiedAt": "2026-12-10T15:23:35.902Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -176,7 +176,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-09T12:47:00.515Z"
+        "classifiedAt": "2026-12-10T15:23:35.902Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -216,7 +216,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-09T12:47:00.515Z"
+        "classifiedAt": "2026-12-10T15:23:35.902Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -256,7 +256,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-09T12:47:00.515Z"
+        "classifiedAt": "2026-12-10T15:23:35.902Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -295,7 +295,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-09T12:47:00.515Z"
+        "classifiedAt": "2026-12-10T15:23:35.902Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -334,7 +334,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-09T12:47:00.515Z"
+        "classifiedAt": "2026-12-10T15:23:35.902Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -374,7 +374,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-09T12:47:00.515Z"
+        "classifiedAt": "2026-12-10T15:23:35.902Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -413,7 +413,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-09T12:47:00.515Z"
+        "classifiedAt": "2026-12-10T15:23:35.902Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -435,6 +435,46 @@
       "duplicateCandidates": []
     },
     {
+      "id": "c2a8378d3f8c8ad400be",
+      "publisherId": "meituan-official",
+      "companyId": "meituan",
+      "contentType": "blog",
+      "title": "让 Agent “看懂”业务数据：本体（Ontology）在搜索运营中的探索与实践",
+      "canonicalUrl": "https://tech.meituan.com/2026/12/10/Agent-Ontology-in-meituan.html",
+      "description": "本文分享在服务零售搜索运营 Agent 中引入本体（Ontology）的探索与实践：通过实体、关系与指标口径建模，让 Agent 理解业务数据，能够自主完成取数、异动诊断、归因分析等任务；同时搭建面向长程任务的分层评测体系，以评测驱动本体持续优化。",
+      "language": "zh-CN",
+      "publishedAt": "2026-12-09T16:00:00.000Z",
+      "discoveredAt": "2026-12-10T15:23:30.358Z",
+      "updatedAt": "2026-12-10T15:23:30.358Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-10T15:23:35.902Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "meituan",
+          "externalId": "https://tech.meituan.com/2026/12/10/Agent-Ontology-in-meituan.html",
+          "url": "https://tech.meituan.com/2026/12/10/Agent-Ontology-in-meituan.html",
+          "listingHash": "918e52b82e68df6cf17e3b1b1540f1bd0cdcebce459117ec81d6ea376c3c4af1"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "unmarked",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "标题摘要未命中试运行标记规则；不代表全文已经审查。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
       "id": "c8c7e61cdda65f11511b",
       "publisherId": "meituan-official",
       "companyId": "meituan",
@@ -453,7 +493,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-09T12:47:00.515Z"
+        "classifiedAt": "2026-12-10T15:23:35.902Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -492,7 +532,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-09T12:47:00.515Z"
+        "classifiedAt": "2026-12-10T15:23:35.902Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -531,7 +571,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-09T12:47:00.515Z"
+        "classifiedAt": "2026-12-10T15:23:35.902Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -571,7 +611,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-09T12:47:00.515Z"
+        "classifiedAt": "2026-12-10T15:23:35.902Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -610,7 +650,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-09T12:47:00.515Z"
+        "classifiedAt": "2026-12-10T15:23:35.902Z"
       },
       "advertorial": {
         "status": "unmarked",

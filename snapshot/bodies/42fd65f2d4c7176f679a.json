@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "body": {
+    "articleId": "42fd65f2d4c7176f679a",
+    "status": "ready",
+    "html": "<blockquote>作者：vivo互联网运维团队- Li Yuan<br>\n凌晨1点，域名灾难告警响起：通知召集要30分钟，定位根因要1小时。本文分享AI赋能应急响应中心的设计：以WarRoom为载体，构建触发通知、分析协同、收尾沉淀三阶段闭环，提升MTTI、MTTA、MTTK，让故障从告警风暴走向快速闭环。</blockquote>\n\n<p>1分钟看图掌握核心要点👇</p>\n\n<p></p>\n\n<p><img alt=\"\" height=\"1018\" src=\"https://i-blog.csdnimg.cn/img_convert/63485e16e8188d0ae47772b5e732d1f9.webp?x-oss-process=image/format,png\" width=\"720\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：文章图片\"></p>\n\n<p><strong>故障不会挑时间，但响应可以更快、更准、更有序。</strong></p>\n\n<h3 id=\"section-一-当故障来敲门-sre到底在经历什么\">一、当故障来敲门，SRE到底在经历什么？<a class=\"heading-anchor\" href=\"#section-一-当故障来敲门-sre到底在经历什么\" aria-label=\"链接到本节：一、当故障来敲门，SRE到底在经历什么？\">#</a></h3>\n\n<p>凌晨1点，SRE小王被一通电话叫醒——域名灾难告警。</p>\n\n<p>他打开手机，发现已有大量告警涌入。哪些是重复的？哪些是关联的？哪些才是真正需要关注的？他一边逐条翻看，一边凭经验判断影响范围。确认问题严重后，他开始逐一电话通知相关同事，拉群、发通告、手动填写事件单——等一切就绪，30分钟已经过去了。</p>\n\n<p>群里开始热闹起来。运维在查监控，开发在看日志，SQA在复现问题，每个人都在输出信息，但谁也说不清全局发生了什么。新加入的人反复问\"现在什么情况\"，老成员不得不中断排查去解释上下文。等到终于定位到根因，已经是1个小时之后了。</p>\n\n<p>这不是某一个人的困境，而是整个SRE行业在故障管理全生命周期中面临的系统性痛点。</p>\n\n<p><strong>故障处理五阶段的典型痛点</strong></p>\n\n<p>围绕核心业务的SLA目标，故障从发现到恢复通常经历五个阶段：<strong>问题感知发现、响应召集、协同排障(根因定位)、决策恢复、复盘。</strong>每个阶段都存在不同程度的效率瓶颈：</p>\n\n<p></p>\n\n<p><img alt=\"\" height=\"368\" src=\"https://i-blog.csdnimg.cn/img_convert/1d9f777e477c1b1b9fb5f90804111a3a.webp?x-oss-process=image/format,png\" width=\"720\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：文章图片\"></p>\n\n<h3 id=\"section-二-用指标说话-故障响应到底慢在哪里\">二、用指标说话：故障响应到底慢在哪里？<a class=\"heading-anchor\" href=\"#section-二-用指标说话-故障响应到底慢在哪里\" aria-label=\"链接到本节：二、用指标说话：故障响应到底慢在哪里？\">#</a></h3>\n\n<p>在讨论解决方案之前，我们需要先对齐一组核心指标。业界通常用以下几个关键时间度量来衡量故障响应效率：</p>\n\n<p></p>\n\n<p><img alt=\"\" height=\"152\" src=\"https://i-blog.csdnimg.cn/img_convert/0b6f540133be42120187e135c82ec952.webp?x-oss-process=image/format,png\" width=\"720\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：文章图片\"></p>\n\n<p>这组指标不是孤立的数字，而是一条故障响应链路的\"体检报告\"。</p>\n\n<p><strong>MTTA 和MTTR只是入口，真正要管理的是一整条故障响应链路。</strong> 指标的目的不是做报表，而是定位故障响应到底慢在哪里。</p>\n\n<h3 id=\"section-三-改进前的思考-用ai赋能提效-构建一套应急响应作战室\">三、改进前的思考：用AI赋能提效，构建一套应急响应作战室<a class=\"heading-anchor\" href=\"#section-三-改进前的思考-用ai赋能提效-构建一套应急响应作战室\" aria-label=\"链接到本节：三、改进前的思考：用AI赋能提效，构建一套应急响应作战室\">#</a></h3>\n\n<p>在AI提效的大背景下，在设计方案之前，我们需要几点思考。</p>\n\n<p><strong>思考一：故障解决过程中，最重要的因素是事故的上下文</strong></p>\n\n<p>之前在故障解决过程中，我们依赖手动获取各类数据如告警、指标、日志、调用链、拨测等来辅助判定问题出在哪里，但导致事故的可能性非常多，而大家真正需要关注的方面也非常多，这些信息都需要以最快的速度提供出来，才能真正有效的辅助故障解决，如：</p>\n\n<ul><li>现在发生了什么（需要总结归纳）</li><li>涉及哪些业务方向（需要协调谁来协同处理，升级到谁）</li><li>告警这么多实际哪个是根本原因（需要有效的辅助根因分析）</li><li>是否有发布变更导致了问题（需要关联变更事件并变更回退）</li><li>是否重发问题（需要修复指导）</li></ul>\n\n<p>如上这些都不是单纯的监控指标或者监控信息了，而是集合了故障现场和周边一切可能相关环境的一个总和，他们共同为此次事故的恢复提供足够的依据和支持。</p>\n\n<p><strong>思考二：根因分析需要提供推理过程</strong></p>\n\n<p>之前大部分系统提供根因分析的能力，都只提供一段自然语言的总结，明确说明哪里有问题，但实际上可信度非常低，甚至有时候是错误的。</p>\n\n<p>有效的根因分析，应该需要提供符合逻辑的推理过程和结构化的证据链，对根因结论提供充分的佐证说明，提升结果的可信度。</p>\n\n<p>同时，基于有效的根因分析提供下一步检查、建议的操作或预案推荐。</p>\n\n<p><strong>思考三：组织记忆的沉淀和复用</strong></p>\n\n<p>经过多年的运维经历，我们拥有大量历史文档资源、故障案例case，但是当同样或者类似的事故再次发生时，我们却无法快速获取和参考历史的诊断方案和解决经验，特别是重发故障。经验变成了沉默成本没有再发挥作用。利用AI的能力，我们应该随时获取、整理、分析、展现这些历史经验，为当前问题提供解决的重要依据；</p>\n\n<p>同时，有效的存储现有的故障处理经验，沉淀为新的知识，以便后续进行知识反哺，形成正向循环。</p>\n\n<p><strong>思考四：快速召集正确的人是提速的关键</strong></p>\n\n<p>基于历史故障处理过程的分析，故障找人往往是最大的痛点；人找人，人拉人的模式极大的影响了故障的响应时间，也就是增加了MTTA时间；建立一套能快速拉人，拉对人的系统，建立一个集中的作战空间，是故障解决提速的关键。同时，支持故障有效升级，同步扩大召集人员的等级和范围，也更有利于重大故障的快速恢复。</p>\n\n<h3 id=\"section-四-方案设计-构建基于ai赋能的应急响应中心\">四、方案设计：构建基于AI赋能的应急响应中心<a class=\"heading-anchor\" href=\"#section-四-方案设计-构建基于ai赋能的应急响应中心\" aria-label=\"链接到本节：四、方案设计：构建基于AI赋能的应急响应中心\">#</a></h3>\n\n<p>基于上述痛点和思考，我们设计了一套基础AI赋能的应急响应中心，目标是以WarRoom为核心载体，覆盖故障全生命周期，系统性提升MTTI、MTTA、MTTK三大核心指标。</p>\n\n<h3 id=\"section-4-1-建设目标\">4.1 建设目标<a class=\"heading-anchor\" href=\"#section-4-1-建设目标\" aria-label=\"链接到本节：4.1 建设目标\">#</a></h3>\n\n<ul><li><strong>MTTA ≤ 5min</strong>：收到告警到响应告警的时间差平均值</li><li><strong>MTTK ≤ 25min</strong>：开始响应到采纳根因分析结论的时间差平均值</li><li><strong>根因分析采纳率 ≥ 70%</strong>：采纳的个数占总个数的比例</li></ul>\n\n<h3 id=\"section-4-2-整体架构-三阶段闭环\">4.2 整体架构：三阶段闭环<a class=\"heading-anchor\" href=\"#section-4-2-整体架构-三阶段闭环\" aria-label=\"链接到本节：4.2 整体架构：三阶段闭环\">#</a></h3>\n\n<p>我们将故障管理流程重构为三个核心阶段，形成从\"触发\"到\"沉淀\"的完整闭环：</p>\n\n<p></p>\n\n<p><img alt=\"\" height=\"229\" src=\"https://i-blog.csdnimg.cn/img_convert/e95885e9a6c06896d2338003a474b43a.webp?x-oss-process=image/format,png\" width=\"720\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：文章图片\"></p>\n\n<h3 id=\"section-4-3-阶段一-触发与通知-缩短mtti和mtta\">4.3 阶段一：触发与通知——缩短MTTI和MTTA<a class=\"heading-anchor\" href=\"#section-4-3-阶段一-触发与通知-缩短mtti和mtta\" aria-label=\"链接到本节：4.3 阶段一：触发与通知——缩短MTTI和MTTA\">#</a></h3>\n\n<p><strong>核心理念：让正确的告警，在最短的时间内，到达正确的人。</strong></p>\n\n<p><strong>1. 告警分级自动触发</strong></p>\n\n<p>系统根据告警等级自动执行不同响应流程：</p>\n\n<ul><li><strong>灾难告警</strong>（SLO或域名灾难级别）：自动生成事件单 → 自动创建故障消息群 → 群内同步首次故障信息 → 一键触发语音召集</li><li><strong>普通告警</strong>：监控发出告警 → 用户可一键点击\"根因分析\"，快速启动诊断流程</li></ul>\n\n<p>这种分级响应机制解决了\"所有告警一刀切\"的问题。灾难告警跳过人工确认环节，直接进入应急流程，大幅缩短MTTI。</p>\n\n<p><strong>2. 语音一键召集</strong></p>\n\n<p>支持一键电话通知相关人员上线处理跟进。系统根据事件等级和值班表自动确定通知范围，不再依赖人工判断\"该拉谁\"。同时支持按不同等级配置的升级策略，确保关键告警不会因为值班人员暂时无法响应而被遗漏。</p>\n\n<p><strong>3. 快速升级机制</strong></p>\n\n<p>支持按不同事件等级配置升级规则。如果在规定时间内无人认领，系统自动将告警升级给下一层级。这解决了传统模式下\"升级策略粗放，容易遗漏\"的问题，让响应机制从\"人治\"走向\"系统治\"。</p>\n\n<h3 id=\"section-4-4-阶段二-分析与协同-压缩mttk\">4.4 阶段二：分析与协同——压缩MTTK<a class=\"heading-anchor\" href=\"#section-4-4-阶段二-分析与协同-压缩mttk\" aria-label=\"链接到本节：4.4 阶段二：分析与协同——压缩MTTK\">#</a></h3>\n\n<p><strong>核心理念：让信息主动找人，让AI辅助调查，让协同透明可见。</strong></p>\n\n<p>这是整个应急响应中心的核心战场。我们在WarRoom中构建了一个“诊断台”，提供如：“AI诊断分析”、“优化处理建议”等能力，实时呈现以下关键信息：</p>\n\n<p><strong>1. 告警根因分析</strong></p>\n\n<p>这是降低MTTK的关键能力。系统汇总告警关联的所有监控指标、日志及变更记录，自动定位疑似故障点，输出结构化的诊断结果：</p>\n\n<ul><li><strong>初步诊断结论</strong>：不是简单地说\"可能是数据库问题\"，而是区分​trigger​（触发信号）、symptom（异常表现）、critical failure（关键故障点）、root cause（根因）和impact（影响范围），避免把症状说成根因</li><li><strong>优化处理建议</strong>：基于当前诊断和历史经验，推荐处置方案</li><li><strong>诊断分析过程</strong>：展示AI的分析路径，让SRE可以验证和追问，而不是面对一个不透明的\"黑盒结论\"</li></ul>\n\n<p>这里的关键设计原则是：<strong>根因分析的输出不是自然语言总结，而是可展开、可验证、可审计的调查包</strong>。 每个结论都能回到原始证据——哪些指标支持、哪些日志佐证、有没有trace证据、近期是否有变更、哪些方向已被排除、置信度是多少、下一步应该查什么。</p>\n\n<p><strong>2. 实时对话同步与总结</strong></p>\n\n<p>同步消息沟通群内的对话，并通过AI总结对话内容，提炼处理过程和处理建议。这解决了\"新加入的人需要反复了解背景\"的问题。任何人进入WarRoom，都能通过AI总结快速了解当前状态，而不必打断其他人的工作。</p>\n\n<p><strong>3. 处理方式建议</strong></p>\n\n<p>基于诊断结果和知识库中的历史经验，系统主动推荐：</p>\n\n<ul><li><strong>恢复预案/工具推荐</strong>：匹配现有知识库和预案库</li><li><strong>影响范围预估</strong>：提示操作可能带来的风险及影响</li><li><strong>历史相似故障</strong>：找到类似历史事故及其解决方案</li></ul>\n\n<p>历史经验的复用：<strong>一个资深工程师排障快，很多时候不是因为他现场推理能力比别人强很多，而是因为他见过类似问题</strong>。 AI要做的，就是把组织过去踩过的坑变成下一次事故的上下文。</p>\n\n<p><strong>4. AI自动进展总结</strong></p>\n\n<p>基于事件处理过程中的沟通记录与系统操作，每5分钟自动生成一次处理摘要，并同步至事件单和对应的故障消息群组。这让所有相关方都能实时了解处理进展，无需反复人工汇总。</p>\n\n<p><strong>5. 腾讯会议集成</strong></p>\n\n<p>支持一键发起腾讯会议，并将会议纪要纳入进展总结。很多关键的故障决策发生在会议中——某个工程师口头确认\"刚刚回滚了\"，某个负责人判断\"问题不在数据库\"——这些信息如果没有被记录，事后做复盘就只能靠人回忆。</p>\n\n<p>将会议纪要纳入AI进展总结，本质上是把\"口头事故上下文\"变成可检索、可复盘、可被AI使用的证据。</p>\n\n<h3 id=\"section-4-5-阶段三-收尾与沉淀-让每一次故障都有价值\">4.5 阶段三：收尾与沉淀——让每一次故障都有价值<a class=\"heading-anchor\" href=\"#section-4-5-阶段三-收尾与沉淀-让每一次故障都有价值\" aria-label=\"链接到本节：4.5 阶段三：收尾与沉淀——让每一次故障都有价值\">#</a></h3>\n\n<p><strong>核心理念：故障结束不是终点，而是组织经验积累的起点。</strong></p>\n\n<p><strong>1. 自动复盘报告</strong></p>\n\n<p>故障解决后，AI根据过程信息自动生成初步复盘报告，提取包含时间轴、根因、处理过程、待办事项等关键信息。这大幅降低了复盘的门槛和成本，让每一次故障都能留下结构化的记录。</p>\n\n<p><strong>2. 结构化知识入库</strong></p>\n\n<p>将复盘内容转化为结构化数据，存入故障知识库。知识库不仅服务于复盘，更服务于下一次告警的处理建议——形成\"故障 → 分析 → 沉淀 → 知识 → 下一次故障更快分析\"的正向飞轮。</p>\n\n<p>知识库的来源包括：</p>\n\n<ul><li><strong>内部故障自动沉淀</strong>：VAS上的故障处理过程自动结构化存入</li><li><strong>外部故障扫描学习</strong>：自动扫描外部故障案例，结构化存入</li><li><strong>常见运维问题沉淀</strong>：日常运维中的常见问题处理过程结构化沉淀</li></ul>\n\n<p><strong>3. 知识反哺</strong></p>\n\n<p>知识库服务于整体流程。当下一次相似告警出现时，系统自动匹配历史故障，推荐处置方案。这正是组织记忆产生复利的地方——<strong>历史事故不应该只在复盘库里躺着，它应该在下一次相似风险出现时自动浮出来</strong>。</p>\n\n<h3 id=\"section-五-功能全景与优先级\">五、功能全景与优先级<a class=\"heading-anchor\" href=\"#section-五-功能全景与优先级\" aria-label=\"链接到本节：五、功能全景与优先级\">#</a></h3>\n\n<p>基于以上设计，我们将功能模块按优先级拆解如下：</p>\n\n<p></p>\n\n<p><img alt=\"\" height=\"337\" src=\"https://i-blog.csdnimg.cn/img_convert/456d6ef97a118134ece38366be8ba0f4.webp?x-oss-process=image/format,png\" width=\"720\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：文章图片\"></p>\n\n<h3 id=\"section-六-应急响应中心-warroom展示\">六、应急响应中心 - WarRoom展示<a class=\"heading-anchor\" href=\"#section-六-应急响应中心-warroom展示\" aria-label=\"链接到本节：六、应急响应中心 - WarRoom展示\">#</a></h3>\n\n<p><strong>桌面端 WarRoom</strong></p>\n\n<p></p>\n\n<p><img alt=\"\" height=\"311\" src=\"https://i-blog.csdnimg.cn/img_convert/8b80b8a879be9db004d6b777d0466fc3.webp?x-oss-process=image/format,png\" width=\"720\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：文章图片\"></p>\n\n<p></p>\n\n<p><img alt=\"\" height=\"190\" src=\"https://i-blog.csdnimg.cn/img_convert/f72251fdf305178ee0788477d463a381.webp?x-oss-process=image/format,png\" width=\"720\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：文章图片\"></p>\n\n<p></p>\n\n<p><img alt=\"\" height=\"163\" src=\"https://i-blog.csdnimg.cn/img_convert/85a107419086ca0d2a584feb2f1fbff6.webp?x-oss-process=image/format,png\" width=\"720\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：文章图片\"></p>\n\n<p></p>\n\n<p><img alt=\"\" height=\"186\" src=\"https://i-blog.csdnimg.cn/img_convert/7a6c6d1fb480e633a961f35fc932868b.webp?x-oss-process=image/format,png\" width=\"720\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：文章图片\"></p>\n\n<p></p>\n\n<p><img alt=\"\" height=\"186\" src=\"https://i-blog.csdnimg.cn/img_convert/8ccff88c880971c920c6e1dde51833ec.webp?x-oss-process=image/format,png\" width=\"720\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：文章图片\"></p>\n\n<p><strong>移动端 WarRoom</strong></p>\n\n<p></p>\n\n<p><img alt=\"\" height=\"1512\" src=\"https://i-blog.csdnimg.cn/img_convert/5b0b95ce993e3faf14590004224da9a0.webp?x-oss-process=image/format,png\" width=\"720\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：文章图片\"></p>\n\n<h3 id=\"section-七-总结\">七、总结<a class=\"heading-anchor\" href=\"#section-七-总结\" aria-label=\"链接到本节：七、总结\">#</a></h3>\n\n<p>回到文章开头那个凌晨1点的场景：</p>\n\n<p>如果有了新的应急响应中心，小王的经历会变成这样：</p>\n\n<p>灾难告警触发，系统自动创建事件单、值班人员一键拉起故障消息群、一键索引相关业务人员，一键发起电话通知。小王接到电话，点开WarRoom，AI已经完成了初步诊断：关联了哪些告警、可能的根因是什么、近期有哪些变更、历史上有没有类似问题。群里已经有AI总结的当前状态，后续加入的同事无需重复沟通。每5分钟，AI自动同步处理进展。定位根因后，系统推荐恢复预案并提示风险。故障解决后，AI自动生成复盘报告，结构化存入知识库。</p>\n\n<p><strong>从\"人找信息\"变成\"信息找人\"，从\"凭经验判断\"变成\"用证据调查\"，从\"每次都从零开始\"变成\"组织记忆持续复利\"。</strong></p>\n\n<p>这就是基于AI赋能的应急响应中心要实现的事情。它不是一个更聪明的聊天框，也不是一个\"生成根因\"的按钮。它是一个围绕故障生命周期运转的智能系统——连接告警和事故，连接机器事实和人类判断，连接当前现场和历史经验，连接根因分析和后续行动。</p>\n\n<p><strong>可观测性让我们看见异常，应急响应中心让我们理解事故，并把经验带到下一次事故之前。</strong></p>",
+    "headings": [
+      {
+        "id": "section-一-当故障来敲门-sre到底在经历什么",
+        "level": 3,
+        "text": "一、当故障来敲门，SRE到底在经历什么？"
+      },
+      {
+        "id": "section-二-用指标说话-故障响应到底慢在哪里",
+        "level": 3,
+        "text": "二、用指标说话：故障响应到底慢在哪里？"
+      },
+      {
+        "id": "section-三-改进前的思考-用ai赋能提效-构建一套应急响应作战室",
+        "level": 3,
+        "text": "三、改进前的思考：用AI赋能提效，构建一套应急响应作战室"
+      },
+      {
+        "id": "section-四-方案设计-构建基于ai赋能的应急响应中心",
+        "level": 3,
+        "text": "四、方案设计：构建基于AI赋能的应急响应中心"
+      },
+      {
+        "id": "section-4-1-建设目标",
+        "level": 3,
+        "text": "4.1 建设目标"
+      },
+      {
+        "id": "section-4-2-整体架构-三阶段闭环",
+        "level": 3,
+        "text": "4.2 整体架构：三阶段闭环"
+      },
+      {
+        "id": "section-4-3-阶段一-触发与通知-缩短mtti和mtta",
+        "level": 3,
+        "text": "4.3 阶段一：触发与通知——缩短MTTI和MTTA"
+      },
+      {
+        "id": "section-4-4-阶段二-分析与协同-压缩mttk",
+        "level": 3,
+        "text": "4.4 阶段二：分析与协同——压缩MTTK"
+      },
+      {
+        "id": "section-4-5-阶段三-收尾与沉淀-让每一次故障都有价值",
+        "level": 3,
+        "text": "4.5 阶段三：收尾与沉淀——让每一次故障都有价值"
+      },
+      {
+        "id": "section-五-功能全景与优先级",
+        "level": 3,
+        "text": "五、功能全景与优先级"
+      },
+      {
+        "id": "section-六-应急响应中心-warroom展示",
+        "level": 3,
+        "text": "六、应急响应中心 - WarRoom展示"
+      },
+      {
+        "id": "section-七-总结",
+        "level": 3,
+        "text": "七、总结"
+      }
+    ],
+    "textLength": 4442,
+    "readingMinutes": 10,
+    "sourceId": "vivo-csdn",
+    "sourceUrl": "https://blog.csdn.net/vivo_tech/article/details/172165187",
+    "ruleId": "csdn",
+    "ruleVersion": "3",
+    "engineVersion": "radar-reader-2",
+    "contentHash": "1ae4ef5ad5f6c0dd6a63baa2c8371456268e5bffb5557775d27d68303532b62b",
+    "fetchedAt": "2026-12-10T15:23:43.551Z",
+    "checkedAt": "2026-12-10T15:23:43.551Z",
+    "nextRetryAt": "2027-01-09T15:23:43.551Z",
+    "warnings": [],
+    "acquisition": {
+      "provider": "rsshub-http",
+      "attempts": [
+        {
+          "provider": "rsshub-http",
+          "status": "success"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "body": {
+    "articleId": "560e437fb339374894d2",
+    "status": "ready",
+    "html": "<p>当序列长度从数万、数十万 Token 增长到 500 万（5M）Token，训练面临的挑战也随之发生变化。模型参数能否放进显存，已经不足以决定训练能否顺利进行。本次实践以&nbsp;<a title=\"Wan2.2 5B\" href=\"https://zhida.zhihu.com/search?content_id=289003060&amp;content_type=Article&amp;match_order=1&amp;q=Wan2.2+5B&amp;zhida_source=entity\" target=\"_blank\" rel=\"noopener noreferrer\">Wan2.2 5B</a>&nbsp;视频生成模型为对象，把训练序列扩展到 5M Token，相当于一段 16 分钟的 720P 视频。在这个长度下，训练的瓶颈集中在激活显存、注意力计算和跨卡通信三处。百度百舸先从显存和计算开销的估算出发，选定混合序列并行，再逐项处理注意力重计算、GPU 执行间隙和跨机通信。</p> \n<p>百度百舸通过系统性的&nbsp;AI Infra 优化和高扩展性集群架构，让机内采用 PCIe 互联&nbsp;、机间采用&nbsp;eRDMA 通信的主流算力平台，也能在两机 16 卡上运行 Wan2.2 5B 的 5M 超长上下文训练，为客户提供高性价比的算力解决方案。</p> \n<p>在机内 NVLink、机间&nbsp;HPN&nbsp;的高性能算力平台上，两机 16 卡配置经过三项优化，单步训练耗时降低约 22.9%，单卡 Token 吞吐提升约 30%。同一套基础方案迁移到机内 PCIe、机间 eRDMA 的主流算力平台（百度百舸 hpas.lgn7ib 实例）后，进一步通过注意力算子分块调优，将单步耗时再降低约 9.1%。固定 5M 序列、从两机扩到六机，两平台的扩展效率分别约为 93% 和 99.5%。</p> \n<p>在优化现有训练系统的同时，百度百舸也在推进稀疏注意力的前沿探索与工程优化。本次将稀疏线性注意力（SLA）接入文生视频训练，在两机独立对照实验中，相比本组稠密注意力基线取得 4.11 倍的端到端加速。</p> \n<p></p> \n<div tabindex=\"-1\"> \n <p><img alt=\"\" height=\"4336\" src=\"https://i-blog.csdnimg.cn/img_convert/b3d7c354cf6e9cd8f88695dc81d00d6e.png\" width=\"1440\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：文章图片\"><span title=\"点击并拖拽以改变尺寸\">​</span></p> \n</div> \n<h2 id=\"section-1-为什么需要-5m-长序列训练\"><strong>1. 为什么需要 5M 长序列训练</strong><a class=\"heading-anchor\" href=\"#section-1-为什么需要-5m-长序列训练\" aria-label=\"链接到本节：1. 为什么需要 5M 长序列训练\">#</a></h2> \n<p>长视频生成的难点之一，是相隔很远的画面之间的关系。同一个人物隔了几个镜头再出现，外观要保持一致。视角离开一个房间再回来，场景布局要对得上。用于具身智能的世界模型也是如此，后面的画面要与较早发生的动作和环境变化相符。长序列训练让相隔较远的画面出现在同一条样本中，模型可以直接学习跨镜头的人物一致性，以及较早的动作对后续环境变化的影响。这些需求推动训练序列从数万 Token 向百万级 Token 扩展。</p> \n<p>目前视频生成训练常见的序列长度在 500K Token 左右，对应 1 分多钟的 720P 视频。要覆盖更长的镜头切换、场景往返和动作过程，序列需要再长一个量级。本次实践把全局序列长度扩展到 5M，按 Wan2.2 5B 的编码配置（视频编码器在时间上压缩 4 倍，加上切块，空间上每 32 × 32 像素对应 1 个视觉 Token）和 24 帧／秒折算，约为 16 分钟的 720P（1280 × 704）视频。</p> \n<h2 id=\"section-2-5m-序列训练面临的三类系统瓶颈\"><strong>2. 5M 序列训练面临的三类系统瓶颈</strong><a class=\"heading-anchor\" href=\"#section-2-5m-序列训练面临的三类系统瓶颈\" aria-label=\"链接到本节：2. 5M 序列训练面临的三类系统瓶颈\">#</a></h2> \n<h3 id=\"section-2-1-显存-激活占用远超模型状态\"><strong>2.1. 显存：激活占用远超模型状态</strong><a class=\"heading-anchor\" href=\"#section-2-1-显存-激活占用远超模型状态\" aria-label=\"链接到本节：2.1. 显存：激活占用远超模型状态\">#</a></h3> \n<p>训练时，显存里主要存放两类数据。一类是模型状态，包括参数、梯度和优化器状态，常规长度的训练中，它是显存占用的主要组成部分。模型状态的大小由模型决定，不随输入变长而增加。另一类是激活，即前向计算产生、反向传播要用到的中间结果，序列越长，激活越多。到了 5M，激活占用远高于模型状态。</p> \n<p>Wan2.2 5B 的隐藏维度为 3072。一层输入的隐藏状态以 BF16 存储，约为 5M × 3072 × 2 字节 ≈ 28.6 GiB。一层里所有需要保存的中间结果加起来约 753 GiB，30 层合计约 22.1 TiB，而模型状态只有 74.5 GiB。即使开启逐层重计算（每层只保存输入，反向时重算该层），30 层的边界激活加上单层重算时的瞬时激活，仍需约 1,611 GiB。</p> \n<p></p> \n<div tabindex=\"-1\"> \n <p><img alt=\"\" height=\"532\" src=\"https://i-blog.csdnimg.cn/img_convert/aa2a664d42a851d9787501aa9413d460.webp?x-oss-process=image/format,png\" width=\"1080\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：文章图片\"><span title=\"点击并拖拽以改变尺寸\">​</span></p> \n</div> \n<p></p> \n<p>注：静态理论估算，未计入分布式切分、算子融合和分块等工程优化，不代表优化后的实际显存峰值。</p> \n<p>按单卡 96 GiB 显存、数据完全均摊计算，仅总容量一项就至少需要 18 张 GPU，实际还要计入通信缓冲和运行时开销，而且切分之后每张卡分到的激活并不完全一样多，峰值最高的那张卡决定了实际需要的显存。这组数字给出了优化方向：<strong>只切分参数和优化器状态解决不了 5M 训练的显存问题，激活的保存和分布必须一起处理。</strong></p> \n<h3 id=\"section-2-2-计算-注意力计算量随序列长度平方增长\"><strong>2.2. 计算：注意力计算量随序列长度平方增长</strong><a class=\"heading-anchor\" href=\"#section-2-2-计算-注意力计算量随序列长度平方增长\" aria-label=\"链接到本节：2.2. 计算：注意力计算量随序列长度平方增长\">#</a></h3> \n<p>序列变长，增长最快的是注意力的核心计算量。Wan2.2 5B 使用稠密自注意力（Self-Attention），每个 Query 都要与序列中所有 Key 计算相关性，核心计算量随序列长度平方增长。从 5K 扩到 5M，序列长度增至原来的 1,000 倍，注意力核心计算量约为原来的 100 万倍，而线性层等模块的计算量约为原来的 1,000 倍。按标准 Transformer 单层理论 FLOPs 估算，稠密注意力核心计算的占比从 5K 时的约两成，提升到 5M 时的超过 99%，成为长序列训练的主要计算开销。</p> \n<p><span tabindex=\"-1\"><a title=\"FlashAttention\" href=\"https://zhida.zhihu.com/search?content_id=289003060&amp;content_type=Article&amp;match_order=1&amp;q=FlashAttention&amp;zhida_source=entity\" target=\"_blank\" rel=\"noopener noreferrer\">FlashAttention</a></span>&nbsp;是目前常用的注意力优化方法。它通过分块计算和片上数据复用，避免把完整的注意力矩阵写回显存，大幅降低了显存读写和中间结果的存储。但它仍要计算每个 Query 与每个 Key 之间的关系，平方级的计算规模没有变。</p> \n<h3 id=\"section-2-3-通信-序列切分带来大量卡间数据交换\"><strong>2.3. 通信：序列切分带来大量卡间数据交换</strong><a class=\"heading-anchor\" href=\"#section-2-3-通信-序列切分带来大量卡间数据交换\" aria-label=\"链接到本节：2.3. 通信：序列切分带来大量卡间数据交换\">#</a></h3> \n<p>从前面的估算看，激活必须分摊到多张 GPU 上，通常的做法是沿序列维度切分，即序列并行。切分之后，每张卡只持有一段序列，但稠密自注意力要求每个 Token 看到全局，计算所需的数据只能靠卡间通信补齐。</p> \n<p>5M 序列下，一层的隐藏状态约 28.6 GiB，每一层的前向和反向都要在卡间交换与之同一量级的数据。这部分通信如果不能与计算重叠，GPU 就要停下来等数据，而跨机链路通常比机内链路慢。通信量有多大、能否与计算重叠、能否适配机内和机间两级互联，取决于具体采用哪一种并行方式。</p> \n<h2 id=\"section-3-方案选择-机内-ulysses-机间-ring\"><strong>3. 方案选择：机内&nbsp;<span tabindex=\"-1\"><a title=\"Ulysses\" href=\"https://zhida.zhihu.com/search?content_id=289003060&amp;content_type=Article&amp;match_order=1&amp;q=Ulysses&amp;zhida_source=entity\" target=\"_blank\" rel=\"noopener noreferrer\">Ulysses</a></span>，机间 Ring</strong><a class=\"heading-anchor\" href=\"#section-3-方案选择-机内-ulysses-机间-ring\" aria-label=\"链接到本节：3. 方案选择：机内 Ulysses，机间 Ring\">#</a></h2> \n<p>显存和通信的开销，都取决于序列和激活怎样分到多张卡上。本次实践先对几类主流的并行方案做了理论对比。设 B 为批大小，S 为全局序列长度，d 为隐藏维度，N 为参与并行的 GPU 数，以 X = B × S × d 表示一份完整隐藏状态的元素数。</p> \n<p></p> \n<p></p> \n<div tabindex=\"-1\"> \n <p><img alt=\"\" height=\"646\" src=\"https://i-blog.csdnimg.cn/img_convert/83ee6af4827494d79c36a84939d30841.webp?x-oss-process=image/format,png\" width=\"1080\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：文章图片\"><span title=\"点击并拖拽以改变尺寸\">​</span></p> \n</div> \n<p></p> \n<p>注：通信量按单卡、单个 Transformer Block、一次前向加一次反向、不含重计算统计，换算成字节需乘以数据类型的字节数。Megatron 上下文并行（CP）的 a2a、p2p、a2a＋p2p 三种模式，分别与 Ulysses、Ring 和混合方案的思路对应。</p> \n<p>Ulysses 用 All-to-All 把「每卡持有一段序列、全部注意力头」换成「每卡持有完整序列、部分注意力头」，算完注意力再换回来。它的单卡通信量随并行度增加而下降，但并行度受注意力头数限制。每张卡要分到整数个注意力头，Wan2.2 5B 有 24 个头，Ulysses 的并行度只能取 24 的约数。单机 8 卡可以整除，而 16 路、48 路都不是 24 的约数，所以 Ulysses 的并行度固定在机内的 8，跨机的扩展交给另一种方式。Ring 让每张卡保留自己那段 Query，把 K/V 分块沿环逐卡传递，传输可以和计算重叠，容易扩到更多卡，但单卡通信量不随卡数下降。</p> \n<p>All-to-All 一次搬运的数据量大、次数少，放在带宽更高、延迟更低的机内链路上更合适。Ring 的 P2P 传输可以和计算重叠，用来做跨机扩展，对带宽的要求相对宽松。张量并行沿隐藏维度切分，部分激活仍要在各卡上复制，而 5M 下占显存最多的正是激活，因此没有作为主要手段。综合下来，本次选用机内 Ulysses、机间 Ring 的混合序列并行，并配合逐层激活重计算。单机 8 卡时为 8 路 Ulysses，两机 16 卡为机内 8 路 Ulysses、机间 2 路 Ring，六机 48 卡则是机内 8 路 Ulysses、机间 6 路 Ring。机器增加时 Ulysses 的并行度始终是 8，由 Ring 向外扩展。</p> \n<h2 id=\"section-4-高性能算力平台上的吞吐优化\"><strong>4. 高性能算力平台上的吞吐优化</strong><a class=\"heading-anchor\" href=\"#section-4-高性能算力平台上的吞吐优化\" aria-label=\"链接到本节：4. 高性能算力平台上的吞吐优化\">#</a></h2> \n<p>采用混合序列并行后，激活随序列切分摊到各卡，全局注意力所需的信息由机内 All-to-All 和机间 Ring 补齐，5M 训练可以在高性能算力平台的两机 16 卡上运行。按性能分析工具抓取的训练时间线，此时的开销集中在三处：反向传播阶段重复执行的注意力前向，GPU 执行过程中的空闲间隙，以及机间 Ring 通信。</p> \n<h3 id=\"section-4-1-复用注意力前向结果-跳过重复计算\"><strong>4.1. 复用注意力前向结果，跳过重复计算</strong><a class=\"heading-anchor\" href=\"#section-4-1-复用注意力前向结果-跳过重复计算\" aria-label=\"链接到本节：4.1. 复用注意力前向结果，跳过重复计算\">#</a></h3> \n<p>逐层重计算在反向传播时会把该层前向重新跑一遍，其中计算量最大的就是注意力。5M 序列下，这部分重复计算明显拉长了单步时间。如果把注意力前向的结果保存下来，重算时就不必再跑一遍注意力。这些结果在显存里放不下，可以暂存到容量更大的 CPU 内存中。</p> \n<p>第一次前向照常计算注意力，也照常完成跨机的 Ring K/V 交换。前向结束后，把 FlashAttention 的两项输出卸载到 CPU 内存，即注意力输出 O 和每行的对数求和指数 LSE（LogSumExp），反向计算依赖这两项。反向重计算之前，再把它们提前取回 GPU 直接复用。这样一来，这一层的注意力前向不必重跑，重算阶段原本要再做一次的 Ring K/V 交换也一并省掉。</p> \n<p></p> \n<div tabindex=\"-1\"> \n <p><img alt=\"\" height=\"974\" src=\"https://i-blog.csdnimg.cn/img_convert/b9e4b00fd3eda8fcbb978b736e414541.webp?x-oss-process=image/format,png\" width=\"1080\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：文章图片\"><span title=\"点击并拖拽以改变尺寸\">​</span></p> \n</div> \n<p></p> \n<p>序列越长，这种做法越合算。稠密注意力的计算量随序列长度平方增长，O 和 LSE 的数据量只随序列长度线性增长，搬运它们的开销相对重算越来越低。省掉的只是激活重计算触发的那一次注意力前向，注意力的反向计算，以及其中分块重建注意力分数的部分，都照常保留。</p> \n<h3 id=\"section-4-2-关闭可扩展显存段-减少显存管理开销\"><strong>4.2. 关闭可扩展显存段，减少显存管理开销</strong><a class=\"heading-anchor\" href=\"#section-4-2-关闭可扩展显存段-减少显存管理开销\" aria-label=\"链接到本节：4.2. 关闭可扩展显存段，减少显存管理开销\">#</a></h3> \n<p>训练时间线上能看到一些 GPU 空闲间隙。放大后，这些间隙与显存解除映射、释放物理页的驱动调用一一对应。排查下来，问题指向 PyTorch 显存分配器的可扩展显存段（expandable segments）功能。</p> \n<p>这项功能借助 CUDA 虚拟内存机制，把虚拟地址的预留和物理显存的分配、映射分开管理，显存段可以按需伸缩，能减少碎片带来的额外占用，在显存紧张时很有用。但回收物理页时要解除映射并释放，这部分开销打断了 GPU 执行的连续性。</p> \n<p>机器增加、Ring 的并行度提高之后，每张卡分到的序列变短，激活占用下降，显存出现了余量。在这样的配置下关闭该功能（PYTORCH_CUDA_ALLOC_CONF=expandable_segments:False），显存峰值会适度上升，换来更少的内存管理等待。对比前后的时间线，相关空闲间隙明显减少，计算执行更加连续。</p> \n<h3 id=\"section-4-3-增加跨机网络通道-缩短-k-v-传输耗时\"><strong>4.3. 增加跨机网络通道，缩短 K/V 传输耗时</strong><a class=\"heading-anchor\" href=\"#section-4-3-增加跨机网络通道-缩短-k-v-传输耗时\" aria-label=\"链接到本节：4.3. 增加跨机网络通道，缩短 K/V 传输耗时\">#</a></h3> \n<p>多机 Ring Attention 中，各卡要沿环传递 K/V 分块。时间线显示这部分通信与计算的重叠不够充分，单次跨机 P2P 传输约 155 ms。</p> \n<p>排查发现，NCCL 中每个网络对端的通道数（NCCL_NCHANNELS_PER_NET_PEER）默认为 2，在 5M 序列的这组配置下只用到约一半的网卡带宽。把通道数分别调到 4 和 8 做对比，提高 P2P 传输的并行度后，单次传输从 155 ms 降到 57 ms，减少约 63%，传输速度约为原来的 2.72 倍。这个加速比针对单次传输，对端到端的贡献取决于通信在训练关键路径上的占比。</p> \n<p></p> \n<div tabindex=\"-1\"> \n <p><img alt=\"\" height=\"475\" src=\"https://i-blog.csdnimg.cn/img_convert/c10ddad9c0f2aa10044d97cd8a34ab23.webp?x-oss-process=image/format,png\" width=\"1080\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：文章图片\"><span title=\"点击并拖拽以改变尺寸\">​</span></p> \n</div> \n<h3 id=\"section-4-4-三项合计-单步耗时降低-22-9\"><strong>4.4. 三项合计：单步耗时降低 22.9%</strong><a class=\"heading-anchor\" href=\"#section-4-4-三项合计-单步耗时降低-22-9\" aria-label=\"链接到本节：4.4. 三项合计：单步耗时降低 22.9%\">#</a></h3> \n<p>三项优化叠加后，在 5M 序列、两机 16 卡配置下，单步训练耗时降低约 22.9%，单卡 Token 吞吐提升约 30%。三项优化分别针对重复计算、显存管理和跨机通信，收益来自训练关键路径上多处开销的共同下降，不能简单把各项独立收益相加。</p> \n<p></p> \n<div tabindex=\"-1\"> \n <p><img alt=\"\" height=\"475\" src=\"https://i-blog.csdnimg.cn/img_convert/d9c54b3d0e62e1380c226aac920200b7.webp?x-oss-process=image/format,png\" width=\"1080\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：文章图片\"><span title=\"点击并拖拽以改变尺寸\">​</span></p> \n</div> \n<p></p> \n<p>注：以本组优化前的配置为基线，单步耗时和单卡 Token 吞吐分别归一化为 1.00。</p> \n<h3 id=\"section-4-5-补充实验-500k-下的-fast-ulysses\"><strong>4.5. 补充实验：500K 下的&nbsp;</strong>Fast Ulysses<strong>&nbsp;</strong><a class=\"heading-anchor\" href=\"#section-4-5-补充实验-500k-下的-fast-ulysses\" aria-label=\"链接到本节：4.5. 补充实验：500K 下的 Fast Ulysses\">#</a></h3> \n<p>机内 Ulysses 的 All-to-All 还有一处可以省掉的数据搬运。常见实现在通信前把数据打包、通信后再重排，要做两次物理复制，通信核函数还要占用 GPU 的计算单元（SM），与计算争抢资源。</p> \n<p>Fast Ulysses 保持 All-to-All 的语义不变，只改搬运方式和调度：用带跨度（stride）的跨卡拷贝直接写成目标布局，省掉单独的重排，远端数据交给 GPU 上专门做数据拷贝的引擎（Copy Engine）搬运，让通信与 QKV 投影重叠执行。</p> \n<p></p> \n<div tabindex=\"-1\"> \n <p><img alt=\"\" height=\"1029\" src=\"https://i-blog.csdnimg.cn/img_convert/09de85a7a51407b625e219a372e9033d.webp?x-oss-process=image/format,png\" width=\"1080\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：文章图片\"><span title=\"点击并拖拽以改变尺寸\">​</span></p> \n</div> \n<p>在 500K 序列、高性能算力平台两机的对比测试中，Fast Ulysses 取得了可测量的加速，这一收益未计入前述 5M 训练结果。这类优化缩短的是通信时间，端到端收益取决于通信在单步耗时中的占比。序列从 500K 增加到 5M，注意力计算量按平方增长，通信量按线性增长，通信占比随之下降，500K 下的收益不能直接外推到 5M。</p> \n<h2 id=\"section-5-主流算力平台的迁移与算子调优\"><strong>5. 主流算力平台的迁移与算子调优</strong><a class=\"heading-anchor\" href=\"#section-5-主流算力平台的迁移与算子调优\" aria-label=\"链接到本节：5. 主流算力平台的迁移与算子调优\">#</a></h2> \n<p>将前述混合序列并行及基础优化方案迁移到主流算力平台，在 5M 序列、两机 16 卡配置下完成训练验证。</p> \n<p>迁移之后又做了一项算子专项优化，调整 FlashAttention-2 的分块（Tile）配置。主流算力平台上跑的是 FlashAttention-2，默认分块面向通用硬件，放到 5M 这样的序列长度上，线程束（Warp）驻留和数据复用还有空间。优化没有改写核函数模板，而是调整主机侧的分发逻辑，为该硬件和这一序列长度挑选更合适的执行配置。</p> \n<p>具体有三项：前向扩大 Query 分块，提高 K/V 的复用，同时增加可调度的线程束。反向扩大 K/V 分块，减少 Q 和 dO 的重复读取以及 dQ 的原子累加，同时缩小 Query 分块，满足共享内存的容量限制。在目标长序列分支上，选用当前工具链下实测更快的带掩码（masked）特化版本，改善指令调度。</p> \n<p>独立算子测试中，前向与反向合计加速约 1.092 倍，峰值显存不变。接入训练后，相比迁移后的基线配置，单步耗时从 6,494.7 秒降到 5,905.5 秒，降低约 9.1%，端到端加速约 1.10 倍。</p> \n<p></p> \n<div tabindex=\"-1\"> \n <p><img alt=\"\" height=\"475\" src=\"https://i-blog.csdnimg.cn/img_convert/46281fb982de6ba0d4be03b551024c6f.webp?x-oss-process=image/format,png\" width=\"1080\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：文章图片\"><span title=\"点击并拖拽以改变尺寸\">​</span></p> \n</div> \n<p></p> \n<h2 id=\"section-6-多机扩展-高性能算力平台约-93-主流算力平台约-99-5\"><strong>6. 多机扩展：高性能算力平台约 93%，主流算力平台约 99.5%</strong><a class=\"heading-anchor\" href=\"#section-6-多机扩展-高性能算力平台约-93-主流算力平台约-99-5\" aria-label=\"链接到本节：6. 多机扩展：高性能算力平台约 93%，主流算力平台约 99.5%\">#</a></h2> \n<p>固定 5M 全局序列长度，分别测试两机、四机和六机。机器越多，每张卡分到的序列越短。</p> \n<p></p> \n<p></p> \n<div tabindex=\"-1\"> \n <p><img alt=\"\" height=\"532\" src=\"https://i-blog.csdnimg.cn/img_convert/47e01070ecd22bd3ae6902193f497d32.webp?x-oss-process=image/format,png\" width=\"1080\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：文章图片\"><span title=\"点击并拖拽以改变尺寸\">​</span></p> \n</div> \n<p>注：两机配置下显存紧张，层边界激活需要卸载到 CPU 内存，四机和六机每卡序列更短，显存有余量，未启用该卸载。</p> \n<p></p> \n<div tabindex=\"-1\"> \n <p><img alt=\"\" height=\"532\" src=\"https://i-blog.csdnimg.cn/img_convert/d8a9c791e5802fd596c182015a183a1e.webp?x-oss-process=image/format,png\" width=\"1080\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：文章图片\"><span title=\"点击并拖拽以改变尺寸\">​</span></p> \n</div> \n<p>高性能算力平台从两机 16 卡扩到六机 48 卡，加速比 2.79 倍，扩展效率约 93%。主流算力平台扩到六机时加速比 2.99 倍，四机和六机的扩展效率分别为 99.8% 和 99.5%，接近线性。</p> \n<h2 id=\"section-7-前沿探索-稀疏注意力的-ai-infra-工程优化\"><strong>7. 前沿探索：稀疏注意力的 AI Infra 工程优化</strong><a class=\"heading-anchor\" href=\"#section-7-前沿探索-稀疏注意力的-ai-infra-工程优化\" aria-label=\"链接到本节：7. 前沿探索：稀疏注意力的 AI Infra 工程优化\">#</a></h2> \n<p>前面的优化都围绕稠密注意力展开，通过减少重复计算、提高执行效率和扩大并行规模来加速，但稠密注意力的计算量仍随序列长度平方增长。要把这部分开销继续降下去，只能从注意力的计算方式入手。这是一个仍在快速演进的前沿方向，也是百度百舸持续投入的地方。</p> \n<p>稀疏线性注意力（Sparse-Linear Attention，SLA）是清华大学团队提出的方法，论文地址为&nbsp;<span tabindex=\"-1\"><a title=\"https://arxiv.org/abs/2509.24006\" href=\"https://link.zhihu.com/?target=https%3A//arxiv.org/abs/2509.24006\" target=\"_blank\" rel=\"noopener noreferrer\">Wan2.2 5B</a></span>。它把注意力权重分成三类：重要的部分保留完整的注意力计算，次要的部分改用线性注意力以更低的代价补上，可忽略的部分直接跳过，整体计算量因此下降。</p> \n<p>本次实践复现了 SLA，并在文生视频训练中验证加速效果。实验中 ratio 设为 0.1，即约一成的注意力块做精细计算，其余的块交给线性注意力处理或直接跳过，两机端到端加速 4.11 倍。该结果以两机稠密注意力为基线，与前文各项优化分开统计。</p> \n<p></p> \n<div tabindex=\"-1\"> \n <p><img alt=\"\" height=\"475\" src=\"https://i-blog.csdnimg.cn/img_convert/a4b0dbc80c85879b1dd876f757bcba57.webp?x-oss-process=image/format,png\" width=\"1080\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：文章图片\"><span title=\"点击并拖拽以改变尺寸\">​</span></p> \n</div> \n<p>SLA 论文的实验表明，经过 2,000 步微调，在约 95% 稀疏率下，注意力计算量减少约 95%，生成视频的画面质量、主体一致性和整体一致性等指标总体与全注意力基线相当。这组质量结论对应论文自己的稀疏配置，本次复现只测了 ratio=0.1 下的加速，没有做同口径的质量评估。从短程训练的结果看，稀疏配置下的 Loss 呈下降趋势，说明方案具备继续验证的价值。但现阶段仍需通过更长时间的训练和视频生成评估，检验它对收敛表现、画面质量、运动连续性及长距离时空关联的影响。</p> \n<p>这也是百度百舸会持续投入的方向：把稀疏注意力这类算法进展做成工程上能用的能力，让更长时序的视频生成和世界模型训练，也能跑在高性价比的算力上。</p>",
+    "headings": [
+      {
+        "id": "section-1-为什么需要-5m-长序列训练",
+        "level": 2,
+        "text": "1. 为什么需要 5M 长序列训练"
+      },
+      {
+        "id": "section-2-5m-序列训练面临的三类系统瓶颈",
+        "level": 2,
+        "text": "2. 5M 序列训练面临的三类系统瓶颈"
+      },
+      {
+        "id": "section-2-1-显存-激活占用远超模型状态",
+        "level": 3,
+        "text": "2.1. 显存：激活占用远超模型状态"
+      },
+      {
+        "id": "section-2-2-计算-注意力计算量随序列长度平方增长",
+        "level": 3,
+        "text": "2.2. 计算：注意力计算量随序列长度平方增长"
+      },
+      {
+        "id": "section-2-3-通信-序列切分带来大量卡间数据交换",
+        "level": 3,
+        "text": "2.3. 通信：序列切分带来大量卡间数据交换"
+      },
+      {
+        "id": "section-3-方案选择-机内-ulysses-机间-ring",
+        "level": 2,
+        "text": "3. 方案选择：机内 Ulysses，机间 Ring"
+      },
+      {
+        "id": "section-4-高性能算力平台上的吞吐优化",
+        "level": 2,
+        "text": "4. 高性能算力平台上的吞吐优化"
+      },
+      {
+        "id": "section-4-1-复用注意力前向结果-跳过重复计算",
+        "level": 3,
+        "text": "4.1. 复用注意力前向结果，跳过重复计算"
+      },
+      {
+        "id": "section-4-2-关闭可扩展显存段-减少显存管理开销",
+        "level": 3,
+        "text": "4.2. 关闭可扩展显存段，减少显存管理开销"
+      },
+      {
+        "id": "section-4-3-增加跨机网络通道-缩短-k-v-传输耗时",
+        "level": 3,
+        "text": "4.3. 增加跨机网络通道，缩短 K/V 传输耗时"
+      },
+      {
+        "id": "section-4-4-三项合计-单步耗时降低-22-9",
+        "level": 3,
+        "text": "4.4. 三项合计：单步耗时降低 22.9%"
+      },
+      {
+        "id": "section-4-5-补充实验-500k-下的-fast-ulysses",
+        "level": 3,
+        "text": "4.5. 补充实验：500K 下的 Fast Ulysses"
+      },
+      {
+        "id": "section-5-主流算力平台的迁移与算子调优",
+        "level": 2,
+        "text": "5. 主流算力平台的迁移与算子调优"
+      },
+      {
+        "id": "section-6-多机扩展-高性能算力平台约-93-主流算力平台约-99-5",
+        "level": 2,
+        "text": "6. 多机扩展：高性能算力平台约 93%，主流算力平台约 99.5%"
+      },
+      {
+        "id": "section-7-前沿探索-稀疏注意力的-ai-infra-工程优化",
+        "level": 2,
+        "text": "7. 前沿探索：稀疏注意力的 AI Infra 工程优化"
+      }
+    ],
+    "textLength": 6685,
+    "readingMinutes": 15,
+    "sourceId": "baidu-cloud-csdn-candidate",
+    "sourceUrl": "https://blog.csdn.net/2301_82040283/article/details/172184782",
+    "ruleId": "csdn",
+    "ruleVersion": "3",
+    "engineVersion": "radar-reader-2",
+    "contentHash": "8436c722ea19cd4ea231413e072662888fe56b390607613ccf2bb37651380669",
+    "fetchedAt": "2026-12-10T15:23:42.959Z",
+    "checkedAt": "2026-12-10T15:23:42.959Z",
+    "nextRetryAt": "2027-01-09T15:23:42.959Z",
+    "warnings": [],
+    "acquisition": {
+      "provider": "rsshub-http",
+      "attempts": [
+        {
+          "provider": "rsshub-http",
+          "status": "success"
+        }
+      ]
+    }
+  }
+}
