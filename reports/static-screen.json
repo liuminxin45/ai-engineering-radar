@@ -2,20 +2,26 @@
   "schemaVersion": 1,
   "version": "static-screen-1",
   "mode": "enforce",
-  "generatedAt": "2026-12-10T15:24:00.077Z",
+  "generatedAt": "2026-12-11T16:25:05.246Z",
   "stats": {
-    "total": 534,
+    "total": 536,
     "keep": 326,
     "borderline": 54,
-    "drop": 154,
+    "drop": 156,
     "overridden": 0
   },
   "byCompany": {
     "tencent": {
-      "total": 41,
+      "total": 42,
       "keep": 25,
       "borderline": 6,
-      "drop": 10
+      "drop": 11
+    },
+    "bytedance": {
+      "total": 28,
+      "keep": 11,
+      "borderline": 6,
+      "drop": 11
     },
     "baidu": {
       "total": 30,
@@ -40,12 +46,6 @@
       "keep": 14,
       "borderline": 1,
       "drop": 2
-    },
-    "bytedance": {
-      "total": 27,
-      "keep": 11,
-      "borderline": 6,
-      "drop": 10
     },
     "alibaba": {
       "total": 158,
@@ -91,7 +91,8 @@
     }
   },
   "byReason": {
-    "drop:AI 工程相关性不足": 109,
+    "hard-explainer": 1,
+    "drop:AI 工程相关性不足": 110,
     "keep:符合 AI 工程落地实践": 326,
     "borderline:处于边界区间，建议人工或增量复核": 54,
     "drop:工程实操深度不足": 8,
@@ -103,6 +104,82 @@
     "hard-promo": 1
   },
   "entries": [
+    {
+      "id": "55b64462eb10f1cfde63",
+      "companyId": "tencent",
+      "publisherId": "tencent-official",
+      "title": "微信业务是如何训练大模型的？一文读懂GCore训练框架",
+      "canonicalUrl": "https://news.qq.com/rain/a/20261211A0F2M500",
+      "publishedAt": "2026-12-11T11:27:04.000Z",
+      "effectiveDecision": "drop",
+      "result": {
+        "decision": "drop",
+        "gate": "hard-explainer",
+        "reason": "标题为入门科普或概念速览型文章，非工程落地实践",
+        "basis": "full-body",
+        "scores": {
+          "aiRelevance": 40,
+          "engineeringDepth": 20,
+          "fluffPenalty": 65
+        },
+        "metrics": {
+          "textLength": 5293,
+          "headingCount": 0,
+          "preCount": 0,
+          "codeChars": 0,
+          "tableCount": 0,
+          "imgCount": 14,
+          "bodyStatus": "ready"
+        },
+        "evidence": [
+          {
+            "zone": "title",
+            "text": "微信业务是如何训练大模型的？一文读懂GCore训练框架"
+          }
+        ],
+        "version": "static-screen-1"
+      }
+    },
+    {
+      "id": "bcf6d504a3cee93ae705",
+      "companyId": "bytedance",
+      "publisherId": "bytedance-official",
+      "title": "硬件就位，超高清画质怎么跟上？火山引擎为 PICO 注入 AI 画质增强“引擎”",
+      "canonicalUrl": "https://www.toutiao.com/article/7717730552229200424",
+      "publishedAt": "2026-12-10T17:36:35.000Z",
+      "effectiveDecision": "drop",
+      "result": {
+        "decision": "drop",
+        "gate": null,
+        "reason": "AI 工程相关性不足（ai=24 < 35）",
+        "basis": "full-body",
+        "scores": {
+          "aiRelevance": 24,
+          "engineeringDepth": 36,
+          "fluffPenalty": 0
+        },
+        "metrics": {
+          "textLength": 1919,
+          "headingCount": 0,
+          "preCount": 0,
+          "codeChars": 0,
+          "tableCount": 0,
+          "imgCount": 6,
+          "bodyStatus": "ready"
+        },
+        "evidence": [
+          {
+            "zone": "depth",
+            "text": "团队"
+          },
+          {
+            "zone": "depth",
+            "text": "瓶颈"
+          }
+        ],
+        "version": "static-screen-1"
+      }
+    },
     {
       "id": "fd7a8ead3b26ab03f698",
       "companyId": "tencent",

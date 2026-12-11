@@ -1,6 +1,6 @@
 ## 纯静态筛选报告（enforce · static-screen-1）
 
-总计 **534** 篇：`keep` **326**（61.0%） · `borderline` **54**（10.1%） · `drop` **154**（28.8%）
+总计 **536** 篇：`keep` **326**（60.8%） · `borderline` **54**（10.1%） · `drop` **156**（29.1%）
 
 | 公司 | 总数 | keep | borderline | drop | 留存率 |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -8,10 +8,10 @@
 | emqx | 51 | 21 | 5 | 25 | 41.2% |
 | juicefs | 51 | 14 | 6 | 31 | 27.5% |
 | zilliz | 50 | 41 | 8 | 1 | 82.0% |
-| tencent | 41 | 25 | 6 | 10 | 61.0% |
+| tencent | 42 | 25 | 6 | 11 | 59.5% |
 | baidu | 30 | 20 | 2 | 8 | 66.7% |
+| bytedance | 28 | 11 | 6 | 11 | 39.3% |
 | vivo | 27 | 14 | 4 | 9 | 51.9% |
-| bytedance | 27 | 11 | 6 | 10 | 40.7% |
 | dewu | 26 | 23 | 0 | 3 | 88.5% |
 | bilibili | 20 | 15 | 2 | 3 | 75.0% |
 | ant | 20 | 15 | 1 | 4 | 75.0% |
@@ -23,7 +23,7 @@
 | 分类 / 原因 | 数量 |
 | --- | ---: |
 | keep:符合 AI 工程落地实践 | 326 |
-| drop:AI 工程相关性不足 | 109 |
+| drop:AI 工程相关性不足 | 110 |
 | borderline:处于边界区间，建议人工或增量复核 | 54 |
 | hard-thin-body | 15 |
 | hard-event | 10 |
@@ -31,6 +31,7 @@
 | hard-model-release | 6 |
 | hard-award-pr | 3 |
 | hard-interview-pr | 2 |
+| hard-explainer | 1 |
 | hard-promo | 1 |
 
 ### 边界待复核文章（borderline · 54 篇）
@@ -92,10 +93,12 @@
 | juicefs | [从 MLPerf Storage v2.0 看 AI 训练中的存储性能与扩展能力](https://juicefs.com/zh-cn/blog/engineering/juicefs-mlperf-storage-v2-ai-training-storage-performance) | 40 / 84 / 0 | 处于边界区间，建议人工或增量复核 |
 | juicefs | [稿定科技：多云架构下的 AI 存储挑战与 JuiceFS 实践](https://juicefs.com/zh-cn/blog/user-stories/gaoding-ai-storage-challenges-multi-cloud-juicefs) | 40 / 60 / 0 | 处于边界区间，建议人工或增量复核 |
 
-### 已拦截文章（drop · 154 篇）
+### 已拦截文章（drop · 156 篇）
 
 | 公司 | 标题 | gate / 分数 | 原因 |
 | --- | --- | --- | --- |
+| tencent | [微信业务是如何训练大模型的？一文读懂GCore训练框架](https://news.qq.com/rain/a/20261211A0F2M500) | hard-explainer | 标题为入门科普或概念速览型文章，非工程落地实践 |
+| bytedance | [硬件就位，超高清画质怎么跟上？火山引擎为 PICO 注入 AI 画质增强“引擎”](https://www.toutiao.com/article/7717730552229200424) | 24/36/0 | AI 工程相关性不足（ai=24 < 35） |
 | tencent | [哪些话一出现，鹅厂员工就知道是AI写的？](https://news.qq.com/rain/a/20261210A0CSVS00) | 26/59/0 | AI 工程相关性不足（ai=26 < 35） |
 | dewu | [得物 Text2SQL 的 HITL 实战：从一次选表看暂停与恢复](https://developer.cloud.tencent.com/article/2807270) | 34/73/0 | AI 工程相关性不足（ai=34 < 35） |
 | vivo | [基于 AI 赋能的应急响应中心实现：从告警风暴到故障快速闭环](https://blog.csdn.net/vivo_tech/article/details/172165187) | 28/59/0 | AI 工程相关性不足（ai=28 < 35） |
