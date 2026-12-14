@@ -2,26 +2,38 @@
   "schemaVersion": 1,
   "version": "static-screen-1",
   "mode": "enforce",
-  "generatedAt": "2026-12-13T14:27:24.707Z",
+  "generatedAt": "2026-12-14T15:40:20.150Z",
   "stats": {
-    "total": 536,
-    "keep": 326,
-    "borderline": 54,
-    "drop": 156,
+    "total": 545,
+    "keep": 332,
+    "borderline": 55,
+    "drop": 158,
     "overridden": 0
   },
   "byCompany": {
     "tencent": {
-      "total": 42,
-      "keep": 25,
+      "total": 43,
+      "keep": 26,
       "borderline": 6,
       "drop": 11
     },
     "bytedance": {
-      "total": 28,
+      "total": 29,
       "keep": 11,
       "borderline": 6,
-      "drop": 11
+      "drop": 12
+    },
+    "alibaba": {
+      "total": 162,
+      "keep": 106,
+      "borderline": 11,
+      "drop": 45
+    },
+    "zilliz": {
+      "total": 53,
+      "keep": 42,
+      "borderline": 9,
+      "drop": 2
     },
     "baidu": {
       "total": 30,
@@ -47,12 +59,6 @@
       "borderline": 1,
       "drop": 2
     },
-    "alibaba": {
-      "total": 158,
-      "keep": 102,
-      "borderline": 11,
-      "drop": 45
-    },
     "emqx": {
       "total": 51,
       "keep": 21,
@@ -64,12 +70,6 @@
       "keep": 14,
       "borderline": 6,
       "drop": 31
-    },
-    "zilliz": {
-      "total": 50,
-      "keep": 41,
-      "borderline": 8,
-      "drop": 1
     },
     "jd": {
       "total": 16,
@@ -91,11 +91,11 @@
     }
   },
   "byReason": {
+    "keep:符合 AI 工程落地实践": 332,
+    "drop:工程实操深度不足": 9,
+    "drop:AI 工程相关性不足": 111,
+    "borderline:处于边界区间，建议人工或增量复核": 55,
     "hard-explainer": 1,
-    "drop:AI 工程相关性不足": 110,
-    "keep:符合 AI 工程落地实践": 326,
-    "borderline:处于边界区间，建议人工或增量复核": 54,
-    "drop:工程实操深度不足": 8,
     "hard-award-pr": 3,
     "hard-model-release": 6,
     "hard-event": 10,
@@ -104,6 +104,450 @@
     "hard-promo": 1
   },
   "entries": [
+    {
+      "id": "2309017936718063ba09",
+      "companyId": "tencent",
+      "publisherId": "tencent-official",
+      "title": "大家都在用AI写代码，我们却用AI删掉了30万行代码",
+      "canonicalUrl": "https://news.qq.com/rain/a/20261214A0ED2400",
+      "publishedAt": "2026-12-14T10:00:49.000Z",
+      "effectiveDecision": "keep",
+      "result": {
+        "decision": "keep",
+        "gate": null,
+        "reason": "符合 AI 工程落地实践（高相关 + 有工程深度 + 低水文）",
+        "basis": "full-body",
+        "scores": {
+          "aiRelevance": 71,
+          "engineeringDepth": 75,
+          "fluffPenalty": 0
+        },
+        "metrics": {
+          "textLength": 10283,
+          "headingCount": 6,
+          "preCount": 0,
+          "codeChars": 0,
+          "tableCount": 8,
+          "imgCount": 8,
+          "bodyStatus": "ready"
+        },
+        "evidence": [
+          {
+            "zone": "ai",
+            "text": "AI 工程信号: Agent, 智能体, 工作流, Token"
+          },
+          {
+            "zone": "depth",
+            "text": "团队"
+          },
+          {
+            "zone": "depth",
+            "text": "不足"
+          },
+          {
+            "zone": "depth",
+            "text": "代码"
+          },
+          {
+            "zone": "metric",
+            "text": "减少约 35%"
+          }
+        ],
+        "version": "static-screen-1"
+      }
+    },
+    {
+      "id": "eede00549883ddb54d9f",
+      "companyId": "bytedance",
+      "publisherId": "bytedance-official",
+      "title": "2026 JueJinXLab 年度大会｜AI 带来的新生意，12·26 深圳见",
+      "canonicalUrl": "https://www.toutiao.com/article/7718967657927557674",
+      "publishedAt": "2026-12-14T01:36:59.000Z",
+      "effectiveDecision": "drop",
+      "result": {
+        "decision": "drop",
+        "gate": null,
+        "reason": "工程实操深度不足（depth=4 < 35）",
+        "basis": "full-body",
+        "scores": {
+          "aiRelevance": 48,
+          "engineeringDepth": 4,
+          "fluffPenalty": 0
+        },
+        "metrics": {
+          "textLength": 453,
+          "headingCount": 0,
+          "preCount": 0,
+          "codeChars": 0,
+          "tableCount": 0,
+          "imgCount": 3,
+          "bodyStatus": "ready"
+        },
+        "evidence": [
+          {
+            "zone": "ai",
+            "text": "AI 工程信号: Agent, 智能体"
+          }
+        ],
+        "version": "static-screen-1"
+      }
+    },
+    {
+      "id": "b3afe19ea193a065cff6",
+      "companyId": "alibaba",
+      "publisherId": "aliyun-cloud-native",
+      "title": "TechTalk丨从能买奶茶到能进企业，Agent 绕不开同一组问题",
+      "canonicalUrl": "https://developer.aliyun.com/article/1798993",
+      "publishedAt": "2026-12-13T16:00:00.000Z",
+      "effectiveDecision": "keep",
+      "result": {
+        "decision": "keep",
+        "gate": null,
+        "reason": "符合 AI 工程落地实践（高相关 + 有工程深度 + 低水文）",
+        "basis": "full-body",
+        "scores": {
+          "aiRelevance": 85,
+          "engineeringDepth": 59,
+          "fluffPenalty": 0
+        },
+        "metrics": {
+          "textLength": 6642,
+          "headingCount": 6,
+          "preCount": 0,
+          "codeChars": 0,
+          "tableCount": 0,
+          "imgCount": 2,
+          "bodyStatus": "ready"
+        },
+        "evidence": [
+          {
+            "zone": "ai",
+            "text": "AI 工程信号: Agent, 智能体, MCP, 工作流, AgentCore"
+          },
+          {
+            "zone": "depth",
+            "text": "业务场景"
+          },
+          {
+            "zone": "depth",
+            "text": "权衡"
+          },
+          {
+            "zone": "depth",
+            "text": "配置"
+          }
+        ],
+        "version": "static-screen-1"
+      }
+    },
+    {
+      "id": "a2cd7f9d253d77317a32",
+      "companyId": "alibaba",
+      "publisherId": "aliyun-cloud-native",
+      "title": "AgentCore + Codex 构建生产级 Agent 的原理与实践",
+      "canonicalUrl": "https://developer.aliyun.com/article/1798948",
+      "publishedAt": "2026-12-13T16:00:00.000Z",
+      "effectiveDecision": "keep",
+      "result": {
+        "decision": "keep",
+        "gate": null,
+        "reason": "符合 AI 工程落地实践（高相关 + 有工程深度 + 低水文）",
+        "basis": "full-body",
+        "scores": {
+          "aiRelevance": 100,
+          "engineeringDepth": 84,
+          "fluffPenalty": 0
+        },
+        "metrics": {
+          "textLength": 6753,
+          "headingCount": 24,
+          "preCount": 2,
+          "codeChars": 83,
+          "tableCount": 3,
+          "imgCount": 43,
+          "bodyStatus": "ready"
+        },
+        "evidence": [
+          {
+            "zone": "ai",
+            "text": "AI 工程信号: Agent, AgentCore, Codex, MCP, Prompt"
+          },
+          {
+            "zone": "depth",
+            "text": "通过标准 tools/list/tools/call 使用能力，实际鉴权、HITL、路由"
+          },
+          {
+            "zone": "depth",
+            "text": "整体架构"
+          },
+          {
+            "zone": "depth",
+            "text": "代码"
+          },
+          {
+            "zone": "metric",
+            "text": "TTFT 约 1.7 秒"
+          }
+        ],
+        "version": "static-screen-1"
+      }
+    },
+    {
+      "id": "8c2d1e78514867c5ed09",
+      "companyId": "zilliz",
+      "publisherId": "zilliz-official",
+      "title": "深度｜从 ANNS 到 Cardinal：生产场景中，如何做向量索引选型与优化",
+      "canonicalUrl": "https://zilliz.com.cn/blog/production-vector-index-selection-cardinal",
+      "publishedAt": "2026-12-13T16:00:00.000Z",
+      "effectiveDecision": "drop",
+      "result": {
+        "decision": "drop",
+        "gate": null,
+        "reason": "AI 工程相关性不足（ai=33 < 35）",
+        "basis": "full-body",
+        "scores": {
+          "aiRelevance": 33,
+          "engineeringDepth": 90,
+          "fluffPenalty": 0
+        },
+        "metrics": {
+          "textLength": 15296,
+          "headingCount": 13,
+          "preCount": 7,
+          "codeChars": 3864,
+          "tableCount": 0,
+          "imgCount": 0,
+          "bodyStatus": "ready"
+        },
+        "evidence": [
+          {
+            "zone": "ai",
+            "text": "AI 工程信号: 向量检索, Embedding"
+          },
+          {
+            "zone": "depth",
+            "text": "通过构建辅助索引"
+          },
+          {
+            "zone": "depth",
+            "text": "我们"
+          },
+          {
+            "zone": "depth",
+            "text": "权衡"
+          },
+          {
+            "zone": "depth",
+            "text": "代码"
+          },
+          {
+            "zone": "metric",
+            "text": "耗时约 8 毫秒"
+          }
+        ],
+        "version": "static-screen-1"
+      }
+    },
+    {
+      "id": "3fca6e20cc7b0ba975f9",
+      "companyId": "alibaba",
+      "publisherId": "aliyun-cloud-native",
+      "title": "让复杂任务由团队完成：阿里云 AgentCore 多 Agent 协作架构及实践",
+      "canonicalUrl": "https://developer.aliyun.com/article/1798921",
+      "publishedAt": "2026-12-13T16:00:00.000Z",
+      "effectiveDecision": "keep",
+      "result": {
+        "decision": "keep",
+        "gate": null,
+        "reason": "符合 AI 工程落地实践（高相关 + 有工程深度 + 低水文）",
+        "basis": "full-body",
+        "scores": {
+          "aiRelevance": 100,
+          "engineeringDepth": 50,
+          "fluffPenalty": 0
+        },
+        "metrics": {
+          "textLength": 4514,
+          "headingCount": 12,
+          "preCount": 0,
+          "codeChars": 0,
+          "tableCount": 0,
+          "imgCount": 3,
+          "bodyStatus": "ready"
+        },
+        "evidence": [
+          {
+            "zone": "ai",
+            "text": "AI 工程信号: Agent, AgentCore, MCP, Prompt, 提示词"
+          },
+          {
+            "zone": "depth",
+            "text": "团队"
+          },
+          {
+            "zone": "depth",
+            "text": "接口"
+          }
+        ],
+        "version": "static-screen-1"
+      }
+    },
+    {
+      "id": "36671fc6127b22df1e17",
+      "companyId": "alibaba",
+      "publisherId": "aliyun-cloud-native",
+      "title": "从“自证清白”到“因果链条”：智能体如何重塑运维排障效率",
+      "canonicalUrl": "https://developer.aliyun.com/article/1799008",
+      "publishedAt": "2026-12-13T16:00:00.000Z",
+      "effectiveDecision": "keep",
+      "result": {
+        "decision": "keep",
+        "gate": null,
+        "reason": "符合 AI 工程落地实践（高相关 + 有工程深度 + 低水文）",
+        "basis": "full-body",
+        "scores": {
+          "aiRelevance": 84,
+          "engineeringDepth": 84,
+          "fluffPenalty": 0
+        },
+        "metrics": {
+          "textLength": 5548,
+          "headingCount": 5,
+          "preCount": 0,
+          "codeChars": 0,
+          "tableCount": 3,
+          "imgCount": 6,
+          "bodyStatus": "ready"
+        },
+        "evidence": [
+          {
+            "zone": "ai",
+            "text": "AI 工程信号: 智能体, Agent, 大模型, 多模态"
+          },
+          {
+            "zone": "depth",
+            "text": "基于真实配置、访问日志和用量数据往下挖，给出根因和支撑它的证据链。你面对的始终是一个对话框：路由"
+          },
+          {
+            "zone": "depth",
+            "text": "团队"
+          },
+          {
+            "zone": "depth",
+            "text": "局限"
+          },
+          {
+            "zone": "depth",
+            "text": "配置"
+          },
+          {
+            "zone": "metric",
+            "text": "P99 RT 8.2s"
+          }
+        ],
+        "version": "static-screen-1"
+      }
+    },
+    {
+      "id": "254392fda9fa0c8c6c49",
+      "companyId": "zilliz",
+      "publisherId": "zilliz-official",
+      "title": "日均成本降低 90%：GEO玩家星触达如何基于 Zilliz Cloud 构建大模型引用归因系统",
+      "canonicalUrl": "https://zilliz.com.cn/blog/llm-citation-attribution-zilliz-cloud",
+      "publishedAt": "2026-12-13T16:00:00.000Z",
+      "effectiveDecision": "keep",
+      "result": {
+        "decision": "keep",
+        "gate": null,
+        "reason": "符合 AI 工程落地实践（高相关 + 有工程深度 + 低水文）",
+        "basis": "full-body",
+        "scores": {
+          "aiRelevance": 100,
+          "engineeringDepth": 51,
+          "fluffPenalty": 0
+        },
+        "metrics": {
+          "textLength": 3333,
+          "headingCount": 8,
+          "preCount": 0,
+          "codeChars": 0,
+          "tableCount": 0,
+          "imgCount": 0,
+          "bodyStatus": "ready"
+        },
+        "evidence": [
+          {
+            "zone": "ai",
+            "text": "AI 工程信号: 大模型, 向量检索, Embedding, Rerank, Token"
+          },
+          {
+            "zone": "depth",
+            "text": "定位"
+          },
+          {
+            "zone": "depth",
+            "text": "瓶颈"
+          },
+          {
+            "zone": "depth",
+            "text": "SQL"
+          }
+        ],
+        "version": "static-screen-1"
+      }
+    },
+    {
+      "id": "0bf1278511425767c1ff",
+      "companyId": "zilliz",
+      "publisherId": "zilliz-official",
+      "title": "多少做电商检索的开发者，其实根本不会用向量数据库？",
+      "canonicalUrl": "https://zilliz.com.cn/blog/ecommerce-search-vector-database",
+      "publishedAt": "2026-12-13T16:00:00.000Z",
+      "effectiveDecision": "borderline",
+      "result": {
+        "decision": "borderline",
+        "gate": null,
+        "reason": "处于边界区间，建议人工或增量复核",
+        "basis": "full-body",
+        "scores": {
+          "aiRelevance": 43,
+          "engineeringDepth": 78,
+          "fluffPenalty": 0
+        },
+        "metrics": {
+          "textLength": 8433,
+          "headingCount": 12,
+          "preCount": 6,
+          "codeChars": 2756,
+          "tableCount": 2,
+          "imgCount": 7,
+          "bodyStatus": "ready"
+        },
+        "evidence": [
+          {
+            "zone": "ai",
+            "text": "AI 工程信号: RAG, 混合检索, Milvus, Rerank, 多模态"
+          },
+          {
+            "zone": "depth",
+            "text": "通过巨大的 Top K 进行过度的召回候选，在流水线"
+          },
+          {
+            "zone": "depth",
+            "text": "团队"
+          },
+          {
+            "zone": "depth",
+            "text": "局限"
+          },
+          {
+            "zone": "depth",
+            "text": "go"
+          }
+        ],
+        "version": "static-screen-1"
+      }
+    },
     {
       "id": "55b64462eb10f1cfde63",
       "companyId": "tencent",
