@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "body": {
+    "articleId": "5693f09660fded7f7e27",
+    "status": "ready",
+    "html": "<p>本文作者：但丁(孔祥超)、杜尘(王明)、逸陵(阳其凯)</p><p><br></p><p>某电商平台的商品搜索服务使用一台 6 个数据节点的 Elasticsearch 实例。周五北京时间 20:00 起，业务陆续反馈搜索变慢。业务监控中的搜索接口 P99 从平时约 200 ms 升到 2s 以上，部分请求超时。值班工程师打开控制台：集群状态为 Green，没有未分配分片，集群平均 CPU 约 40%，乍看不像资源已经吃紧。</p><p><br></p><p>按节点展开后，问题才显露出来：节点 A 从 20:05 起 CPU 持续高于 95%，其余 5 个节点在 20%～40%。线程池里能看到 search 累计拒绝上万次，却不知道今晚新增了多少；等抓取热线程时，峰值已经回落，堆栈也没能解释刚才为什么慢。</p><p><br></p><p>业务还在等恢复进展。工程师需要弄清楚：今晚请求更多了，某类查询变重了，还是压力集中到了节点 A？这个节点承载了哪些分片，慢查询又落在哪里？<strong>这些问题需要把同一时段的证据放在一起看。</strong></p><p></p><figure><img src=\"https://ucc.alicdn.com/pic/developer-ecology/pawmkwdq37c7s_65c5e0385acc483ba539a4603ed6307a.png\" alt=\"\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：文章图片\"></figure><p></p><p>Green 表示主分片和副本分片均已分配，不能据此判断查询性能正常。接下来，通过 STAROps 技能中心[1]的 <strong>Elasticsearch 智能助手</strong>，先检查这一小时的运行情况，再围绕节点 A 继续诊断。</p><h2 id=\"section-先让数字员工用上-elasticsearch-智能助手\">先让数字员工用上 Elasticsearch 智能助手<a class=\"heading-anchor\" href=\"#section-先让数字员工用上-elasticsearch-智能助手\" aria-label=\"链接到本节：先让数字员工用上 Elasticsearch 智能助手\">#</a></h2><p>首次使用时，先在 STAROps 中为负责这套业务的数字员工添加技能。后续值班遇到问题，就可以直接进入它的会话。</p><p><br></p><ol><li>登录 STAROps 控制台[2]，进入<strong>技能中心 → 官网推荐</strong>，搜索并选择 <strong>Elasticsearch 智能助手</strong>。</li></ol><p></p><figure><img src=\"https://ucc.alicdn.com/pic/developer-ecology/pawmkwdq37c7s_06451b76d497410bb9115ea3fe9e8f30.png\" alt=\"\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：文章图片\"></figure><p></p><ol start=\"2\"><li>按照技能卡片指引，将技能添加到数字员工，并确认已启用。</li><li>完成助手开通与授权，确认数字员工能够访问待排查的实例，再进入会话。</li></ol><p><br></p><p>可以先用一台熟悉的实例确认调用正常。技能配置、助手开通和权限要求分别见技能中心[3]、Elasticsearch 智能助手[4]和 STAROps 权限配置[5]。</p><p></p><figure><img src=\"https://ucc.alicdn.com/pic/developer-ecology/pawmkwdq37c7s_3d840a70d5194eb194cbb6b8059305d7.png\" alt=\"\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：文章图片\"></figure><p></p><p>Elasticsearch 智能助手目前向 STAROps 开放巡检和诊断能力。实际处置仍由工程师评估，并通过现有运维流程执行。</p><h2 id=\"section-先巡检这一小时-把平均值展开到每个节点\">先巡检这一小时，把平均值展开到每个节点<a class=\"heading-anchor\" href=\"#section-先巡检这一小时-把平均值展开到每个节点\" aria-label=\"链接到本节：先巡检这一小时，把平均值展开到每个节点\">#</a></h2><p>工程师把实例、地域和异常时段一起交给数字员工。这次已经知道问题发生在晚高峰，就直接指定 20:00—21:00，避免稍后提问时“最近一小时”已经错过故障。</p><p><br></p><blockquote>使用 Elasticsearch 智能助手检查杭州地域 cn-hangzhou 的实例 es-cn-xxxx，时间为故障当天北京时间 20:00—21:00。商品搜索变慢，集群是 Green，但节点 A 的 CPU 很高。请先做一轮巡检，重点按节点对比 CPU、查询负载和分片分布。</blockquote><p><br></p><p>实际使用时，将 <code>es-cn-xxxx</code> 和节点 A 替换为真实标识，并填写故障的具体日期。业务接口 P99 的变化也一并提供，方便与集群侧数据对照。</p><p><br></p><p>这一轮返回后，工程师拿到的是各节点 CPU、集群查询 QPS 和分片分布。慢日志与异常时段的线程池增量数据还没有取得。报告先把这两部分分开：</p><div><div class=\"markdown-table-wrap\"><table><thead><tr><td>本轮结果</td><td>示例内容</td></tr></thead><tbody><tr><td>已取得</td><td>20:00—21:00 各节点 CPU 时序、集群查询 QPS，以及本轮查询到的索引与分片分布。节点 A 从 20:05 起持续高于 95%。</td></tr><tr><td>业务侧补充</td><td>搜索接口 P99 从约 200 ms 升至 2s 以上，部分请求超时。</td></tr><tr><td>尚未取得</td><td>异常时段慢日志、线程池拒绝数的时序增量；现有累计拒绝数不能直接说明今晚新增了多少。</td></tr></tbody></table></div></div><p>工程师现在可以给业务一个更具体的进展：“已确认压力集中在节点 A，正在查它承载的查询和分片。”Green 和集群平均值不再挡住调查，尚未取得的数据也有了明确的补查方向。</p><h2 id=\"section-围绕节点-a-追问-把几条线索接起来\">围绕节点 A 追问，把几条线索接起来<a class=\"heading-anchor\" href=\"#section-围绕节点-a-追问-把几条线索接起来\" aria-label=\"链接到本节：围绕节点 A 追问，把几条线索接起来\">#</a></h2><p>下一步仍在原会话里进行。工程师需要知道节点 A 为什么比其他节点忙，以及这种差异是否与搜索变慢有关：</p><p><br></p><blockquote>继续诊断节点 A 在 20:00—21:00 的高 CPU。把集群查询 QPS 与前一周同一时段对比，查清节点 A 承载了商品搜索索引的哪些分片。结合异常时段的慢日志，看看耗时查询是否集中在这些分片上，还是出现了更多重查询。尚未取得的数据请单独列出。</blockquote><p><br></p><p>在这个示例里，集群查询 QPS 与前一周同一时段相近。可以先说没有看到请求总量明显上涨，但还要继续查请求内容：同样的 QPS，较重的聚合或更大的扫描范围，也可能消耗更多 CPU；集群总量不变，也可能只有某个节点承受了更多压力。</p><p><br></p><p>这时，诊断结果可以分成三层，方便接手的人知道已经走到了哪一步：</p><p><br></p><blockquote><strong>已确认：</strong> 20:05 起，只有节点 A 的 CPU 持续高于 95%，其余节点为 20%～40%。集群查询 QPS 与前一周同时段相近，暂未发现请求量整体明显上涨。<strong>待验证：</strong> 商品搜索索引的分片布局或数据访问热度可能让查询压力集中在节点 A；也需要核对是否有更多重查询。当前信息还不足以确定根因。<strong>需补充：</strong> 异常时段的慢日志与节点、分片对应关系，以及线程池拒绝数的时序增量。</blockquote><p><br></p><p>工程师据此补查日志，再把慢查询对应的索引、分片和节点放到同一时间线上。若异常期间发生过分片迁移，还要核对当时的位置。这样才能判断节点 A 是承载了更多分片，还是分片数量看似均衡、实际访问热度却明显不同。</p><p><br></p><p>先前那份峰值回落后的热线程快照，也只能保留为采集当时的状态。它没有出现热点，并不能抹掉 20:05 之后已经发生过的高 CPU；要解释这次故障，仍要回到那一小时的数据。慢日志提供分片执行线索，业务接口 P99 则用于核对用户实际感受到的延迟。</p><h2 id=\"section-按证据选择处置-再等一个可比的晚高峰\">按证据选择处置，再等一个可比的晚高峰<a class=\"heading-anchor\" href=\"#section-按证据选择处置-再等一个可比的晚高峰\" aria-label=\"链接到本节：按证据选择处置，再等一个可比的晚高峰\">#</a></h2><p>节点 A 的问题范围缩小以后，工程师再选择处置方式。如果确认查询压力与分片布局或热数据集中有关，就结合分片大小、主副本数量、路由和实际负载，重新评估分片规划。如果调整分布后仍然只有节点 A 偏高，就沿着这个节点继续查。对于已经停止写入的索引，若进一步确认段数量等因素影响搜索效率，可以在评估资源余量后，与低峰安排段合并。</p><p><br></p><p>变更完成时可能已经过了晚高峰。即使眼前的 CPU 和 P99 都下降了，工程师也先记录已执行的调整、确认服务可用。到下一个工作日 20:00—21:00 的高峰结束后，再回到原会话发起复查：</p><p><br></p><blockquote>我已完成本次评估后的处置。请使用 Elasticsearch 智能助手复查同一实例今天北京时间 20:00—21:00 的运行情况，并与故障当天同一时段比较。重点看节点间 CPU 差距、查询负载，以及新观察窗口内的拒绝数增量。我会补充业务监控中的接口 P99，请一起判断是否恢复。</blockquote><p><br></p><p>下一个工作日提供了一个观察窗口，比较前还要核对 QPS、查询类型和活动强度。若周五有促销、工作日负载明显更轻，就继续等负载相近的高峰，或在可控环境中验证。线程池关注新窗口里拒绝是否继续增长，历史累计值无需归零。</p><p><br></p><p>复查时，工程师同时看节点 A 是否仍明显高于其他节点、业务 P99 是否恢复，以及请求超时是否还在发生。只有这些变化与可比的业务负载对得上，才有依据告诉业务“这次调整起作用了”，并把仍需观察的问题交给下一班。</p><p></p><figure><img src=\"https://ucc.alicdn.com/pic/developer-ecology/pawmkwdq37c7s_2f3149a6a94b48f0a9a99e1be078bdad.png\" alt=\"\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：文章图片\"></figure><p></p><h2 id=\"section-创建长期巡检任务并沉淀排查经验\">创建长期巡检任务并沉淀排查经验<a class=\"heading-anchor\" href=\"#section-创建长期巡检任务并沉淀排查经验\" aria-label=\"链接到本节：创建长期巡检任务并沉淀排查经验\">#</a></h2><p>这次排查留下的经验很具体：只看 Green 和集群平均 CPU，容易漏掉单节点压力。团队可以把按节点比较的要求加入 STAROps 长期任务，让配置好技能的数字员工持续检查。</p><p><br></p><blockquote>每天北京时间 21:10，使用 Elasticsearch 智能助手巡检这台商品搜索实例，检查当天 20:00—21:00 的运行情况。按节点对比 CPU 和查询负载；节点间差距超过团队确认的阈值并持续达到约定时长时，继续诊断相关索引和分片。异常和检查失败都通过已配置的渠道通知值班人员。</blockquote><p><br></p><p>创建时，要写清实例、地域、时区、差距的比较方式、阈值、持续时间与通知对象，并核对生成的计划。例如，CPU 差距按百分点计算还是按比例计算，应先由团队确定。操作方式见创建与规划长期任务[6]。</p><p><br></p><p>第一轮运行后，值班同学看一次报告，确认能读到各节点的差异，也确认通知能够收到。下一次平均值看似正常、节点 A 再次升高时，接手的人就可以从这轮检查继续查，不必重新拼起那晚的现场。</p><h2 id=\"section-其他异常的排查方向\">其他异常的排查方向<a class=\"heading-anchor\" href=\"#section-其他异常的排查方向\" aria-label=\"链接到本节：其他异常的排查方向\">#</a></h2><p>单节点高 CPU 之外，巡检还可能发现其他问题。仍然从本轮发现出发，在原会话补充具体对象和时段：</p><div><div class=\"markdown-table-wrap\"><table><thead><tr><td>巡检发现</td><td>接着核对什么</td><td>要回答的问题</td></tr></thead><tbody><tr><td>Yellow / Red、分片未分配</td><td>分配解释、节点可用性、分配约束与磁盘条件</td><td>哪些分片受影响，具体是什么阻止了分配</td></tr><tr><td>磁盘水位高、索引只读</td><td>节点磁盘、索引限制、分片分布与近期增长</td><td>空间有什么占用，是否仍在增长</td></tr><tr><td>JVM / GC、内存压力</td><td>同一时段的堆内存、GC、查询或写入负载</td><td>资源压力是否与业务失败同时发生，集中在哪里</td></tr></tbody></table></div></div><p><strong><br></strong></p><p><strong>相关链接：</strong></p><p>[1] STAROps 技能中心</p><p><a href=\"https://link.segmentfault.com/?spm=a2c6h.13046898.publish-article.9.316e6ffamkdK1E&amp;enc=dEM2DcSA4s6JBIEGHrgKfQ%3D%3D.I%2BboQe4DuPvqrEE0u9k7DmkhewGHaD3fxuEGPqLjus7ucUornKuvSEJ3xUNIeocWiDeiUFour6uIgOcIDdZfXQ%3D%3D\" target=\"_blank\" rel=\"noopener noreferrer\">https://starops.console.aliyun.com/skills/official</a></p><p>[2] STAROps 控制台</p><p><a href=\"https://link.segmentfault.com/?spm=a2c6h.13046898.publish-article.10.316e6ffamkdK1E&amp;enc=G95cdW%2BGrlTl6Pna070mdQ%3D%3D.8wkrNU%2B4AUofobw4ezKpNpQ08fIJLVjckXUgvXMkDtgXC5ercPC1c9BFRq%2B8qJ%2BB\" target=\"_blank\" rel=\"noopener noreferrer\">https://starops.console.aliyun.com/</a></p><p>[3] 技能中心</p><p><a href=\"https://link.segmentfault.com/?spm=a2c6h.13046898.publish-article.11.316e6ffamkdK1E&amp;enc=j85bmPD3%2B3e%2B2zRLVox0RQ%3D%3D.whMgHPrUO%2FEPu%2Bt2t093H6xrmxw1e2kNCoo3zwsPl8geUxfxLvaUj7rM1qtPWLtdaxC6yijPh1IyZc293f2Cyg%3D%3D\" target=\"_blank\" rel=\"noopener noreferrer\">https://help.aliyun.com/zh/starops/user-guide/skill-center</a></p><p>[4] Elasticsearch 智能助手</p><p><a href=\"https://link.segmentfault.com/?spm=a2c6h.13046898.publish-article.12.316e6ffamkdK1E&amp;enc=C9%2FUdTOmdKkKnVZwfxqCjA%3D%3D.cQ2MjvUNJzxtLFGihww4QoJX2wMVtEinPw4Y66th4DbfMoyLNd5rWwqkGveZwUUhJJ2IrsyupYJT3RHQl8MWrg%3D%3D\" target=\"_blank\" rel=\"noopener noreferrer\">https://help.aliyun.com/zh/es/user-guide/es-smart-ops-agent</a></p><p><span><span>[5] STAROps 权限配置</span></span><br><em><a href=\"https://help.aliyun.com/zh/starops/user-guide/permission-configuration/?spm=a2c6h.13046898.publish-article.13.316e6ffamkdK1E\" target=\"_blank\" rel=\"noopener noreferrer\">https://help.aliyun.com/zh/starops/user-guide/permission-configuration/</a></em></p><p><span><span>[6] 创建与规划长期任务</span></span><br><em><a href=\"https://help.aliyun.com/zh/starops/user-guide/creating-and-planning-long-term-mission?spm=a2c6h.13046898.publish-article.14.316e6ffamkdK1E\" target=\"_blank\" rel=\"noopener noreferrer\">https://help.aliyun.com/zh/starops/user-guide/creating-and-planning-long-term-mission</a></em></p>",
+    "headings": [
+      {
+        "id": "section-先让数字员工用上-elasticsearch-智能助手",
+        "level": 2,
+        "text": "先让数字员工用上 Elasticsearch 智能助手"
+      },
+      {
+        "id": "section-先巡检这一小时-把平均值展开到每个节点",
+        "level": 2,
+        "text": "先巡检这一小时，把平均值展开到每个节点"
+      },
+      {
+        "id": "section-围绕节点-a-追问-把几条线索接起来",
+        "level": 2,
+        "text": "围绕节点 A 追问，把几条线索接起来"
+      },
+      {
+        "id": "section-按证据选择处置-再等一个可比的晚高峰",
+        "level": 2,
+        "text": "按证据选择处置，再等一个可比的晚高峰"
+      },
+      {
+        "id": "section-创建长期巡检任务并沉淀排查经验",
+        "level": 2,
+        "text": "创建长期巡检任务并沉淀排查经验"
+      },
+      {
+        "id": "section-其他异常的排查方向",
+        "level": 2,
+        "text": "其他异常的排查方向"
+      }
+    ],
+    "textLength": 3970,
+    "readingMinutes": 9,
+    "sourceId": "aliyun-apphub",
+    "sourceUrl": "https://developer.aliyun.com/article/1799681",
+    "ruleId": "aliyun-lake",
+    "ruleVersion": "2",
+    "engineVersion": "radar-reader-2",
+    "contentHash": "416696e20f173b1127669b04aa7a7ea6b78554590621cb43e515b869963f469f",
+    "fetchedAt": "2026-12-15T20:20:22.540Z",
+    "checkedAt": "2026-12-15T20:20:22.540Z",
+    "nextRetryAt": "2027-01-14T20:20:22.540Z",
+    "warnings": []
+  }
+}

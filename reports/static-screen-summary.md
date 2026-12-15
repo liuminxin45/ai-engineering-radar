@@ -1,16 +1,16 @@
 ## 纯静态筛选报告（enforce · static-screen-1）
 
-总计 **545** 篇：`keep` **332**（60.9%） · `borderline` **55**（10.1%） · `drop` **158**（29.0%）
+总计 **552** 篇：`keep` **337**（61.1%） · `borderline` **55**（10.0%） · `drop` **160**（29.0%）
 
 | 公司 | 总数 | keep | borderline | drop | 留存率 |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| alibaba | 162 | 106 | 11 | 45 | 65.4% |
+| alibaba | 167 | 109 | 11 | 47 | 65.3% |
 | zilliz | 53 | 42 | 9 | 2 | 79.2% |
 | emqx | 51 | 21 | 5 | 25 | 41.2% |
 | juicefs | 51 | 14 | 6 | 31 | 27.5% |
-| tencent | 43 | 26 | 6 | 11 | 60.5% |
+| tencent | 44 | 27 | 6 | 11 | 61.4% |
+| bytedance | 30 | 12 | 6 | 12 | 40.0% |
 | baidu | 30 | 20 | 2 | 8 | 66.7% |
-| bytedance | 29 | 11 | 6 | 12 | 37.9% |
 | vivo | 27 | 14 | 4 | 9 | 51.9% |
 | dewu | 26 | 23 | 0 | 3 | 88.5% |
 | bilibili | 20 | 15 | 2 | 3 | 75.0% |
@@ -22,11 +22,11 @@
 
 | 分类 / 原因 | 数量 |
 | --- | ---: |
-| keep:符合 AI 工程落地实践 | 332 |
-| drop:AI 工程相关性不足 | 111 |
+| keep:符合 AI 工程落地实践 | 337 |
+| drop:AI 工程相关性不足 | 112 |
 | borderline:处于边界区间，建议人工或增量复核 | 55 |
 | hard-thin-body | 15 |
-| hard-event | 10 |
+| hard-event | 11 |
 | drop:工程实操深度不足 | 9 |
 | hard-model-release | 6 |
 | hard-award-pr | 3 |
@@ -94,10 +94,12 @@
 | juicefs | [从 MLPerf Storage v2.0 看 AI 训练中的存储性能与扩展能力](https://juicefs.com/zh-cn/blog/engineering/juicefs-mlperf-storage-v2-ai-training-storage-performance) | 40 / 84 / 0 | 处于边界区间，建议人工或增量复核 |
 | juicefs | [稿定科技：多云架构下的 AI 存储挑战与 JuiceFS 实践](https://juicefs.com/zh-cn/blog/user-stories/gaoding-ai-storage-challenges-multi-cloud-juicefs) | 40 / 60 / 0 | 处于边界区间，建议人工或增量复核 |
 
-### 已拦截文章（drop · 158 篇）
+### 已拦截文章（drop · 160 篇）
 
 | 公司 | 标题 | gate / 分数 | 原因 |
 | --- | --- | --- | --- |
+| alibaba | [让 Agent 成为企业生产力丨Alibaba Cloud AgentCore 企业智能体构建与治理沙龙·杭州站精彩回顾 & PPT 下载](https://developer.aliyun.com/article/1799679) | hard-event | 标题为直播预告、沙龙或活动报名通告 |
+| alibaba | [如何用 STAROps Elasticsearch 智能助手看穿“搜索变慢”](https://developer.aliyun.com/article/1799681) | 29/83/0 | AI 工程相关性不足（ai=29 < 35） |
 | bytedance | [2026 JueJinXLab 年度大会｜AI 带来的新生意，12·26 深圳见](https://www.toutiao.com/article/7718967657927557674) | 48/4/0 | 工程实操深度不足（depth=4 < 35） |
 | zilliz | [深度｜从 ANNS 到 Cardinal：生产场景中，如何做向量索引选型与优化](https://zilliz.com.cn/blog/production-vector-index-selection-cardinal) | 33/90/0 | AI 工程相关性不足（ai=33 < 35） |
 | tencent | [微信业务是如何训练大模型的？一文读懂GCore训练框架](https://news.qq.com/rain/a/20261211A0F2M500) | hard-explainer | 标题为入门科普或概念速览型文章，非工程落地实践 |

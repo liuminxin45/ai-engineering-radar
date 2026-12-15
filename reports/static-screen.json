@@ -2,32 +2,32 @@
   "schemaVersion": 1,
   "version": "static-screen-1",
   "mode": "enforce",
-  "generatedAt": "2026-12-14T15:40:20.150Z",
+  "generatedAt": "2026-12-15T20:20:41.556Z",
   "stats": {
-    "total": 545,
-    "keep": 332,
+    "total": 552,
+    "keep": 337,
     "borderline": 55,
-    "drop": 158,
+    "drop": 160,
     "overridden": 0
   },
   "byCompany": {
-    "tencent": {
-      "total": 43,
-      "keep": 26,
-      "borderline": 6,
-      "drop": 11
-    },
     "bytedance": {
-      "total": 29,
-      "keep": 11,
+      "total": 30,
+      "keep": 12,
       "borderline": 6,
       "drop": 12
     },
+    "tencent": {
+      "total": 44,
+      "keep": 27,
+      "borderline": 6,
+      "drop": 11
+    },
     "alibaba": {
-      "total": 162,
-      "keep": 106,
+      "total": 167,
+      "keep": 109,
       "borderline": 11,
-      "drop": 45
+      "drop": 47
     },
     "zilliz": {
       "total": 53,
@@ -91,19 +91,375 @@
     }
   },
   "byReason": {
-    "keep:符合 AI 工程落地实践": 332,
+    "keep:符合 AI 工程落地实践": 337,
+    "hard-event": 11,
+    "drop:AI 工程相关性不足": 112,
     "drop:工程实操深度不足": 9,
-    "drop:AI 工程相关性不足": 111,
     "borderline:处于边界区间，建议人工或增量复核": 55,
     "hard-explainer": 1,
     "hard-award-pr": 3,
     "hard-model-release": 6,
-    "hard-event": 10,
     "hard-interview-pr": 2,
     "hard-thin-body": 15,
     "hard-promo": 1
   },
   "entries": [
+    {
+      "id": "d12766e6275e0540decd",
+      "companyId": "bytedance",
+      "publisherId": "bytedance-official",
+      "title": "用豆包工作剪视频：火山引擎 AI MediaKit Skill 让剪辑更轻松",
+      "canonicalUrl": "https://www.toutiao.com/article/7719508812146672164",
+      "publishedAt": "2026-12-15T12:36:53.000Z",
+      "effectiveDecision": "keep",
+      "result": {
+        "decision": "keep",
+        "gate": null,
+        "reason": "符合 AI 工程落地实践（高相关 + 有工程深度 + 低水文）",
+        "basis": "full-body",
+        "scores": {
+          "aiRelevance": 75,
+          "engineeringDepth": 56,
+          "fluffPenalty": 0
+        },
+        "metrics": {
+          "textLength": 6809,
+          "headingCount": 0,
+          "preCount": 0,
+          "codeChars": 0,
+          "tableCount": 0,
+          "imgCount": 9,
+          "bodyStatus": "ready"
+        },
+        "evidence": [
+          {
+            "zone": "ai",
+            "text": "AI 工程信号: Agent, Prompt, 工作流, 微调, 幻觉"
+          },
+          {
+            "zone": "depth",
+            "text": "通过 GitHub 连接器检索"
+          },
+          {
+            "zone": "depth",
+            "text": "我们"
+          },
+          {
+            "zone": "depth",
+            "text": "踩坑"
+          },
+          {
+            "zone": "depth",
+            "text": "代码"
+          },
+          {
+            "zone": "metric",
+            "text": "从 50MB 拉到 5"
+          }
+        ],
+        "version": "static-screen-1"
+      }
+    },
+    {
+      "id": "94f60a3e9ea4e505adca",
+      "companyId": "tencent",
+      "publisherId": "tencent-official",
+      "title": "拆解腾讯WorkBuddy：AI Agent 背后的企业级AICC可信机密计算推理实践",
+      "canonicalUrl": "https://news.qq.com/rain/a/20261215A0C9OB00",
+      "publishedAt": "2026-12-15T09:34:41.000Z",
+      "effectiveDecision": "keep",
+      "result": {
+        "decision": "keep",
+        "gate": null,
+        "reason": "符合 AI 工程落地实践（高相关 + 有工程深度 + 低水文）",
+        "basis": "full-body",
+        "scores": {
+          "aiRelevance": 100,
+          "engineeringDepth": 84,
+          "fluffPenalty": 0
+        },
+        "metrics": {
+          "textLength": 7670,
+          "headingCount": 28,
+          "preCount": 13,
+          "codeChars": 1487,
+          "tableCount": 4,
+          "imgCount": 18,
+          "bodyStatus": "ready"
+        },
+        "evidence": [
+          {
+            "zone": "ai",
+            "text": "AI 工程信号: Agent, WorkBuddy, 智能体, MCP, Prompt"
+          },
+          {
+            "zone": "depth",
+            "text": "基于可信硬件构建的隔离"
+          },
+          {
+            "zone": "depth",
+            "text": "团队"
+          },
+          {
+            "zone": "depth",
+            "text": "痛点"
+          },
+          {
+            "zone": "depth",
+            "text": "代码"
+          },
+          {
+            "zone": "metric",
+            "text": "降低（约 40%"
+          }
+        ],
+        "version": "static-screen-1"
+      }
+    },
+    {
+      "id": "e37db5ecd791ac8ff24a",
+      "companyId": "alibaba",
+      "publisherId": "aliyun-cloud-native",
+      "title": "让 Agent 成为企业生产力丨Alibaba Cloud AgentCore 企业智能体构建与治理沙龙·杭州站精彩回顾 & PPT 下载",
+      "canonicalUrl": "https://developer.aliyun.com/article/1799679",
+      "publishedAt": "2026-12-14T16:00:00.000Z",
+      "effectiveDecision": "drop",
+      "result": {
+        "decision": "drop",
+        "gate": "hard-event",
+        "reason": "标题为直播预告、沙龙或活动报名通告",
+        "basis": "full-body",
+        "scores": {
+          "aiRelevance": 0,
+          "engineeringDepth": 0,
+          "fluffPenalty": 95
+        },
+        "metrics": {
+          "textLength": 1728,
+          "headingCount": 1,
+          "preCount": 0,
+          "codeChars": 0,
+          "tableCount": 0,
+          "imgCount": 9,
+          "bodyStatus": "ready"
+        },
+        "evidence": [
+          {
+            "zone": "title",
+            "text": "让 Agent 成为企业生产力丨Alibaba Cloud AgentCore 企业智能体构建与治理沙龙·杭州站精彩回顾 & PPT 下载"
+          }
+        ],
+        "version": "static-screen-1"
+      }
+    },
+    {
+      "id": "63dfe706445f3cccfcb3",
+      "companyId": "alibaba",
+      "publisherId": "aliyun-cloud-native",
+      "title": "关于 DeepSeek 的 SuperAgent，以及我们的实践",
+      "canonicalUrl": "https://developer.aliyun.com/article/1799689",
+      "publishedAt": "2026-12-14T16:00:00.000Z",
+      "effectiveDecision": "keep",
+      "result": {
+        "decision": "keep",
+        "gate": null,
+        "reason": "符合 AI 工程落地实践（高相关 + 有工程深度 + 低水文）",
+        "basis": "full-body",
+        "scores": {
+          "aiRelevance": 84,
+          "engineeringDepth": 69,
+          "fluffPenalty": 0
+        },
+        "metrics": {
+          "textLength": 14935,
+          "headingCount": 35,
+          "preCount": 0,
+          "codeChars": 0,
+          "tableCount": 3,
+          "imgCount": 36,
+          "bodyStatus": "ready"
+        },
+        "evidence": [
+          {
+            "zone": "ai",
+            "text": "AI 工程信号: Agent, Multi-Agent, 提示词, 工作流, AgentCore"
+          },
+          {
+            "zone": "depth",
+            "text": "我们"
+          },
+          {
+            "zone": "depth",
+            "text": "瓶颈"
+          },
+          {
+            "zone": "depth",
+            "text": "代码"
+          },
+          {
+            "zone": "metric",
+            "text": "从 6.4 秒降到 1"
+          }
+        ],
+        "version": "static-screen-1"
+      }
+    },
+    {
+      "id": "5693f09660fded7f7e27",
+      "companyId": "alibaba",
+      "publisherId": "aliyun-cloud-native",
+      "title": "如何用 STAROps Elasticsearch 智能助手看穿“搜索变慢”",
+      "canonicalUrl": "https://developer.aliyun.com/article/1799681",
+      "publishedAt": "2026-12-14T16:00:00.000Z",
+      "effectiveDecision": "drop",
+      "result": {
+        "decision": "drop",
+        "gate": null,
+        "reason": "AI 工程相关性不足（ai=29 < 35）",
+        "basis": "full-body",
+        "scores": {
+          "aiRelevance": 29,
+          "engineeringDepth": 83,
+          "fluffPenalty": 0
+        },
+        "metrics": {
+          "textLength": 4039,
+          "headingCount": 6,
+          "preCount": 0,
+          "codeChars": 0,
+          "tableCount": 2,
+          "imgCount": 4,
+          "bodyStatus": "ready"
+        },
+        "evidence": [
+          {
+            "zone": "ai",
+            "text": "AI 工程信号: Agent"
+          },
+          {
+            "zone": "depth",
+            "text": "排查"
+          },
+          {
+            "zone": "depth",
+            "text": "不足"
+          },
+          {
+            "zone": "depth",
+            "text": "接口"
+          },
+          {
+            "zone": "metric",
+            "text": "P99 从平时约 200 ms"
+          }
+        ],
+        "version": "static-screen-1"
+      }
+    },
+    {
+      "id": "29ecf5871bfa9acf216c",
+      "companyId": "alibaba",
+      "publisherId": "aliyun-cloud-native",
+      "title": "满帮基于阿里云 AgentCore 打造生产级 SRE 稳定性数字人",
+      "canonicalUrl": "https://developer.aliyun.com/article/1799673",
+      "publishedAt": "2026-12-14T16:00:00.000Z",
+      "effectiveDecision": "keep",
+      "result": {
+        "decision": "keep",
+        "gate": null,
+        "reason": "符合 AI 工程落地实践（高相关 + 有工程深度 + 低水文）",
+        "basis": "full-body",
+        "scores": {
+          "aiRelevance": 83,
+          "engineeringDepth": 61,
+          "fluffPenalty": 0
+        },
+        "metrics": {
+          "textLength": 3481,
+          "headingCount": 5,
+          "preCount": 0,
+          "codeChars": 0,
+          "tableCount": 0,
+          "imgCount": 5,
+          "bodyStatus": "ready"
+        },
+        "evidence": [
+          {
+            "zone": "ai",
+            "text": "AI 工程信号: AgentCore, Agent, 智能体, MCP, 工作流"
+          },
+          {
+            "zone": "depth",
+            "text": "排查"
+          },
+          {
+            "zone": "depth",
+            "text": "挑战"
+          },
+          {
+            "zone": "depth",
+            "text": "接口"
+          },
+          {
+            "zone": "metric",
+            "text": "耗时中位数为 1 分钟，根因分析准确率大于 90%"
+          }
+        ],
+        "version": "static-screen-1"
+      }
+    },
+    {
+      "id": "18e9efe6d963012de1fc",
+      "companyId": "alibaba",
+      "publisherId": "aliyun-cloud-native",
+      "title": "稳定复现超 70% 的缺陷，报警到自动修复的 Agent 流水线实践",
+      "canonicalUrl": "https://developer.aliyun.com/article/1799668",
+      "publishedAt": "2026-12-14T16:00:00.000Z",
+      "effectiveDecision": "keep",
+      "result": {
+        "decision": "keep",
+        "gate": null,
+        "reason": "符合 AI 工程落地实践（高相关 + 有工程深度 + 低水文）",
+        "basis": "full-body",
+        "scores": {
+          "aiRelevance": 61,
+          "engineeringDepth": 60,
+          "fluffPenalty": 0
+        },
+        "metrics": {
+          "textLength": 5137,
+          "headingCount": 10,
+          "preCount": 0,
+          "codeChars": 0,
+          "tableCount": 0,
+          "imgCount": 14,
+          "bodyStatus": "ready"
+        },
+        "evidence": [
+          {
+            "zone": "ai",
+            "text": "AI 工程信号: Agent, 沙箱"
+          },
+          {
+            "zone": "depth",
+            "text": "基于云端沙箱"
+          },
+          {
+            "zone": "depth",
+            "text": "我们"
+          },
+          {
+            "zone": "depth",
+            "text": "痛点"
+          },
+          {
+            "zone": "depth",
+            "text": "代码"
+          }
+        ],
+        "version": "static-screen-1"
+      }
+    },
     {
       "id": "2309017936718063ba09",
       "companyId": "tencent",
