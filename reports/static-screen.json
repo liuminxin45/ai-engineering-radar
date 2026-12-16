@@ -2,32 +2,38 @@
   "schemaVersion": 1,
   "version": "static-screen-1",
   "mode": "enforce",
-  "generatedAt": "2026-12-15T20:20:41.556Z",
+  "generatedAt": "2026-12-16T12:24:23.662Z",
   "stats": {
-    "total": 552,
-    "keep": 337,
-    "borderline": 55,
+    "total": 555,
+    "keep": 339,
+    "borderline": 56,
     "drop": 160,
     "overridden": 0
   },
   "byCompany": {
+    "tencent": {
+      "total": 45,
+      "keep": 28,
+      "borderline": 6,
+      "drop": 11
+    },
+    "alibaba": {
+      "total": 168,
+      "keep": 110,
+      "borderline": 11,
+      "drop": 47
+    },
+    "juicefs": {
+      "total": 52,
+      "keep": 14,
+      "borderline": 7,
+      "drop": 31
+    },
     "bytedance": {
       "total": 30,
       "keep": 12,
       "borderline": 6,
       "drop": 12
-    },
-    "tencent": {
-      "total": 44,
-      "keep": 27,
-      "borderline": 6,
-      "drop": 11
-    },
-    "alibaba": {
-      "total": 167,
-      "keep": 109,
-      "borderline": 11,
-      "drop": 47
     },
     "zilliz": {
       "total": 53,
@@ -65,12 +71,6 @@
       "borderline": 5,
       "drop": 25
     },
-    "juicefs": {
-      "total": 51,
-      "keep": 14,
-      "borderline": 6,
-      "drop": 31
-    },
     "jd": {
       "total": 16,
       "keep": 11,
@@ -91,11 +91,11 @@
     }
   },
   "byReason": {
-    "keep:符合 AI 工程落地实践": 337,
+    "keep:符合 AI 工程落地实践": 339,
+    "borderline:处于边界区间，建议人工或增量复核": 56,
     "hard-event": 11,
     "drop:AI 工程相关性不足": 112,
     "drop:工程实操深度不足": 9,
-    "borderline:处于边界区间，建议人工或增量复核": 55,
     "hard-explainer": 1,
     "hard-award-pr": 3,
     "hard-model-release": 6,
@@ -104,6 +104,158 @@
     "hard-promo": 1
   },
   "entries": [
+    {
+      "id": "7a43ef10181074417305",
+      "companyId": "tencent",
+      "publisherId": "tencent-official",
+      "title": "模型够聪明了，Agent 为什么还在答错数？",
+      "canonicalUrl": "https://news.qq.com/rain/a/20261216A0CZOJ00",
+      "publishedAt": "2026-12-16T09:47:31.000Z",
+      "effectiveDecision": "keep",
+      "result": {
+        "decision": "keep",
+        "gate": null,
+        "reason": "符合 AI 工程落地实践（高相关 + 有工程深度 + 低水文）",
+        "basis": "full-body",
+        "scores": {
+          "aiRelevance": 100,
+          "engineeringDepth": 69,
+          "fluffPenalty": 0
+        },
+        "metrics": {
+          "textLength": 9309,
+          "headingCount": 14,
+          "preCount": 0,
+          "codeChars": 0,
+          "tableCount": 5,
+          "imgCount": 9,
+          "bodyStatus": "ready"
+        },
+        "evidence": [
+          {
+            "zone": "ai",
+            "text": "AI 工程信号: Agent, RAG, 向量库, 提示词, LLM"
+          },
+          {
+            "zone": "depth",
+            "text": "团队"
+          },
+          {
+            "zone": "depth",
+            "text": "瓶颈"
+          },
+          {
+            "zone": "depth",
+            "text": "SQL"
+          },
+          {
+            "zone": "metric",
+            "text": "准确率在 99%"
+          }
+        ],
+        "version": "static-screen-1"
+      }
+    },
+    {
+      "id": "48e472e503d2acf485bf",
+      "companyId": "alibaba",
+      "publisherId": "aliyun-cloud-native",
+      "title": "HappyWan 与 Wan3.0 上线阿里云 AI 网关",
+      "canonicalUrl": "https://developer.aliyun.com/article/1800309",
+      "publishedAt": "2026-12-15T16:00:00.000Z",
+      "effectiveDecision": "keep",
+      "result": {
+        "decision": "keep",
+        "gate": null,
+        "reason": "符合 AI 工程落地实践（高相关 + 有工程深度 + 低水文）",
+        "basis": "full-body",
+        "scores": {
+          "aiRelevance": 98,
+          "engineeringDepth": 60,
+          "fluffPenalty": 0
+        },
+        "metrics": {
+          "textLength": 5800,
+          "headingCount": 20,
+          "preCount": 3,
+          "codeChars": 1018,
+          "tableCount": 0,
+          "imgCount": 1,
+          "bodyStatus": "ready"
+        },
+        "evidence": [
+          {
+            "zone": "ai",
+            "text": "AI 工程信号: AI 网关, Prompt, 提示词, Token, 多模态"
+          },
+          {
+            "zone": "depth",
+            "text": "团队"
+          },
+          {
+            "zone": "depth",
+            "text": "接口"
+          }
+        ],
+        "version": "static-screen-1"
+      }
+    },
+    {
+      "id": "367cf121cad49bb4fd1e",
+      "companyId": "juicefs",
+      "publisherId": "juicefs-official",
+      "title": "从“就近读”到“异地写”：JuiceFS 在多云 AI 训推中的实践",
+      "canonicalUrl": "https://juicefs.com/zh-cn/blog/solutions/multi-cloud-ai-training-inference-with-juicefs",
+      "publishedAt": "2026-12-15T16:00:00.000Z",
+      "effectiveDecision": "borderline",
+      "result": {
+        "decision": "borderline",
+        "gate": null,
+        "reason": "处于边界区间，建议人工或增量复核",
+        "basis": "full-body",
+        "scores": {
+          "aiRelevance": 38,
+          "engineeringDepth": 62,
+          "fluffPenalty": 0
+        },
+        "metrics": {
+          "textLength": 2647,
+          "headingCount": 7,
+          "preCount": 0,
+          "codeChars": 0,
+          "tableCount": 0,
+          "imgCount": 6,
+          "bodyStatus": "ready"
+        },
+        "evidence": [
+          {
+            "zone": "ai",
+            "text": "AI 工程信号: 推理服务"
+          },
+          {
+            "zone": "depth",
+            "text": "采用元数据与文件数据分离的架构。基于这一架构"
+          },
+          {
+            "zone": "depth",
+            "text": "我们"
+          },
+          {
+            "zone": "depth",
+            "text": "权衡"
+          },
+          {
+            "zone": "depth",
+            "text": "配置"
+          },
+          {
+            "zone": "metric",
+            "text": "耗时从约 20–30 分钟缩短至 60–120 秒"
+          }
+        ],
+        "version": "static-screen-1"
+      }
+    },
     {
       "id": "d12766e6275e0540decd",
       "companyId": "bytedance",

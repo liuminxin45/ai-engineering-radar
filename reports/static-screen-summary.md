@@ -1,14 +1,14 @@
 ## 纯静态筛选报告（enforce · static-screen-1）
 
-总计 **552** 篇：`keep` **337**（61.1%） · `borderline` **55**（10.0%） · `drop` **160**（29.0%）
+总计 **555** 篇：`keep` **339**（61.1%） · `borderline` **56**（10.1%） · `drop` **160**（28.8%）
 
 | 公司 | 总数 | keep | borderline | drop | 留存率 |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| alibaba | 167 | 109 | 11 | 47 | 65.3% |
+| alibaba | 168 | 110 | 11 | 47 | 65.5% |
 | zilliz | 53 | 42 | 9 | 2 | 79.2% |
+| juicefs | 52 | 14 | 7 | 31 | 26.9% |
 | emqx | 51 | 21 | 5 | 25 | 41.2% |
-| juicefs | 51 | 14 | 6 | 31 | 27.5% |
-| tencent | 44 | 27 | 6 | 11 | 61.4% |
+| tencent | 45 | 28 | 6 | 11 | 62.2% |
 | bytedance | 30 | 12 | 6 | 12 | 40.0% |
 | baidu | 30 | 20 | 2 | 8 | 66.7% |
 | vivo | 27 | 14 | 4 | 9 | 51.9% |
@@ -22,9 +22,9 @@
 
 | 分类 / 原因 | 数量 |
 | --- | ---: |
-| keep:符合 AI 工程落地实践 | 337 |
+| keep:符合 AI 工程落地实践 | 339 |
 | drop:AI 工程相关性不足 | 112 |
-| borderline:处于边界区间，建议人工或增量复核 | 55 |
+| borderline:处于边界区间，建议人工或增量复核 | 56 |
 | hard-thin-body | 15 |
 | hard-event | 11 |
 | drop:工程实操深度不足 | 9 |
@@ -34,10 +34,11 @@
 | hard-explainer | 1 |
 | hard-promo | 1 |
 
-### 边界待复核文章（borderline · 55 篇）
+### 边界待复核文章（borderline · 56 篇）
 
 | 公司 | 标题 | ai / depth / fluff | 原因 |
 | --- | --- | --- | --- |
+| juicefs | [从“就近读”到“异地写”：JuiceFS 在多云 AI 训推中的实践](https://juicefs.com/zh-cn/blog/solutions/multi-cloud-ai-training-inference-with-juicefs) | 38 / 62 / 0 | 处于边界区间，建议人工或增量复核 |
 | zilliz | [多少做电商检索的开发者，其实根本不会用向量数据库？](https://zilliz.com.cn/blog/ecommerce-search-vector-database) | 43 / 78 / 0 | 处于边界区间，建议人工或增量复核 |
 | tencent | [Hy3D PolyGen 3.0 上线，一键直出美术级低模](https://news.qq.com/rain/a/20261209A0BID200) | 36 / 42 / 0 | 处于边界区间，建议人工或增量复核 |
 | juicefs | [14B 模型仅需 1.5 秒：fal 模型权重加载优化之道](https://juicefs.com/zh-cn/blog/user-stories/fal-flashpack-14b-model-weight-loading-optimization) | 41 / 89 / 0 | 处于边界区间，建议人工或增量复核 |

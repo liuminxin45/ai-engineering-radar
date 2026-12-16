@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "body": {
+    "articleId": "48e472e503d2acf485bf",
+    "status": "ready",
+    "html": "<p>作者：吴姚迪（梧同）</p><p><br></p><p><span><span><span>从一段视频，到一套企业级调用体系。45 秒，足以让产品卖点、人物情绪和品牌故事完整展开</span></span></span><span><span><span>。</span></span></span><span><span><span>&nbsp;HappyWan 的到来，让视频创作有了更大的表达空间。但对企业而言，真正的分水岭并不是“能否生成第一段视频”，而是当多个部门、工作空间、云账号和密钥同时运行时，能否把接入、分发、权限、额度与异步任务统一管起来，这正是 AI 网关的价值所在。</span></span></span></p><p><span><span><span><br></span></span></span></p><p><span></span><span><strong>AI 网关</strong><span>本次上线模型：</span></span><span>happywan</span><span><span>、</span></span><span>happywan-prime</span><span><span>、</span></span><span>wan3.0-video</span><span><span>、</span></span><span>wan3.0-video-prime</span><span><span>。四款模型共用同一套原生提交和查询接口，用户改个模型名和参数就能切换。</span></span></p><p><span><span><br></span></span></p><p><span><span><span><span>AI 网关是企业统一的模型调用入口，支持接入多家模型服务，把上游账号、调用分发、提交额度和异步任务收拢到一处管理。本次上线的四款视频模型来自阿里云百炼。视频生成是典型的异步长任务，企业往往又有多个工作空间和多把 Key，这正是网关最能发挥作用的场景：</span></span></span></span></p><p><span><span><span><span><br></span></span></span></span></p><ul><li><span><span><span><span>多工作空间、多账号、多 Key 接到同一个网关里管，业务侧只保留网关地址和下游凭据。</span></span></span></span><span><span><span><br></span></span></span></li><li><span><span><span><span>提交 RPM 按模型总量、消费者和组内成员分层分配，轮询不占提交额度。</span></span></span></span></li><li><span><span><span><span>查询自动回到提交时的工作空间和 Key，业务不用自己维护“任务 ID 对应哪个账号”的路由表。</span></span></span></span></li></ul><p><span></span></p><figure><img src=\"https://ucc.alicdn.com/pic/developer-ecology/pawmkwdq37c7s_06b7f9cb434a4fe9b4a6d9ac50454de6.png\" alt=\"\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：文章图片\"></figure><span><strong><span><br></span></strong></span><p></p><h2 id=\"section-01-happywan-最长-45-秒-一个入口覆盖多种视频创作\">01 HappyWan：最长 45 秒，一个入口覆盖多种视频创作<br><a class=\"heading-anchor\" href=\"#section-01-happywan-最长-45-秒-一个入口覆盖多种视频创作\" aria-label=\"链接到本节：01 HappyWan：最长 45 秒，一个入口覆盖多种视频创作\">#</a></h2><p><span>HappyWan 是全能参考视频生成模型，支持文生视频、首帧、尾帧、首尾帧生视频，以及参考生视频、视频编辑和视频延长。标准版和优速版能力一致，优速版出任务更快，更适合赶发布节奏的内容生产。</span></p><h3 id=\"section-happywan-longer-story\"><span><span>▍</span></span><strong><span>HappyWan（LONGER STORY）</span></strong><a class=\"heading-anchor\" href=\"#section-happywan-longer-story\" aria-label=\"链接到本节：▍HappyWan（LONGER STORY）\">#</a></h3><p><span>最长视频时长扩展到 45 秒，多镜头叙事、产品演示和品牌表达都不用压缩成几个片段。</span></p><ul><li><span>最长 45 秒。</span></li><li><span>默认 24 fps。</span></li><li><span>MP4 / MOV。</span></li><li><span>最多 70 个参考输入。</span></li><li><span>图片、视频与音频组合参考。</span></li><li><span>智能时长、视频编辑与延长。</span></li></ul><h3 id=\"section-wan3-0-all-in-one\"><span><span>▍</span></span><strong><span>Wan3.0（ALL-IN-ONE）</span></strong><a class=\"heading-anchor\" href=\"#section-wan3-0-all-in-one\" aria-label=\"链接到本节：▍Wan3.0（ALL-IN-ONE）\">#</a></h3><p><span>也有标准版和高速版，支持多模态参考、文件和网页理解，给企业多一个视频创作选项。</span></p><ul><li><span>最长 30 秒。</span></li><li><span>默认 30 fps。</span></li><li><span>480P / 720P / 1080P。</span></li><li><span>文生视频与首尾帧生视频。</span></li><li><span>四模态全能参考。</span></li><li><span>文件、网页理解与视频编辑。</span></li></ul><p><span><br></span></p><p><span>四款模型在 AI 网关里共用同一套百炼原生提交和查询接口。业务方改个模型名和参数就能用，不用为 HappyWan 或 Wan3.0 分别接一套任务系统。</span></p><p><strong><strong><br></strong></strong></p><p><strong><strong>💡&nbsp;</strong><strong>模型把内容生成出来，网关负责让多个团队、多个账号一起稳定用起来。</strong></strong><span>下面主要聊这件事：调用从个人试验走到多团队、多账号长期运行后，怎么管会比单次能不能调通更重要。</span></p><p><strong><br></strong></p><h2 id=\"section-02-一个账号直连很省事-账号一多就麻烦了\">02 一个账号直连很省事，账号一多就麻烦了<br><a class=\"heading-anchor\" href=\"#section-02-一个账号直连很省事-账号一多就麻烦了\" aria-label=\"链接到本节：02 一个账号直连很省事，账号一多就麻烦了\">#</a></h2><p><span>只有一个工作空间、一把密钥和一个 Demo 时，直接调百炼最省事。但企业通常会按业务线、地域或部门拆账号和工作空间，还得给不同调用方分权限、分提交额度。</span></p><p><span><br></span></p><p><span>这些活如果全交给业务系统自己干，就得同时维护上游账号池、选 Key 规则、调用方权限、限流规则，还要自己记一套“任务 ID 对应哪个账号”的路由表。视频生成还多一层“创建与查询分离”：任务通常沿着&nbsp;</span><code><span>PENDING → RUNNING → SUCCEEDED</span></code><span>&nbsp;流转，也可能进入&nbsp;</span><code><span>FAILED</span></code><span>&nbsp;或&nbsp;</span><code><span>CANCELED</span></code><span>，超过查询有效期后状态可能变为&nbsp;</span><code><span>UNKNOWN</span></code><span>。</span></p><p><strong><span><br></span></strong></p><p><strong><span>多账号环境下的一次视频生成</span></strong></p><ol start=\"1\"><li><strong>统一入口提交：</strong><span>业务只面向同一个 Model API，不直接维护各上游账号。</span></li><li><strong>按规则选源分发：</strong><span>网关按已发布模型、授权和选源规则选出一个可用目标。</span></li><li><strong>保存 task_id：</strong><span>任务进入 PENDING 或 RUNNING，等后续查询。</span></li></ol><p><strong><strong><br></strong></strong></p><p><strong><strong>💡&nbsp;</strong><strong>查询会回到原来的工作空间和 Key。</strong></strong><span>哪怕查询从另一个网关节点或另一个有权限的调用方发起，客户端也不用自己补路由参数。</span>查询找不回原账号，多账号反而更容易出错。<span>创建任务用的是工作空间 A，查询却被分到了工作空间 B，任务 ID 没错也查不到。异步调用不是把请求发出去就完了，后面每一次查询都得找到同一个上游。</span></p><p><em><strong><span><br></span></strong></em></p><h2 id=\"section-03-多账号-分发-额度-ai-网关怎么统一管\">03 多账号、分发、额度，AI 网关怎么统一管<a class=\"heading-anchor\" href=\"#section-03-多账号-分发-额度-ai-网关怎么统一管\" aria-label=\"链接到本节：03 多账号、分发、额度，AI 网关怎么统一管\">#</a></h2><p><span>AI 网关不替代百炼的模型和任务系统。它夹在业务和百炼中间，把各个业务原本要自己搭的账号、分发和额度管理收拢到一个入口。</span></p><h3 id=\"section-1-多工作空间-多账号-多-key-统一管理\"><span><span>▍</span></span><strong><span>1. 多工作空间、多账号、多 Key 统一管理</span></strong><a class=\"heading-anchor\" href=\"#section-1-多工作空间-多账号-多-key-统一管理\" aria-label=\"链接到本节：▍1. 多工作空间、多账号、多 Key 统一管理\">#</a></h3><p><span>一个 API 可以接多个百炼模型源（上游模型接入配置），每个源支持多把 API Key，还能混用不同阿里云主账号的 Key。业务系统只要拿网关地址和下游凭据，上游账号和 Key 都在网关里统一配。</span></p><h3 id=\"section-2-按发布目标分发-业务不用自己搭账号池\"><span><span>▍</span></span><strong><span>2. 按发布目标分发，业务不用自己搭账号池</span></strong><a class=\"heading-anchor\" href=\"#section-2-按发布目标分发-业务不用自己搭账号池\" aria-label=\"链接到本节：▍2. 按发布目标分发，业务不用自己搭账号池\">#</a></h3><p><span>每次提交按已发布模型、授权和选源规则选出一个可用目标。一次提交只走这个目标；结果没返回时网关不会自动重放，省得网络一抖就重复生成、重复扣费。</span></p><h3 id=\"section-3-消费者与组级-rpm-提交额度可以分层分配\"><span><span>▍</span></span><strong><span>3. 消费者与组级 RPM：提交额度可以分层分配</span></strong><a class=\"heading-anchor\" href=\"#section-3-消费者与组级-rpm-提交额度可以分层分配\" aria-label=\"链接到本节：▍3. 消费者与组级 RPM：提交额度可以分层分配\">#</a></h3><p><span>AI 网关专享实例（专享网关）的模型 RPM 可以按模型总量、消费者（调用该 API 的业务方或应用）和组内每一位成员分别设每分钟提交上限，超了返回 429。视频只对任务提交计次，轮询不重复占用提交额度。</span></p><h3 id=\"section-4-异步任务回到原目标-key-调整不影响查询\"><span><span>▍</span></span><strong><span>4. 异步任务回到原目标，Key 调整不影响查询</span></strong><a class=\"heading-anchor\" href=\"#section-4-异步任务回到原目标-key-调整不影响查询\" aria-label=\"链接到本节：▍4. 异步任务回到原目标，Key 调整不影响查询\">#</a></h3><p><span>提交时用的目标会保留 24 小时。后续查询按受理记录回到原来的模型源、工作空间和 Key；中途调整 Key 顺序、新增或改名都不受影响。如果原目标下线，或原 Key 被删除、轮换导致对不上，查询会直接报错，不会换到别的账号。</span></p><h3 id=\"section-5-统一-api-权限与基础访问日志\"><span><span>▍</span></span><strong><span>5. 统一 API 权限与基础访问日志</span></strong><a class=\"heading-anchor\" href=\"#section-5-统一-api-权限与基础访问日志\" aria-label=\"链接到本节：▍5. 统一 API 权限与基础访问日志\">#</a></h3><p><span>提交和查询都走现有 Model API 的权限控制，各记一条基础访问日志，用请求标识就能查路径、状态、耗时和上游报错。日志里不记凭据、素材正文和签名后的结果链接。</span></p><p><span><br></span></p><p><strong><strong>💡&nbsp;</strong><strong>这里的配额只管调用准入和 RPM，不是视频 Token 限额。</strong></strong><span>视频模型不走 TPM（每分钟 Token 数）配置，这次上线也不包括视频费用与用量统计、视频托管、模型切换或失败兜底。成本归集和容灾需要单独设计。</span></p><h3 id=\"section-第一次调通-直接在控制台里完成\"><span><span>▍</span></span><strong><span>第一次调通，直接在控制台里完成</span></strong><a class=\"heading-anchor\" href=\"#section-第一次调通-直接在控制台里完成\" aria-label=\"链接到本节：▍第一次调通，直接在控制台里完成\">#</a></h3><p><span>Playground 里可以直接填原生参数、提交任务、复制任务 ID、轮询、看失败原因和预览视频；切换模型或离开页面会自动停止旧轮询，用真实素材先试一轮比较方便。</span></p><ol start=\"1\"><li><strong>填写参数：</strong><span>选择模型并填写原生创作参数。</span></li><li><strong>提交任务：</strong><span>确认已受理，复制任务 ID。</span></li><li><strong>观察状态：</strong><span>看进度和上游报错。</span></li><li><strong>预览结果：</strong><span>直接播放视频，确认效果后再接业务。</span></li></ol><p><br></p><h2 id=\"section-04-调用示例-用-happywan跑一次完整的视频任务\">04 调用示例：用 HappyWan跑一次完整的视频任务<br><a class=\"heading-anchor\" href=\"#section-04-调用示例-用-happywan跑一次完整的视频任务\" aria-label=\"链接到本节：04 调用示例：用 HappyWan跑一次完整的视频任务\">#</a></h2><p><span>在 AI 网关新版控制台接入视频模型、发布 Model API 后，业务系统只认这个 API 的网关域名就行。下面以&nbsp;</span><code><span>happywan-prime</span></code><span>&nbsp;为例，按百炼原生协议走一遍创建和查询。</span></p><p><span><br></span></p><p><strong><strong>💡&nbsp;</strong><span><strong>示例中的占位符</strong><span>&nbsp;</span></span></strong><code><span>BASE_URL</span><span><span>&nbsp;替换成实际 Model API 地址（示例里是&nbsp;</span></span></code><code><span><a href=\"https://your-model-api.example.com/?spm=a2c6h.13046898.publish-article.16.29f36ffaCk4dIG\" target=\"_blank\" rel=\"noopener noreferrer\">https://your-model-api.example.com</a></span></code><span><span>），</span></span><code><span>$MODEL_API_KEY</span></code><span><span>&nbsp;换成该 API 的下游访问凭据。不要把上游百炼密钥写进客户端或公开代码。</span></span></p><h3 id=\"section-1-创建-happywan-文生视频任务\"><span><span>▍</span></span><strong><span>1. 创建 HappyWan 文生视频任务</span></strong><a class=\"heading-anchor\" href=\"#section-1-创建-happywan-文生视频任务\" aria-label=\"链接到本节：▍1. 创建 HappyWan 文生视频任务\">#</a></h3><p><strong><span>POST&nbsp;</span></strong><code><span>/api/v1/services/aigc/video-generation/video-synthesis</span></code></p><p><br></p><pre><code>BASE_URL=\"https://your-model-api.example.com\"\ncurl --location \"$BASE_URL/api/v1/services/aigc/video-generation/video-synthesis\" \\\n  --header 'Content-Type: application/json' \\\n  --header 'X-DashScope-Async: enable' \\\n  --header \"Authorization: Bearer $MODEL_API_KEY\" \\\n  --data '{\n    \"model\": \"happywan-prime\",\n    \"input\": {\n      \"prompt\": \"一只小猫在月光下的屋顶上奔跑，远处城市霓虹闪烁，电影级画质，流畅运镜。\"\n    },\n    \"parameters\": {\n      \"reference_task_type\": \"auto\",\n      \"resolution\": \"720P\",\n      \"ratio\": \"16:9\",\n      \"duration\": 5,\n      \"audio\": true\n    }\n  }'</code></pre><p><code><span>X-DashScope-Async: enable</span></code><span>&nbsp;是必要请求头。换成 Wan3.0 时模型名改成&nbsp;</span><code><span>wan3.0-video</span></code><span>&nbsp;或&nbsp;</span><code><span>wan3.0-video-prime</span></code><span>，参数也跟着对应文档调整——HappyWan 最长 45 秒，Wan3.0 最长 30 秒，别套错。</span></p><h3 id=\"section-2-保存任务-id-按任务-id-查询\"><span><span>▍</span></span><strong><span>2. 保存任务 ID，按任务 ID 查询</span></strong><a class=\"heading-anchor\" href=\"#section-2-保存任务-id-按任务-id-查询\" aria-label=\"链接到本节：▍2. 保存任务 ID，按任务 ID 查询\">#</a></h3><p><span>创建成功只代表任务已受理。响应里会有&nbsp;</span><code><span>task_status</span></code><span>、</span><code><span>output.task_id</span></code><span>&nbsp;和&nbsp;</span><code><span>request_id</span></code><span>：把&nbsp;</span><code><span>output.task_id</span></code><span>&nbsp;存下来，</span><code><span>request_id</span></code><span>&nbsp;留给日志排查用；受理结果没拿准的时候，别急着重新创建任务。</span></p><p><span><br></span></p><p><strong><span>GET</span> </strong><code><span>/api/v1/tasks/{task_id}</span></code></p><p><br></p><pre><code>curl --request GET \\\n  --url \"$BASE_URL/api/v1/tasks/0385dc79-5ff8-4d82-bcb6-xxxxxx\" \\\n  --header \"Authorization: Bearer $MODEL_API_KEY\"</code></pre><p><span><br></span></p><p><span>AI 网关会根据受理记录找回原来的工作空间和 Key。这样多账号企业就不用自己再维护“任务 ID 对应哪个上游账号”的路由表了。</span></p><h3 id=\"section-3-成功后读取视频与生成信息\"><span><span>▍</span></span><strong><span>3. 成功后读取视频与生成信息</span></strong><a class=\"heading-anchor\" href=\"#section-3-成功后读取视频与生成信息\" aria-label=\"链接到本节：▍3. 成功后读取视频与生成信息\">#</a></h3><p><span>任务成功响应（关键字段节选）：</span></p><p><br></p><pre><code>{\n  \"output\": {\n    \"task_id\": \"0385dc79-5ff8-4d82-bcb6-xxxxxx\",\n    \"task_status\": \"SUCCEEDED\",\n    \"video_url\": \"https://example.com/generated-video.mp4\"\n  },\n  \"usage\": {\n    \"video_count\": 1,\n    \"duration\": 5.0,\n    \"fps\": 24,\n    \"ratio\": \"16:9\",\n    \"output_format\": \"mp4\"\n  },\n  \"request_id\": \"78c9b768-0285-996c-b682-xxxxxx\"\n}</code></pre><p><span>以上字段以实际返回为准。HappyWan 还可能按参数返回&nbsp;</span><code><span>last_frame_url</span></code><span>；Wan3.0 Prime 任务会用&nbsp;</span><code><span>usage.served_model</span></code><span>&nbsp;说明实际提供服务的模型。</span></p><p><span><strong><span><br></span></strong></span></p><h2 id=\"section-05-上线前-先把账号-额度-权限和任务生命周期理清楚\">05 上线前，先把账号、额度、权限和任务生命周期理清楚<br><a class=\"heading-anchor\" href=\"#section-05-上线前-先把账号-额度-权限和任务生命周期理清楚\" aria-label=\"链接到本节：05 上线前，先把账号、额度、权限和任务生命周期理清楚\">#</a></h2><h2 id=\"section-模型源-工作空间和消费者按业务边界划分-别让各业务各自维护上游-key-用统一的模型源和-api-权限说清楚-谁能调-能调什么-走哪个上游\"><li>模型源、工作空间和消费者按业务边界划分：别让各业务各自维护上游 Key，用统一的模型源和 API 权限说清楚“谁能调、能调什么、走哪个上游”。</li><a class=\"heading-anchor\" href=\"#section-模型源-工作空间和消费者按业务边界划分-别让各业务各自维护上游-key-用统一的模型源和-api-权限说清楚-谁能调-能调什么-走哪个上游\" aria-label=\"链接到本节：模型源、工作空间和消费者按业务边界划分：别让各业务各自维护上游 Key，用统一的模型源和 API 权限说清楚“谁能调、能调什么、走哪个上游”。\">#</a></h2><ul><li><strong>提交 RPM 分三层配置：</strong>模型总量、消费者、组内成员：先定整体容量，再分给消费者和组内成员。轮询不计提交次数，但查询频率也要控制：建议约 15 秒一次并设整体超时；百炼查询接口默认 RPS 上限是 20，要更高频的通知可以评估异步任务回调。</li><li><strong>查询权限跟着 API 走，不跟提交人走：</strong>只要有这个 API 的访问权、又拿到了 task_id，就能查结果，不一定是原提交人。任务 ID 能定位到结果，按敏感信息管理比较稳妥。</li><li><strong>删除或轮换上游 Key 前，先处理在途任务：</strong>原目标下线，或原 Key 被删、被换掉之后，任务可能就找不回来了；这时查询会直接报错，网关不会换别的账号重试。</li><li><strong>24 小时内查完，把结果转存到自己的存储：</strong>任务查询期、网关里的任务关联和结果链接都有时效，成功后最好马上把视频转存到自己的持久化存储。日志留 request_id、task_id、模型名和关键状态就行；提示词、素材和带签名的视频 URL 按公司的数据规范处理。</li></ul><p><strong><span><br></span></strong></p><p><strong><span>💡&nbsp;</span><span>移除最后一个视频模型前，先收尾在途任务。</span></strong><span>最后一个视频模型移除并发布后，配套查询入口会关掉，在途任务就没法再通过这个 API 查了。模型接入、上游 Key 和 API 配置调整，尽量放在同一个变更窗口里一次做完。</span></p><p><strong><br></strong></p><h2 id=\"section-06-什么时候直接调用百炼-什么时候选择-ai-网关\">06 什么时候直接调用百炼，什么时候选择 AI 网关？<br><a class=\"heading-anchor\" href=\"#section-06-什么时候直接调用百炼-什么时候选择-ai-网关\" aria-label=\"链接到本节：06 什么时候直接调用百炼，什么时候选择 AI 网关？\">#</a></h2><p><span>两种方式不冲突：直接调链路更短，AI 网关胜在统一管理。怎么选，主要看你是不是已经有多账号、多调用方，而且准备长期跑。</span></p><p><span><br></span></p><h3 id=\"section-直接调用百炼\"><span><span>▍</span></span><strong><span>直接调用百炼</span></strong><a class=\"heading-anchor\" href=\"#section-直接调用百炼\" aria-label=\"链接到本节：▍直接调用百炼\">#</a></h3><p><span>场景简单、想快点跑通一次验证，直接调百炼就行。</span></p><ul><li><span>只有一个工作空间和少量上游 Key。</span></li><li><span>没有统一分发和消费者配额的需求。</span></li><li><span>业务方能自己管任务 ID 和上游账号。</span></li><li><span>主要用于验证模型效果或小规模调用。</span></li></ul><h3 id=\"section-通过-ai-网关\"><span><span>▍</span></span><strong><span>通过 AI 网关</span></strong><a class=\"heading-anchor\" href=\"#section-通过-ai-网关\" aria-label=\"链接到本节：▍通过 AI 网关\">#</a></h3><p><span>账号和团队多、要统一入口、分发和额度管理，就更适合走 AI 网关。</span></p><ul><li><span>有多个工作空间、云主账号或上游 Key。</span></li><li><span>要按模型、消费者和组成员分配 RPM。</span></li><li><span>希望异步查询自动回到原任务目标。</span></li><li><span>需要统一的 API 认证、基础日志和在线调试。</span></li></ul><p><span><br></span></p><p><span>💡&nbsp;</span><span>一个账号做一次验证，</span><strong><span>直连足够</span></strong><span>；多个账号长期运行，要做统一分发和精细额度，</span><strong><span>AI 网关更合适</span></strong><span>。</span></p><p><span><br></span></p><p><span>HappyWan 和 Wan3.0 的模型仍由百炼提供，任务和结果也还在百炼。AI 网关处理的是接入之后的事：账号怎么组织、请求怎么分发、权限和额度怎么分，以及异步任务怎么找回原来的账号。</span></p><p><strong><br></strong></p><p><strong>参考资料：</strong></p><p><span><span>[1]&nbsp;</span></span><span>阿里云百炼：HappyWan 视频生成 API 参考</span></p><p><em><a href=\"https://docs.bailian.console.aliyun.com/zh/model-studio/happywan-video-generation-api-reference?spm=a2c6h.13046898.publish-article.17.29f36ffaCk4dIG\" target=\"_blank\" rel=\"noopener noreferrer\">https://docs.bailian.console.aliyun.com/zh/model-studio/happywan-video-generation-api-reference</a></em></p><p><span><span>[2]&nbsp;</span></span><span>阿里云百炼：万相 3.0 视频生成 API 参考</span></p><p><em><a href=\"https://docs.bailian.console.aliyun.com/zh/model-studio/wan3-video-generation-api-reference?spm=a2c6h.13046898.publish-article.18.29f36ffaCk4dIG\" target=\"_blank\" rel=\"noopener noreferrer\">https://docs.bailian.console.aliyun.com/zh/model-studio/wan3-video-generation-api-reference</a></em></p>",
+    "headings": [
+      {
+        "id": "section-01-happywan-最长-45-秒-一个入口覆盖多种视频创作",
+        "level": 2,
+        "text": "01 HappyWan：最长 45 秒，一个入口覆盖多种视频创作"
+      },
+      {
+        "id": "section-happywan-longer-story",
+        "level": 3,
+        "text": "▍HappyWan（LONGER STORY）"
+      },
+      {
+        "id": "section-wan3-0-all-in-one",
+        "level": 3,
+        "text": "▍Wan3.0（ALL-IN-ONE）"
+      },
+      {
+        "id": "section-02-一个账号直连很省事-账号一多就麻烦了",
+        "level": 2,
+        "text": "02 一个账号直连很省事，账号一多就麻烦了"
+      },
+      {
+        "id": "section-03-多账号-分发-额度-ai-网关怎么统一管",
+        "level": 2,
+        "text": "03 多账号、分发、额度，AI 网关怎么统一管"
+      },
+      {
+        "id": "section-1-多工作空间-多账号-多-key-统一管理",
+        "level": 3,
+        "text": "▍1. 多工作空间、多账号、多 Key 统一管理"
+      },
+      {
+        "id": "section-2-按发布目标分发-业务不用自己搭账号池",
+        "level": 3,
+        "text": "▍2. 按发布目标分发，业务不用自己搭账号池"
+      },
+      {
+        "id": "section-3-消费者与组级-rpm-提交额度可以分层分配",
+        "level": 3,
+        "text": "▍3. 消费者与组级 RPM：提交额度可以分层分配"
+      },
+      {
+        "id": "section-4-异步任务回到原目标-key-调整不影响查询",
+        "level": 3,
+        "text": "▍4. 异步任务回到原目标，Key 调整不影响查询"
+      },
+      {
+        "id": "section-5-统一-api-权限与基础访问日志",
+        "level": 3,
+        "text": "▍5. 统一 API 权限与基础访问日志"
+      },
+      {
+        "id": "section-第一次调通-直接在控制台里完成",
+        "level": 3,
+        "text": "▍第一次调通，直接在控制台里完成"
+      },
+      {
+        "id": "section-04-调用示例-用-happywan跑一次完整的视频任务",
+        "level": 2,
+        "text": "04 调用示例：用 HappyWan跑一次完整的视频任务"
+      },
+      {
+        "id": "section-1-创建-happywan-文生视频任务",
+        "level": 3,
+        "text": "▍1. 创建 HappyWan 文生视频任务"
+      },
+      {
+        "id": "section-2-保存任务-id-按任务-id-查询",
+        "level": 3,
+        "text": "▍2. 保存任务 ID，按任务 ID 查询"
+      },
+      {
+        "id": "section-3-成功后读取视频与生成信息",
+        "level": 3,
+        "text": "▍3. 成功后读取视频与生成信息"
+      },
+      {
+        "id": "section-05-上线前-先把账号-额度-权限和任务生命周期理清楚",
+        "level": 2,
+        "text": "05 上线前，先把账号、额度、权限和任务生命周期理清楚"
+      },
+      {
+        "id": "section-模型源-工作空间和消费者按业务边界划分-别让各业务各自维护上游-key-用统一的模型源和-api-权限说清楚-谁能调-能调什么-走哪个上游",
+        "level": 2,
+        "text": "模型源、工作空间和消费者按业务边界划分：别让各业务各自维护上游 Key，用统一的模型源和 API 权限说清楚“谁能调、能调什么、走哪个上游”。"
+      },
+      {
+        "id": "section-06-什么时候直接调用百炼-什么时候选择-ai-网关",
+        "level": 2,
+        "text": "06 什么时候直接调用百炼，什么时候选择 AI 网关？"
+      },
+      {
+        "id": "section-直接调用百炼",
+        "level": 3,
+        "text": "▍直接调用百炼"
+      },
+      {
+        "id": "section-通过-ai-网关",
+        "level": 3,
+        "text": "▍通过 AI 网关"
+      }
+    ],
+    "textLength": 5631,
+    "readingMinutes": 13,
+    "sourceId": "aliyun-apphub",
+    "sourceUrl": "https://developer.aliyun.com/article/1800309",
+    "ruleId": "aliyun-lake",
+    "ruleVersion": "2",
+    "engineVersion": "radar-reader-2",
+    "contentHash": "1a38c174fe2e90b5713ad92dedfb869d668788023cdc707eb343a739f829fb93",
+    "fetchedAt": "2026-12-16T12:24:21.840Z",
+    "checkedAt": "2026-12-16T12:24:21.840Z",
+    "nextRetryAt": "2027-01-15T12:24:21.840Z",
+    "warnings": []
+  }
+}
