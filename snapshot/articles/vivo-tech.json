@@ -20,7 +20,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-16T12:24:21.191Z"
+        "classifiedAt": "2026-12-17T07:19:13.026Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -60,7 +60,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-16T12:24:21.191Z"
+        "classifiedAt": "2026-12-17T07:19:13.026Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -100,7 +100,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-16T12:24:21.191Z"
+        "classifiedAt": "2026-12-17T07:19:13.026Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -140,7 +140,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-16T12:24:21.191Z"
+        "classifiedAt": "2026-12-17T07:19:13.026Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -180,7 +180,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-16T12:24:21.191Z"
+        "classifiedAt": "2026-12-17T07:19:13.026Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -220,7 +220,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-16T12:24:21.191Z"
+        "classifiedAt": "2026-12-17T07:19:13.026Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -260,7 +260,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-16T12:24:21.191Z"
+        "classifiedAt": "2026-12-17T07:19:13.026Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -300,7 +300,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-16T12:24:21.191Z"
+        "classifiedAt": "2026-12-17T07:19:13.026Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -340,7 +340,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-16T12:24:21.191Z"
+        "classifiedAt": "2026-12-17T07:19:13.026Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -380,7 +380,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-16T12:24:21.191Z"
+        "classifiedAt": "2026-12-17T07:19:13.026Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -420,7 +420,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-16T12:24:21.191Z"
+        "classifiedAt": "2026-12-17T07:19:13.026Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -460,7 +460,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-16T12:24:21.191Z"
+        "classifiedAt": "2026-12-17T07:19:13.026Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -500,7 +500,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-16T12:24:21.191Z"
+        "classifiedAt": "2026-12-17T07:19:13.026Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -522,6 +522,46 @@
       "duplicateCandidates": []
     },
     {
+      "id": "616b7285c4a28bbacbeb",
+      "publisherId": "vivo-tech",
+      "companyId": "vivo",
+      "contentType": "blog",
+      "title": "uni-app 2.x 接入微信 AI 能力尝鲜",
+      "canonicalUrl": "https://blog.csdn.net/vivo_tech/article/details/172619491",
+      "author": "vivo_tech",
+      "description": "本文基于 uni-app 2.x + Vue 2 技术栈的实际接入经验整理，官方文档目前主要以原生小程序示例为主，uni-app 2.x 的接入资料较少，文中提供了可直接运行的代码、踩坑说明和落地方案，按照步骤操作即可完成接入。",
+      "publishedAt": "2026-12-17T02:46:00.000Z",
+      "discoveredAt": "2026-12-17T07:19:05.958Z",
+      "updatedAt": "2026-12-17T07:19:05.958Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-17T07:19:13.026Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "vivo-csdn",
+          "externalId": "https://blog.csdn.net/vivo_tech/article/details/172619491",
+          "url": "https://blog.csdn.net/vivo_tech/article/details/172619491",
+          "listingHash": "d20119204d9d1790a6050b599db07b2f8bcbbbe893c2668bbd9be40c51f14517"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "unmarked",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "标题摘要未命中试运行标记规则；不代表全文已经审查。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
       "id": "627ba44491d424c18653",
       "publisherId": "vivo-tech",
       "companyId": "vivo",
@@ -540,7 +580,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-16T12:24:21.191Z"
+        "classifiedAt": "2026-12-17T07:19:13.026Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -580,7 +620,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-16T12:24:21.191Z"
+        "classifiedAt": "2026-12-17T07:19:13.026Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -620,7 +660,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-16T12:24:21.191Z"
+        "classifiedAt": "2026-12-17T07:19:13.026Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -660,7 +700,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-16T12:24:21.191Z"
+        "classifiedAt": "2026-12-17T07:19:13.026Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -700,7 +740,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-16T12:24:21.191Z"
+        "classifiedAt": "2026-12-17T07:19:13.026Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -740,7 +780,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-16T12:24:21.191Z"
+        "classifiedAt": "2026-12-17T07:19:13.026Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -780,7 +820,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-16T12:24:21.191Z"
+        "classifiedAt": "2026-12-17T07:19:13.026Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -820,7 +860,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-16T12:24:21.191Z"
+        "classifiedAt": "2026-12-17T07:19:13.026Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -860,7 +900,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-16T12:24:21.191Z"
+        "classifiedAt": "2026-12-17T07:19:13.026Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -900,7 +940,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-16T12:24:21.191Z"
+        "classifiedAt": "2026-12-17T07:19:13.026Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -940,7 +980,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-16T12:24:21.191Z"
+        "classifiedAt": "2026-12-17T07:19:13.026Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -980,7 +1020,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-16T12:24:21.191Z"
+        "classifiedAt": "2026-12-17T07:19:13.026Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -1020,7 +1060,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-16T12:24:21.191Z"
+        "classifiedAt": "2026-12-17T07:19:13.026Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -1060,7 +1100,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-16T12:24:21.191Z"
+        "classifiedAt": "2026-12-17T07:19:13.026Z"
       },
       "advertorial": {
         "status": "unmarked",

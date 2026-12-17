@@ -2,15 +2,33 @@
   "schemaVersion": 1,
   "version": "static-screen-1",
   "mode": "enforce",
-  "generatedAt": "2026-12-16T12:24:23.662Z",
+  "generatedAt": "2026-12-17T07:19:26.193Z",
   "stats": {
-    "total": 555,
-    "keep": 339,
+    "total": 558,
+    "keep": 342,
     "borderline": 56,
     "drop": 160,
     "overridden": 0
   },
   "byCompany": {
+    "dewu": {
+      "total": 27,
+      "keep": 24,
+      "borderline": 0,
+      "drop": 3
+    },
+    "vivo": {
+      "total": 28,
+      "keep": 15,
+      "borderline": 4,
+      "drop": 9
+    },
+    "emqx": {
+      "total": 52,
+      "keep": 22,
+      "borderline": 5,
+      "drop": 25
+    },
     "tencent": {
       "total": 45,
       "keep": 28,
@@ -47,29 +65,11 @@
       "borderline": 2,
       "drop": 8
     },
-    "dewu": {
-      "total": 26,
-      "keep": 23,
-      "borderline": 0,
-      "drop": 3
-    },
-    "vivo": {
-      "total": 27,
-      "keep": 14,
-      "borderline": 4,
-      "drop": 9
-    },
     "meituan": {
       "total": 17,
       "keep": 14,
       "borderline": 1,
       "drop": 2
-    },
-    "emqx": {
-      "total": 51,
-      "keep": 21,
-      "borderline": 5,
-      "drop": 25
     },
     "jd": {
       "total": 16,
@@ -91,7 +91,7 @@
     }
   },
   "byReason": {
-    "keep:符合 AI 工程落地实践": 339,
+    "keep:符合 AI 工程落地实践": 342,
     "borderline:处于边界区间，建议人工或增量复核": 56,
     "hard-event": 11,
     "drop:AI 工程相关性不足": 112,
@@ -104,6 +104,158 @@
     "hard-promo": 1
   },
   "entries": [
+    {
+      "id": "78263d3508de1721ae35",
+      "companyId": "dewu",
+      "publisherId": "dewu-tech",
+      "title": "AI Agent 上下文越聊越长？我给 Agent 腾出了 4 万 Token｜得物技术",
+      "canonicalUrl": "https://developer.cloud.tencent.com/article/2813677",
+      "publishedAt": "2026-12-17T05:43:58.000Z",
+      "effectiveDecision": "keep",
+      "result": {
+        "decision": "keep",
+        "gate": null,
+        "reason": "符合 AI 工程落地实践（高相关 + 有工程深度 + 低水文）",
+        "basis": "full-body",
+        "scores": {
+          "aiRelevance": 100,
+          "engineeringDepth": 65,
+          "fluffPenalty": 0
+        },
+        "metrics": {
+          "textLength": 4203,
+          "headingCount": 13,
+          "preCount": 0,
+          "codeChars": 0,
+          "tableCount": 0,
+          "imgCount": 5,
+          "bodyStatus": "ready"
+        },
+        "evidence": [
+          {
+            "zone": "ai",
+            "text": "AI 工程信号: Agent, Token, 知识工程, MCP, Prompt"
+          },
+          {
+            "zone": "depth",
+            "text": "全量"
+          },
+          {
+            "zone": "depth",
+            "text": "痛点"
+          },
+          {
+            "zone": "depth",
+            "text": "代码"
+          },
+          {
+            "zone": "metric",
+            "text": "延迟平均只有 4.65 毫秒"
+          }
+        ],
+        "version": "static-screen-1"
+      }
+    },
+    {
+      "id": "616b7285c4a28bbacbeb",
+      "companyId": "vivo",
+      "publisherId": "vivo-tech",
+      "title": "uni-app 2.x 接入微信 AI 能力尝鲜",
+      "canonicalUrl": "https://blog.csdn.net/vivo_tech/article/details/172619491",
+      "publishedAt": "2026-12-17T02:46:00.000Z",
+      "effectiveDecision": "keep",
+      "result": {
+        "decision": "keep",
+        "gate": null,
+        "reason": "符合 AI 工程落地实践（高相关 + 有工程深度 + 低水文）",
+        "basis": "full-body",
+        "scores": {
+          "aiRelevance": 74,
+          "engineeringDepth": 73,
+          "fluffPenalty": 0
+        },
+        "metrics": {
+          "textLength": 16997,
+          "headingCount": 28,
+          "preCount": 19,
+          "codeChars": 10214,
+          "tableCount": 0,
+          "imgCount": 14,
+          "bodyStatus": "ready"
+        },
+        "evidence": [
+          {
+            "zone": "ai",
+            "text": "AI 工程信号: Agent, MCP, Token, LLM"
+          },
+          {
+            "zone": "depth",
+            "text": "团队"
+          },
+          {
+            "zone": "depth",
+            "text": "踩坑"
+          },
+          {
+            "zone": "depth",
+            "text": "示例"
+          }
+        ],
+        "version": "static-screen-1"
+      }
+    },
+    {
+      "id": "88166540a9a97ee8443e",
+      "companyId": "emqx",
+      "publisherId": "emqx-official",
+      "title": "对话即配置：用 Device Agent 将设备上云从数周压缩到分钟级",
+      "canonicalUrl": "https://www.emqx.com/zh/blog/device-agent-conversational-configuration",
+      "publishedAt": "2026-12-16T16:00:00.000Z",
+      "effectiveDecision": "keep",
+      "result": {
+        "decision": "keep",
+        "gate": null,
+        "reason": "符合 AI 工程落地实践（高相关 + 有工程深度 + 低水文）",
+        "basis": "full-body",
+        "scores": {
+          "aiRelevance": 86,
+          "engineeringDepth": 56,
+          "fluffPenalty": 0
+        },
+        "metrics": {
+          "textLength": 3250,
+          "headingCount": 9,
+          "preCount": 0,
+          "codeChars": 0,
+          "tableCount": 0,
+          "imgCount": 7,
+          "bodyStatus": "ready"
+        },
+        "evidence": [
+          {
+            "zone": "ai",
+            "text": "AI 工程信号: Agent, 智能体, 工作流, 大模型"
+          },
+          {
+            "zone": "depth",
+            "text": "基于成熟的工业数据架构"
+          },
+          {
+            "zone": "depth",
+            "text": "全量"
+          },
+          {
+            "zone": "depth",
+            "text": "挑战"
+          },
+          {
+            "zone": "depth",
+            "text": "配置"
+          }
+        ],
+        "version": "static-screen-1"
+      }
+    },
     {
       "id": "7a43ef10181074417305",
       "companyId": "tencent",
