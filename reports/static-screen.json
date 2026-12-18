@@ -2,15 +2,27 @@
   "schemaVersion": 1,
   "version": "static-screen-1",
   "mode": "enforce",
-  "generatedAt": "2026-12-17T07:19:26.193Z",
+  "generatedAt": "2026-12-18T06:36:20.173Z",
   "stats": {
-    "total": 558,
-    "keep": 342,
-    "borderline": 56,
+    "total": 560,
+    "keep": 343,
+    "borderline": 57,
     "drop": 160,
     "overridden": 0
   },
   "byCompany": {
+    "bytedance": {
+      "total": 31,
+      "keep": 12,
+      "borderline": 7,
+      "drop": 12
+    },
+    "bilibili": {
+      "total": 21,
+      "keep": 16,
+      "borderline": 2,
+      "drop": 3
+    },
     "dewu": {
       "total": 27,
       "keep": 24,
@@ -47,12 +59,6 @@
       "borderline": 7,
       "drop": 31
     },
-    "bytedance": {
-      "total": 30,
-      "keep": 12,
-      "borderline": 6,
-      "drop": 12
-    },
     "zilliz": {
       "total": 53,
       "keep": 42,
@@ -77,12 +83,6 @@
       "borderline": 2,
       "drop": 3
     },
-    "bilibili": {
-      "total": 20,
-      "keep": 15,
-      "borderline": 2,
-      "drop": 3
-    },
     "ant": {
       "total": 20,
       "keep": 15,
@@ -91,8 +91,8 @@
     }
   },
   "byReason": {
-    "keep:符合 AI 工程落地实践": 342,
-    "borderline:处于边界区间，建议人工或增量复核": 56,
+    "borderline:处于边界区间，建议人工或增量复核": 57,
+    "keep:符合 AI 工程落地实践": 343,
     "hard-event": 11,
     "drop:AI 工程相关性不足": 112,
     "drop:工程实操深度不足": 9,
@@ -104,6 +104,106 @@
     "hard-promo": 1
   },
   "entries": [
+    {
+      "id": "c74717bfe4ab41da3b38",
+      "companyId": "bytedance",
+      "publisherId": "bytedance-official",
+      "title": "梁汝波：坚定投入AI，把模型能力转化为客户的创造力",
+      "canonicalUrl": "https://www.toutiao.com/article/7720498173529031206",
+      "publishedAt": "2026-12-18T04:36:08.000Z",
+      "effectiveDecision": "borderline",
+      "result": {
+        "decision": "borderline",
+        "gate": null,
+        "reason": "处于边界区间，建议人工或增量复核",
+        "basis": "full-body",
+        "scores": {
+          "aiRelevance": 57,
+          "engineeringDepth": 49,
+          "fluffPenalty": 0
+        },
+        "metrics": {
+          "textLength": 3658,
+          "headingCount": 0,
+          "preCount": 0,
+          "codeChars": 0,
+          "tableCount": 0,
+          "imgCount": 4,
+          "bodyStatus": "ready"
+        },
+        "evidence": [
+          {
+            "zone": "ai",
+            "text": "AI 工程信号: Agent, 智能体, 工作流, 护栏, Token"
+          },
+          {
+            "zone": "depth",
+            "text": "我们"
+          },
+          {
+            "zone": "depth",
+            "text": "挑战"
+          },
+          {
+            "zone": "depth",
+            "text": "代码"
+          }
+        ],
+        "version": "static-screen-1"
+      }
+    },
+    {
+      "id": "e5fb9649e94781cd00df",
+      "companyId": "bilibili",
+      "publisherId": "bilibili-official",
+      "title": "B站 X 昇腾：为多语言情感语音模型 IndexTTS 2.5 训练提效",
+      "canonicalUrl": "https://blog.csdn.net/bilibili_TC/article/details/172630882",
+      "publishedAt": "2026-12-18T04:00:00.000Z",
+      "effectiveDecision": "keep",
+      "result": {
+        "decision": "keep",
+        "gate": null,
+        "reason": "符合 AI 工程落地实践（高相关 + 有工程深度 + 低水文）",
+        "basis": "full-body",
+        "scores": {
+          "aiRelevance": 75,
+          "engineeringDepth": 79,
+          "fluffPenalty": 0
+        },
+        "metrics": {
+          "textLength": 6986,
+          "headingCount": 14,
+          "preCount": 0,
+          "codeChars": 0,
+          "tableCount": 0,
+          "imgCount": 24,
+          "bodyStatus": "ready"
+        },
+        "evidence": [
+          {
+            "zone": "ai",
+            "text": "AI 工程信号: Embedding, GRPO, Token, NPU"
+          },
+          {
+            "zone": "depth",
+            "text": "我们"
+          },
+          {
+            "zone": "depth",
+            "text": "瓶颈"
+          },
+          {
+            "zone": "depth",
+            "text": "代码"
+          },
+          {
+            "zone": "metric",
+            "text": "吞吐提升 8%"
+          }
+        ],
+        "version": "static-screen-1"
+      }
+    },
     {
       "id": "78263d3508de1721ae35",
       "companyId": "dewu",

@@ -1,6 +1,6 @@
 ## 纯静态筛选报告（enforce · static-screen-1）
 
-总计 **558** 篇：`keep` **342**（61.3%） · `borderline` **56**（10.0%） · `drop` **160**（28.7%）
+总计 **560** 篇：`keep` **343**（61.3%） · `borderline` **57**（10.2%） · `drop` **160**（28.6%）
 
 | 公司 | 总数 | keep | borderline | drop | 留存率 |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -9,11 +9,11 @@
 | emqx | 52 | 22 | 5 | 25 | 42.3% |
 | juicefs | 52 | 14 | 7 | 31 | 26.9% |
 | tencent | 45 | 28 | 6 | 11 | 62.2% |
-| bytedance | 30 | 12 | 6 | 12 | 40.0% |
+| bytedance | 31 | 12 | 7 | 12 | 38.7% |
 | baidu | 30 | 20 | 2 | 8 | 66.7% |
 | vivo | 28 | 15 | 4 | 9 | 53.6% |
 | dewu | 27 | 24 | 0 | 3 | 88.9% |
-| bilibili | 20 | 15 | 2 | 3 | 75.0% |
+| bilibili | 21 | 16 | 2 | 3 | 76.2% |
 | ant | 20 | 15 | 1 | 4 | 75.0% |
 | meituan | 17 | 14 | 1 | 2 | 82.4% |
 | jd | 16 | 11 | 2 | 3 | 68.8% |
@@ -22,9 +22,9 @@
 
 | 分类 / 原因 | 数量 |
 | --- | ---: |
-| keep:符合 AI 工程落地实践 | 342 |
+| keep:符合 AI 工程落地实践 | 343 |
 | drop:AI 工程相关性不足 | 112 |
-| borderline:处于边界区间，建议人工或增量复核 | 56 |
+| borderline:处于边界区间，建议人工或增量复核 | 57 |
 | hard-thin-body | 15 |
 | hard-event | 11 |
 | drop:工程实操深度不足 | 9 |
@@ -34,10 +34,11 @@
 | hard-explainer | 1 |
 | hard-promo | 1 |
 
-### 边界待复核文章（borderline · 56 篇）
+### 边界待复核文章（borderline · 57 篇）
 
 | 公司 | 标题 | ai / depth / fluff | 原因 |
 | --- | --- | --- | --- |
+| bytedance | [梁汝波：坚定投入AI，把模型能力转化为客户的创造力](https://www.toutiao.com/article/7720498173529031206) | 57 / 49 / 0 | 处于边界区间，建议人工或增量复核 |
 | juicefs | [从“就近读”到“异地写”：JuiceFS 在多云 AI 训推中的实践](https://juicefs.com/zh-cn/blog/solutions/multi-cloud-ai-training-inference-with-juicefs) | 38 / 62 / 0 | 处于边界区间，建议人工或增量复核 |
 | zilliz | [多少做电商检索的开发者，其实根本不会用向量数据库？](https://zilliz.com.cn/blog/ecommerce-search-vector-database) | 43 / 78 / 0 | 处于边界区间，建议人工或增量复核 |
 | tencent | [Hy3D PolyGen 3.0 上线，一键直出美术级低模](https://news.qq.com/rain/a/20261209A0BID200) | 36 / 42 / 0 | 处于边界区间，建议人工或增量复核 |
