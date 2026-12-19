@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "body": {
+    "articleId": "445972929f2a6bc20acb",
+    "status": "unavailable",
+    "html": "",
+    "headings": [],
+    "textLength": 0,
+    "readingMinutes": 0,
+    "sourceId": "aliyun-apphub",
+    "sourceUrl": "https://developer.aliyun.com/article/1801491",
+    "engineVersion": "radar-reader-2",
+    "checkedAt": "2026-12-19T06:12:03.488Z",
+    "nextRetryAt": "2026-12-26T06:12:03.488Z",
+    "error": "No body matched parser rule: aliyun",
+    "warnings": []
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "body": {
+    "articleId": "d112864664ca795b4e74",
+    "status": "ready",
+    "html": "<p>任何一套跑在生产环境的 Milvus 集群，只要稳定运行半年以上，离线数据分析与批量数据治理几乎都会成为绕不开的需求。</p>\n<p>比如多租户 SaaS 场景里，头部客户数据量会率先突破百万乃至千万级，需要拆分独立 Collection 做物理隔离；早期为了快速上线，按租户、地域拆分的大量小 Collection 后发现占用过多集群资源，需要合并收敛；或是上游业务库与 Milvus 异步双写时间久了出现数据偏差，需要定期全量主键对账，找出已删除却仍能被检索到的脏数据。</p>\n<p>面对这类需求，当前通常有两种做法：</p>\n<p>一种是直接在生产集群编写脚本，通过查询迭代器遍历全 Collection 数据。这种方式不仅耗时动辄数小时，还有可能冲刷在线业务的检索缓存，拉高查询延迟的 P99 指标，直接影响线上服务稳定性。</p>\n<p>另一种是临时搭建一套 Milvus 集群加载备份数据，专门用于离线处理。但向量索引会占用数百 GB 的内存与算力资源，只为一次离线分析投入这么多资源，工程成本过高。</p>\n<p>官方开源的备份工具 milvus-backup 很适合切出来一份临时只读数据：执行一次备份命令，或是直接复用生产环境已有的定时备份，它就可以在不占用 QueryNode 检索算力的前提下，将某一时刻的集合结构（Schema）元数据与数据文件，固化为对象存储（S3/MinIO）上一份自包含的静态目录。而这份具备时间点一致性的备份数据，天然就是做离线分析的理想数据源。</p>\n<h2 id=\"section-01-milvus-backup-duckdb-reader-正式开源\">01 milvus-backup-duckdb-reader 正式开源<a class=\"heading-anchor\" href=\"#section-01-milvus-backup-duckdb-reader-正式开源\" aria-label=\"链接到本节：01 milvus-backup-duckdb-reader 正式开源\">#</a></h2><p>备份文件已经存放在对象存储上，且底层采用列存格式，很多人会自然想到能不能直接用 DuckDB 读取这些 Parquet 文件。</p>\n<p>答案是不能，Milvus 的底层存储经过多代架构迭代，并非标准的 Iceberg 结构，直接读取会遇到两重障碍。</p>\n<p><strong>第一是文件格式不统一。</strong>Milvus 2.x 版本采用 Binlog 备份格式，每一列数据单独存储为文件，外层封装了私有协议头，标准 Parquet 工具无法直接解析；到了2.6 版本之后又演进为多列混排的列组结构；到 Milvus 3.0，快照（Snapshot）备份格式又切换为多级 Avro Manifest 组织的 Bundle 结构，不同版本的备份格式差异很大。</p>\n<p><strong>第二是数据一致性问题</strong>。Milvus 采用 MVCC（多版本并发控制）机制，数据删除与更新不会直接修改原文件，而是记录在数据段级别的删除日志和集合级别的全局删除记录中。必须按照混合逻辑时间戳（TSO）的顺序回放删除操作 delete_ts &gt; insert_ts，才能得到和在线集群完全一致的可见数据视图；如果直接读取原始文件，会读到大量已删除、已覆盖的历史脏数据。</p>\n<p>为了屏蔽这些底层存储差异，我们开源了<strong>milvus-backup-duckdb-reader</strong>—— 一款 DuckDB 只读扩展。它可以直接读取本地磁盘或 S3/MinIO 上的 Milvus 备份目录，同时兼容 Milvus 2.x 的 Binlog 格式与 3.0 的 Snapshot 格式。</p>\n<p>扩展会在底层自动完成跨版本元数据解析、私有格式解码、多列数据按行号严格对齐，以及按时间戳回放删除记录的全流程。用户不需要启动任何 Milvus 集群，也完全不会影响线上服务，就能直接用标准 SQL 对 Milvus 备份数据做过滤、聚合、跨源关联，或是导出为标准 Parquet 文件。</p>\n<h2 id=\"section-02-快速上手\">02 快速上手<a class=\"heading-anchor\" href=\"#section-02-快速上手\" aria-label=\"链接到本节：02 快速上手\">#</a></h2><p>当前最新的 v0.1.1 预编译扩展基于<strong>DuckDB v2.0.1</strong>构建（提供 macOS Apple Silicon 以及 Linux x86_64 / arm64 二进制，同时兼容 Python duckdb==2.0.1）。</p>\n<p>如果对象存储里已有定期生成的备份目录可直接使用；如果没有，可以先通过 milvus-backup 生成一份指定集合的备份。</p>\n<pre><code class=\"language-sql\">备份全库，或用 <span>--filter 指定需要分析的集合</span>\nmilvus<span>-</span>backup <span>create</span> <span>-</span>n bk_1201 <span>--filter saas_docs</span>\n</code></pre>\n<p>从 GitHub Releases 下载对应平台的扩展文件后，将其重命名为 milvus_backup.duckdb_extension（macOS 浏览器下载需执行一次 xattr -d com.apple.quarantine milvus_backup.duckdb_extension），随后以 duckdb -unsigned 启动，将本地磁盘、AWS S3 或自建 MinIO 上的备份目录作为数据源即可开始分析：</p>\n<pre><code class=\"language-sql\">LOAD <span>'/abs/path/to/milvus_backup.duckdb_extension'</span>;\n<span>-- 连接 S3 / MinIO</span>\nINSTALL httpfs; LOAD httpfs;\n<span>CREATE</span> SECRET (TYPE S3, PROVIDER CREDENTIAL_CHAIN);\n<span>-- 查看数据源中的集合与 Schema</span>\n<span>SELECT</span> collection_name, db_name, fields\n<span>FROM</span> milvus_backup_collections(<span>'s3://milvus-backups/bk_1201'</span>);\n<span>-- 直接用 SQL 抽样查询集合数据</span>\n<span>SELECT</span> <span>*</span> <span>FROM</span> milvus_backup_scan(\n  <span>'s3://milvus-backups/bk_1201'</span>, <span>'saas_docs'</span>\n) LIMIT <span>5</span>;\n</code></pre>\n<p>如果数据存放在自建 MinIO 上，将 PROVIDER CREDENTIAL_CHAIN 替换为显式的 KEY_ID / SECRET，并补齐 ENDPOINT、URL_STYLE 'path' 和 USE_SSL false（例如 CREATE SECRET (TYPE S3, KEY_ID 'minioadmin', SECRET 'minioadmin', ENDPOINT '127.0.0.1:9000', URL_STYLE 'path', USE_SSL false);）其余 SQL 写法完全一致。</p>\n<p>完成环境配置后，下面是三个典型生产场景的落地用法。</p>\n<h2 id=\"section-03-场景一-大租户拆-collection\">03 场景一：大租户拆 Collection<a class=\"heading-anchor\" href=\"#section-03-场景一-大租户拆-collection\" aria-label=\"链接到本节：03 场景一：大租户拆 Collection\">#</a></h2><p>在多租户 SaaS 或企业知识库业务早期，为了快速上线并控制运维成本，最常见的架构是开启 Partition Key（如 tenant_id）让成千上万客户共享同一个 Collection。</p>\n<p>当少数头部客户的数据量单独突破数千万行时，大客户的高并发查询会挤占中小租户的缓存资源。同时，大客户通常也会提出物理隔离、定制索引参数等特殊 SLA 需求。</p>\n<p>借助备份 + DuckDB 的方案，整个拆分过程可以用一条 SQL 闭环完成。在 Milvus 底层，分区键Partition Key本质就是普通标量字段；扩展会把向量类型FloatVector(dim) 直接映射为 DuckDB 的定长浮点数组FLOAT[dim]，导出为 Parquet 时，天然符合 Milvus 批量导入要求的标准LIST 格式。</p>\n<p>利用 DuckDB 的分区写入能力，只需顺序扫描一次备份数据，就能同时完成筛选目标租户、按租户拆分、生成 256MB 标准 Parquet 分片的全部操作。</p>\n<pre><code class=\"language-sql\"><span>COPY</span> (\n  <span>SELECT</span> <span>*</span>\n  <span>FROM</span> milvus_backup_scan(<span>'s3://milvus-backups/bk_1201'</span>, <span>'saas_docs'</span>)\n  <span>WHERE</span> tenant_id <span>IN</span> (<span>'vip_acme'</span>, <span>'vip_globex'</span>)\n) <span>TO</span> <span>'s3://milvus-bucket/import/dedicated/'</span> (\n  FORMAT PARQUET,\n  PARTITION_BY (tenant_id),\n  WRITE_PARTITION_COLUMNS <span>true</span>,\n  FILE_SIZE_BYTES <span>'256MB'</span>\n);\n</code></pre>\n<p>Parquet 文件生成后，可以直接写入目标 Milvus 集群的对象存储桶，无需额外格式转换。调用 pymilvus 的批量导入接口（需安装 pip install \"pymilvus[bulk_writer]\"），DataNode 会直接从对象存储拉取文件完成导入，全程不占用在线写入链路（若集群开启了鉴权，在两个调用中补传 api_key=\"root:Milvus\" 即可）：</p>\n<pre><code class=\"language-python\"><span>from</span> pymilvus.bulk_writer <span>import</span> bulk_import, get_import_progress\nresp = bulk_import(\n    url=<span>\"http://127.0.0.1:19530\"</span>,\n    collection_name=<span>\"docs_vip_acme\"</span>,\n    files=[\n        [<span>\"import/dedicated/tenant_id=vip_acme/data_0.parquet\"</span>],\n    ],\n)\njob_id = resp.json()[<span>\"data\"</span>][<span>\"jobId\"</span>]\n<span>print</span>(get_import_progress(url=<span>\"http://127.0.0.1:19530\"</span>, job_id=job_id).json())\n</code></pre>\n<h2 id=\"section-04-场景二-多个-collection-合并\">04 场景二：多个 Collection 合并<a class=\"heading-anchor\" href=\"#section-04-场景二-多个-collection-合并\" aria-label=\"链接到本节：04 场景二：多个 Collection 合并\">#</a></h2><p>与单 Collection 过大要拆分的需求相反，生产中另一种常见的历史遗留问题是早期集合拆分过细 —— 比如按 租户、按地域或是按月份创建了大量独立集合。</p>\n<p>在 Milvus 架构中，每张 Collection 都拥有独立的消息队列 topic 、独立的 Segment 生命周期等固定开销。一旦实例里的零碎小 Collection 堆积到几万个，topic 数量、元数据等开销就会急剧膨胀；业务端做全局检索时，还得在客户端并发查多个 Collection 再手动归并结果。</p>\n<p>常见的优化方案是把分散的小 Collection 合并为 单个 Collection + 分区键的架构，但 Milvus 本身并没有跨 Collection 合并的内置算子；传统做法只能写脚本在线上拉取再重新写入。</p>\n<p>用 DuckDB 处理就变成了基础的关系型运算：通过 UNION ALL 把多表数据合流，同时补充一列来源标识作为新表的分区键，统一导出为 Parquet 文件。如果旧表之间存在主键冲突，或是目标表开启了自动主键分配，可以直接用 DuckDB 的 EXCLUDE (id) 剔除旧主键列，由 Milvus 导入时统一生成。</p>\n<pre><code class=\"language-sql\"><span>COPY</span> (\n  <span>SELECT</span> <span>*</span> EXCLUDE (id), <span>'us'</span> <span>AS</span> region\n  <span>FROM</span> milvus_backup_scan(<span>'s3://milvus-backups/bk_1201'</span>, <span>'kb_us'</span>)\n  <span>UNION</span> <span>ALL</span>\n  <span>SELECT</span> <span>*</span> EXCLUDE (id), <span>'eu'</span> <span>AS</span> region\n  <span>FROM</span> milvus_backup_scan(<span>'s3://milvus-backups/bk_1201'</span>, <span>'kb_eu'</span>)\n) <span>TO</span> <span>'s3://milvus-bucket/import/kb_global/'</span> (\n  FORMAT PARQUET,\n  FILE_SIZE_BYTES <span>'256MB'</span>\n);\n</code></pre>\n<p>导出完成后，同样通过一次批量导入bulk_import 提交给目标集合，即可完成合 Collection 收敛，不需要维护复杂的抽取合并脚本。</p>\n<h2 id=\"section-05-场景三-业务主库与向量库对账\">05 场景三：业务主库与向量库对账<a class=\"heading-anchor\" href=\"#section-05-场景三-业务主库与向量库对账\" aria-label=\"链接到本节：05 场景三：业务主库与向量库对账\">#</a></h2><p>大多数生产级 RAG 和搜索系统都采用双写架构：用关系型数据库（PostgreSQL/MySQL）存储业务主数据，再通过异步管道（Kafka/Flink）将向量化后的数据同步到 Milvus。只要异步链路出现偶发积压、消费重试乱序或是删除事件丢失，主库和向量库之间就会产生静默的数据不一致。</p>\n<p>其中风险最高的是 “幽灵向量” 问题：上游业务库中已经删除的文档、回收权限的内容或是下架的商品，删除消息没有同步到 Milvus，导致这些本应消失的内容依然能被语义检索召回，可能引发合规风险或客诉；反过来，新增消息漏消费则会导致数据 “已入库却搜不到” 的黑洞问题。</p>\n<p>milvus-backup-duckdb-reader 默认开启删除记录回放，扫描时会自动加载数据段删除日志与全局删除记录，严格按照 Milvus 的 MVCC 语义过滤已删除、已覆盖的旧版本数据，保证扫描得到的主键集合，和在线集群的可见数据视图完全一致。</p>\n<p>再配合列裁剪机制，全程只读取轻量的主键列，完全不访问体积庞大的向量文件，千万行级别的跨源对账，在单机 DuckDB 上几十秒就能完成。</p>\n<pre><code class=\"language-sql\"><span>-- 找出 Milvus 中残留、但上游业务主库已下架或删除的“幽灵主键”</span>\n<span>SELECT</span> m.id <span>AS</span> orphan_id\n<span>FROM</span> milvus_backup_scan(<span>'s3://milvus-backups/bk_today'</span>, <span>'items'</span>) m\nANTI <span>JOIN</span> read_parquet(<span>'s3://biz-dw/active_items_today.parquet'</span>) b\n  <span>ON</span> m.id <span>=</span> b.id;\n</code></pre>\n<p>把这条 SQL 加入每日定时巡检任务，无论是排查应删未删的幽灵向量，还是反向关联找出漏写入向量库的缺失数据，都能在完全不影响线上查询节点的前提下，把隐性的数据不一致问题变成可日常监控的确定性指标。</p>\n<h2 id=\"section-最后\">最后<a class=\"heading-anchor\" href=\"#section-最后\" aria-label=\"链接到本节：最后\">#</a></h2><p>milvus-backup-duckdb-reader 已在 GitHub 开源，https://github.com/zilliztech/milvus-backup-duckdb-reader，目前仍是 beta 的状态。如果这个工具能帮你更高效地完成 Milvus 离线数据处理与分析，欢迎到仓库 Star 支持。</p>\n<p>也欢迎在评论区分享你在 Milvus 离线数据处理中遇到的问题，或者这个工具的 bug，后续的功能规划中，我们会优先考虑大家最需要的能力。</p>\n",
+    "headings": [
+      {
+        "id": "section-01-milvus-backup-duckdb-reader-正式开源",
+        "level": 2,
+        "text": "01 milvus-backup-duckdb-reader 正式开源"
+      },
+      {
+        "id": "section-02-快速上手",
+        "level": 2,
+        "text": "02 快速上手"
+      },
+      {
+        "id": "section-03-场景一-大租户拆-collection",
+        "level": 2,
+        "text": "03 场景一：大租户拆 Collection"
+      },
+      {
+        "id": "section-04-场景二-多个-collection-合并",
+        "level": 2,
+        "text": "04 场景二：多个 Collection 合并"
+      },
+      {
+        "id": "section-05-场景三-业务主库与向量库对账",
+        "level": 2,
+        "text": "05 场景三：业务主库与向量库对账"
+      },
+      {
+        "id": "section-最后",
+        "level": 2,
+        "text": "最后"
+      }
+    ],
+    "textLength": 5787,
+    "readingMinutes": 13,
+    "sourceId": "zilliz-blog",
+    "sourceUrl": "https://zilliz.com.cn/blog/query-milvus-backups-with-duckdb-sql",
+    "ruleId": "zilliz",
+    "ruleVersion": "1",
+    "engineVersion": "radar-reader-2",
+    "contentHash": "c4a0e98dedaa702748ed79e10126a9a9f517c1a71677fde6c0dd4ea1a7b5d722",
+    "fetchedAt": "2026-12-19T06:11:59.219Z",
+    "checkedAt": "2026-12-19T06:11:59.219Z",
+    "nextRetryAt": "2027-01-18T06:11:59.219Z",
+    "warnings": []
+  }
+}

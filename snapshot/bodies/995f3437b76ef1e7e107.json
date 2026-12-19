@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "body": {
+    "articleId": "995f3437b76ef1e7e107",
+    "status": "ready",
+    "html": "<p>批量导入（bulk import）是把离线数据搬进 Milvus 最常用的方式：把 Parquet、JSON 或 NumPy 文件放到对象存储上，提交一个导入任务，Milvus 读文件、分配主键、写成 segment，最后建索引。</p>\n<p>对用户来说，这是一次 API 调用；对我们来说，Milvus 2.x 的以上这条链路（下文称 Import V2）在很长时间里也算够用。</p>\n<p>但随着单次导入的数据量从几 GB 增长到几百 GB，越来越多的用户开始使用 Partition Key 管理多租户和大规模数据，几十、几百个分区成了常态。</p>\n<p>原有的导入机制随之暴露出两个问题：</p>\n<p>一是导入性能对分区数量非常敏感。即使数据总量保持不变，分区越多，导入产生的小 segment 就越多，导入速度也越慢，甚至会出现导入失败的情况。</p>\n<p>二是导入过程中存在大量重复的数据读写，产生大量额外的 I/O 开销。在千万行规模的导入任务中，即使所有源文件已经处理完毕，用户往往还需要等待几分钟，任务才能真正结束。</p>\n<p>导入的工作量按理只和数据量有关，为什么耗时会和分区数挂钩？为什么一份数据要在对象存储上来回搬三四次？这正是我们在 Milvus 3.0 做 Import V3 的原因。</p>\n<p>以下是我们的设计逻辑与实测对比详解。</p>\n<h2 id=\"section-01-批量导入不只是将数据写入数据库\">01 批量导入不只是将数据写入数据库<a class=\"heading-anchor\" href=\"#section-01-批量导入不只是将数据写入数据库\" aria-label=\"链接到本节：01 批量导入不只是将数据写入数据库\">#</a></h2><p>看过 Milvus 架构图的读者都知道，在 Milvus 中，一个 collection 可以包含多个 shard 和 partition。</p>\n<p>Shard 是 Milvus 用于分布式写入的逻辑通道，在内部架构中也称为 vchannel。通过多个 shard，Milvus 可以将写入压力分散到不同的处理通道上，提高并行写入能力。</p>\n<p>Partition 则用于划分 collection 内的数据。例如，在多租户场景中，用户可以将 tenant_id 设置为 Partition Key，由 Milvus 根据该字段值将数据自动分配到不同的物理分区。查询时指定租户 ID，就可以缩小需要搜索的数据范围。</p>\n<p>在物理存储层面，数据在 Milvus 里以 segment 为单位存放：一个 segment 是对象存储上的一组文件，归属于一个 shard 和一个 partition。除此之外，Milvus 还要求每个 segment 内部按主键有序，索引构建和查询都依赖这个顺序。</p>\n<p>然而，用户准备的源文件通常并不满足这些存储要求。同一个 Parquet 文件可能包含属于不同 shard 和 partition 的数据，数据行也未必按照主键排列。反过来，属于同一个 shard 和 partition 的数据，也可能分散在大量不同的源文件中。</p>\n<p>因此，Milvus 的批量导入需要完成三项工作：</p>\n<ul>\n<li>数据分组：根据每行数据所属的 shard 和 partition 重新组织数据。</li>\n<li>数据排序：使每个 segment 内部的数据按照主键有序排列。</li>\n<li>Segment 规划：在满足数据归属要求的前提下，尽可能生成大小合理的 segment，避免产生大量小文件。</li>\n</ul>\n<p>为了便于后续讨论，我们将一个 shard 和 partition 的组合称为一个 bucket（桶）。桶的数量等于 shard 数 × partition 数。</p>\n<p>\n  <span>\n    <img src=\"https://assets.zilliz.com/cms-cn/8_51dfa6ede4.gif\" alt=\"正文图 1\" id=\"article-anchor-2\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：正文图 1\">\n    <span>正文图 1</span>\n  </span>\n</p>\n<p>熟悉 MapReduce 的读者会发现这正是一个 shuffle + sort 问题：map 读输入，按 key 分区；shuffle 把同一个 key 的数据送到同一个 reduce；reduce 排序后写输出。导入里的 key 就是桶，输出就是 segment。</p>\n<p>接下来，本文将使用下面这份真实测试数据来说明整个导入过程。</p>\n<div class=\"markdown-table-wrap\"><table>\n<thead>\n<tr><th>项目</th><th>测试配置</th></tr>\n</thead>\n<tbody>\n<tr><td>源数据大小</td><td>约 100 GB</td></tr>\n<tr><td>数据行数</td><td>约 3800 万行</td></tr>\n<tr><td>源文件数量</td><td>1100 个 Parquet 文件</td></tr>\n<tr><td>Shard 数量</td><td>2</td></tr>\n<tr><td>Partition 数量</td><td>64</td></tr>\n<tr><td>Bucket 数量</td><td>128</td></tr>\n<tr><td>Segment 目标大小</td><td>1 GB</td></tr>\n</tbody>\n</table></div>\n<p>按照这份数据的分布和存储规划，理想情况下，每个 bucket 只需要生成一两个 segment，整个导入任务预计只需要生成约两百个 segment。</p>\n<p>如何在多个节点并行读取 1100 个源文件的同时，将属于同一个 bucket 的数据集中起来，并生成大小合理、内部有序的 segment，就是导入机制设计时需要解决的核心问题。</p>\n<h2 id=\"section-02-import-v2-是如何工作的-问题又出在哪里\">02 Import V2 是如何工作的，问题又出在哪里？<a class=\"heading-anchor\" href=\"#section-02-import-v2-是如何工作的-问题又出在哪里\" aria-label=\"链接到本节：02 Import V2 是如何工作的，问题又出在哪里？\">#</a></h2><p>在Import V2 ，整个导入过程分为三个阶段，由负责任务调度的 DataCoord 和负责数据处理的 DataNode 协同完成。</p>\n<p>第一阶段：预扫描（PreImport）。DataCoord 要规划任务和 segment，需要知道每个文件有多少行、分别落在哪些桶，于是先把每个文件完整解析一遍，只保留一张“文件 × 桶 → 行数、字节数”的统计表，解析出来的数据本身丢掉。</p>\n<p>第二阶段：正式导入（Import V2）。源文件按大小拆分为多组任务下发到 DataNode，各任务二次读取文件，在内存中按桶拆分数据，写入预分配的 segment。</p>\n<p>第三阶段：排序重写（SortCompaction）。导入写出的 segment 内部是乱序的，所以导入完成后需要全量读回内存、按主键排序后重新写回对象存储。</p>\n<p>这种设计的优点是任务独立、调度简单，在小数据量、少分区场景下可行，但在大规模多分区场景下会出现三类问题。</p>\n<h3 id=\"section-2-1-分区越多-segment-碎片化越严重\">2.1 分区越多，segment 碎片化越严重<a class=\"heading-anchor\" href=\"#section-2-1-分区越多-segment-碎片化越严重\" aria-label=\"链接到本节：2.1 分区越多，segment 碎片化越严重\">#</a></h3><p>代入测试数据：1100 个文件拆分为十几个任务，每个任务都要覆盖全部 128 个桶，每个桶至少生成 1 个 segment。最终 segment 数 = 任务数 × 桶数，2×64 场景下会生成 2000 个平均仅 64 MB 的小 segment，对应要执行 2000 次 SortCompaction。</p>\n<p>\n  <span>\n    <img src=\"https://assets.zilliz.com/cms-cn/5_549456337e.webp\" alt=\"正文图 3\" id=\"article-anchor-5\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：正文图 3\">\n    <span>正文图 3</span>\n  </span>\n</p>\n<p>同时，任务的写缓冲会被大量桶分摊，导致单桶可用缓冲变小，频繁触发刷盘，进一步放大对象存储 IO 开销。</p>\n<h3 id=\"section-2-2-重复读写严重-计算开销极低\">2.2 重复读写严重，计算开销极低<a class=\"heading-anchor\" href=\"#section-2-2-重复读写严重-计算开销极低\" aria-label=\"链接到本节：2.2 重复读写严重，计算开销极低\">#</a></h3><p>从对象存储视角看，V2 链路需要：源文件读 2 次（预扫描 + 导入），segment 写 1 次、读 1 次、重写 1 次。全程大部分时间消耗在数据搬运上，SortCompaction 里真正的排序计算仅占几秒。</p>\n<div class=\"markdown-table-wrap\"><table>\n<thead>\n<tr><th>执行阶段</th><th>对象存储操作</th></tr>\n</thead>\n<tbody>\n<tr><td>PreImport</td><td>第一次完整读取源文件</td></tr>\n<tr><td>ImportV2</td><td>第二次完整读取源文件</td></tr>\n<tr><td>ImportV2</td><td>写入未排序的 segment</td></tr>\n<tr><td>SortCompaction</td><td>读取未排序的 segment</td></tr>\n<tr><td>SortCompaction</td><td>写入排序后的 segment</td></tr>\n</tbody>\n</table></div>\n<p>这也是文件处理完任务还没结束的核心原因：系统仍在处理大量小 segment 的排序重写与对象存储请求。</p>\n<h3 id=\"section-2-3-元数据规模触发-etcd-上限\">2.3 元数据规模触发 etcd 上限<a class=\"heading-anchor\" href=\"#section-2-3-元数据规模触发-etcd-上限\" aria-label=\"链接到本节：2.3 元数据规模触发 etcd 上限\">#</a></h3><p>一个更为严重的问题是，在 V2 的 PreImport 阶段，DataCoord 需要逐个记录每个源文件在每个桶中的数据行数和字节数，并将这些统计信息持久化到  etcd（Milvus 的元数据存储组件）。那张统计表的规模是文件数 × 桶数，128 个分区场景下，统计表大小会超过 etcd 单次请求 2 MB 的上限，直接导致导入失败。</p>\n<p><strong>以上问题的本质都是一个：****Import V2 ****任务划分与数据组织方式不一致</strong>。数据的桶归属到任务执行时才落成物理数据，而此时源文件已经分给了互相隔离的任务。最终，第一次读什么都没留下，第二次读各任务各自为政，有序只能靠第三次全量重写来补。</p>\n<p>这不是调大缓冲或者减少任务数就能解决的问题。</p>\n<h2 id=\"section-03-从-mapreduce-到-import-v3-重新设计数据组织方式\">03 从 MapReduce 到 Import V3：重新设计数据组织方式<a class=\"heading-anchor\" href=\"#section-03-从-mapreduce-到-import-v3-重新设计数据组织方式\" aria-label=\"链接到本节：03 从 MapReduce 到 Import V3：重新设计数据组织方式\">#</a></h2><p>海量数据的并行读取与重分布，是分布式数据处理的经典命题。早在 2004 年 Google 发表的MapReduce 论文就奠定了现代并行计算体系的基石。</p>\n<p>在 MapReduce 中，多个 Map 任务并行读取和处理输入数据，并生成带有 key 的中间结果。随后，系统通过 Shuffle 将分散在不同 Map 任务中的数据按照 key 重新分配，再经过排序和归并，交给 Reduce 任务进行后续处理。</p>\n<p>通俗来说，就是把数据分组与排序前置到读取阶段，先生成有序的中间文件，将属于同一个 bucket 的中间文件集中起来，根据实际数据量规划 segment，再统一归并输出最终结果。Milvus Import V3 的核心设计Re-shard正是这一范式的工程落地。</p>\n<h2 id=\"section-import-v3-的整体执行流程\">Import V3 的整体执行流程<a class=\"heading-anchor\" href=\"#section-import-v3-的整体执行流程\" aria-label=\"链接到本节：Import V3 的整体执行流程\">#</a></h2><p>Import V3 将导入过程重新划分为四个阶段。</p>\n<div class=\"markdown-table-wrap\"><table>\n<thead>\n<tr><th>阶段</th><th>主要工作</th></tr>\n</thead>\n<tbody>\n<tr><td>PreImportV3</td><td>获取源文件行数，提前分配 ID 区间</td></tr>\n<tr><td>Reshard</td><td>读取源文件，按 bucket 分组和排序，生成有序中间文件</td></tr>\n<tr><td>Planning</td><td>汇总所有中间文件，统一规划最终的 segment</td></tr>\n<tr><td>ImportV3</td><td>归并有序中间文件，生成正式的 segment</td></tr>\n</tbody>\n</table></div>\n<p>其中，Reshard 阶段生成的有序中间文件被称为 fragment（默认目标大小为 128 MB）。fragment 的引入，让源文件读取与最终 segment 生成解耦：segment 可以跨任务、跨文件统一规划，不再被任务边界切碎；fragment 生成时便已按照主键排好序，后续 Import 阶段归并无需再排序，彻底消除了 SortCompaction 步骤。</p>\n<p>\n  <span>\n    <img src=\"https://assets.zilliz.com/cms-cn/4_6f62ca9598.webp\" alt=\"正文图 6\" id=\"article-anchor-10\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：正文图 6\">\n    <span>正文图 6</span>\n  </span>\n</p>\n<p>IO 层面，链路变为源文件读 1 次 + fragment 写 1 次 + fragment 读 1 次 + segment 写 1 次，相比 V2 减少 1 次全量读取。更关键的是，碎片化消除后，对象存储的请求数量会大幅下降。</p>\n<div class=\"markdown-table-wrap\"><table>\n<thead>\n<tr><th>数据操作</th><th>Import V2</th><th>Import V3</th></tr>\n</thead>\n<tbody>\n<tr><td>源文件读取</td><td>两次完整读取</td><td>一次完整读取，另加元数据读取</td></tr>\n<tr><td>中间数据写入</td><td>未排序的 segment</td><td>有序 fragment</td></tr>\n<tr><td>中间数据读取</td><td>读取未排序的 segment</td><td>读取有序 fragment</td></tr>\n<tr><td>最终数据写入</td><td>排序重写后的 segment</td><td>归并生成的 segment</td></tr>\n</tbody>\n</table></div>\n<p>不过，将这一设计应用到 Milvus 的分布式导入流程中，还需要解决四个工程问题：ID 一致性、内存开销控制、segment 全局规划、高效归并。下面逐一说明。</p>\n<h2 id=\"section-04-import-v3-的关键工程实现\">04 Import V3 的关键工程实现<a class=\"heading-anchor\" href=\"#section-04-import-v3-的关键工程实现\" aria-label=\"链接到本节：04 Import V3 的关键工程实现\">#</a></h2><p>对用户而言，Import V3 的所有变化都在内部执行层，导入 API、提交方式、进度查询与数据可见性完全兼容，无需修改业务代码，就可以享受以下工程优化所带来的进步：</p>\n<h3 id=\"section-4-1-preimport-预分配-id-保证重试一致性\">4.1 PreImport：预分配 ID，保证重试一致性<a class=\"heading-anchor\" href=\"#section-4-1-preimport-预分配-id-保证重试一致性\" aria-label=\"链接到本节：4.1 PreImport：预分配 ID，保证重试一致性\">#</a></h3><p>既然 Import V3 不再需要提前统计每个源文件在不同 bucket 中的数据分布，为什么还要保留 PreImport 阶段？</p>\n<p>原因在于 ID 分配和分布式任务重试。</p>\n<p>Milvus 需要为每行数据分配内部 RowID，AutoID 场景下还要生成主键。V2 可以边写边分配，但 V3 的 Reshard 任务可能调度到任意节点、失败后还需要跨节点重试；如果每次执行重新分配 ID，就会导致数据重复或结果不一致。</p>\n<p>因此 V3 要求 Reshard 开始前，就为每个文件分配固定的 ID 区间，并将相关信息记录到 WAL（Write-Ahead Log，写前日志）和任务元数据中。无论任务在哪执行、重试多少次，都复用同一段 ID，保证结果完全一致。</p>\n<p>在这个过程中，获取行数无需全量扫描：Parquet、NumPy 的行数存储在文件尾部元数据中，仅读取几 MB 元数据即可获取；JSON、CSV 无对应元数据，因此仍然需要扫描文件进行计数，但不再生成每个源文件在各个 bucket 中的数据分布统计。</p>\n<p>完成 ID 分配后，DataCoord 根据源文件大小将它们划分为多个 Reshard 任务下发。</p>\n<p>每个任务会顺序读取自己负责的文件，然后生成 ID、计算桶归属并写入对应缓存；某个桶缓存达到阈值后，后台线程会异步完成排序、编码并上传 fragment。</p>\n<p>Reshard 任务结束时，会生成一份 manifest（清单），记录该任务产生的全部 fragment，以及每个 fragment 所属的 bucket、数据行数和大小。只有 manifest 成功写入后，任务才会被标记为完成，避免 DataCoord 将尚未完整生成的 fragment 纳入后续的 segment 规划。</p>\n<h3 id=\"section-4-2-reshard-在读取源文件时完成数据分组和排序\">4.2 Reshard：在读取源文件时完成数据分组和排序<a class=\"heading-anchor\" href=\"#section-4-2-reshard-在读取源文件时完成数据分组和排序\" aria-label=\"链接到本节：4.2 Reshard：在读取源文件时完成数据分组和排序\">#</a></h3><p>按照上述流程，每个 bucket 都需要在内存中积累一定量的数据（128 MB），再进行排序和 fragment 写入。</p>\n<p>如果每个桶都在内存攒满 128 MB 再落盘，2048 个桶就需要 256 GB 内存，显然不现实。</p>\n<p>为此V3 借鉴数据库外排序思路，为每个 Reshard 任务设定了固定内存预算，超量数据暂存到本地磁盘（这一过程，也称为 Spill）。</p>\n<p>内存预算由两个参数共同决定：</p>\n<ul>\n<li>reshardResidentBucketCap：用于计算内存驻留预算的 bucket 数量，默认为 16。</li>\n<li>fragmentSizeInMB：单个 fragment 的目标大小，默认为 128 MB。</li>\n</ul>\n<p>默认情况下，每个 Reshard 任务用于驻留 bucket 数据的内存预算为：16 × 128MB= 2 GB。</p>\n<p>当 bucket 数量不超过 16，且节点有充足的可用内存时，会全程内存处理，无需落盘。当桶数 &gt; 16 时，驻留数据总量触达 2 GB 预算，则会将当前数据量最大的桶缓存写入本地 Spill 文件，释放内存继续读取。选最大桶落盘，既能一次释放最多内存，也能让数据量较小的桶尽量留在内存，开销更合理。</p>\n<p>\n  <span>\n    <img src=\"https://assets.zilliz.com/cms-cn/7_fb7b2d7c42.gif\" alt=\"正文图 8\" id=\"article-anchor-14\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：正文图 8\">\n    <span>正文图 8</span>\n  </span>\n</p>\n<p>全部文件读取完成后，落盘数据读回内存，与剩余数据合并排序生成 fragment，Spill 文件则在处理完毕后随即删除。（Spill 仅存于 DataNode 本地，节点重启会自动清空，不参与持久化）</p>\n<p>除了静态预算，DataNode 还设有动态内存保护：每处理一批数据，系统都会检查实际空闲内存，低于安全阈值则强制落盘最大桶，双重保障避免 OOM。</p>\n<p>这套内存模型同时用于任务调度：同一个 DataNode 可以同时运行多个 Reshard 任务。因此，DataCoord 会根据 Reshard 任务预计需要的内存。DataNode 也使用相同的估算模型，动态的控制并发。</p>\n<p>默认参数下，一个 Reshard 任务的估算内存需求约为 5～6 GB。当节点剩余资源不足时，新的任务会等待调度，而不是继续增加并发量。</p>\n<p>该机制的唯一额外要求是多分区场景需为 DataNode 预留足够本地磁盘。实测  8 GB 和 16 GB 内存节点的测试中，128 个桶、40 GB 数据的导入，落盘量约 40~55 GB，任务可正常完成。</p>\n<h3 id=\"section-4-3-planning-跨任务统一规划-segment-减少数据碎片\">4.3 Planning：跨任务统一规划 segment，减少数据碎片<a class=\"heading-anchor\" href=\"#section-4-3-planning-跨任务统一规划-segment-减少数据碎片\" aria-label=\"链接到本节：4.3 Planning：跨任务统一规划 segment，减少数据碎片\">#</a></h3><p>所有 Reshard 任务完成后，DataCoord 会读取所有 manifest，将 fragment 按桶归类，再按产出顺序累加大小，根据实际数据量决定每个 segment 的边界，生成 segment 计划。在规划过程中，fragment 不会被拆分，也不会被多个 segment 共享。如果某个 fragment 的大小已经超过 segment 的目标大小，则会单独形成一个 segment 计划。每个计划都会预留一个独立的 segment ID，并由一个后续的 Import V3 任务执行。</p>\n<p>这一步是 Re-shard 价值落地的核心：V2 中同一桶的数据被不同任务切成多个小 segment；V3 可以跨所有任务归集数据，segment 大小仅由桶内总数据量决定。比如 8 个 128 MB 的 fragment 可以完美合并为 1 个 1 GB 的 segment，全程无需 compaction，大小均匀可控。</p>\n<p>\n  <span>\n    <img src=\"https://assets.zilliz.com/cms-cn/6_d1451c8d05.gif\" alt=\"正文图 9\" id=\"article-anchor-16\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：正文图 9\">\n    <span>正文图 9</span>\n  </span>\n</p>\n<p>同时，V2 时代的大尺寸统计表也彻底消失，DataCoord 只需持久化文件行数、ID 区间与 segment——fragment 映射关系，上千个分区也不会触发 etcd 上限。</p>\n<h3 id=\"section-4-4-import-通过多路归并直接生成有序的-segment\">4.4 Import：通过多路归并直接生成有序的 segment<a class=\"heading-anchor\" href=\"#section-4-4-import-通过多路归并直接生成有序的-segment\" aria-label=\"链接到本节：4.4 Import：通过多路归并直接生成有序的 segment\">#</a></h3><p>完成 segment 规划后，每个 Import V3 任务都会获得一份 fragment 列表，并负责将这些 fragment 合并为一个正式的 segment。</p>\n<p>由于每个 fragment 内部已经按照主键排序，系统不需要将所有数据加载到内存中重新排序，Import V3 任务会同时打开所有 fragment，直接使用多路归并（K-way Merge）生成最终 segment。</p>\n<p>相比全量加载排序的 SortCompaction，k 路归并内存开销仅与 fragment 数量相关，资源占用大幅降低。</p>\n<p>如果遇到fragment 数量过多的情况时，我们则会采用分层归并的方法：每 128 个先合并为本地中间结果，再对中间结果归并。中间结果写入本地磁盘，用完即删，保证对象存储上的每个 fragment 只被读取一次。</p>\n<p>归并输出会复用 Milvus 原生 segment 写入路径，随后同步完成时间戳分配、主键统计与布隆过滤器生成、TEXT 字段 LOB 拆分、BM25 词频统计等工作，产出的 segment 与普通刷盘生成的完全一致，且天然按主键有序，无需再执行 SortCompaction。</p>\n<h3 id=\"section-4-5-任务失败和重试时-如何保证导入结果一致\">4.5 任务失败和重试时，如何保证导入结果一致？<a class=\"heading-anchor\" href=\"#section-4-5-任务失败和重试时-如何保证导入结果一致\" aria-label=\"链接到本节：4.5 任务失败和重试时，如何保证导入结果一致？\">#</a></h3><p>导入任务创建时，执行版本与 ID 区间就固化在 WAL 与任务记录中，重试、节点重启、配置变更都不会修改。</p>\n<p>当 Reshard 任务失败时，系统可以在其他 DataNode 上重新读取相同的源文件，使用原先分配的 ID 区间，生成逻辑一致的 fragment 数据。</p>\n<p>如果 Import V3 任务失败，则可以按照既定的 segment 计划重新执行归并。</p>\n<p>此外，DataCoord 只接受当前有效任务执行所提交的结果。如果一个已经失效的旧任务恢复运行，其迟到的结果会被丢弃，避免重复提交。</p>\n<p>Import V3 也不支持部分成功，任何环节失败都会整体重试，不会留下半成品数据。</p>\n<h2 id=\"section-05-性能实测-导入速度-分区扩展能力与对象存储开销\">05 性能实测：导入速度、分区扩展能力与对象存储开销<a class=\"heading-anchor\" href=\"#section-05-性能实测-导入速度-分区扩展能力与对象存储开销\" aria-label=\"链接到本节：05 性能实测：导入速度、分区扩展能力与对象存储开销\">#</a></h2><p>为了验证 Import V3 的性能，我们使用 10 个 DataNode，对前文介绍的约 100 GB、3800 万行 Parquet 数据集进行了导入测试。</p>\n<p>测试覆盖从单 shard、单 partition 到 2 个 shard、1024 个 partition 的共 10 种配置。除 shard 和 partition 数量外，其余测试配置保持一致。以下使用 N × M 表示 shard 数量与 partition 数量。</p>\n<h3 id=\"section-5-1-多分区导入耗时降低-79\">5.1 多分区导入耗时降低 79%<a class=\"heading-anchor\" href=\"#section-5-1-多分区导入耗时降低-79\" aria-label=\"链接到本节：5.1 多分区导入耗时降低 79%\">#</a></h3><div class=\"markdown-table-wrap\"><table>\n<thead>\n<tr><th>Shard × Partition</th><th>Import V2</th><th>Import V3</th><th>性能变化</th></tr>\n</thead>\n<tbody>\n<tr><td>1 × 1</td><td>835 秒</td><td>643 秒</td><td>耗时降低 23%</td></tr>\n<tr><td>2 × 64</td><td>约 84 分钟</td><td>约 18 分钟</td><td>耗时降低 79%</td></tr>\n<tr><td>2 × 128</td><td>导入失败</td><td>18 分钟以内</td><td>成功完成</td></tr>\n<tr><td>2 × 1024</td><td>导入失败</td><td>18 分钟以内</td><td>成功完成</td></tr>\n</tbody>\n</table></div>\n<p>\n  <span>\n    <img src=\"https://assets.zilliz.com/cms-cn/1_90af157c08.webp\" alt=\"正文图 11\" id=\"article-anchor-21\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：正文图 11\">\n    <span>正文图 11</span>\n  </span>\n</p>\n<p>可以看到，V2 的耗时会随分区数超线性增长，根源是 segment 数与排序重写次数同步膨胀。而 V3 的端到端耗时始终稳定在 630~1075 秒之间，几乎与分区数无关，因为 segment 总数仅由总数据量决定，分区增加不会带来额外的 IO 放大。</p>\n<p>\n  <span>\n    <img src=\"https://assets.zilliz.com/cms-cn/2_7b2f1721a2.webp\" alt=\"正文图 12\" id=\"article-anchor-22\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：正文图 12\">\n    <span>正文图 12</span>\n  </span>\n</p>\n<p>\n  <span>\n    <img src=\"https://assets.zilliz.com/cms-cn/3_0692a93f26.webp\" alt=\"正文图 13\" id=\"article-anchor-23\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：正文图 13\">\n    <span>正文图 13</span>\n  </span>\n</p>\n<h3 id=\"section-5-2-对象存储读写请求减少约-98\">5.2 对象存储读写请求减少约 98%<a class=\"heading-anchor\" href=\"#section-5-2-对象存储读写请求减少约-98\" aria-label=\"链接到本节：5.2 对象存储读写请求减少约 98%\">#</a></h3><p>为了进一步分析性能提升来自哪里，我们还统计了两个版本访问对象存储时的数据传输量和请求次数。</p>\n<p>测试中我们发现：两个版本记录到的数据传输量相对接近，读取约 130 GB，写入约 215 GB，核心差异在请求数量：</p>\n<div class=\"markdown-table-wrap\"><table>\n<thead>\n<tr><th>测试配置</th><th>请求类型</th><th>Import V2</th><th>Import V3</th><th>请求数降幅</th></tr>\n</thead>\n<tbody>\n<tr><td>1 × 1</td><td>读请求</td><td>11.5 万</td><td>1.8 万</td><td>84%</td></tr>\n<tr><td>1 × 1</td><td>写请求</td><td>7.7 万</td><td>2.3 万</td><td>70%</td></tr>\n<tr><td>2 × 64</td><td>读请求</td><td>130 万</td><td>2.1 万</td><td>98%</td></tr>\n<tr><td>2 × 64</td><td>写请求</td><td>87 万</td><td>2.2 万</td><td>97%</td></tr>\n</tbody>\n</table></div>\n<p>在 2 × 64 的配置下，Import V2 产生了约 217 万次对象存储读写请求，而 Import V3 仅产生约 4.3 万次，请求总量减少了约 98%。</p>\n<p>为什么在传输数据量相近的情况下，导入性能却存在如此明显的差异？</p>\n<p>一是 SortCompaction 取消，消除了全量重读重写；二是 V2 导入阶段频繁小批量刷盘，而 V3 攒满目标大小再写入，大幅减少了请求次数。对于按请求计费的对象存储，这会直接降低使用成本。</p>\n<h2 id=\"section-06-如何启用和配置-import-v3\">06 如何启用和配置 Import V3？<a class=\"heading-anchor\" href=\"#section-06-如何启用和配置-import-v3\" aria-label=\"链接到本节：06 如何启用和配置 Import V3？\">#</a></h2><p>从 Milvus 3.0.7 开始，Import V3 默认采用自动启用机制。当集群中的 DataNode、StreamingNode 和 DataCoord 均完成相应版本升级，并满足启用条件后，新提交的导入任务将自动使用 Import V3。</p>\n<p>配置如下：</p>\n<pre><code class=\"language-cpp\">dataCoord:\n  <span>import</span>:\n    enableImportV3: <span>true</span>\n</code></pre>\n<p>对于正常升级的集群，建议保留默认的 auto 配置。用户不需要修改已有的 Bulk Import API 调用方式，也不需要重新准备导入文件。</p>\n<p>需要特别注意的是，Import V3 采用单向启用机制。功能启用过之后不能再降级，不支持直接回滚至不兼容 Import V3 的旧版本。如果批量导入是生产环境中的重要工作流程，建议在升级前确认版本兼容性，并将具有代表性的数据导入任务纳入升级验证流程。但如果仍然需要使用原有 Import V2 链路，可以通过关闭上述配置开关实现。</p>\n<p>升级后，关于如何根据节点资源调整导入参数的问题，对于大多数场景，使用默认参数即可。一个 Reshard 任务驻留在内存里的桶数据 = reshardResidentBucketCap × fragmentSizeInMB，默认 16 × 128 MB = 2 GB，再加上写出缓冲和安全系数，默认参数下一个任务约占 5~6 GB。</p>\n<h2 id=\"section-写在最后\">写在最后<a class=\"heading-anchor\" href=\"#section-写在最后\" aria-label=\"链接到本节：写在最后\">#</a></h2><p>Import V3 带来的变化，不只是导入速度提升，更是重构了导入的成本结构：IO 开销从数据量 × 分区放大系数回归为数据量本身，让多分区场景的导入性能从不可用拉平到与单分区接近的水平。小 segment 减少、排序重写取消、元数据精简，都是这套架构升级的副产品。</p>\n<p>从资源使用的角度来看，Import V3 的内存占用也会略高于 V2，属于典型的以内存换 IO 设计，但整体预算可控且不随分区数线性增长。</p>\n<p>如果你的业务已经遇到分区数量增加后导入速度下降甚至失败的问题，在真实场景中启用 Import V3，并在 Milvus 社区中留下你的实际使用反馈。</p>\n",
+    "headings": [
+      {
+        "id": "section-01-批量导入不只是将数据写入数据库",
+        "level": 2,
+        "text": "01 批量导入不只是将数据写入数据库"
+      },
+      {
+        "id": "section-02-import-v2-是如何工作的-问题又出在哪里",
+        "level": 2,
+        "text": "02 Import V2 是如何工作的，问题又出在哪里？"
+      },
+      {
+        "id": "section-2-1-分区越多-segment-碎片化越严重",
+        "level": 3,
+        "text": "2.1 分区越多，segment 碎片化越严重"
+      },
+      {
+        "id": "section-2-2-重复读写严重-计算开销极低",
+        "level": 3,
+        "text": "2.2 重复读写严重，计算开销极低"
+      },
+      {
+        "id": "section-2-3-元数据规模触发-etcd-上限",
+        "level": 3,
+        "text": "2.3 元数据规模触发 etcd 上限"
+      },
+      {
+        "id": "section-03-从-mapreduce-到-import-v3-重新设计数据组织方式",
+        "level": 2,
+        "text": "03 从 MapReduce 到 Import V3：重新设计数据组织方式"
+      },
+      {
+        "id": "section-import-v3-的整体执行流程",
+        "level": 2,
+        "text": "Import V3 的整体执行流程"
+      },
+      {
+        "id": "section-04-import-v3-的关键工程实现",
+        "level": 2,
+        "text": "04 Import V3 的关键工程实现"
+      },
+      {
+        "id": "section-4-1-preimport-预分配-id-保证重试一致性",
+        "level": 3,
+        "text": "4.1 PreImport：预分配 ID，保证重试一致性"
+      },
+      {
+        "id": "section-4-2-reshard-在读取源文件时完成数据分组和排序",
+        "level": 3,
+        "text": "4.2 Reshard：在读取源文件时完成数据分组和排序"
+      },
+      {
+        "id": "section-4-3-planning-跨任务统一规划-segment-减少数据碎片",
+        "level": 3,
+        "text": "4.3 Planning：跨任务统一规划 segment，减少数据碎片"
+      },
+      {
+        "id": "section-4-4-import-通过多路归并直接生成有序的-segment",
+        "level": 3,
+        "text": "4.4 Import：通过多路归并直接生成有序的 segment"
+      },
+      {
+        "id": "section-4-5-任务失败和重试时-如何保证导入结果一致",
+        "level": 3,
+        "text": "4.5 任务失败和重试时，如何保证导入结果一致？"
+      },
+      {
+        "id": "section-05-性能实测-导入速度-分区扩展能力与对象存储开销",
+        "level": 2,
+        "text": "05 性能实测：导入速度、分区扩展能力与对象存储开销"
+      },
+      {
+        "id": "section-5-1-多分区导入耗时降低-79",
+        "level": 3,
+        "text": "5.1 多分区导入耗时降低 79%"
+      },
+      {
+        "id": "section-5-2-对象存储读写请求减少约-98",
+        "level": 3,
+        "text": "5.2 对象存储读写请求减少约 98%"
+      },
+      {
+        "id": "section-06-如何启用和配置-import-v3",
+        "level": 2,
+        "text": "06 如何启用和配置 Import V3？"
+      },
+      {
+        "id": "section-写在最后",
+        "level": 2,
+        "text": "写在最后"
+      }
+    ],
+    "textLength": 9377,
+    "readingMinutes": 21,
+    "sourceId": "zilliz-blog",
+    "sourceUrl": "https://zilliz.com.cn/blog/milvus-import-v3-bulk-import-performance-optimization",
+    "ruleId": "zilliz",
+    "ruleVersion": "1",
+    "engineVersion": "radar-reader-2",
+    "contentHash": "0a52f7ddda611f0fdf7fd4475420a6c881ad3ea7edbebb070d8a8204aecbfc3c",
+    "fetchedAt": "2026-12-19T06:11:59.971Z",
+    "checkedAt": "2026-12-19T06:11:59.971Z",
+    "nextRetryAt": "2027-01-18T06:11:59.971Z",
+    "warnings": []
+  }
+}

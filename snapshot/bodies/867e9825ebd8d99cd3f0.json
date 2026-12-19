@@ -95,10 +95,11 @@
     "engineVersion": "radar-reader-2",
     "contentHash": "040dfcf21d33b6198242e33a1a39a127f5d7046296cd89c991fc1d51c9e31bfa",
     "fetchedAt": "2026-11-20T08:34:03.182Z",
-    "checkedAt": "2026-12-18T06:36:15.521Z",
-    "nextRetryAt": "2026-12-25T06:36:15.521Z",
+    "checkedAt": "2026-12-19T06:12:04.581Z",
+    "nextRetryAt": "2026-12-26T06:12:04.581Z",
     "warnings": [
       "部分嵌入内容无法转换，请在原文中查看。"
-    ]
+    ],
+    "error": "No body matched parser rule: aliyun"
   }
 }

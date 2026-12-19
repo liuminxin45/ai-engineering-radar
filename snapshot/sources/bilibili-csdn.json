@@ -2,13 +2,13 @@
   "schemaVersion": 1,
   "state": {
     "sourceId": "bilibili-csdn",
-    "lastCheckedAt": "2026-12-18T06:35:10.588Z",
-    "lastSuccessAt": "2026-12-18T06:35:10.588Z",
-    "nextRunAt": "2026-12-19T06:35:10.588Z",
+    "lastCheckedAt": "2026-12-19T06:11:51.749Z",
+    "lastSuccessAt": "2026-12-19T06:11:51.749Z",
+    "nextRunAt": "2026-12-20T06:11:51.749Z",
     "consecutiveFailures": 0,
     "etag": "\"12d16ab76ea8c9832535956dc1a463eba1398467c077de31c4391db833d2e24f\"",
-    "status": "success",
-    "discovered": 20,
-    "httpStatus": 200
+    "status": "not-modified",
+    "discovered": 0,
+    "httpStatus": 304
   }
 }
