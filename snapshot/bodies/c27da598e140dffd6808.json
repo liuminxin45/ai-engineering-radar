@@ -2,17 +2,20 @@
   "schemaVersion": 1,
   "body": {
     "articleId": "c27da598e140dffd6808",
-    "status": "unavailable",
-    "html": "",
+    "status": "ready",
+    "html": "<p></p><figure><img src=\"https://ucc.alicdn.com/pic/developer-ecology/pawmkwdq37c7s_4c616efc5eef41188e38e562e73ed3c9.png\" alt=\"\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：文章图片\"></figure><p></p><p></p><figure><img src=\"https://ucc.alicdn.com/pic/developer-ecology/pawmkwdq37c7s_661a54027ac943b7a186617a341e6a8f.png\" alt=\"\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：文章图片\"></figure><p></p><p></p><figure><img src=\"https://ucc.alicdn.com/pic/developer-ecology/pawmkwdq37c7s_9f488b40f7eb4010934d2aad5b9f7855.png\" alt=\"\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：文章图片\"></figure><p></p><p></p><figure><img src=\"https://ucc.alicdn.com/pic/developer-ecology/pawmkwdq37c7s_c38237e6201a4dbfa79bdcb7512a5ed3.png\" alt=\"\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：文章图片\"></figure><p></p><p></p><figure><img src=\"https://ucc.alicdn.com/pic/developer-ecology/pawmkwdq37c7s_1da23adb7bd24f0f91d3f4420765abc2.png\" alt=\"\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：文章图片\"></figure><p></p><p></p><figure><img src=\"https://ucc.alicdn.com/pic/developer-ecology/pawmkwdq37c7s_4f9962dbcd1b4983898b244e534986de.png\" alt=\"\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：文章图片\"></figure><p></p>",
     "headings": [],
     "textLength": 0,
-    "readingMinutes": 0,
+    "readingMinutes": 1,
     "sourceId": "aliyun-apphub",
     "sourceUrl": "https://developer.aliyun.com/article/1801453",
+    "ruleId": "aliyun-lake",
+    "ruleVersion": "2",
     "engineVersion": "radar-reader-2",
-    "checkedAt": "2026-12-19T06:12:00.371Z",
-    "nextRetryAt": "2026-12-26T06:12:00.371Z",
-    "error": "No body matched parser rule: aliyun",
+    "contentHash": "2cd71614044d4ec3fe0be78f2d05f45d68e99dae9ca503f2a3814e6ce7773ee3",
+    "fetchedAt": "2026-12-20T06:19:34.697Z",
+    "checkedAt": "2026-12-20T06:19:34.697Z",
+    "nextRetryAt": "2027-01-19T06:19:34.697Z",
     "warnings": []
   }
 }

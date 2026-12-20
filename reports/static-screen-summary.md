@@ -1,10 +1,10 @@
 ## 纯静态筛选报告（enforce · static-screen-1）
 
-总计 **568** 篇：`keep` **348**（61.3%） · `borderline` **59**（10.4%） · `drop` **161**（28.3%）
+总计 **568** 篇：`keep` **349**（61.4%） · `borderline` **57**（10.0%） · `drop` **162**（28.5%）
 
 | 公司 | 总数 | keep | borderline | drop | 留存率 |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| alibaba | 173 | 113 | 13 | 47 | 65.3% |
+| alibaba | 173 | 114 | 11 | 48 | 65.9% |
 | zilliz | 55 | 43 | 9 | 3 | 78.2% |
 | emqx | 52 | 22 | 5 | 25 | 42.3% |
 | juicefs | 52 | 14 | 7 | 31 | 26.9% |
@@ -22,27 +22,23 @@
 
 | 分类 / 原因 | 数量 |
 | --- | ---: |
-| keep:符合 AI 工程落地实践 | 346 |
+| keep:符合 AI 工程落地实践 | 349 |
 | drop:AI 工程相关性不足 | 112 |
 | borderline:处于边界区间，建议人工或增量复核 | 57 |
-| hard-thin-body | 15 |
+| hard-thin-body | 16 |
 | hard-event | 11 |
 | drop:工程实操深度不足 | 9 |
 | hard-model-release | 7 |
 | hard-award-pr | 3 |
-| borderline:缺少正文且标题证据不足，暂待补抓后重评 | 2 |
-| keep:缺少正文但标题含明确 AI 工程实操信号 | 2 |
 | hard-interview-pr | 2 |
 | hard-explainer | 1 |
 | hard-promo | 1 |
 
-### 边界待复核文章（borderline · 59 篇）
+### 边界待复核文章（borderline · 57 篇）
 
 | 公司 | 标题 | ai / depth / fluff | 原因 |
 | --- | --- | --- | --- |
 | bytedance | [梁汝波：坚定投入AI，把模型能力转化为客户的创造力](https://www.toutiao.com/article/7720498173529031206) | 57 / 49 / 0 | 处于边界区间，建议人工或增量复核 |
-| alibaba | [阿里云智能体白皮书开源进展](https://developer.aliyun.com/article/1801453) | 40 / 0 / 0 | 缺少正文且标题证据不足，暂待补抓后重评 |
-| alibaba | [LLM 代理的三笔隐性账单：安全事故、运维投入与模型选择](https://developer.aliyun.com/article/1801452) | 40 / 0 / 0 | 缺少正文且标题证据不足，暂待补抓后重评 |
 | juicefs | [从“就近读”到“异地写”：JuiceFS 在多云 AI 训推中的实践](https://juicefs.com/zh-cn/blog/solutions/multi-cloud-ai-training-inference-with-juicefs) | 38 / 62 / 0 | 处于边界区间，建议人工或增量复核 |
 | zilliz | [多少做电商检索的开发者，其实根本不会用向量数据库？](https://zilliz.com.cn/blog/ecommerce-search-vector-database) | 43 / 78 / 0 | 处于边界区间，建议人工或增量复核 |
 | tencent | [Hy3D PolyGen 3.0 上线，一键直出美术级低模](https://news.qq.com/rain/a/20261209A0BID200) | 36 / 42 / 0 | 处于边界区间，建议人工或增量复核 |
@@ -100,10 +96,11 @@
 | juicefs | [从 MLPerf Storage v2.0 看 AI 训练中的存储性能与扩展能力](https://juicefs.com/zh-cn/blog/engineering/juicefs-mlperf-storage-v2-ai-training-storage-performance) | 40 / 84 / 0 | 处于边界区间，建议人工或增量复核 |
 | juicefs | [稿定科技：多云架构下的 AI 存储挑战与 JuiceFS 实践](https://juicefs.com/zh-cn/blog/user-stories/gaoding-ai-storage-challenges-multi-cloud-juicefs) | 40 / 60 / 0 | 处于边界区间，建议人工或增量复核 |
 
-### 已拦截文章（drop · 161 篇）
+### 已拦截文章（drop · 162 篇）
 
 | 公司 | 标题 | gate / 分数 | 原因 |
 | --- | --- | --- | --- |
+| alibaba | [阿里云智能体白皮书开源进展](https://developer.aliyun.com/article/1801453) | hard-thin-body | 正文过短（0 字）且无代码块，缺乏工程实现细节 |
 | zilliz | [Milvus Import V3正式开源：大批量导入快八成，IO次数直降99%](https://zilliz.com.cn/blog/milvus-import-v3-bulk-import-performance-optimization) | hard-model-release | 标题为纯模型/开源项目发布或跑分宣传，非 AI 工程落地实践 |
 | alibaba | [让 Agent 成为企业生产力丨Alibaba Cloud AgentCore 企业智能体构建与治理沙龙·杭州站精彩回顾 & PPT 下载](https://developer.aliyun.com/article/1799679) | hard-event | 标题为直播预告、沙龙或活动报名通告 |
 | alibaba | [如何用 STAROps Elasticsearch 智能助手看穿“搜索变慢”](https://developer.aliyun.com/article/1799681) | 29/83/0 | AI 工程相关性不足（ai=29 < 35） |

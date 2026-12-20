@@ -2,12 +2,12 @@
   "schemaVersion": 1,
   "version": "static-screen-1",
   "mode": "enforce",
-  "generatedAt": "2026-12-19T06:12:15.191Z",
+  "generatedAt": "2026-12-20T06:19:39.502Z",
   "stats": {
     "total": 568,
-    "keep": 348,
-    "borderline": 59,
-    "drop": 161,
+    "keep": 349,
+    "borderline": 57,
+    "drop": 162,
     "overridden": 0
   },
   "byCompany": {
@@ -31,9 +31,9 @@
     },
     "alibaba": {
       "total": 173,
-      "keep": 113,
-      "borderline": 13,
-      "drop": 47
+      "keep": 114,
+      "borderline": 11,
+      "drop": 48
     },
     "zilliz": {
       "total": 55,
@@ -91,18 +91,16 @@
     }
   },
   "byReason": {
-    "keep:符合 AI 工程落地实践": 346,
+    "keep:符合 AI 工程落地实践": 349,
     "borderline:处于边界区间，建议人工或增量复核": 57,
-    "borderline:缺少正文且标题证据不足，暂待补抓后重评": 2,
+    "hard-thin-body": 16,
     "hard-model-release": 7,
-    "keep:缺少正文但标题含明确 AI 工程实操信号": 2,
     "hard-event": 11,
     "drop:AI 工程相关性不足": 112,
     "drop:工程实操深度不足": 9,
     "hard-explainer": 1,
     "hard-award-pr": 3,
     "hard-interview-pr": 2,
-    "hard-thin-body": 15,
     "hard-promo": 1
   },
   "entries": [
@@ -357,16 +355,16 @@
       "title": "阿里云智能体白皮书开源进展",
       "canonicalUrl": "https://developer.aliyun.com/article/1801453",
       "publishedAt": "2026-12-17T16:00:00.000Z",
-      "effectiveDecision": "borderline",
+      "effectiveDecision": "drop",
       "result": {
-        "decision": "borderline",
-        "gate": null,
-        "reason": "缺少正文且标题证据不足，暂待补抓后重评",
-        "basis": "title-description",
+        "decision": "drop",
+        "gate": "hard-thin-body",
+        "reason": "正文过短（0 字）且无代码块，缺乏工程实现细节",
+        "basis": "full-body",
         "scores": {
-          "aiRelevance": 40,
-          "engineeringDepth": 0,
-          "fluffPenalty": 0
+          "aiRelevance": 0,
+          "engineeringDepth": 10,
+          "fluffPenalty": 75
         },
         "metrics": {
           "textLength": 0,
@@ -374,13 +372,13 @@
           "preCount": 0,
           "codeChars": 0,
           "tableCount": 0,
-          "imgCount": 0,
-          "bodyStatus": "unavailable"
+          "imgCount": 6,
+          "bodyStatus": "ready"
         },
         "evidence": [
           {
-            "zone": "ai",
-            "text": "AI 工程信号: 智能体"
+            "zone": "body",
+            "text": "阿里云智能体白皮书开源进展"
           }
         ],
         "version": "static-screen-1"
@@ -433,26 +431,34 @@
       "result": {
         "decision": "keep",
         "gate": null,
-        "reason": "缺少正文但标题含明确 AI 工程实操信号",
-        "basis": "title-description",
+        "reason": "符合 AI 工程落地实践（高相关 + 有工程深度 + 低水文）",
+        "basis": "full-body",
         "scores": {
-          "aiRelevance": 40,
-          "engineeringDepth": 45,
+          "aiRelevance": 100,
+          "engineeringDepth": 50,
           "fluffPenalty": 0
         },
         "metrics": {
-          "textLength": 0,
-          "headingCount": 0,
+          "textLength": 7754,
+          "headingCount": 13,
           "preCount": 0,
           "codeChars": 0,
-          "tableCount": 0,
+          "tableCount": 6,
           "imgCount": 0,
-          "bodyStatus": "unavailable"
+          "bodyStatus": "ready"
         },
         "evidence": [
           {
             "zone": "ai",
-            "text": "AI 工程信号: AgentCore"
+            "text": "AI 工程信号: AgentCore, Agent, 智能体, MCP, 提示词"
+          },
+          {
+            "zone": "depth",
+            "text": "团队"
+          },
+          {
+            "zone": "depth",
+            "text": "代码"
           }
         ],
         "version": "static-screen-1"
@@ -465,30 +471,42 @@
       "title": "LLM 代理的三笔隐性账单：安全事故、运维投入与模型选择",
       "canonicalUrl": "https://developer.aliyun.com/article/1801452",
       "publishedAt": "2026-12-17T16:00:00.000Z",
-      "effectiveDecision": "borderline",
+      "effectiveDecision": "keep",
       "result": {
-        "decision": "borderline",
+        "decision": "keep",
         "gate": null,
-        "reason": "缺少正文且标题证据不足，暂待补抓后重评",
-        "basis": "title-description",
+        "reason": "符合 AI 工程落地实践（高相关 + 有工程深度 + 低水文）",
+        "basis": "full-body",
         "scores": {
-          "aiRelevance": 40,
-          "engineeringDepth": 0,
+          "aiRelevance": 100,
+          "engineeringDepth": 52,
           "fluffPenalty": 0
         },
         "metrics": {
-          "textLength": 0,
-          "headingCount": 0,
+          "textLength": 4312,
+          "headingCount": 6,
           "preCount": 0,
           "codeChars": 0,
           "tableCount": 0,
           "imgCount": 0,
-          "bodyStatus": "unavailable"
+          "bodyStatus": "ready"
         },
         "evidence": [
           {
             "zone": "ai",
-            "text": "AI 工程信号: LLM"
+            "text": "AI 工程信号: LLM, Agent, MCP, Prompt, 提示词"
+          },
+          {
+            "zone": "depth",
+            "text": "团队"
+          },
+          {
+            "zone": "depth",
+            "text": "API"
+          },
+          {
+            "zone": "metric",
+            "text": "时延低 68.8%"
           }
         ],
         "version": "static-screen-1"
@@ -505,26 +523,42 @@
       "result": {
         "decision": "keep",
         "gate": null,
-        "reason": "缺少正文但标题含明确 AI 工程实操信号",
-        "basis": "title-description",
+        "reason": "符合 AI 工程落地实践（高相关 + 有工程深度 + 低水文）",
+        "basis": "full-body",
         "scores": {
-          "aiRelevance": 40,
-          "engineeringDepth": 60,
+          "aiRelevance": 100,
+          "engineeringDepth": 73,
           "fluffPenalty": 0
         },
         "metrics": {
-          "textLength": 0,
-          "headingCount": 0,
-          "preCount": 0,
-          "codeChars": 0,
-          "tableCount": 0,
-          "imgCount": 0,
-          "bodyStatus": "unavailable"
+          "textLength": 6735,
+          "headingCount": 8,
+          "preCount": 1,
+          "codeChars": 56,
+          "tableCount": 1,
+          "imgCount": 21,
+          "bodyStatus": "ready"
         },
         "evidence": [
           {
             "zone": "ai",
-            "text": "AI 工程信号: AI Coding, Token"
+            "text": "AI 工程信号: AI Coding, Token, Agent, 提示词, Coding Agent"
+          },
+          {
+            "zone": "depth",
+            "text": "通过了独立验收，中位用时多约 15 分钟，计入路由"
+          },
+          {
+            "zone": "depth",
+            "text": "团队"
+          },
+          {
+            "zone": "depth",
+            "text": "权衡"
+          },
+          {
+            "zone": "depth",
+            "text": "代码"
           }
         ],
         "version": "static-screen-1"
