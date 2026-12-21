@@ -2,15 +2,21 @@
   "schemaVersion": 1,
   "version": "static-screen-1",
   "mode": "enforce",
-  "generatedAt": "2026-12-20T06:19:39.502Z",
+  "generatedAt": "2026-12-21T07:16:52.416Z",
   "stats": {
-    "total": 568,
-    "keep": 349,
+    "total": 570,
+    "keep": 351,
     "borderline": 57,
     "drop": 162,
     "overridden": 0
   },
   "byCompany": {
+    "alibaba": {
+      "total": 174,
+      "keep": 115,
+      "borderline": 11,
+      "drop": 48
+    },
     "tencent": {
       "total": 46,
       "keep": 29,
@@ -29,12 +35,6 @@
       "borderline": 2,
       "drop": 3
     },
-    "alibaba": {
-      "total": 173,
-      "keep": 114,
-      "borderline": 11,
-      "drop": 48
-    },
     "zilliz": {
       "total": 55,
       "keep": 43,
@@ -48,8 +48,8 @@
       "drop": 3
     },
     "vivo": {
-      "total": 28,
-      "keep": 15,
+      "total": 29,
+      "keep": 16,
       "borderline": 4,
       "drop": 9
     },
@@ -91,7 +91,7 @@
     }
   },
   "byReason": {
-    "keep:符合 AI 工程落地实践": 349,
+    "keep:符合 AI 工程落地实践": 351,
     "borderline:处于边界区间，建议人工或增量复核": 57,
     "hard-thin-body": 16,
     "hard-model-release": 7,
@@ -104,6 +104,50 @@
     "hard-promo": 1
   },
   "entries": [
+    {
+      "id": "0f1f954e38479977f8f7",
+      "companyId": "alibaba",
+      "publisherId": "aliyun-cloud-native",
+      "title": "LoongSuite Pilot × Qoder：一次配置，全员可审计",
+      "canonicalUrl": "https://developer.aliyun.com/article/1802822",
+      "publishedAt": "2026-12-20T16:00:00.000Z",
+      "effectiveDecision": "keep",
+      "result": {
+        "decision": "keep",
+        "gate": null,
+        "reason": "符合 AI 工程落地实践（高相关 + 有工程深度 + 低水文）",
+        "basis": "full-body",
+        "scores": {
+          "aiRelevance": 98,
+          "engineeringDepth": 68,
+          "fluffPenalty": 0
+        },
+        "metrics": {
+          "textLength": 9892,
+          "headingCount": 17,
+          "preCount": 3,
+          "codeChars": 754,
+          "tableCount": 6,
+          "imgCount": 10,
+          "bodyStatus": "ready"
+        },
+        "evidence": [
+          {
+            "zone": "ai",
+            "text": "AI 工程信号: Qoder, Agent, AI Coding, Coding Agent, WorkBuddy"
+          },
+          {
+            "zone": "depth",
+            "text": "团队"
+          },
+          {
+            "zone": "depth",
+            "text": "代码"
+          }
+        ],
+        "version": "static-screen-1"
+      }
+    },
     {
       "id": "7939499b4b28d94db3c0",
       "companyId": "tencent",
@@ -611,6 +655,62 @@
           {
             "zone": "metric",
             "text": "延迟平均只有 4.65 毫秒"
+          }
+        ],
+        "version": "static-screen-1"
+      }
+    },
+    {
+      "id": "d55ba3fc1180668c57ba",
+      "companyId": "vivo",
+      "publisherId": "vivo-tech",
+      "title": "BluePixel：面向原生 4K 的智能图像编辑系统",
+      "canonicalUrl": "https://blog.csdn.net/vivo_tech/article/details/172621668",
+      "publishedAt": "2026-12-17T03:49:47.000Z",
+      "effectiveDecision": "keep",
+      "result": {
+        "decision": "keep",
+        "gate": null,
+        "reason": "符合 AI 工程落地实践（高相关 + 有工程深度 + 低水文）",
+        "basis": "full-body",
+        "scores": {
+          "aiRelevance": 75,
+          "engineeringDepth": 80,
+          "fluffPenalty": 0
+        },
+        "metrics": {
+          "textLength": 11345,
+          "headingCount": 7,
+          "preCount": 0,
+          "codeChars": 0,
+          "tableCount": 0,
+          "imgCount": 21,
+          "bodyStatus": "ready"
+        },
+        "evidence": [
+          {
+            "zone": "ai",
+            "text": "AI 工程信号: Agent, 工作流, 推理加速, 推理优化, SFT"
+          },
+          {
+            "zone": "depth",
+            "text": "通过任务分解、专业工具调用、奖励模型评估与自动重试"
+          },
+          {
+            "zone": "depth",
+            "text": "团队"
+          },
+          {
+            "zone": "depth",
+            "text": "挑战"
+          },
+          {
+            "zone": "depth",
+            "text": "接口"
+          },
+          {
+            "zone": "metric",
+            "text": "压缩至 4 步，单张昆仑芯 P800 XPU 仅需 8.7 秒"
           }
         ],
         "version": "static-screen-1"

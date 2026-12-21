@@ -20,7 +20,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -59,7 +59,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -99,7 +99,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -139,7 +139,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -178,7 +178,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -218,7 +218,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -258,7 +258,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -298,7 +298,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -337,7 +337,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -377,7 +377,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -398,6 +398,46 @@
       "duplicateCandidates": []
     },
     {
+      "id": "0f1f954e38479977f8f7",
+      "publisherId": "aliyun-cloud-native",
+      "companyId": "alibaba",
+      "contentType": "blog",
+      "title": "LoongSuite Pilot × Qoder：一次配置，全员可审计",
+      "canonicalUrl": "https://developer.aliyun.com/article/1802822",
+      "author": "阿里云云原生",
+      "language": "zh-CN",
+      "publishedAt": "2026-12-20T16:00:00.000Z",
+      "discoveredAt": "2026-12-21T07:16:23.274Z",
+      "updatedAt": "2026-12-21T07:16:23.274Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "aliyun-apphub",
+          "externalId": "1802822",
+          "url": "https://developer.aliyun.com/article/1802822",
+          "listingHash": "e38e4dadd45a437b23d9aad5d4da6cf7af2c4022a2cadedda176d1d88d18ccdd"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "insufficient",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "缺少短摘要且标题没有明确营销信号，暂不标记；待补充材料复核。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
       "id": "103c3e5fbb177c5f4f9f",
       "publisherId": "aliyun-cloud-native",
       "companyId": "alibaba",
@@ -416,7 +456,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -455,7 +495,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -495,7 +535,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -535,7 +575,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -574,7 +614,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -613,7 +653,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -653,7 +693,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -693,7 +733,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -733,7 +773,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -773,7 +813,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -813,7 +853,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -852,7 +892,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -892,7 +932,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -932,7 +972,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -972,7 +1012,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -1012,7 +1052,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -1052,7 +1092,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -1094,7 +1134,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -1133,7 +1173,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -1173,7 +1213,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -1213,7 +1253,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -1253,7 +1293,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -1293,7 +1333,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -1333,7 +1373,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -1373,7 +1413,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -1412,7 +1452,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -1451,7 +1491,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -1491,7 +1531,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -1530,7 +1570,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -1570,7 +1610,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -1609,7 +1649,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -1648,7 +1688,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -1688,7 +1728,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -1728,7 +1768,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -1768,7 +1808,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "suspected",
@@ -1812,7 +1852,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -1852,7 +1892,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -1891,7 +1931,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -1931,7 +1971,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -1970,7 +2010,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -2009,7 +2049,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -2048,7 +2088,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -2088,7 +2128,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -2128,7 +2168,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -2168,7 +2208,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -2207,7 +2247,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -2247,7 +2287,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -2287,7 +2327,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -2327,7 +2367,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -2367,7 +2407,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -2406,7 +2446,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -2446,7 +2486,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -2486,7 +2526,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -2526,7 +2566,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -2566,7 +2606,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -2606,7 +2646,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -2646,7 +2686,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -2689,7 +2729,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -2729,7 +2769,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -2769,7 +2809,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -2809,7 +2849,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -2849,7 +2889,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -2889,7 +2929,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -2929,7 +2969,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -2969,7 +3009,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -3008,7 +3048,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -3048,7 +3088,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -3087,7 +3127,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -3127,7 +3167,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -3168,7 +3208,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -3208,7 +3248,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -3248,7 +3288,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -3288,7 +3328,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -3328,7 +3368,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -3368,7 +3408,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -3407,7 +3447,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -3447,7 +3487,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -3486,7 +3526,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -3526,7 +3566,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -3565,7 +3605,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -3605,7 +3645,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -3645,7 +3685,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -3685,7 +3725,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -3725,7 +3765,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -3765,7 +3805,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -3804,7 +3844,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -3844,7 +3884,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -3884,7 +3924,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -3924,7 +3964,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -3964,7 +4004,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -4003,7 +4043,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -4043,7 +4083,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -4083,7 +4123,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -4123,7 +4163,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -4163,7 +4203,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -4203,7 +4243,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -4243,7 +4283,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -4283,7 +4323,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -4323,7 +4363,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -4363,7 +4403,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -4403,7 +4443,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -4443,7 +4483,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -4483,7 +4523,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -4522,7 +4562,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -4562,7 +4602,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -4602,7 +4642,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -4642,7 +4682,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -4682,7 +4722,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -4722,7 +4762,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -4762,7 +4802,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -4802,7 +4842,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -4842,7 +4882,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -4881,7 +4921,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -4921,7 +4961,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -4960,7 +5000,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -5000,7 +5040,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -5040,7 +5080,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -5080,7 +5120,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -5120,7 +5160,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -5160,7 +5200,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -5200,7 +5240,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -5240,7 +5280,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -5280,7 +5320,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -5320,7 +5360,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -5360,7 +5400,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -5400,7 +5440,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -5439,7 +5479,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -5478,7 +5518,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -5517,7 +5557,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -5557,7 +5597,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -5596,7 +5636,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -5635,7 +5675,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -5675,7 +5715,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -5715,7 +5755,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -5756,7 +5796,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -5796,7 +5836,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -5836,7 +5876,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -5875,7 +5915,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -5914,7 +5954,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -5954,7 +5994,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -5994,7 +6034,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -6033,7 +6073,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -6073,7 +6113,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -6113,7 +6153,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -6153,7 +6193,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -6192,7 +6232,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -6232,7 +6272,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -6271,7 +6311,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -6310,7 +6350,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -6350,7 +6390,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -6392,7 +6432,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -6432,7 +6472,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -6472,7 +6512,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -6512,7 +6552,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -6551,7 +6591,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -6590,7 +6630,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -6629,7 +6669,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -6668,7 +6708,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -6708,7 +6748,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -6747,7 +6787,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -6786,7 +6826,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -6826,7 +6866,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -6866,7 +6906,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-20T06:19:18.649Z"
+        "classifiedAt": "2026-12-21T07:16:26.324Z"
       },
       "advertorial": {
         "status": "insufficient",
