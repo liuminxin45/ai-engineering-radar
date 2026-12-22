@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "body": {
+    "articleId": "a059e8507e2f621e40ce",
+    "status": "ready",
+    "html": "<p>作者：望宸</p><p><br></p><p><span><span>前段时间 Ebby Amir，上线了一款 Starry Nightrider 的游戏，玩法是让梵高骑着自行车，穿行在 3D 化的《星月夜》（1889）里。玩家沿途收集光球，送进画里那座教堂尖塔。他并不具备游戏开发的职业背景，但是借助大模型，依旧能开发出一款质量很高的小游戏。人人都可以是游戏主创的时代，已经开启。</span></span></p><p><span><span><br></span></span></p><p><span><span>这一次，我花了一个周末的时间，使用&nbsp;</span><strong>AgentLoop 的章鱼 IP Loopie</strong><span>&nbsp;造了一片海，并且全部代码已经开源。</span></span></p><p></p><figure><img src=\"https://ucc.alicdn.com/pic/developer-ecology/pawmkwdq37c7s_ed8a679622754c4488b4f2508318d5b8.png\" alt=\"\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：文章图片\"></figure><p></p><p><span><strong>体验地址：</strong></span></p><p><span><em><a href=\"https://aliyun.github.io/ai-agent-handbook/games/?spm=a2c6h.13046898.publish-article.5.10b96ffat7aAeP\" target=\"_blank\" rel=\"noopener noreferrer\">https://aliyun.github.io/ai-agent-handbook/games/</a></em></span></p><p><span><strong>开源地址：</strong></span></p><p><span><em><a href=\"https://github.com/aliyun/ai-agent-handbook?spm=a2c6h.13046898.publish-article.6.10b96ffat7aAeP\" target=\"_blank\" rel=\"noopener noreferrer\">https://github.com/aliyun/ai-agent-handbook</a></em></span></p><p><br></p><h2 id=\"section-01-为什么要设计游戏\">01 为什么要设计游戏<br><a class=\"heading-anchor\" href=\"#section-01-为什么要设计游戏\" aria-label=\"链接到本节：01 为什么要设计游戏\">#</a></h2><p><span><span>有一说一，追下潮流，体验下游戏主创的 feel。</span></span></p><p><span><span><br></span></span></p><p><span><span>模型对 Three.js 的应用已经非常成熟。之前，我们在</span></span><span><span>《</span><a href=\"https://mp.weixin.qq.com/s?spm=a2c6h.13046898.publish-article.7.10b96ffat7aAeP&amp;__biz=MzUzNzYxNjAzMg==&amp;mid=2247588093&amp;idx=1&amp;sn=6068f95349982daacac41f388782dba2&amp;scene=21#wechat_redirect\" target=\"_blank\" rel=\"noopener noreferrer\"><span>用 Kimi K3.1 Pro 重新介绍 AgentCore</span></a><span>》</span></span><span><span>一文中，使用 Three.js 重新介绍了 AgentCore，这次我们升级了玩法，制作 html 游戏。</span></span></p><p><span><span><br></span></span></p><p><span><span>一两年前，让 AI 写个</span></span><span><span>贪吃蛇、打砖块，大家觉得挺新鲜。现在，它能用代码写出带 3D 景、潜水舱、异类海底生物，以及原创配乐的完整关卡。整套游戏不到 5MB。三个入口 HTML 57.2 KB，图片 3.08 MB（AgentLoop 自身的 IP），原创音 0.85 MB，运行脚本 0.74 MB。</span></span></p><p><span><span><br></span></span></p><p><span><span>教育和传播越来越多样化。</span></span></p><p><span><span><br></span></span></p><p><span><span>平时我们介绍 AgentLoop，讲观测、审计、评估、实验、优化，写过很多文章，画过很多架构图，也做过教学视频。如果读者没有真实的企业需求，看完过几天，可能就没太深刻的印象了。</span></span></p><p><span><span><br></span></span></p><p><span><span>游戏不太一样。文字、图片、视频是让人“看”，游戏是让人“玩”。玩家亲手驾着潜水舱穿过迷雾，看到灯塔一点点亮起来，对 Agent 调优的生命周期理解会更加深刻。</span></span></p><p><span><span><br></span></span></p><p><span><span>以前做一个游戏，要策划、程序、美术、音效一整个团队，周期按年月算，拿来做产品传播太奢侈。现在门槛降下来了，游戏就可以和文章、海报、视频一样，成为一种日常的传播方式。</span></span></p><p><br></p><h2 id=\"section-02-游戏介绍\">02 游戏介绍<br><a class=\"heading-anchor\" href=\"#section-02-游戏介绍\" aria-label=\"链接到本节：02 游戏介绍\">#</a></h2><p><span><span>那为什么是海底的主题？因为 AgentLoop 的章鱼 IP Loopie，是一只章鱼。章鱼住在海里，那就给它造一片海。</span></span></p><p><span><span>我们把智能体调优的五个环节，做成了五座岛，叫“</span></span><span><span>自进化群岛</span></span><span><span>”：</span></span></p><ul><li><span><span>01 迷雾灯塔 · Agent 观测</span></span></li><li><span><span>02 边界海关 · Agent 审计</span></span></li><li><span><span>03 回声剧场 · Agent 评估</span></span></li><li><span><span>04 双生实验岛 · Agent 实验</span></span></li><li><span><span>05 生长花园 · Agent 优化</span></span></li></ul><p><span><span><br></span></span></p><p><span><span>目前上线了前两关，第三到第五关还在开发中。所有游戏都是 html，打开就能玩，不用安装，不用登录。素材全部打包在页面里，断网也能玩。</span></span></p><h3 id=\"section-第一关-迷雾灯塔\"><span><span><span>▍</span></span><span><strong><span>第一关：迷雾灯塔</span></strong></span></span><a class=\"heading-anchor\" href=\"#section-第一关-迷雾灯塔\" aria-label=\"链接到本节：▍第一关：迷雾灯塔\">#</a></h3><p><span></span></p><p></p><p></p><p><span><span>如果你玩过超级玛丽，上手只需要几秒。</span></span></p><p><span><span><br></span></span></p><p><span><span>Loopie 坐在一个潜水舱里，在海底一路向右。方向键移动、跳跃、下蹲、加速。</span></span></p><p><span><span><br></span></span></p><p><span><span>这一关</span></span><strong><span><strong>讲的是</strong></span></strong><strong><span><strong>观测</strong></span></strong><strong><span><strong>。</strong><strong>迷雾，就是一次请求看不清的执行路径；灯塔亮了，路径就清楚了。用游戏里的话说：</strong></span></strong><strong><span><strong>从看不清，到看见完整的路径。</strong></span></strong></p><p><strong><span><strong><br></strong></span></strong></p><p><span><span>没有倒计时，不用赶，慢慢逛。支持全屏，建议全屏玩。按 Esc 回到群岛地图，进度会保留。</span></span></p><h3 id=\"section-第二关-边界海关\"><span><span><span>▍</span></span><span><strong><span>第二关：边界海关</span></strong></span></span><a class=\"heading-anchor\" href=\"#section-第二关-边界海关\" aria-label=\"链接到本节：▍第二关：边界海关\">#</a></h3><p><span></span></p><p></p><p></p><p><span><span>第二关提升了可玩性，改成探索类游戏。</span></span></p><p><span><span><br></span></span></p><p><span><span>这一关的灵感来自 Starry Nightrider：不再是一路向右，而是在一片立体的海域里自由游荡，收集贝壳和星星，达到指定数量，送到地标建筑-边界海关，就算通关。</span></span></p><p><span><span><br></span></span></p><p><span><span>默认是外部视角，镜头跟在潜水舱后面。W/S 前进后退，A/D 转向，空格上浮，Shift 下潜。按一下 C，切换到驾驶舱视角，这个视角特别有沉浸感。</span></span></p><p><span><span><br></span></span></p><p><span><span>这一关</span><strong>讲的是</strong></span><span><strong>审计</strong></span><span><strong>：</strong><strong>核查调用身份、操作权限和数据去向，</strong></span><span><strong>让每一次行为轨迹，都有据可查。</strong></span></p><p><span><strong><span><br></span></strong></span></p><h2 id=\"section-03-总结\">03 总结<br><a class=\"heading-anchor\" href=\"#section-03-总结\" aria-label=\"链接到本节：03 总结\">#</a></h2><p><span><span>三天时间，使用 Qoder 的极致模型，发了 54 条任务，第一关到第二关，从平面到立体，升级了制作难度，改了 20 个版本，整体消耗约 1w Credits，按照官方资源包定价，140+ 美金。</span></span></p><p><span><span><br></span></span></p><p><span><span>相比传统的游戏制作方式，AI Coding 花的钱不算多，但第一次制作比较耗时。整个制作过程，还有很多优化空间。</span></span></p><p><span><span>总结些经验：</span></span></p><ul><li><strong><span><strong>找高质量的参考：</strong></span></strong><span><span>让 AI 进行调研，不是为了一对一复刻，而是让 AI 有个视觉质量的参照系。制作过程中，调研了 Starry Nightrider、Subnautica、Song of the Deep、超级玛丽的画面和玩法。</span></span></li></ul><p></p><figure><img src=\"https://ucc.alicdn.com/pic/developer-ecology/pawmkwdq37c7s_ed82205c111e42a48bf7776e30270a44.png\" alt=\"\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：文章图片\"></figure><p></p><p><span><span>参照前，使用 Loopie 的章鱼形象做扩展。</span></span></p><p></p><figure><img src=\"https://ucc.alicdn.com/pic/developer-ecology/pawmkwdq37c7s_134f3b1e497b48d69719437b39ec6eb1.png\" alt=\"\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：文章图片\"></figure><p></p><p><span><span>参照后，画面更加丰富和立体，参照的是风格，但是每个物体是通过 Three.js 重绘的。</span></span></p><ul><li><span><strong>想清楚制作游戏的目的：</strong><span>这决定游戏的故事线，比如 AgentLoop 这款游戏，就是围绕智能体调优的 MVP 五环设计，每一个环节对应一个游戏主题。</span></span></li><li><strong><span>先制作小样，优先本地：</span></strong><span><span>先做 MVP 小样，验证画面和手感，再扩展场景；本地测试完，满意了再上线，一是节省 Token，二是节省测试和部署时间，我在上线后还更新了 3 个版本，因为是部署在 Handbook 的开源项目下，所以每次自动化测试和部署时间比较长。</span></span></li><li><strong><span>关于技术方案：</span></strong><span><span>画面模糊时，先检查渲染链路，使用原始分辨率图片，不提前降采样；如果你的游戏开始前有游戏介绍页，不要把所有资源塞进 HTML，由浏览器按页面所需并行请求、独立缓存和失败重试；自动化测试要检查真实视觉结果；3D 游戏要分开测试本机硬件和 CI 环境。</span></span></li></ul><p><br></p><h2 id=\"section-04-近期计划\">04 近期计划<br><a class=\"heading-anchor\" href=\"#section-04-近期计划\" aria-label=\"链接到本节：04 近期计划\">#</a></h2><p><span><span>接下来，我们会继续设计剩下的三关：</span></span></p><ul><li><span><span>03 回声剧场 · Agent 评估</span></span></li><li><span><span>04 双生实验岛 · Agent 实验</span></span></li><li><span><span>05 生长花园 · Agent 优化</span></span></li></ul><p><span><span><br></span></span></p><p><span><span>有了 1 和 2 的基础，我们会大胆尝试更有乐趣的玩法，如果你有更棒的玩法，欢迎提交 PR，期待Contributor 那一栏出现你的头像。</span></span></p><p><span><strong><br></strong></span></p><p><span><strong>开源地址：</strong></span><span><span><a href=\"https://github.com/aliyun/ai-agent-handbook?spm=a2c6h.13046898.publish-article.8.10b96ffat7aAeP\" target=\"_blank\" rel=\"noopener noreferrer\">https://github.com/aliyun/ai-agent-handbook</a></span></span></p>",
+    "headings": [
+      {
+        "id": "section-01-为什么要设计游戏",
+        "level": 2,
+        "text": "01 为什么要设计游戏"
+      },
+      {
+        "id": "section-02-游戏介绍",
+        "level": 2,
+        "text": "02 游戏介绍"
+      },
+      {
+        "id": "section-第一关-迷雾灯塔",
+        "level": 3,
+        "text": "▍第一关：迷雾灯塔"
+      },
+      {
+        "id": "section-第二关-边界海关",
+        "level": 3,
+        "text": "▍第二关：边界海关"
+      },
+      {
+        "id": "section-03-总结",
+        "level": 2,
+        "text": "03 总结"
+      },
+      {
+        "id": "section-04-近期计划",
+        "level": 2,
+        "text": "04 近期计划"
+      }
+    ],
+    "textLength": 2412,
+    "readingMinutes": 6,
+    "sourceId": "aliyun-apphub",
+    "sourceUrl": "https://developer.aliyun.com/article/1803033",
+    "ruleId": "aliyun-lake",
+    "ruleVersion": "2",
+    "engineVersion": "radar-reader-2",
+    "contentHash": "2fb24ede1ff622ab2b7108052a1ef24509a6775505fc214cc336c56d4c6f75a4",
+    "fetchedAt": "2026-12-22T07:32:29.198Z",
+    "checkedAt": "2026-12-22T07:32:29.198Z",
+    "nextRetryAt": "2027-01-21T07:32:29.199Z",
+    "warnings": []
+  }
+}

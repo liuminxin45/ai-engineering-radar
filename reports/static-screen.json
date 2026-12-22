@@ -2,32 +2,32 @@
   "schemaVersion": 1,
   "version": "static-screen-1",
   "mode": "enforce",
-  "generatedAt": "2026-12-21T07:16:52.416Z",
+  "generatedAt": "2026-12-22T07:32:41.984Z",
   "stats": {
-    "total": 570,
-    "keep": 351,
-    "borderline": 57,
-    "drop": 162,
+    "total": 578,
+    "keep": 353,
+    "borderline": 58,
+    "drop": 167,
     "overridden": 0
   },
   "byCompany": {
-    "alibaba": {
-      "total": 174,
-      "keep": 115,
-      "borderline": 11,
-      "drop": 48
-    },
-    "tencent": {
-      "total": 46,
-      "keep": 29,
-      "borderline": 6,
-      "drop": 11
-    },
     "bytedance": {
-      "total": 31,
-      "keep": 12,
+      "total": 32,
+      "keep": 13,
       "borderline": 7,
       "drop": 12
+    },
+    "tencent": {
+      "total": 47,
+      "keep": 29,
+      "borderline": 6,
+      "drop": 12
+    },
+    "alibaba": {
+      "total": 180,
+      "keep": 116,
+      "borderline": 12,
+      "drop": 52
     },
     "bilibili": {
       "total": 21,
@@ -91,19 +91,399 @@
     }
   },
   "byReason": {
-    "keep:符合 AI 工程落地实践": 351,
-    "borderline:处于边界区间，建议人工或增量复核": 57,
+    "keep:符合 AI 工程落地实践": 353,
+    "drop:AI 工程相关性不足": 115,
+    "hard-event": 12,
+    "drop:工程实操深度不足": 10,
+    "borderline:处于边界区间，建议人工或增量复核": 58,
     "hard-thin-body": 16,
     "hard-model-release": 7,
-    "hard-event": 11,
-    "drop:AI 工程相关性不足": 112,
-    "drop:工程实操深度不足": 9,
     "hard-explainer": 1,
     "hard-award-pr": 3,
     "hard-interview-pr": 2,
     "hard-promo": 1
   },
   "entries": [
+    {
+      "id": "84cd27a85deee6212bd5",
+      "companyId": "bytedance",
+      "publisherId": "bytedance-official",
+      "title": "ATC 2026 论文解读：字节跳动万亿级向量检索系统如何落地",
+      "canonicalUrl": "https://www.toutiao.com/article/7721967004248277558",
+      "publishedAt": "2026-12-22T03:35:51.000Z",
+      "effectiveDecision": "keep",
+      "result": {
+        "decision": "keep",
+        "gate": null,
+        "reason": "符合 AI 工程落地实践（高相关 + 有工程深度 + 低水文）",
+        "basis": "full-body",
+        "scores": {
+          "aiRelevance": 62,
+          "engineeringDepth": 70,
+          "fluffPenalty": 0
+        },
+        "metrics": {
+          "textLength": 4373,
+          "headingCount": 0,
+          "preCount": 0,
+          "codeChars": 0,
+          "tableCount": 0,
+          "imgCount": 5,
+          "bodyStatus": "ready"
+        },
+        "evidence": [
+          {
+            "zone": "ai",
+            "text": "AI 工程信号: 向量检索, 混合检索, Milvus, Embedding"
+          },
+          {
+            "zone": "depth",
+            "text": "通过向量索引算法、量化"
+          },
+          {
+            "zone": "depth",
+            "text": "团队"
+          },
+          {
+            "zone": "depth",
+            "text": "挑战"
+          },
+          {
+            "zone": "depth",
+            "text": "GO"
+          },
+          {
+            "zone": "metric",
+            "text": "内存减少约 80%"
+          }
+        ],
+        "version": "static-screen-1"
+      }
+    },
+    {
+      "id": "65d998f198dd35502879",
+      "companyId": "tencent",
+      "publisherId": "tencent-official",
+      "title": "业务负债与身体负债",
+      "canonicalUrl": "https://news.qq.com/rain/a/20261221A0EO2E00",
+      "publishedAt": "2026-12-21T10:11:50.000Z",
+      "effectiveDecision": "drop",
+      "result": {
+        "decision": "drop",
+        "gate": null,
+        "reason": "AI 工程相关性不足（ai=11 < 35）",
+        "basis": "full-body",
+        "scores": {
+          "aiRelevance": 11,
+          "engineeringDepth": 59,
+          "fluffPenalty": 35
+        },
+        "metrics": {
+          "textLength": 7311,
+          "headingCount": 12,
+          "preCount": 0,
+          "codeChars": 0,
+          "tableCount": 0,
+          "imgCount": 13,
+          "bodyStatus": "ready"
+        },
+        "evidence": [
+          {
+            "zone": "ai",
+            "text": "AI 工程信号: 微调"
+          },
+          {
+            "zone": "depth",
+            "text": "我们"
+          },
+          {
+            "zone": "depth",
+            "text": "不足"
+          },
+          {
+            "zone": "depth",
+            "text": "代码"
+          },
+          {
+            "zone": "interview",
+            "text": "访谈问答体(5段)且无代码"
+          }
+        ],
+        "version": "static-screen-1"
+      }
+    },
+    {
+      "id": "eec0ad60ef1e16faffd3",
+      "companyId": "alibaba",
+      "publisherId": "aliyun-cloud-native",
+      "title": "SLS 数据语义：自动提取业务知识，让日志分析更精准",
+      "canonicalUrl": "https://developer.aliyun.com/article/1803055",
+      "publishedAt": "2026-12-20T16:00:00.000Z",
+      "effectiveDecision": "drop",
+      "result": {
+        "decision": "drop",
+        "gate": null,
+        "reason": "AI 工程相关性不足（ai=23 < 35）",
+        "basis": "full-body",
+        "scores": {
+          "aiRelevance": 23,
+          "engineeringDepth": 78,
+          "fluffPenalty": 0
+        },
+        "metrics": {
+          "textLength": 5193,
+          "headingCount": 11,
+          "preCount": 1,
+          "codeChars": 135,
+          "tableCount": 3,
+          "imgCount": 5,
+          "bodyStatus": "ready"
+        },
+        "evidence": [
+          {
+            "zone": "ai",
+            "text": "AI 工程信号: Agent, 大模型"
+          },
+          {
+            "zone": "depth",
+            "text": "团队"
+          },
+          {
+            "zone": "depth",
+            "text": "挑战"
+          },
+          {
+            "zone": "depth",
+            "text": "SQL"
+          },
+          {
+            "zone": "metric",
+            "text": "成功率却从约 94%"
+          }
+        ],
+        "version": "static-screen-1"
+      }
+    },
+    {
+      "id": "e13ffb997cb3cbe56eed",
+      "companyId": "alibaba",
+      "publisherId": "aliyun-cloud-native",
+      "title": "2026 中国开源年会：Agent Builder Meetup×AAIF Meetup 分论坛精彩回顾 & PPT 下载",
+      "canonicalUrl": "https://developer.aliyun.com/article/1803036",
+      "publishedAt": "2026-12-20T16:00:00.000Z",
+      "effectiveDecision": "drop",
+      "result": {
+        "decision": "drop",
+        "gate": "hard-event",
+        "reason": "标题为直播预告、沙龙或活动报名通告",
+        "basis": "full-body",
+        "scores": {
+          "aiRelevance": 0,
+          "engineeringDepth": 0,
+          "fluffPenalty": 95
+        },
+        "metrics": {
+          "textLength": 2223,
+          "headingCount": 2,
+          "preCount": 0,
+          "codeChars": 0,
+          "tableCount": 0,
+          "imgCount": 9,
+          "bodyStatus": "ready"
+        },
+        "evidence": [
+          {
+            "zone": "title",
+            "text": "2026 中国开源年会：Agent Builder Meetup×AAIF Meetup 分论坛精彩回顾 & PPT 下载"
+          }
+        ],
+        "version": "static-screen-1"
+      }
+    },
+    {
+      "id": "c25f67c21e0932e77a88",
+      "companyId": "alibaba",
+      "publisherId": "aliyun-cloud-native",
+      "title": "阿里云 AgentLoop 通过中国信通院《企业级 FDE 交付能力要求》标准评估",
+      "canonicalUrl": "https://developer.aliyun.com/article/1803040",
+      "publishedAt": "2026-12-20T16:00:00.000Z",
+      "effectiveDecision": "drop",
+      "result": {
+        "decision": "drop",
+        "gate": null,
+        "reason": "工程实操深度不足（depth=22 < 35）",
+        "basis": "full-body",
+        "scores": {
+          "aiRelevance": 73,
+          "engineeringDepth": 22,
+          "fluffPenalty": 0
+        },
+        "metrics": {
+          "textLength": 1219,
+          "headingCount": 0,
+          "preCount": 0,
+          "codeChars": 0,
+          "tableCount": 0,
+          "imgCount": 2,
+          "bodyStatus": "ready"
+        },
+        "evidence": [
+          {
+            "zone": "ai",
+            "text": "AI 工程信号: AgentLoop, Agent, 智能体, 数据飞轮, Token"
+          },
+          {
+            "zone": "depth",
+            "text": "生产环境"
+          }
+        ],
+        "version": "static-screen-1"
+      }
+    },
+    {
+      "id": "a059e8507e2f621e40ce",
+      "companyId": "alibaba",
+      "publisherId": "aliyun-cloud-native",
+      "title": "我们用 AI 给 AgentLoop 手搓了一套海底世界探秘游戏，并开源了",
+      "canonicalUrl": "https://developer.aliyun.com/article/1803033",
+      "publishedAt": "2026-12-20T16:00:00.000Z",
+      "effectiveDecision": "borderline",
+      "result": {
+        "decision": "borderline",
+        "gate": null,
+        "reason": "处于边界区间，建议人工或增量复核",
+        "basis": "full-body",
+        "scores": {
+          "aiRelevance": 85,
+          "engineeringDepth": 46,
+          "fluffPenalty": 25
+        },
+        "metrics": {
+          "textLength": 2462,
+          "headingCount": 6,
+          "preCount": 0,
+          "codeChars": 0,
+          "tableCount": 0,
+          "imgCount": 3,
+          "bodyStatus": "ready"
+        },
+        "evidence": [
+          {
+            "zone": "ai",
+            "text": "AI 工程信号: AgentLoop, Agent, 智能体, AgentCore, AI Coding"
+          },
+          {
+            "zone": "depth",
+            "text": "我们"
+          },
+          {
+            "zone": "depth",
+            "text": "代码"
+          },
+          {
+            "zone": "release",
+            "text": "偏安装/发布介绍(开源地址, 开源地址)"
+          }
+        ],
+        "version": "static-screen-1"
+      }
+    },
+    {
+      "id": "602e3c4c0ec4c45eba55",
+      "companyId": "alibaba",
+      "publisherId": "aliyun-cloud-native",
+      "title": "从生成到决策：AgenticOps 决策模型的能力实测",
+      "canonicalUrl": "https://developer.aliyun.com/article/1803085",
+      "publishedAt": "2026-12-20T16:00:00.000Z",
+      "effectiveDecision": "keep",
+      "result": {
+        "decision": "keep",
+        "gate": null,
+        "reason": "符合 AI 工程落地实践（高相关 + 有工程深度 + 低水文）",
+        "basis": "full-body",
+        "scores": {
+          "aiRelevance": 86,
+          "engineeringDepth": 83,
+          "fluffPenalty": 0
+        },
+        "metrics": {
+          "textLength": 24591,
+          "headingCount": 22,
+          "preCount": 0,
+          "codeChars": 0,
+          "tableCount": 3,
+          "imgCount": 26,
+          "bodyStatus": "ready"
+        },
+        "evidence": [
+          {
+            "zone": "ai",
+            "text": "AI 工程信号: Agent, 智能体, SFT, LoRA, Token"
+          },
+          {
+            "zone": "depth",
+            "text": "我们"
+          },
+          {
+            "zone": "depth",
+            "text": "取舍"
+          },
+          {
+            "zone": "depth",
+            "text": "配置"
+          },
+          {
+            "zone": "metric",
+            "text": "准确率高 2.52 个百分点，P95 响应时间缩短 80.3%"
+          }
+        ],
+        "version": "static-screen-1"
+      }
+    },
+    {
+      "id": "33ea57d13e09fd421789",
+      "companyId": "alibaba",
+      "publisherId": "aliyun-cloud-native",
+      "title": "给团队招个“运维专家”：STAROps 订阅套餐上线，499.5 元/月起",
+      "canonicalUrl": "https://developer.aliyun.com/article/1803065",
+      "publishedAt": "2026-12-20T16:00:00.000Z",
+      "effectiveDecision": "drop",
+      "result": {
+        "decision": "drop",
+        "gate": null,
+        "reason": "AI 工程相关性不足（ai=20 < 35）",
+        "basis": "full-body",
+        "scores": {
+          "aiRelevance": 20,
+          "engineeringDepth": 35,
+          "fluffPenalty": 0
+        },
+        "metrics": {
+          "textLength": 966,
+          "headingCount": 3,
+          "preCount": 0,
+          "codeChars": 0,
+          "tableCount": 0,
+          "imgCount": 1,
+          "bodyStatus": "ready"
+        },
+        "evidence": [
+          {
+            "zone": "ai",
+            "text": "AI 工程信号: MCP"
+          },
+          {
+            "zone": "depth",
+            "text": "根因"
+          },
+          {
+            "zone": "depth",
+            "text": "代码"
+          }
+        ],
+        "version": "static-screen-1"
+      }
+    },
     {
       "id": "0f1f954e38479977f8f7",
       "companyId": "alibaba",

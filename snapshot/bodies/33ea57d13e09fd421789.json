@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "body": {
+    "articleId": "33ea57d13e09fd421789",
+    "status": "ready",
+    "html": "<p>今年 5 月，阿里云全域智能运维平台 STAROps 正式发布。历经半年时间，已经有超 3 万用户使用它完成日常运维工作 —— 接数据、跑巡检、查根因、做优化，这些原本压在少数人身上的麻烦活儿，都交给了这位“运维专家”。现在，这位运维专家正式上线订阅套餐。</p><h2 id=\"section-三档规格-按需选择\">三档规格，按需选择<a class=\"heading-anchor\" href=\"#section-三档规格-按需选择\" aria-label=\"链接到本节：三档规格，按需选择\">#</a></h2><p>订阅套餐包含专业版、高级版、旗舰版三档。在基础能力方面，三档套餐都用得上全部模型，也都能连代码、流水线、MCP服务，以及钉钉、飞书/Lark、企业微信；数据侧都覆盖 CMS2.0（云监控）多工作空间、SLS（日志服务）多日志库和多种云资源，每月还各送 2,500 积分。不同档位之间的差别就落在积分额度、多账号数据连接和多环境代理这三项上。</p><p></p><figure><img src=\"https://ucc.alicdn.com/pic/developer-ecology/pawmkwdq37c7s_6e9c47c77e404c879a194c3c29cbe86f.png\" alt=\"\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：文章图片\"></figure><p></p><p>那么，对于企业而言，该选具体哪一档？&nbsp;</p><ul><li><strong>运维对象集中在一个云账号、想花小钱先试水的中小团队 -- 选专业版：</strong> 一个月不到一千块，就能把重复的查数据、看日志、跑巡检甩给 STAROps；</li><li><strong>业务分散在多个云账号、多个环境的成长型企业 -- 选高级版：</strong> 多账号连接加多环境代理，把散落的数据统一聚合，不用再来回横跳；</li><li><strong>运维上了规模、告警多、巡检重并发高的场景 -- 选旗舰版：</strong> 大额度积分扛得住高频问答和自动化巡检，不会让数字同事干到一半“精力告罄”。</li></ul><p><br></p><p>三档功能不设限、用法不变，升级只是把积分池和连接范围放大，不存在“一次选错、推倒重来”。</p><h2 id=\"section-限时优惠同步开启\">限时优惠同步开启<a class=\"heading-anchor\" href=\"#section-限时优惠同步开启\" aria-label=\"链接到本节：限时优惠同步开启\">#</a></h2><p>订阅套餐上线的同时，即日起至 2027 年 1 月 31 日，中国站同步上线两大优惠：</p><ul><li><strong>新客尝鲜：</strong> 面向专业版（1 个数字员工、1 个月） —— 首购首月 5 折；</li><li><strong>新老同享：</strong> 覆盖专业版、高级版、旗舰版全规格 —— 按季订阅 85 折、按年订阅 8 折。</li></ul><p><br></p><p>新用户不妨先用 5 折价把专业版数字同事请回家试用一个月，看看顶不顶用；想好长期干的团队，趁这两波按季或按年订，用更低的总价锁定一整年。</p><h2 id=\"section-最后\">最后<a class=\"heading-anchor\" href=\"#section-最后\" aria-label=\"链接到本节：最后\">#</a></h2><p>从 999 元到 9,990 元，STAROps 把“给技术团队配置一个全天候的运维技术专家”这件事，做成了各种规模的企业都能算清账、按需下单的商品。</p><p><br></p><p>那个凌晨三点被告警吵醒、查一小时还没头绪的夜晚，往后可以交给它了。超 3 万用户已经先一步把运维交给了这位运维专家，现在到你了。</p><p><br></p><p>即日起，到阿里云 STAROps 控制台就能查看各档详情、下单订购。</p>",
+    "headings": [
+      {
+        "id": "section-三档规格-按需选择",
+        "level": 2,
+        "text": "三档规格，按需选择"
+      },
+      {
+        "id": "section-限时优惠同步开启",
+        "level": 2,
+        "text": "限时优惠同步开启"
+      },
+      {
+        "id": "section-最后",
+        "level": 2,
+        "text": "最后"
+      }
+    ],
+    "textLength": 951,
+    "readingMinutes": 3,
+    "sourceId": "aliyun-apphub",
+    "sourceUrl": "https://developer.aliyun.com/article/1803065",
+    "ruleId": "aliyun-lake",
+    "ruleVersion": "2",
+    "engineVersion": "radar-reader-2",
+    "contentHash": "6d26e3bf52779ccabc5d7ccf21be7ec2e9242f4a3afacc7648c826a6faba3973",
+    "fetchedAt": "2026-12-22T07:32:30.879Z",
+    "checkedAt": "2026-12-22T07:32:30.879Z",
+    "nextRetryAt": "2027-01-21T07:32:30.879Z",
+    "warnings": []
+  }
+}

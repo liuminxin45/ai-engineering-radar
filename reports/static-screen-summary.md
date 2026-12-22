@@ -1,15 +1,15 @@
 ## 纯静态筛选报告（enforce · static-screen-1）
 
-总计 **570** 篇：`keep` **351**（61.6%） · `borderline` **57**（10.0%） · `drop` **162**（28.4%）
+总计 **578** 篇：`keep` **353**（61.1%） · `borderline` **58**（10.0%） · `drop` **167**（28.9%）
 
 | 公司 | 总数 | keep | borderline | drop | 留存率 |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| alibaba | 174 | 115 | 11 | 48 | 66.1% |
+| alibaba | 180 | 116 | 12 | 52 | 64.4% |
 | zilliz | 55 | 43 | 9 | 3 | 78.2% |
 | emqx | 52 | 22 | 5 | 25 | 42.3% |
 | juicefs | 52 | 14 | 7 | 31 | 26.9% |
-| tencent | 46 | 29 | 6 | 11 | 63.0% |
-| bytedance | 31 | 12 | 7 | 12 | 38.7% |
+| tencent | 47 | 29 | 6 | 12 | 61.7% |
+| bytedance | 32 | 13 | 7 | 12 | 40.6% |
 | baidu | 30 | 20 | 2 | 8 | 66.7% |
 | vivo | 29 | 16 | 4 | 9 | 55.2% |
 | dewu | 27 | 24 | 0 | 3 | 88.9% |
@@ -22,22 +22,23 @@
 
 | 分类 / 原因 | 数量 |
 | --- | ---: |
-| keep:符合 AI 工程落地实践 | 351 |
-| drop:AI 工程相关性不足 | 112 |
-| borderline:处于边界区间，建议人工或增量复核 | 57 |
+| keep:符合 AI 工程落地实践 | 353 |
+| drop:AI 工程相关性不足 | 115 |
+| borderline:处于边界区间，建议人工或增量复核 | 58 |
 | hard-thin-body | 16 |
-| hard-event | 11 |
-| drop:工程实操深度不足 | 9 |
+| hard-event | 12 |
+| drop:工程实操深度不足 | 10 |
 | hard-model-release | 7 |
 | hard-award-pr | 3 |
 | hard-interview-pr | 2 |
 | hard-explainer | 1 |
 | hard-promo | 1 |
 
-### 边界待复核文章（borderline · 57 篇）
+### 边界待复核文章（borderline · 58 篇）
 
 | 公司 | 标题 | ai / depth / fluff | 原因 |
 | --- | --- | --- | --- |
+| alibaba | [我们用 AI 给 AgentLoop 手搓了一套海底世界探秘游戏，并开源了](https://developer.aliyun.com/article/1803033) | 85 / 46 / 25 | 处于边界区间，建议人工或增量复核 |
 | bytedance | [梁汝波：坚定投入AI，把模型能力转化为客户的创造力](https://www.toutiao.com/article/7720498173529031206) | 57 / 49 / 0 | 处于边界区间，建议人工或增量复核 |
 | juicefs | [从“就近读”到“异地写”：JuiceFS 在多云 AI 训推中的实践](https://juicefs.com/zh-cn/blog/solutions/multi-cloud-ai-training-inference-with-juicefs) | 38 / 62 / 0 | 处于边界区间，建议人工或增量复核 |
 | zilliz | [多少做电商检索的开发者，其实根本不会用向量数据库？](https://zilliz.com.cn/blog/ecommerce-search-vector-database) | 43 / 78 / 0 | 处于边界区间，建议人工或增量复核 |
@@ -96,10 +97,15 @@
 | juicefs | [从 MLPerf Storage v2.0 看 AI 训练中的存储性能与扩展能力](https://juicefs.com/zh-cn/blog/engineering/juicefs-mlperf-storage-v2-ai-training-storage-performance) | 40 / 84 / 0 | 处于边界区间，建议人工或增量复核 |
 | juicefs | [稿定科技：多云架构下的 AI 存储挑战与 JuiceFS 实践](https://juicefs.com/zh-cn/blog/user-stories/gaoding-ai-storage-challenges-multi-cloud-juicefs) | 40 / 60 / 0 | 处于边界区间，建议人工或增量复核 |
 
-### 已拦截文章（drop · 162 篇）
+### 已拦截文章（drop · 167 篇）
 
 | 公司 | 标题 | gate / 分数 | 原因 |
 | --- | --- | --- | --- |
+| tencent | [业务负债与身体负债](https://news.qq.com/rain/a/20261221A0EO2E00) | 11/59/35 | AI 工程相关性不足（ai=11 < 35） |
+| alibaba | [SLS 数据语义：自动提取业务知识，让日志分析更精准](https://developer.aliyun.com/article/1803055) | 23/78/0 | AI 工程相关性不足（ai=23 < 35） |
+| alibaba | [2026 中国开源年会：Agent Builder Meetup×AAIF Meetup 分论坛精彩回顾 & PPT 下载](https://developer.aliyun.com/article/1803036) | hard-event | 标题为直播预告、沙龙或活动报名通告 |
+| alibaba | [阿里云 AgentLoop 通过中国信通院《企业级 FDE 交付能力要求》标准评估](https://developer.aliyun.com/article/1803040) | 73/22/0 | 工程实操深度不足（depth=22 < 35） |
+| alibaba | [给团队招个“运维专家”：STAROps 订阅套餐上线，499.5 元/月起](https://developer.aliyun.com/article/1803065) | 20/35/0 | AI 工程相关性不足（ai=20 < 35） |
 | alibaba | [阿里云智能体白皮书开源进展](https://developer.aliyun.com/article/1801453) | hard-thin-body | 正文过短（0 字）且无代码块，缺乏工程实现细节 |
 | zilliz | [Milvus Import V3正式开源：大批量导入快八成，IO次数直降99%](https://zilliz.com.cn/blog/milvus-import-v3-bulk-import-performance-optimization) | hard-model-release | 标题为纯模型/开源项目发布或跑分宣传，非 AI 工程落地实践 |
 | alibaba | [让 Agent 成为企业生产力丨Alibaba Cloud AgentCore 企业智能体构建与治理沙龙·杭州站精彩回顾 & PPT 下载](https://developer.aliyun.com/article/1799679) | hard-event | 标题为直播预告、沙龙或活动报名通告 |

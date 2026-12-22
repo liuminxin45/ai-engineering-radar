@@ -20,7 +20,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-21T07:16:26.324Z"
+        "classifiedAt": "2026-12-22T07:32:25.654Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -60,7 +60,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-21T07:16:26.324Z"
+        "classifiedAt": "2026-12-22T07:32:25.654Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -100,7 +100,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-21T07:16:26.324Z"
+        "classifiedAt": "2026-12-22T07:32:25.654Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -140,7 +140,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-21T07:16:26.324Z"
+        "classifiedAt": "2026-12-22T07:32:25.654Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -180,7 +180,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-21T07:16:26.324Z"
+        "classifiedAt": "2026-12-22T07:32:25.654Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -220,7 +220,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-21T07:16:26.324Z"
+        "classifiedAt": "2026-12-22T07:32:25.654Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -260,7 +260,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-21T07:16:26.324Z"
+        "classifiedAt": "2026-12-22T07:32:25.654Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -300,7 +300,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-21T07:16:26.324Z"
+        "classifiedAt": "2026-12-22T07:32:25.654Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -340,7 +340,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-21T07:16:26.324Z"
+        "classifiedAt": "2026-12-22T07:32:25.654Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -380,7 +380,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-21T07:16:26.324Z"
+        "classifiedAt": "2026-12-22T07:32:25.654Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -420,7 +420,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-21T07:16:26.324Z"
+        "classifiedAt": "2026-12-22T07:32:25.654Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -460,7 +460,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-21T07:16:26.324Z"
+        "classifiedAt": "2026-12-22T07:32:25.654Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -500,7 +500,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-21T07:16:26.324Z"
+        "classifiedAt": "2026-12-22T07:32:25.654Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -522,6 +522,46 @@
       "duplicateCandidates": []
     },
     {
+      "id": "84cd27a85deee6212bd5",
+      "publisherId": "bytedance-official",
+      "companyId": "bytedance",
+      "contentType": "blog",
+      "title": "ATC 2026 论文解读：字节跳动万亿级向量检索系统如何落地",
+      "canonicalUrl": "https://www.toutiao.com/article/7721967004248277558",
+      "author": "字节跳动技术团队",
+      "description": "论文原文：UBASE: An AI Search Engine for Trillion-Scale Vector Data Management at ByteDance，更多技术细节，欢迎点击文末「阅读原文」。",
+      "publishedAt": "2026-12-22T03:35:51.000Z",
+      "discoveredAt": "2026-12-22T07:32:21.232Z",
+      "updatedAt": "2026-12-22T07:32:21.232Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-22T07:32:25.655Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "bytedance-tech-toutiao",
+          "externalId": "MS4wLjABAAAAVKlHQZBJGZmdsWK7YD2J35tCaIoSsZnMTKNkAzw6qEE:7721967004248277558",
+          "url": "https://www.toutiao.com/article/7721967004248277558",
+          "listingHash": "b60013cea279f8c04d64c7e8426d9372a6e2eeff4133562ce7a97b3401f9e48e"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "unmarked",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "标题摘要未命中试运行标记规则；不代表全文已经审查。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
       "id": "8e5e06b5a0712809d8f4",
       "publisherId": "bytedance-official",
       "companyId": "bytedance",
@@ -540,7 +580,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-21T07:16:26.324Z"
+        "classifiedAt": "2026-12-22T07:32:25.654Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -580,7 +620,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-21T07:16:26.324Z"
+        "classifiedAt": "2026-12-22T07:32:25.654Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -620,7 +660,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-21T07:16:26.324Z"
+        "classifiedAt": "2026-12-22T07:32:25.654Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -660,7 +700,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-21T07:16:26.324Z"
+        "classifiedAt": "2026-12-22T07:32:25.654Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -700,7 +740,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-21T07:16:26.324Z"
+        "classifiedAt": "2026-12-22T07:32:25.654Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -740,7 +780,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-21T07:16:26.324Z"
+        "classifiedAt": "2026-12-22T07:32:25.654Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -780,7 +820,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-21T07:16:26.324Z"
+        "classifiedAt": "2026-12-22T07:32:25.654Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -820,7 +860,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-21T07:16:26.324Z"
+        "classifiedAt": "2026-12-22T07:32:25.654Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -860,7 +900,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-21T07:16:26.324Z"
+        "classifiedAt": "2026-12-22T07:32:25.654Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -889,10 +929,10 @@
       "title": "梁汝波：坚定投入AI，把模型能力转化为客户的创造力",
       "canonicalUrl": "https://www.toutiao.com/article/7720498173529031206",
       "author": "字节跳动技术团队",
-      "description": "12月16日，火山引擎Force原动力大会在上海举行，字节跳动CEO梁汝波在现场做了题为《智能激发创造》的分享。",
+      "description": "12月16日，火山引擎Force原动力大会在上海举行，字节跳动CEO梁汝波在现场做了题为《智能激发创造》的分享。他结合协同办公、视频生成和前沿科研等案例，介绍了字节跳动如何把模型能力转化为个人和组织的创造力。",
       "publishedAt": "2026-12-18T04:36:08.000Z",
       "discoveredAt": "2026-12-18T06:35:12.028Z",
-      "updatedAt": "2026-12-18T06:35:12.028Z",
+      "updatedAt": "2026-12-22T07:32:21.232Z",
       "classification": {
         "status": "accepted",
         "topics": [],
@@ -900,7 +940,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-21T07:16:26.324Z"
+        "classifiedAt": "2026-12-22T07:32:25.654Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -916,7 +956,7 @@
           "sourceId": "bytedance-tech-toutiao",
           "externalId": "MS4wLjABAAAAVKlHQZBJGZmdsWK7YD2J35tCaIoSsZnMTKNkAzw6qEE:7720498173529031206",
           "url": "https://www.toutiao.com/article/7720498173529031206",
-          "listingHash": "801799b866617751c3ab577ed5c554d0b976c2a21a80a8eb2c4971bae25c2db7"
+          "listingHash": "47ad39c4add3891552c26c5c28a9a78373e013109b483497b5e4bd4e6f215561"
         }
       ],
       "duplicateCandidates": []
@@ -940,7 +980,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-21T07:16:26.324Z"
+        "classifiedAt": "2026-12-22T07:32:25.654Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -980,7 +1020,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-21T07:16:26.324Z"
+        "classifiedAt": "2026-12-22T07:32:25.654Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -1020,7 +1060,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-21T07:16:26.324Z"
+        "classifiedAt": "2026-12-22T07:32:25.654Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -1060,7 +1100,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-21T07:16:26.324Z"
+        "classifiedAt": "2026-12-22T07:32:25.654Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -1100,7 +1140,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-21T07:16:26.324Z"
+        "classifiedAt": "2026-12-22T07:32:25.654Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -1140,7 +1180,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-21T07:16:26.324Z"
+        "classifiedAt": "2026-12-22T07:32:25.654Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -1180,7 +1220,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-21T07:16:26.324Z"
+        "classifiedAt": "2026-12-22T07:32:25.654Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -1220,7 +1260,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-21T07:16:26.324Z"
+        "classifiedAt": "2026-12-22T07:32:25.654Z"
       },
       "advertorial": {
         "status": "unmarked",

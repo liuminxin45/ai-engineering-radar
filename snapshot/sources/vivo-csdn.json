@@ -2,13 +2,13 @@
   "schemaVersion": 1,
   "state": {
     "sourceId": "vivo-csdn",
-    "lastCheckedAt": "2026-12-21T07:16:20.558Z",
-    "lastSuccessAt": "2026-12-21T07:16:20.558Z",
-    "nextRunAt": "2026-12-22T07:16:20.558Z",
+    "lastCheckedAt": "2026-12-22T07:32:19.463Z",
+    "lastSuccessAt": "2026-12-22T07:32:19.463Z",
+    "nextRunAt": "2026-12-23T07:32:19.463Z",
     "consecutiveFailures": 0,
     "etag": "\"750d33490d1f5829f806c2ed23771f71d341e4471b436f9d1863adc311332fc1\"",
-    "status": "success",
-    "discovered": 20,
-    "httpStatus": 200
+    "status": "not-modified",
+    "discovered": 0,
+    "httpStatus": 304
   }
 }
