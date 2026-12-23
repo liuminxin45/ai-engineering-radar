@@ -2,25 +2,25 @@
   "schemaVersion": 1,
   "version": "static-screen-1",
   "mode": "enforce",
-  "generatedAt": "2026-12-22T07:32:41.984Z",
+  "generatedAt": "2026-12-23T07:16:20.120Z",
   "stats": {
-    "total": 578,
-    "keep": 353,
+    "total": 579,
+    "keep": 354,
     "borderline": 58,
     "drop": 167,
     "overridden": 0
   },
   "byCompany": {
+    "tencent": {
+      "total": 48,
+      "keep": 30,
+      "borderline": 6,
+      "drop": 12
+    },
     "bytedance": {
       "total": 32,
       "keep": 13,
       "borderline": 7,
-      "drop": 12
-    },
-    "tencent": {
-      "total": 47,
-      "keep": 29,
-      "borderline": 6,
       "drop": 12
     },
     "alibaba": {
@@ -91,7 +91,7 @@
     }
   },
   "byReason": {
-    "keep:符合 AI 工程落地实践": 353,
+    "keep:符合 AI 工程落地实践": 354,
     "drop:AI 工程相关性不足": 115,
     "hard-event": 12,
     "drop:工程实操深度不足": 10,
@@ -104,6 +104,62 @@
     "hard-promo": 1
   },
   "entries": [
+    {
+      "id": "4d60f0c582257840ea16",
+      "companyId": "tencent",
+      "publisherId": "tencent-official",
+      "title": "从 Prompt 到 Agent Runtime：WeClaw 从零开始做Agent",
+      "canonicalUrl": "https://news.qq.com/rain/a/20261222A0D16X00",
+      "publishedAt": "2026-12-22T09:46:50.000Z",
+      "effectiveDecision": "keep",
+      "result": {
+        "decision": "keep",
+        "gate": null,
+        "reason": "符合 AI 工程落地实践（高相关 + 有工程深度 + 低水文）",
+        "basis": "full-body",
+        "scores": {
+          "aiRelevance": 100,
+          "engineeringDepth": 76,
+          "fluffPenalty": 0
+        },
+        "metrics": {
+          "textLength": 15952,
+          "headingCount": 18,
+          "preCount": 0,
+          "codeChars": 0,
+          "tableCount": 0,
+          "imgCount": 1,
+          "bodyStatus": "ready"
+        },
+        "evidence": [
+          {
+            "zone": "ai",
+            "text": "AI 工程信号: Agent, Prompt, 数据飞轮, MCP, Function Calling"
+          },
+          {
+            "zone": "depth",
+            "text": "采用 asyncio 异步"
+          },
+          {
+            "zone": "depth",
+            "text": "压测"
+          },
+          {
+            "zone": "depth",
+            "text": "瓶颈"
+          },
+          {
+            "zone": "depth",
+            "text": "C++"
+          },
+          {
+            "zone": "metric",
+            "text": "吞吐提升 100%"
+          }
+        ],
+        "version": "static-screen-1"
+      }
+    },
     {
       "id": "84cd27a85deee6212bd5",
       "companyId": "bytedance",
