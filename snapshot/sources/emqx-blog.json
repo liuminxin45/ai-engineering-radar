@@ -2,12 +2,12 @@
   "schemaVersion": 1,
   "state": {
     "sourceId": "emqx-blog",
-    "lastCheckedAt": "2026-12-23T07:15:19.573Z",
-    "lastSuccessAt": "2026-12-23T07:15:19.573Z",
-    "nextRunAt": "2026-12-24T07:15:19.573Z",
+    "lastCheckedAt": "2026-12-24T07:27:12.107Z",
+    "lastSuccessAt": "2026-12-24T07:27:12.107Z",
+    "nextRunAt": "2026-12-25T07:27:12.107Z",
     "consecutiveFailures": 0,
     "status": "success",
-    "discovered": 13,
+    "discovered": 24,
     "httpStatus": 200
   }
 }

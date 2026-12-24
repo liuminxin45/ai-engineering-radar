@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "body": {
+    "articleId": "6f27dca2f323ee4650ef",
+    "status": "unavailable",
+    "html": "",
+    "headings": [],
+    "textLength": 0,
+    "readingMinutes": 0,
+    "sourceId": "vivo-csdn",
+    "sourceUrl": "https://blog.csdn.net/vivo_tech/article/details/172994931",
+    "engineVersion": "radar-reader-2",
+    "checkedAt": "2026-12-24T07:27:54.609Z",
+    "nextRetryAt": "2026-12-31T07:27:54.609Z",
+    "error": "正文获取失败：rsshub-http、camoufox 均未取得可用正文。",
+    "warnings": []
+  }
+}

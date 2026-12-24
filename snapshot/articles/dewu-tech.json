@@ -20,7 +20,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-23T07:15:21.257Z"
+        "classifiedAt": "2026-12-24T07:27:13.932Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -60,7 +60,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-23T07:15:21.257Z"
+        "classifiedAt": "2026-12-24T07:27:13.932Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -101,7 +101,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-23T07:15:21.257Z"
+        "classifiedAt": "2026-12-24T07:27:13.932Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -141,7 +141,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-23T07:15:21.257Z"
+        "classifiedAt": "2026-12-24T07:27:13.932Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -182,7 +182,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-23T07:15:21.257Z"
+        "classifiedAt": "2026-12-24T07:27:13.932Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -222,7 +222,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-23T07:15:21.257Z"
+        "classifiedAt": "2026-12-24T07:27:13.932Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -263,7 +263,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-23T07:15:21.257Z"
+        "classifiedAt": "2026-12-24T07:27:13.932Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -303,7 +303,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-23T07:15:21.257Z"
+        "classifiedAt": "2026-12-24T07:27:13.932Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -343,7 +343,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-23T07:15:21.257Z"
+        "classifiedAt": "2026-12-24T07:27:13.932Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -365,6 +365,47 @@
       "duplicateCandidates": []
     },
     {
+      "id": "2fc0e74649b25dd6ad8c",
+      "publisherId": "dewu-tech",
+      "companyId": "dewu",
+      "contentType": "blog",
+      "title": "点击&相关性双提升！得物社区搜索端到端改写召回框架 SPEAR 入选 RecSys 2026 Main Track Oral",
+      "canonicalUrl": "https://developer.cloud.tencent.com/article/2819871",
+      "author": "得物技术",
+      "description": "本文介绍得物社区搜索团队与新加坡国立大学发表于 ACM RecSys 2026（Oral Presentation） 的工作 SPEAR（Selection-a...",
+      "language": "zh-CN",
+      "publishedAt": "2026-12-24T06:16:40.000Z",
+      "discoveredAt": "2026-12-24T07:27:08.297Z",
+      "updatedAt": "2026-12-24T07:27:08.297Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-24T07:27:13.932Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "dewu-tencent",
+          "externalId": "2819871",
+          "url": "https://developer.cloud.tencent.com/article/2819871",
+          "listingHash": "f1434380fa762e4506272ee0d21f9080bf02f893ab94847e38154f32b5758ae2"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "unmarked",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "标题摘要未命中试运行标记规则；不代表全文已经审查。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
       "id": "46c6ae22898d571e7cb2",
       "publisherId": "dewu-tech",
       "companyId": "dewu",
@@ -383,7 +424,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-23T07:15:21.257Z"
+        "classifiedAt": "2026-12-24T07:27:13.932Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -423,7 +464,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-23T07:15:21.257Z"
+        "classifiedAt": "2026-12-24T07:27:13.932Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -464,7 +505,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-23T07:15:21.257Z"
+        "classifiedAt": "2026-12-24T07:27:13.932Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -504,7 +545,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-23T07:15:21.257Z"
+        "classifiedAt": "2026-12-24T07:27:13.932Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -544,7 +585,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-23T07:15:21.257Z"
+        "classifiedAt": "2026-12-24T07:27:13.932Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -584,7 +625,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-23T07:15:21.257Z"
+        "classifiedAt": "2026-12-24T07:27:13.932Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -625,7 +666,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-23T07:15:21.257Z"
+        "classifiedAt": "2026-12-24T07:27:13.932Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -666,7 +707,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-23T07:15:21.257Z"
+        "classifiedAt": "2026-12-24T07:27:13.932Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -706,7 +747,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-23T07:15:21.257Z"
+        "classifiedAt": "2026-12-24T07:27:13.932Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -746,7 +787,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-23T07:15:21.257Z"
+        "classifiedAt": "2026-12-24T07:27:13.932Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -786,7 +827,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-23T07:15:21.257Z"
+        "classifiedAt": "2026-12-24T07:27:13.932Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -826,7 +867,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-23T07:15:21.257Z"
+        "classifiedAt": "2026-12-24T07:27:13.932Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -866,7 +907,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-23T07:15:21.257Z"
+        "classifiedAt": "2026-12-24T07:27:13.932Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -906,7 +947,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-23T07:15:21.257Z"
+        "classifiedAt": "2026-12-24T07:27:13.932Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -946,7 +987,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-23T07:15:21.257Z"
+        "classifiedAt": "2026-12-24T07:27:13.932Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -986,7 +1027,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-23T07:15:21.257Z"
+        "classifiedAt": "2026-12-24T07:27:13.932Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -1026,7 +1067,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-23T07:15:21.257Z"
+        "classifiedAt": "2026-12-24T07:27:13.932Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -1067,7 +1108,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-23T07:15:21.257Z"
+        "classifiedAt": "2026-12-24T07:27:13.932Z"
       },
       "advertorial": {
         "status": "unmarked",

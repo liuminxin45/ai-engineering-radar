@@ -2,32 +2,50 @@
   "schemaVersion": 1,
   "version": "static-screen-1",
   "mode": "enforce",
-  "generatedAt": "2026-12-23T07:16:20.120Z",
+  "generatedAt": "2026-12-24T07:27:54.878Z",
   "stats": {
-    "total": 579,
-    "keep": 354,
-    "borderline": 58,
-    "drop": 167,
+    "total": 588,
+    "keep": 359,
+    "borderline": 59,
+    "drop": 170,
     "overridden": 0
   },
   "byCompany": {
-    "tencent": {
-      "total": 48,
-      "keep": 30,
-      "borderline": 6,
-      "drop": 12
+    "dewu": {
+      "total": 28,
+      "keep": 24,
+      "borderline": 0,
+      "drop": 4
+    },
+    "vivo": {
+      "total": 31,
+      "keep": 16,
+      "borderline": 5,
+      "drop": 10
     },
     "bytedance": {
-      "total": 32,
-      "keep": 13,
+      "total": 33,
+      "keep": 14,
       "borderline": 7,
       "drop": 12
     },
+    "tencent": {
+      "total": 49,
+      "keep": 31,
+      "borderline": 6,
+      "drop": 12
+    },
     "alibaba": {
-      "total": 180,
-      "keep": 116,
+      "total": 183,
+      "keep": 119,
       "borderline": 12,
       "drop": 52
+    },
+    "emqx": {
+      "total": 53,
+      "keep": 22,
+      "borderline": 5,
+      "drop": 26
     },
     "bilibili": {
       "total": 21,
@@ -40,24 +58,6 @@
       "keep": 43,
       "borderline": 9,
       "drop": 3
-    },
-    "dewu": {
-      "total": 27,
-      "keep": 24,
-      "borderline": 0,
-      "drop": 3
-    },
-    "vivo": {
-      "total": 29,
-      "keep": 16,
-      "borderline": 4,
-      "drop": 9
-    },
-    "emqx": {
-      "total": 52,
-      "keep": 22,
-      "borderline": 5,
-      "drop": 25
     },
     "juicefs": {
       "total": 52,
@@ -91,8 +91,9 @@
     }
   },
   "byReason": {
-    "keep:符合 AI 工程落地实践": 354,
-    "drop:AI 工程相关性不足": 115,
+    "drop:AI 工程相关性不足": 118,
+    "borderline:缺少正文且标题证据不足，暂待补抓后重评": 1,
+    "keep:符合 AI 工程落地实践": 359,
     "hard-event": 12,
     "drop:工程实操深度不足": 10,
     "borderline:处于边界区间，建议人工或增量复核": 58,
@@ -104,6 +105,437 @@
     "hard-promo": 1
   },
   "entries": [
+    {
+      "id": "2fc0e74649b25dd6ad8c",
+      "companyId": "dewu",
+      "publisherId": "dewu-tech",
+      "title": "点击&相关性双提升！得物社区搜索端到端改写召回框架 SPEAR 入选 RecSys 2026 Main Track Oral",
+      "canonicalUrl": "https://developer.cloud.tencent.com/article/2819871",
+      "publishedAt": "2026-12-24T06:16:40.000Z",
+      "effectiveDecision": "drop",
+      "result": {
+        "decision": "drop",
+        "gate": null,
+        "reason": "AI 工程相关性不足（ai=25 < 35）",
+        "basis": "full-body",
+        "scores": {
+          "aiRelevance": 25,
+          "engineeringDepth": 72,
+          "fluffPenalty": 30
+        },
+        "metrics": {
+          "textLength": 13071,
+          "headingCount": 17,
+          "preCount": 0,
+          "codeChars": 0,
+          "tableCount": 0,
+          "imgCount": 8,
+          "bodyStatus": "ready"
+        },
+        "evidence": [
+          {
+            "zone": "ai",
+            "text": "AI 工程信号: Agent, 知识工程, Embedding, GRPO, 微调"
+          },
+          {
+            "zone": "depth",
+            "text": "引入离线检索"
+          },
+          {
+            "zone": "depth",
+            "text": "团队"
+          },
+          {
+            "zone": "depth",
+            "text": "不足"
+          },
+          {
+            "zone": "depth",
+            "text": "go"
+          },
+          {
+            "zone": "metric",
+            "text": "提升至 0.3380（+99.5%"
+          }
+        ],
+        "version": "static-screen-1"
+      }
+    },
+    {
+      "id": "6f27dca2f323ee4650ef",
+      "companyId": "vivo",
+      "publisherId": "vivo-tech",
+      "title": "自适应 CFG 激活策略：无需训练、即插即用 | NeurIPS 2026",
+      "canonicalUrl": "https://blog.csdn.net/vivo_tech/article/details/172994931",
+      "publishedAt": "2026-12-24T03:42:41.000Z",
+      "effectiveDecision": "borderline",
+      "result": {
+        "decision": "borderline",
+        "gate": null,
+        "reason": "缺少正文且标题证据不足，暂待补抓后重评",
+        "basis": "title-description",
+        "scores": {
+          "aiRelevance": 0,
+          "engineeringDepth": 0,
+          "fluffPenalty": 0
+        },
+        "metrics": {
+          "textLength": 0,
+          "headingCount": 0,
+          "preCount": 0,
+          "codeChars": 0,
+          "tableCount": 0,
+          "imgCount": 0,
+          "bodyStatus": "unavailable"
+        },
+        "evidence": [],
+        "version": "static-screen-1"
+      }
+    },
+    {
+      "id": "223ac125ed400d3442cd",
+      "companyId": "vivo",
+      "publisherId": "vivo-tech",
+      "title": "从“人工串联”到“确定性保障”：vivo 活动保障平台建设实践",
+      "canonicalUrl": "https://blog.csdn.net/vivo_tech/article/details/172990571",
+      "publishedAt": "2026-12-24T02:40:54.000Z",
+      "effectiveDecision": "drop",
+      "result": {
+        "decision": "drop",
+        "gate": null,
+        "reason": "AI 工程相关性不足（ai=14 < 35）",
+        "basis": "full-body",
+        "scores": {
+          "aiRelevance": 14,
+          "engineeringDepth": 59,
+          "fluffPenalty": 0
+        },
+        "metrics": {
+          "textLength": 4720,
+          "headingCount": 14,
+          "preCount": 0,
+          "codeChars": 0,
+          "tableCount": 0,
+          "imgCount": 6,
+          "bodyStatus": "ready"
+        },
+        "evidence": [
+          {
+            "zone": "depth",
+            "text": "团队"
+          },
+          {
+            "zone": "depth",
+            "text": "不足"
+          },
+          {
+            "zone": "depth",
+            "text": "配置"
+          }
+        ],
+        "version": "static-screen-1"
+      }
+    },
+    {
+      "id": "58f9db84183656562471",
+      "companyId": "bytedance",
+      "publisherId": "bytedance-official",
+      "title": "从在线协作到离线训练：火山引擎 Agent 存储的六个应用场景",
+      "canonicalUrl": "https://www.toutiao.com/article/7722446256240378383",
+      "publishedAt": "2026-12-23T10:35:41.000Z",
+      "effectiveDecision": "keep",
+      "result": {
+        "decision": "keep",
+        "gate": null,
+        "reason": "符合 AI 工程落地实践（高相关 + 有工程深度 + 低水文）",
+        "basis": "full-body",
+        "scores": {
+          "aiRelevance": 71,
+          "engineeringDepth": 61,
+          "fluffPenalty": 0
+        },
+        "metrics": {
+          "textLength": 5996,
+          "headingCount": 0,
+          "preCount": 0,
+          "codeChars": 0,
+          "tableCount": 0,
+          "imgCount": 6,
+          "bodyStatus": "ready"
+        },
+        "evidence": [
+          {
+            "zone": "ai",
+            "text": "AI 工程信号: Agent, 数据飞轮, 工作流, AgentKit, AgentLoop"
+          },
+          {
+            "zone": "depth",
+            "text": "通过预热减少首次读取常用依赖的等待。由此，新沙箱"
+          },
+          {
+            "zone": "depth",
+            "text": "我们"
+          },
+          {
+            "zone": "depth",
+            "text": "脚本"
+          },
+          {
+            "zone": "metric",
+            "text": "耗时降低了 80%"
+          }
+        ],
+        "version": "static-screen-1"
+      }
+    },
+    {
+      "id": "913dc35b5deff35eb639",
+      "companyId": "tencent",
+      "publisherId": "tencent-official",
+      "title": "一个真人 INTJ，开发了一个 Agent，叫做 openINTJ",
+      "canonicalUrl": "https://news.qq.com/rain/a/20261223A0F8GY00",
+      "publishedAt": "2026-12-23T09:57:37.000Z",
+      "effectiveDecision": "keep",
+      "result": {
+        "decision": "keep",
+        "gate": null,
+        "reason": "符合 AI 工程落地实践（高相关 + 有工程深度 + 低水文）",
+        "basis": "full-body",
+        "scores": {
+          "aiRelevance": 87,
+          "engineeringDepth": 74,
+          "fluffPenalty": 0
+        },
+        "metrics": {
+          "textLength": 12387,
+          "headingCount": 19,
+          "preCount": 8,
+          "codeChars": 528,
+          "tableCount": 4,
+          "imgCount": 0,
+          "bodyStatus": "ready"
+        },
+        "evidence": [
+          {
+            "zone": "ai",
+            "text": "AI 工程信号: Agent, Multi-Agent, 向量检索, Embedding, MCP"
+          },
+          {
+            "zone": "depth",
+            "text": "通过结构化协议、共享状态和并发"
+          },
+          {
+            "zone": "depth",
+            "text": "我们"
+          },
+          {
+            "zone": "depth",
+            "text": "不足"
+          },
+          {
+            "zone": "depth",
+            "text": "Python"
+          }
+        ],
+        "version": "static-screen-1"
+      }
+    },
+    {
+      "id": "5a2403787c0d4ac4da59",
+      "companyId": "alibaba",
+      "publisherId": "aliyun-cloud-native",
+      "title": "AgentLoop × Qoder：采集自动装，审计直接问",
+      "canonicalUrl": "https://developer.aliyun.com/article/1804342",
+      "publishedAt": "2026-12-22T16:00:00.000Z",
+      "effectiveDecision": "keep",
+      "result": {
+        "decision": "keep",
+        "gate": null,
+        "reason": "符合 AI 工程落地实践（高相关 + 有工程深度 + 低水文）",
+        "basis": "full-body",
+        "scores": {
+          "aiRelevance": 100,
+          "engineeringDepth": 64,
+          "fluffPenalty": 0
+        },
+        "metrics": {
+          "textLength": 9815,
+          "headingCount": 15,
+          "preCount": 10,
+          "codeChars": 1828,
+          "tableCount": 0,
+          "imgCount": 27,
+          "bodyStatus": "ready"
+        },
+        "evidence": [
+          {
+            "zone": "ai",
+            "text": "AI 工程信号: AgentLoop, Qoder, Agent, 智能体, 提示词"
+          },
+          {
+            "zone": "depth",
+            "text": "团队"
+          },
+          {
+            "zone": "depth",
+            "text": "SQL"
+          }
+        ],
+        "version": "static-screen-1"
+      }
+    },
+    {
+      "id": "3dcccc702dfd65914613",
+      "companyId": "alibaba",
+      "publisherId": "aliyun-cloud-native",
+      "title": "AgentScope Durable：让企业 Agent 持续、可靠地运行",
+      "canonicalUrl": "https://developer.aliyun.com/article/1804362",
+      "publishedAt": "2026-12-22T16:00:00.000Z",
+      "effectiveDecision": "keep",
+      "result": {
+        "decision": "keep",
+        "gate": null,
+        "reason": "符合 AI 工程落地实践（高相关 + 有工程深度 + 低水文）",
+        "basis": "full-body",
+        "scores": {
+          "aiRelevance": 100,
+          "engineeringDepth": 77,
+          "fluffPenalty": 0
+        },
+        "metrics": {
+          "textLength": 13667,
+          "headingCount": 19,
+          "preCount": 10,
+          "codeChars": 2805,
+          "tableCount": 1,
+          "imgCount": 4,
+          "bodyStatus": "ready"
+        },
+        "evidence": [
+          {
+            "zone": "ai",
+            "text": "AI 工程信号: Agent, AgentScope, Sandbox, 沙箱, AgentScopeAdapter"
+          },
+          {
+            "zone": "depth",
+            "text": "引入安全问题。如果审查请求进入同一队列"
+          },
+          {
+            "zone": "depth",
+            "text": "定位"
+          },
+          {
+            "zone": "depth",
+            "text": "代码"
+          }
+        ],
+        "version": "static-screen-1"
+      }
+    },
+    {
+      "id": "1e8bb50fc2b4b609bbe8",
+      "companyId": "emqx",
+      "publisherId": "emqx-official",
+      "title": "金融级消息中间件替代白皮书发布，Kafka 替代如何选型？",
+      "canonicalUrl": "https://www.emqx.com/zh/blog/financial-kafka-middleware-selection",
+      "publishedAt": "2026-12-22T16:00:00.000Z",
+      "effectiveDecision": "drop",
+      "result": {
+        "decision": "drop",
+        "gate": null,
+        "reason": "AI 工程相关性不足（ai=2 < 35）",
+        "basis": "full-body",
+        "scores": {
+          "aiRelevance": 2,
+          "engineeringDepth": 56,
+          "fluffPenalty": 0
+        },
+        "metrics": {
+          "textLength": 4383,
+          "headingCount": 9,
+          "preCount": 0,
+          "codeChars": 0,
+          "tableCount": 0,
+          "imgCount": 1,
+          "bodyStatus": "ready"
+        },
+        "evidence": [
+          {
+            "zone": "title",
+            "text": "传统工程主题（无标题/小标题 AI 核心信号）：金融级消息中间件替代白皮书发布，Kafka 替代如何选型？"
+          },
+          {
+            "zone": "depth",
+            "text": "通过统一路由"
+          },
+          {
+            "zone": "depth",
+            "text": "线上"
+          },
+          {
+            "zone": "depth",
+            "text": "瓶颈"
+          },
+          {
+            "zone": "depth",
+            "text": "SDK"
+          }
+        ],
+        "version": "static-screen-1"
+      }
+    },
+    {
+      "id": "1cd06f055be15e62f88a",
+      "companyId": "alibaba",
+      "publisherId": "aliyun-cloud-native",
+      "title": "基于阿里云 AgentLoop 构建 Agent 进化数据飞轮闭环，让线上 Trace 沉淀为可复用经验",
+      "canonicalUrl": "https://developer.aliyun.com/article/1804404",
+      "publishedAt": "2026-12-22T16:00:00.000Z",
+      "effectiveDecision": "keep",
+      "result": {
+        "decision": "keep",
+        "gate": null,
+        "reason": "符合 AI 工程落地实践（高相关 + 有工程深度 + 低水文）",
+        "basis": "full-body",
+        "scores": {
+          "aiRelevance": 100,
+          "engineeringDepth": 60,
+          "fluffPenalty": 0
+        },
+        "metrics": {
+          "textLength": 5370,
+          "headingCount": 10,
+          "preCount": 0,
+          "codeChars": 0,
+          "tableCount": 0,
+          "imgCount": 9,
+          "bodyStatus": "ready"
+        },
+        "evidence": [
+          {
+            "zone": "ai",
+            "text": "AI 工程信号: Agent, 数据飞轮, AgentLoop, 智能体, MCP"
+          },
+          {
+            "zone": "depth",
+            "text": "基于数据处理管线按天、小时、分钟三档粒度周期调度任务，以离线批处理"
+          },
+          {
+            "zone": "depth",
+            "text": "团队"
+          },
+          {
+            "zone": "depth",
+            "text": "挑战"
+          },
+          {
+            "zone": "depth",
+            "text": "SDK"
+          }
+        ],
+        "version": "static-screen-1"
+      }
+    },
     {
       "id": "4d60f0c582257840ea16",
       "companyId": "tencent",

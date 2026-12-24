@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "body": {
+    "articleId": "2fc0e74649b25dd6ad8c",
+    "status": "ready",
+    "html": "<p>本文介绍得物社区搜索团队与新加坡国立大学发表于 ACM RecSys 2026（Oral Presentation） 的工作 SPEAR（Selection-aware Personalized End-to-end Adaptive Rewriting and Retrieval for Community Search，面向社区搜索的个性化端到端改写与召回框架）。</p>\n<p>论文链接: <a href=\"https://dl.acm.org/doi/10.1145/3773078.3831757\" target=\"_blank\" rel=\"noopener noreferrer\">https://dl.acm.org/doi/10.1145/3773078.3831757</a></p>\n<h2 id=\"section-得物社区搜索里的-query-改写\">得物社区搜索里的 Query 改写<a class=\"heading-anchor\" href=\"#section-得物社区搜索里的-query-改写\" aria-label=\"链接到本节：得物社区搜索里的 Query 改写\">#</a></h2>\n<p>Query 改写（Query Rewriting）一直以来都是搜索系统的核心模块。它将用户输入的原始搜索词转化为一组更适合检索的改写词，用来衔接用户表达与索引库、提升有效召回。</p>\n<p>在实际搜索系统中，Query 改写通常服务于两类核心目标：一类是<strong>相关性</strong>，针对长尾、长难或表达不规范的 Query，通过纠错、同义替换、成分删减或语义扩展弥合词面与语义鸿沟，解决召回不足；另一类是<strong>个性化</strong>，在电商与内容社区的头腰部 Query 上，供给已相对充裕，改写需要进一步结合用户历史行为，在不偏离原词意图的前提下，优先召回更容易触发点击、深度阅读乃至购买的内容。得物社区搜索是这种多目标优化的典型场景——其结果页以社区用户 UGC 内容为主并挂载商品卡，搜索 Query 与帖子表达普遍口语化、非标准，因此改写既要准确桥接社区表达、遵循原词约束，又必须兼顾不同用户的差异化偏好。</p>\n<p><img src=\"https://developer.qcloudimg.com/http-save/yehe-9927536/7d32ee7e341ab13cc5f2f0608c932484.png\" alt=\"图片\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：图片\"></p>\n<p>图1：得物社区搜索的典型结果页：社区 UGC 内容为主并挂载商品卡，改写需同时遵循语义相关性与个性化偏好</p><p>然而，把这两个目标放在一起，会遇到一个实际的困惑：离线看改写词的语义相关性很高、人工抽检也挑不出毛病，但推到线上做 A/B 实验，消费指标却很难涨起来——改写词本身“相关”，并不等于它能为当前用户从索引里召回真正愿意消费的内容；反过来，能明显带动下游点击的改写，拿到人工 Review 里又不一定显得有多优质，甚至可能滑向覆盖广、热度高但偏离原词约束的宽泛词，从而导致相关性体验的下降。本质上，这反映的是相关性目标与下游消费目标之间的错位（Objective Misalignment），也<strong>决定了“如何定义并监督一条好的改写”成为整个问题的核心</strong>。</p>\n<h2 id=\"section-打通端到端消费反馈-从两阶段到路径建模\">打通端到端消费反馈：从两阶段到路径建模<a class=\"heading-anchor\" href=\"#section-打通端到端消费反馈-从两阶段到路径建模\" aria-label=\"链接到本节：打通端到端消费反馈：从两阶段到路径建模\">#</a></h2>\n<h2 id=\"section-两阶段方案的反馈局限\">两阶段方案的反馈局限<a class=\"heading-anchor\" href=\"#section-两阶段方案的反馈局限\" aria-label=\"链接到本节：两阶段方案的反馈局限\">#</a></h2>\n<p>目前工业界搜索系统主流的 Query 改写方案整体上是“先改写、再召回”的两阶段流程。按改写阶段是否引入下游反馈，现有做法可以大致归为三类：</p>\n<ul>\n<li><p><strong>不考虑下游反馈的传统方法：</strong> 早期常见的是同义词替换与共现挖掘，例如基于词典别名和自动同义词抽取（Mandal et al. [SIGIR eCom'19]）做实体归一与同义扩展，或从历史 Query–Query / Query–Item 点击共现图中挖掘高频关联词；随后发展出机器翻译与生成式改写，将口语化原词“翻译”为更适合检索的标准表达，包括统计机器翻译（SMT [CL'10]）、神经序列生成（Learning to Rewrite [CIKM'16]）以及循环一致性翻译（Cyclic Translation [ICDE'21]）等。这类方法工程轻量，但在优化时看不到下游召回与用户最终的消费反馈。</p>\n</li>\n<li><p><strong>引入离线检索/代理反馈的微调与对齐：</strong> 意识到下游结果的重要性，利用搜索系统或奖励模型构造代理信号来微调改写模型，例如以文档召回率为奖励的 RL-RNN [EMNLP'17] 与京东 LLM-RL 改写 [CIKM'24]、以离线检索偏序做对齐的淘宝 BEQUE [WWW'24]、对齐用户与商家表达一致性的淘宝 CSA-QR [KDD'25]，以及以排序偏好做对齐的 GRAPE [ICML'26]。</p>\n</li>\n<li><p><strong>引入下游点击、商业价值等信号的改写排序与后训练：</strong> 工业界进一步尝试把历史点击、长播等行为反馈与商业价值信号引入改写阶段，例如结合点击/购买日志做相关性排序与重排的淘宝 CLE-QR [CIKM'22]、面向长播与点击反馈对齐的微信视频号搜索 WeWrite [SIGIR'26]，以及面向搜索广告改写做商业价值偏好对齐的阿里 VALUE [KDD'26]。</p>\n</li>\n</ul>\n<p>相比纯语义或静态代理目标，结合真实消费信号与强化学习的方案已经明显更贴近业务结果，但改写与召回之间依然处于解耦状态，与真正的端到端联合训练仍有两层核心差距：</p>\n<ol>\n<li><strong>下游召回器是冻结的：</strong> 训练改写模型时，下游检索器与向量索引通常作为不可微的黑盒环境固定不动，改写侧只能靠稀疏标量 Reward 单向迎合旧的检索空间，无法与召回表示双向协同演进；</li>\n<li><strong>反馈仍隔着代理层，且多改写功劳难拆分：</strong> 离线训练时，为了评估新生成的改写，通常仍需借助离线检索仿真或外挂打分模型（Reward Model）来预估收益，本质上仍存在代理偏差；更关键的是，一次搜索往往由多条改写共同召回结果，用户点了一篇内容，这份消费功劳该怎么按比例分给各条改写，离线很难拆清。</li>\n</ol>\n<p>换个角度看，工业界的改写链路其实包含候选产出（词从哪里来）与改写决策及召回（当前请求选哪几条、权重怎么分、内容怎么匹配）两个层面。无论是规则、点击图还是大模型生成，都已经能提供足够丰富的候选改写；长期缺失的，是一套能接收任意上游候选、把改写选择与内容召回放进同一个计算图、接受下游真实行为直接反馈的端到端机制。</p>\n<h2 id=\"section-重新思考-query-改写\">重新思考 Query 改写<a class=\"heading-anchor\" href=\"#section-重新思考-query-改写\" aria-label=\"链接到本节：重新思考 Query 改写\">#</a></h2>\n<p>我们回到一次搜索请求的真实生效过程：Query 改写本质是一个$Q \\to Q \\to I$结构。从当前请求 $(u, q_0)$ 出发，每条候选改写 $q_i$相当于一个中间跳板节点，分别指向不同的内容子空间——如图 2 右侧所示，搜“361° 飞燃跑鞋”时，不同改写会分别把请求导向偏离偏好、贴合偏好或脱离原词约束的不同内容集合，系统要做的就是为这些路径分配合理权重。</p>\n<p><img src=\"https://developer.qcloudimg.com/http-save/yehe-9927536/d446639b3ebe5ee73c22d9f89e84cde1.png\" alt=\"图片\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：图片\"></p>\n<p>图2：Q→Q→I 多路径导航：左为与推荐 PDN 二跳拓扑；右为“361° 飞燃跑鞋”的搜索实例，不同改写把请求导向不同内容子空间</p><p>这个 $Q \\to Q \\to I$的拓扑结构与推荐系统里 Trigger-based 的多路径召回就自然对齐了。推荐模型 PDN（Path-based Deep Network [SIGIR'21]） 正是沿“用户 $z_u \\to$ 历史触发物品 $x_j \\to$ 候选物品 $x_i$做多路径聚合：第一跳计算用户对不同触发路径的个性化权重 $a_{uj}$，第二跳计算触发物到候选物品的匹配强度 $c_{ji}$。</p>\n<p>$\\hat{s}(u, i) = d_{u,i} + \\sum_{j} \\text{softplus}(a_{uj} + c_{ji})$</p>\n<p>将这一结构映射到搜索场景，只需把中间的触发物品 $x_j$ 换成当前原始 Query $q_0$ 的候选改写 $q_i \\in R$，把候选物品 $x_i$ 换成召回内容 $d$，同时保留原词到内容的直接路径。这样一来，改写选择与召回表示就落到了同一张可微的计算图上：即便线上日志没有逐条标注哪条改写词正确，同一次搜索请求下曝光内容的真实消费行为，也能沿着可微的聚合得分直接反向传播，同步更新“改写路径权重”与“召回向量表示”。</p>\n<p>但打通端到端反馈只是第一步。推荐场景可以主要围绕用户历史兴趣优化点击参与度，搜索则必须尊重当前显式输入的 Query。直接将 PDN 简单移植到搜索，很容易出现一种现象：像“跑鞋”这类覆盖面广、历史点击基数大的高频泛词在训练中天然占优，模型倾向于依赖宽泛路径来拉高点击预测表现，结果整体点击率看似上涨，原词里明确给出的意图约束（例如品牌、型号）却在召回阶段被泛词和竞品词稀释掉了——我们在论文中将其称为<strong>泛词主导效应（Generic-Word Dominance）</strong>。</p>\n<h2 id=\"section-spear-的设计-在端到端建模中补齐搜索约束\">SPEAR 的设计：在端到端建模中补齐搜索约束<a class=\"heading-anchor\" href=\"#section-spear-的设计-在端到端建模中补齐搜索约束\" aria-label=\"链接到本节：SPEAR 的设计：在端到端建模中补齐搜索约束\">#</a></h2>\n<p>根据以上建模思路，围绕泛词主导现象，我们沿着打分、选词和表示三个环节逐步做了拆解和改进：</p>\n<p>先从路径聚合入手：原生 PDN 使用加性打分，改写权重或内容相关性只要有一侧偏高，就可能拉高弱相关结果的得分；将其改为乘性门控（Multiplicative Gating，MG）后，只有“改写选得对”和“内容匹配强”同时成立，路径才会输出高分。</p>\n<p>但乘性门控还不能完全压制高频泛词——像“跑鞋”这类词匹配其他品牌的测评时相关性依然不低，加上历史点击日志中的热度偏置，以及不同用户、不同 Query 的打分尺度差异，改写权重仍容易学偏。因此，我们在选词环节引入了动态改写选择器（Dynamic Rewrite Selector，DRS），结合原词语义参照与请求级尺度校准，对候选改写做显式消偏。</p>\n<p>进一步，为了给选词提供可靠的语义参照并强化底层召回，我们尝试在点击二分类之外叠加对比学习，但两类任务在同一套向量空间中存在目标冲突；于是最终通过双空间嵌入隔离（Dual-space Embedding Isolation，DEI），在共享底层编码的基础上将召回与排序空间分开建模。</p>\n<p><img src=\"https://developer.qcloudimg.com/http-save/yehe-9927536/be0df1319229f6bbc0d676caa11f6663.png\" alt=\"图片\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：图片\"></p>\n<p>图3：SPEAR 总体架构：01 输入与嵌入、02 共享双塔编码器、03 双空间分支与梯度隔离（DEI）、4a 动态改写选择器（DRS）、4b 请求级校准因子、05 乘性门控与路径融合（MG）</p><p>将这三部分落回到端到端路径检索框架中，就得到了 SPEAR 的整体架构，下面我们依次展开这三个核心模块的具体设计。</p>\n<h2 id=\"section-乘性门控-mg-改写置信度与内容匹配度的乘性耦合\">乘性门控（MG）：改写置信度与内容匹配度的乘性耦合<a class=\"heading-anchor\" href=\"#section-乘性门控-mg-改写置信度与内容匹配度的乘性耦合\" aria-label=\"链接到本节：乘性门控（MG）：改写置信度与内容匹配度的乘性耦合\">#</a></h2>\n<p>在路径聚合层面，SPEAR 从离线挖掘的候选改写池中取词，将每条改写路径拆分为两个独立的非负项相乘：</p>\n<ul>\n<li><strong>改写权重 $\\alpha_i$：</strong> 衡量在当前用户和原词下，第 $i$ 条改写是否适用、应分配多少权重；同一次请求内，该权重对所有候选内容共享。</li>\n<li><strong>内容匹配分 $r_i(u, d)$：</strong> 衡量第 $i$ 条改写与当前候选内容 $d$的匹配程度，随具体内容变化（例如改写“飞燃 4”面对实测帖时得分高，面对普通穿搭帖时得分低）。</li>\n</ul>\n<p>将各条改写路径的贡献 $\\alpha_i r_i(u, d)$ 与原词直连路径 $s_{\\text{dir}}(u, q_0, d)$ 相加，得到内容 $d$ 的最终打分：</p>\n<p>$s(u, q_0, R, d) = s_{\\text{dir}}(u, q_0, d) + \\sum_{i=1}^{K} \\alpha_i r_i(u, d)$</p>\n<p>与原生 PDN 的加性耦合$\\text{softplus}(\\alpha_i + s_i)$ 不同，乘性门控要求非负权重 $\\alpha_i$ 与内容相关性 $r_i(u, d)$ 同时较高，路径才能贡献高分，任意一项偏低都会压制该路径的得分。同时，保留原词直连路径 $s_{\\text{dir}}$ 可以起到兜底作用：当某次请求的候选改写整体噪声较大时，系统能依靠原词计算匹配分数。</p>\n<p><img src=\"https://developer.qcloudimg.com/http-save/yehe-9927536/ac3d2f56c3910710e69c098c68a25e40.png\" alt=\"图片\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：图片\"></p>\n<p>图4：原生 PDN 加性耦合与 SPEAR 乘性门控的对比：α_i 与 r_i 同时较高才贡献高分，任一偏低即被抑制</p><p>不过，乘性门控还不能完全压制泛词问题——像“跑鞋”这类宽泛词面对其他品牌的跑鞋测评时，内容匹配分 $r_i(u, d)$ 依然偏高。要进一步遵守原词约束，还需要在计算 $\\alpha_i$ 时对候选改写做消偏。</p>\n<h2 id=\"section-动态改写选择器-drs-面向改写词的消偏与权重学习\">动态改写选择器（DRS）：面向改写词的消偏与权重学习<a class=\"heading-anchor\" href=\"#section-动态改写选择器-drs-面向改写词的消偏与权重学习\" aria-label=\"链接到本节：动态改写选择器（DRS）：面向改写词的消偏与权重学习\">#</a></h2>\n<p>在端到端点击训练中，直接用点击梯度学习改写权重 $\\alpha_i$ 容易受三类偏差干扰：一是泛词与热度偏置（历史点击基数大的宽泛词更容易抢占高权重）；二是不同 Query 关联的有效候选数量差异；三是用户与 Query 级别的打分尺度差异（活跃用户或热门 Query 的整体点击倾向本身更高，容易混入改写权重中）。</p>\n<p>动态改写选择器（DRS）的主要作用，就是对候选改写做显式消偏，让最终应用到线上选词与路径加权的 $\\alpha_i$ 学得更准，具体包含三部分设计：</p>\n<ol>\n<li><p><strong>引入语义参照，抑制泛词与热度偏置：</strong> 选择器同时输入两部分特征——刻画用户偏好的个性化交叉特征 $c_i$（融合用户表征 $h_u$、原词编码 $q_{\\text{emb}}^o$ 与改写编码 $q_{\\text{emb}}^i$），以及 Recall 空间中原词与改写的语义相似度 $s_i^{\\text{sel}}$，并对 $s_i^{\\text{sel}}$ 施加停止梯度（$\\text{SG}$）。通过引入这一语义约束，即便某条泛词历史点击很高，只要偏离原词语义，也会在选词阶段受到压制。</p>\n</li>\n<li><p>同请求内带 Mask 归一化：将两类特征拼接送入轻量网络 $g(\\cdot)$ 得到打分 $z_i$，再在当前请求的有效候选上结合 Padding Mask $m_i$ 与温度退火（$\\tau$ 从 $0.8$ 退火至 $0.6$）做 Softmax 归一化：</p>\n</li>\n</ol>\n<p>$z_i = g\\left([c_i, \\text{SG}(s_i^{\\text{sel}})]\\right), \\qquad \\alpha_i = \\frac{m_i \\exp(z_i / \\tau)}{\\sum_{k=1}^{K} m_k \\exp(z_k / \\tau)}$</p>\n<p>由于有效候选的权重之和恒为 $1$，抬高某条泛词的权重必然挤压精确改写的份额；配合温度退火，选择器在有限的权重预算下会逐步将权重集中到既符合原词意图又契合当前用户的改写上。</p>\n<ol start=\"3\">\n<li>旁路动态因子校准，剥离请求级尺度偏差：如架构图左侧所示，旁路网络还会根据 $(q_{\\text{emb}}^o, h_u)$ 为当前请求预测缩放系数 $\\beta(u)$ 与偏置 $b(u)$，用于计算 Rank 空间的非负内容匹配分与原词直连分：</li>\n</ol>\n<p>$r_i(u, d) = \\text{softplus}\\left(\\beta(u) \\cdot \\text{sim}(q_{\\text{rank}}^i, d_{\\text{rank}}) + b(u)\\right)$</p>\n<p>$s_{\\text{dir}}(u, q_0, d) = \\text{softplus}\\left(\\beta(u) \\cdot \\text{sim}(q_{\\text{rank}}^o, d_{\\text{rank}}) + b(u)\\right)$</p>\n<p>这样一来，用户活跃度或不同 Query 带来的基准尺度差异由 $(\\beta(u), b(u))$ 吸收，不再干扰 $\\alpha_i$ 的学习。经过上述消偏，$\\alpha_i$ 能够更好地区分同一请求内各条改写的相对占比。</p>\n<h2 id=\"section-双空间嵌入隔离-dei-解耦排序任务与召回对比学习\">双空间嵌入隔离（DEI）：解耦排序任务与召回对比学习<a class=\"heading-anchor\" href=\"#section-双空间嵌入隔离-dei-解耦排序任务与召回对比学习\" aria-label=\"链接到本节：双空间嵌入隔离（DEI）：解耦排序任务与召回对比学习\">#</a></h2>\n<p>在打通点击二分类（BCE）主任务后，还存在一个实际问题：二分类损失只在同一次请求的曝光池内优化点击预估，对底层 ANN 召回所需的语义结构约束不足。为了强化召回能力，我们尝试在训练中引入辅助对比学习损失（InfoNCE），在向量空间中拉近原词、改写与被点击内容，同时推开同请求曝光负样本与难负样本。</p>\n<p>但在实践中，对比学习与点击二分类存在明显的目标冲突：前者要求语义相近的内容在向量空间中保持紧凑，以保证召回覆盖；后者受用户点击偏好驱动，更关注曝光结果之间的细粒度区分。如果用同一套顶层向量同时拟合两个任务，两种梯度会互相干扰——点击梯度容易破坏召回空间的语义邻域，也会让 DRS 依赖的语义参照 $s_i^{\\text{sel}}$ 失真。</p>\n<p>为此，SPEAR 设计了双空间嵌入隔离（DEI）：底层共享 Query / Item 编码器以复用通用表征，上层拆分为 Rank Head 和 Recall Head 两个轻量投影分支，分别拟合点击二分类任务和召回对比学习任务，并通过两处显式的 stop-grad 切分顶层梯度路由：</p>\n<p><img src=\"https://developer.qcloudimg.com/http-save/yehe-9927536/413f813f7256ce91365c74c8ccd03397.png\" alt=\"图片\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：图片\"></p>\n<p>表1：两路训练损失的监督目标、直接更新的模块与梯度隔离方式</p><p>模型最终通过多目标联合损失端到端训练：</p>\n<p>$ \\mathcal{L} = \\mathcal{L}<em>{\\text{main}} + \\lambda</em>{\\text{align}}\\mathcal{L}<em>{\\text{NCE}}+ \\lambda</em>{\\text{reg}}\\mathcal{L}_{\\text{reg}}$</p>\n<p>其中 $\\mathcal{L}<em>{\\text{main}}$、$\\mathcal{L}</em>{\\text{NCE}}$、$\\mathcal{L}_{\\text{reg}}$ 分别为点击二分类损失、Recall 空间对比损失与正则损失。</p>\n<h2 id=\"section-离线实验与分析\">离线实验与分析<a class=\"heading-anchor\" href=\"#section-离线实验与分析\" aria-label=\"链接到本节：离线实验与分析\">#</a></h2>\n<p>离线实验通过 Swing 和语义 ANN 两条链路构建得物社区搜索的候选改写池。Swing 基于 180 天点击日志构建 Query–Item 二部图，日均挖掘数亿级相似 Query 对。语义 ANN 基于 30 天的搜索日志，依据搜索 PV 和 Wilson QVCTR 筛选并去重 Query，再生成向量并通过 FAISS 检索相似 Query，日均产出上亿级改写对。</p>\n<h2 id=\"section-离线整体效果与单组件消融\">离线整体效果与单组件消融<a class=\"heading-anchor\" href=\"#section-离线整体效果与单组件消融\" aria-label=\"链接到本节：离线整体效果与单组件消融\">#</a></h2>\n<p>下表汇总了完整 SPEAR、生产 PDN 基线，以及在基线上分别加入 MG、DEI、DRS 后的离线对比结果。其中 Click Recall@K 衡量 Top-$K$ 改写对历史点击内容的覆盖占比；Sim@K 通过基于人工相关性标注训练的生产级相关性模型，计算原词与 Top-$K$ 改写的平均相似度，作为意图忠实度指标：</p>\n<p><img src=\"https://developer.qcloudimg.com/http-save/yehe-9927536/1282ef0938a87b76695529635aaa6525.png\" alt=\"图片\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：图片\"></p>\n<p>表2：SPEAR 与各消融变体的离线指标对比（Click Recall@K / Sim@K）</p><p>完整 SPEAR 的 Click Recall@10 从 0.1694 提升至 0.3380（+99.5%），Sim@10 从 0.6986 提升至 0.8258（+18.2%），在所有 $K$ 值上均领先。</p>\n<p>单组件消融进一步验证了三个模块各自的作用：</p>\n<ul>\n<li><p><strong>只加 DRS 选择器：</strong> Click Recall@10 从 0.1694 升至 0.3167，已接近完整模型的 0.3380，是召回扩量的主要来源；但 Sim@10 从 0.6986 略降至 0.6949（Sim@5 也从 0.7038 降至 0.6899）。可以看到，没有 DEI 隔离时，Shared 空间本身已被点击梯度污染，放开选词后语义反而出现漂移。</p>\n</li>\n<li><p><strong>只加 MG 或只加 DEI：</strong> Sim@10 分别提高到 0.7822 和 0.7518，语义相关性得到提升；不过在选词能力没有提升时，单纯收紧语义对召回覆盖的拉动有限。</p>\n</li>\n<li><p><strong>三者组合为完整 SPEAR：</strong> Sim@10 提升到 0.8258，高于单独加 MG（0.7822）或单独加 DEI（0.7518）。说明三者存在协同效应：DEI 先把 Recall 表达学好、为 DRS 提供可靠的语义参照 $s_i^{\\text{sel}}$，MG 控制泛词的高分捷径，此时端到端点击梯度反而能帮助选择器在相关候选里更准确地锁定有效细分改写。</p>\n</li>\n</ul>\n<h2 id=\"section-向量空间分析-双空间真的分开了吗\">向量空间分析：双空间真的分开了吗？<a class=\"heading-anchor\" href=\"#section-向量空间分析-双空间真的分开了吗\" aria-label=\"链接到本节：向量空间分析：双空间真的分开了吗？\">#</a></h2>\n<p>为了检验 DEI 是否把召回与排序的空间要求分开了，我们从 12 个一级类目中抽取了 7,997 个内容向量，通过 t-SNE 投影观察三种空间的分布。</p>\n<p><img src=\"https://developer.qcloudimg.com/http-save/yehe-9927536/e252f4e5a150769e9c6df3377341d3ee.png\" alt=\"图片\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：图片\"></p>\n<p>图5 显示，右侧单一 Shared 空间中不同类目几乎完全混杂；拆出双空间后，左侧 Recall 空间的类目簇最紧凑清晰，中间 Rank 表征介于 Recall 和 Shared 之间。为了量化这种几何差异，我们进一步统计了两个指标：</p>\n<ul>\n<li><p><strong>Purity@10（近邻类目纯度）：</strong> 每个内容向量最近的 10 个邻居中，属于同一一级类目的比例；越高说明同类内容聚得越紧，越适合底层 ANN 召回。</p>\n</li>\n<li><p><strong>有效秩比（Effective Rank Ratio）：</strong> 衡量向量实际利用的有效维度比例；在类目结构清晰的前提下，越高说明同类内部可展开的细粒度区分空间越大。</p>\n</li>\n</ul>\n<p><img src=\"https://developer.qcloudimg.com/http-save/yehe-9927536/4cfe0eeed00482019fff6e2ee801ab0f.png\" alt=\"图片\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：图片\"></p>\n<p>表3：三个向量空间的 Purity@10 与有效秩比</p><p>这三个数对应前面的判断：召回和排序的目标不同，显式拆开是有收益的。Shared 空间的类目边界基本消失，混在一起时点击梯度会把底层语义学乱；DEI 用两个轻量投影头加梯度截断，在共享底层编码的前提下把两边分开，避免了两个任务的相互干扰。</p>\n<h2 id=\"section-线上效果及展望\">线上效果及展望<a class=\"heading-anchor\" href=\"#section-线上效果及展望\" aria-label=\"链接到本节：线上效果及展望\">#</a></h2>\n<h2 id=\"section-线上-a-b-与人工评估\">线上 A/B 与人工评估<a class=\"heading-anchor\" href=\"#section-线上-a-b-与人工评估\" aria-label=\"链接到本节：线上 A/B 与人工评估\">#</a></h2>\n<p>在得物社区搜索全流量生产环境的在线 A/B 实验中，相对原有生产 PDN 基线，SPEAR 显著提升了核心指标：</p>\n<ul>\n<li><strong>点击指标：</strong> QVCTR +0.259%，UVCTR +0.337%；</li>\n<li><strong>消费深度：</strong> 平均阅读量（ReadVV）+0.733%，内容 Tab 停留时长 +0.467%；</li>\n<li><strong>人工满意度评估：</strong> 在 150 个实验组与对照组 Diff Query 上进行盲评，GSB 胜出 7 分。</li>\n</ul>\n<p>点击、阅读深度与人工满意度三个维度的变化方向一致，说明线上收益确实来自更贴合用户意图的检索质量提升，而非简单把流量导向高热宽泛内容。目前 SPEAR 已在得物社区搜索全量上线，工程上在线仅推理轻量级的改写选择网络，可与其他模块并行，不增加端到端耗时。</p>\n<h2 id=\"section-总结与展望\">总结与展望<a class=\"heading-anchor\" href=\"#section-总结与展望\" aria-label=\"链接到本节：总结与展望\">#</a></h2>\n<p>回顾搜索 Query 改写的演进：数据挖掘与生成模型解决了候选改写从哪里来，强化学习和代理 Reward 让改写开始感知下游指标，路径建模让最终点击可以直接反哺改写选择，而 SPEAR 在此基础上补齐了搜索场景必需的意图与表示约束——使 Query 改写不再只是检索前的独立文本处理，而是由真实消费信号驱动、受原词语义约束的端到端检索决策，SPEAR 的后续演进可围绕两个比较实际的问题展开：</p>\n<ul>\n<li><p><strong>向多目标扩展：</strong> 当前主任务仍主要基于点击反馈建模，但在社区与电商融合的搜索场景里，点击只是中间行为，阅读深度、互动以及挂载商品卡的转化同样重要。借助 DEI 已经实现的语义空间与业务目标空间隔离，后续可以在 Rank 侧很自然地引入多目标联合优化，让改写选择对齐更完整的业务终点。</p>\n</li>\n<li><p><strong>探索大模型生成与检索的端到端联合学习：</strong> SPEAR 目前打通的是“改写选择”与“召回表示”的端到端优化，但候选池仍依赖离线点击图或者其他生成方法，模型只能从已有候选中做选择；下一步更有价值的方向，探索将大模型的语义生成能力与下游检索表示纳入同一套端到端学习框架，在更长尾的搜索需求上发挥端到端优化的潜力。</p>\n</li>\n</ul>\n<h2 id=\"section-参考文献\">参考文献<a class=\"heading-anchor\" href=\"#section-参考文献\" aria-label=\"链接到本节：参考文献\">#</a></h2>\n<ol>\n<li>Mandal et al. [SIGIR eCom'19]：Aritra Mandal et al., Query Rewriting using Automatic Synonym Extraction for E-commerce Search, SIGIR eCom 2019.</li>\n<li>SMT [CL'10]：Stefan Riezler, Yi Liu, Query Rewriting Using Monolingual Statistical Machine Translation, Computational Linguistics 2010.</li>\n<li>Learning to Rewrite [CIKM'16]：Yunlong He et al., Learning to Rewrite Queries, CIKM 2016.</li>\n<li>Cyclic Translation [ICDE'21]：Yiming Qiu et al., Query Rewriting via Cycle-Consistent Translation for E-Commerce Search, ICDE 2021.</li>\n<li>CLE-QR [CIKM'22]：Sen Li et al., Query Rewriting in TaoBao Search, CIKM 2022.</li>\n<li>VALUE [KDD'26]：Xiao Zhang et al., VALUE: Value-Aware Large Language Model for Query Rewriting via Weighted Trie in Sponsored Search, KDD 2026, pp. 2584–2593.</li>\n<li>RL-RNN [EMNLP'17]：Rodrigo Nogueira, Kyunghyun Cho, Task-Oriented Query Reformulation with Reinforcement Learning, EMNLP 2017.</li>\n<li>GRAPE [ICML'26]：Zhaohua Zhang et al., GRAPE: Let GRPO Supervise Query Rewriting by Ranking for Retrieval, ICML 2026.</li>\n<li>BEQUE [WWW'24]：Wenjun Peng et al., Large Language Model based Long-tail Query Rewriting in Taobao Search, WWW 2024.</li>\n<li>CSA-QR [KDD'25]：Yunling Feng et al., Complicated Semantic Alignment for Long-Tail Query Rewriting in Taobao Search Based on Large Language Model, KDD 2025.</li>\n<li>LLM-RL [CIKM'24]：Aijun Dai et al., Enhancing E-Commerce Query Rewriting: A Large Language Model Approach with Domain-Specific Pre-Training and Reinforcement Learning, CIKM 2024.</li>\n<li>WeWrite [SIGIR'26]：Cheng Cheng et al., When &amp; How to Write for Personalized Demand-aware Query Rewriting in Video Search, SIGIR 2026, pp. 4528–4533.</li>\n<li>PDN [SIGIR'21]：Houyi Li et al., Path-based Deep Network for Candidate Item Matching in Recommenders, SIGIR 2021.</li>\n</ol>\n<h2 id=\"section-往期回顾\">往期回顾<a class=\"heading-anchor\" href=\"#section-往期回顾\" aria-label=\"链接到本节：往期回顾\">#</a></h2>\n<p>1.<a href=\"https://cloud.tencent.com/developer/article/2813677\" target=\"_blank\" rel=\"noopener noreferrer\">AI Agent 上下文越聊越长？我给 Agent 腾出了 4 万 Token｜得物技术</a></p>\n<p>2.<a href=\"https://cloud.tencent.com/developer/article/2807270\" target=\"_blank\" rel=\"noopener noreferrer\">得物 Text2SQL 的 HITL 实战：从一次选表看暂停与恢复</a></p>\n<p>3.<a href=\"https://cloud.tencent.com/developer/article/2800545\" target=\"_blank\" rel=\"noopener noreferrer\">AI时代的CI/CD：准入准出Agent的工程实现与演进｜得物技术</a></p>\n<p>4.<a href=\"https://cloud.tencent.com/developer/article/2794090\" target=\"_blank\" rel=\"noopener noreferrer\">Computer Use与Browser Use：揭秘Agent如何操作电脑和浏览器｜得物技术</a></p>\n<p>5.<a href=\"https://cloud.tencent.com/developer/article/2788169\" target=\"_blank\" rel=\"noopener noreferrer\">从研发经验到团队知识：Akashic知识工程实践｜得物技术</a></p>\n<h2 id=\"section-文-乐天-语凡\">文 /乐天、语凡<a class=\"heading-anchor\" href=\"#section-文-乐天-语凡\" aria-label=\"链接到本节：文 /乐天、语凡\">#</a></h2>\n<p>关注得物技术，每周四更新技术干货</p>\n<p>要是觉得文章对你有帮助的话，欢迎评论转发点赞～</p>\n<p>未经得物技术许可严禁转载，否则依法追究法律责任。</p>\n",
+    "headings": [
+      {
+        "id": "section-得物社区搜索里的-query-改写",
+        "level": 2,
+        "text": "得物社区搜索里的 Query 改写"
+      },
+      {
+        "id": "section-打通端到端消费反馈-从两阶段到路径建模",
+        "level": 2,
+        "text": "打通端到端消费反馈：从两阶段到路径建模"
+      },
+      {
+        "id": "section-两阶段方案的反馈局限",
+        "level": 2,
+        "text": "两阶段方案的反馈局限"
+      },
+      {
+        "id": "section-重新思考-query-改写",
+        "level": 2,
+        "text": "重新思考 Query 改写"
+      },
+      {
+        "id": "section-spear-的设计-在端到端建模中补齐搜索约束",
+        "level": 2,
+        "text": "SPEAR 的设计：在端到端建模中补齐搜索约束"
+      },
+      {
+        "id": "section-乘性门控-mg-改写置信度与内容匹配度的乘性耦合",
+        "level": 2,
+        "text": "乘性门控（MG）：改写置信度与内容匹配度的乘性耦合"
+      },
+      {
+        "id": "section-动态改写选择器-drs-面向改写词的消偏与权重学习",
+        "level": 2,
+        "text": "动态改写选择器（DRS）：面向改写词的消偏与权重学习"
+      },
+      {
+        "id": "section-双空间嵌入隔离-dei-解耦排序任务与召回对比学习",
+        "level": 2,
+        "text": "双空间嵌入隔离（DEI）：解耦排序任务与召回对比学习"
+      },
+      {
+        "id": "section-离线实验与分析",
+        "level": 2,
+        "text": "离线实验与分析"
+      },
+      {
+        "id": "section-离线整体效果与单组件消融",
+        "level": 2,
+        "text": "离线整体效果与单组件消融"
+      },
+      {
+        "id": "section-向量空间分析-双空间真的分开了吗",
+        "level": 2,
+        "text": "向量空间分析：双空间真的分开了吗？"
+      },
+      {
+        "id": "section-线上效果及展望",
+        "level": 2,
+        "text": "线上效果及展望"
+      },
+      {
+        "id": "section-线上-a-b-与人工评估",
+        "level": 2,
+        "text": "线上 A/B 与人工评估"
+      },
+      {
+        "id": "section-总结与展望",
+        "level": 2,
+        "text": "总结与展望"
+      },
+      {
+        "id": "section-参考文献",
+        "level": 2,
+        "text": "参考文献"
+      },
+      {
+        "id": "section-往期回顾",
+        "level": 2,
+        "text": "往期回顾"
+      },
+      {
+        "id": "section-文-乐天-语凡",
+        "level": 2,
+        "text": "文 /乐天、语凡"
+      }
+    ],
+    "textLength": 11105,
+    "readingMinutes": 25,
+    "sourceId": "dewu-tencent",
+    "sourceUrl": "https://developer.cloud.tencent.com/article/2819871",
+    "ruleId": "tencent-article-json",
+    "ruleVersion": "1",
+    "engineVersion": "radar-reader-2",
+    "contentHash": "af74cbfdd7222af7316d79684f67ade46427cd7a9501277b9e2cb87911d8eee8",
+    "fetchedAt": "2026-12-24T07:27:14.674Z",
+    "checkedAt": "2026-12-24T07:27:14.674Z",
+    "nextRetryAt": "2027-01-23T07:27:14.674Z",
+    "warnings": []
+  }
+}
