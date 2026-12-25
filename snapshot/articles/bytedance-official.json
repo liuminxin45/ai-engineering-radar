@@ -20,7 +20,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-24T07:27:13.932Z"
+        "classifiedAt": "2026-12-25T07:40:53.774Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -60,7 +60,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-24T07:27:13.932Z"
+        "classifiedAt": "2026-12-25T07:40:53.774Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -100,7 +100,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-24T07:27:13.932Z"
+        "classifiedAt": "2026-12-25T07:40:53.774Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -140,7 +140,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-24T07:27:13.932Z"
+        "classifiedAt": "2026-12-25T07:40:53.774Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -180,7 +180,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-24T07:27:13.932Z"
+        "classifiedAt": "2026-12-25T07:40:53.774Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -220,7 +220,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-24T07:27:13.932Z"
+        "classifiedAt": "2026-12-25T07:40:53.774Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -260,7 +260,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-24T07:27:13.932Z"
+        "classifiedAt": "2026-12-25T07:40:53.774Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -300,7 +300,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-24T07:27:13.932Z"
+        "classifiedAt": "2026-12-25T07:40:53.774Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -340,7 +340,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-24T07:27:13.932Z"
+        "classifiedAt": "2026-12-25T07:40:53.774Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -380,7 +380,15 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-24T07:27:13.932Z"
+        "classifiedAt": "2026-12-25T07:40:53.774Z"
+      },
+      "advertorial": {
+        "status": "unmarked",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "标题摘要未命中试运行标记规则；不代表全文已经审查。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
       },
       "publicationStatus": "published",
       "locations": [
@@ -391,15 +399,7 @@
           "listingHash": "00a68071e734e26bd01c031c96d33a7938d313ff34b875788f7eac4e173d777a"
         }
       ],
-      "duplicateCandidates": [],
-      "advertorial": {
-        "status": "unmarked",
-        "method": "rules",
-        "basis": "title-description",
-        "reason": "标题摘要未命中试运行标记规则；不代表全文已经审查。",
-        "evidence": [],
-        "version": "advertorial-trial-1"
-      }
+      "duplicateCandidates": []
     },
     {
       "id": "66a0e45241a65cfc33ea",
@@ -420,7 +420,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-24T07:27:13.932Z"
+        "classifiedAt": "2026-12-25T07:40:53.774Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -442,6 +442,46 @@
       "duplicateCandidates": []
     },
     {
+      "id": "711a4e314e8a9f6ae30c",
+      "publisherId": "bytedance-official",
+      "companyId": "bytedance",
+      "contentType": "blog",
+      "title": "模型之上：拆解视频 AI 落地的三重技术跃迁",
+      "canonicalUrl": "https://www.toutiao.com/article/7722832856216502825",
+      "author": "字节跳动技术团队",
+      "description": "12 月 17 日下午，2026 火山引擎 FORCE 原动力大会的多模态 AI 应用论坛，将讨论重心聚焦于智能内容生产、生成式直播、实时多模态传输与交互等核心应用场景。",
+      "publishedAt": "2026-12-24T11:35:51.000Z",
+      "discoveredAt": "2026-12-25T07:40:49.078Z",
+      "updatedAt": "2026-12-25T07:40:49.078Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-25T07:40:53.775Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "bytedance-tech-toutiao",
+          "externalId": "MS4wLjABAAAAVKlHQZBJGZmdsWK7YD2J35tCaIoSsZnMTKNkAzw6qEE:7722832856216502825",
+          "url": "https://www.toutiao.com/article/7722832856216502825",
+          "listingHash": "12d81c74d07fd64e6a681fdd753994b2dd1997202f5d65bb67ff20513aebc5f2"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "unmarked",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "标题摘要未命中试运行标记规则；不代表全文已经审查。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
       "id": "73bb8a68f5ab826bc8bc",
       "publisherId": "bytedance-official",
       "companyId": "bytedance",
@@ -460,7 +500,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-24T07:27:13.932Z"
+        "classifiedAt": "2026-12-25T07:40:53.774Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -500,7 +540,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-24T07:27:13.932Z"
+        "classifiedAt": "2026-12-25T07:40:53.774Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -540,7 +580,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-24T07:27:13.932Z"
+        "classifiedAt": "2026-12-25T07:40:53.774Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -580,7 +620,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-24T07:27:13.932Z"
+        "classifiedAt": "2026-12-25T07:40:53.774Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -620,7 +660,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-24T07:27:13.932Z"
+        "classifiedAt": "2026-12-25T07:40:53.774Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -660,7 +700,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-24T07:27:13.932Z"
+        "classifiedAt": "2026-12-25T07:40:53.774Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -700,7 +740,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-24T07:27:13.932Z"
+        "classifiedAt": "2026-12-25T07:40:53.774Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -740,7 +780,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-24T07:27:13.932Z"
+        "classifiedAt": "2026-12-25T07:40:53.774Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -780,7 +820,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-24T07:27:13.932Z"
+        "classifiedAt": "2026-12-25T07:40:53.774Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -820,7 +860,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-24T07:27:13.932Z"
+        "classifiedAt": "2026-12-25T07:40:53.774Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -860,7 +900,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-24T07:27:13.932Z"
+        "classifiedAt": "2026-12-25T07:40:53.774Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -900,7 +940,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-24T07:27:13.932Z"
+        "classifiedAt": "2026-12-25T07:40:53.774Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -940,7 +980,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-24T07:27:13.932Z"
+        "classifiedAt": "2026-12-25T07:40:53.774Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -980,7 +1020,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-24T07:27:13.932Z"
+        "classifiedAt": "2026-12-25T07:40:53.774Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -1020,7 +1060,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-24T07:27:13.932Z"
+        "classifiedAt": "2026-12-25T07:40:53.774Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -1060,7 +1100,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-24T07:27:13.932Z"
+        "classifiedAt": "2026-12-25T07:40:53.774Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -1100,7 +1140,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-24T07:27:13.932Z"
+        "classifiedAt": "2026-12-25T07:40:53.774Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -1140,7 +1180,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-24T07:27:13.932Z"
+        "classifiedAt": "2026-12-25T07:40:53.774Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -1180,7 +1220,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-24T07:27:13.932Z"
+        "classifiedAt": "2026-12-25T07:40:53.774Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -1220,7 +1260,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-24T07:27:13.932Z"
+        "classifiedAt": "2026-12-25T07:40:53.774Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -1260,7 +1300,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-24T07:27:13.932Z"
+        "classifiedAt": "2026-12-25T07:40:53.774Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -1300,7 +1340,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-24T07:27:13.932Z"
+        "classifiedAt": "2026-12-25T07:40:53.774Z"
       },
       "advertorial": {
         "status": "unmarked",

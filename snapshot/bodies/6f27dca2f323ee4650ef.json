@@ -2,17 +2,65 @@
   "schemaVersion": 1,
   "body": {
     "articleId": "6f27dca2f323ee4650ef",
-    "status": "unavailable",
-    "html": "",
-    "headings": [],
-    "textLength": 0,
-    "readingMinutes": 0,
+    "status": "ready",
+    "html": "<blockquote> \n <p>作者： vivo &nbsp;BlueImage Lab</p> \n <p>论文入选 NeurIPS &nbsp;2026。<strong>NeurIPS&nbsp;</strong>（Conference on Neural Information Processing Systems）神经信息处理系统大会是机器学习领域的国际顶级学术会议之一，与 ICML、ICLR 并称为机器学习三大顶级会议。NeurIPS &nbsp;2026 约 30709 篇有效投稿，接收率约 25.7%。</p> \n</blockquote> \n<p></p> \n<p>论文主页：<a title=\"[2610.13369] Opening the Black Box of Classifier-Free Guidance via Information Bottleneck\" href=\"https://arxiv.org/abs/2610.13369\" target=\"_blank\" rel=\"noopener noreferrer\">[2610.13369] Opening the Black Box of Classifier-Free Guidance via Information Bottleneck</a></p> \n<p>研究团队： 上海交通大学、vivo 蓝图实验室、斯坦福大学、英属哥伦比亚大学</p> \n<p></p> \n<h2 id=\"section-导读\">导读<a class=\"heading-anchor\" href=\"#section-导读\" aria-label=\"链接到本节：导读\">#</a></h2> \n<p><strong>扩散模型中的 CFG，究竟应该从哪一步开始发挥作用？</strong>&nbsp;长期以来，Classifier-Free Guidance（CFG）被广泛用于图像生成，但常规做法通常在整个采样过程中使用预设的引导策略；即使是 Interval Guidance 等动态方法，也往往需要人工指定引导区间。<strong>“什么时候开启 CFG 才合理”一直缺少信息论层面的解释</strong>。</p> \n<p></p> \n<p>在 NeurIPS 2026 论文 Opening the Black Box of Classifier-Free Guidance via Information Bottleneck [1] 中，来自上海交通大学、vivo BlueImage Lab 等机构的研究团队，<strong>将 CFG 的激活时机表述为随扩散时间变化的信息瓶颈问题</strong>，推导出基于 Fisher 信息的平衡条件，并设计了<strong>无需训练、即插即用的自适应 CFG 激活策略</strong>。该方法不依赖人工固定开启时刻，而是依据采样过程中的 conditional / unconditional score 统计量，在线判断是否启动 CFG 增强。</p> \n<p></p> \n<p>实验覆盖<strong>&nbsp;DiT、SiT、Stable Diffusion 3、FLUX.1</strong>&nbsp;等不同架构，在 ImageNet 类别条件生成与文本生成图像任务上取得了有竞争力的结果。其中，论文报告&nbsp;<strong>SiT-XL/2 的 ImageNet-256 FID 达到 1.41</strong>，并在部分配置下改善高分辨率文生图的质量与文本匹配表现。</p> \n<p></p> \n<h2 id=\"section-一-为什么-cfg-不能从头到尾-一直开\">一、为什么 CFG 不能从头到尾“一直开”？<a class=\"heading-anchor\" href=\"#section-一-为什么-cfg-不能从头到尾-一直开\" aria-label=\"链接到本节：一、为什么 CFG 不能从头到尾“一直开”？\">#</a></h2> \n<p>标准 CFG 通过组合条件预测与无条件预测，增强采样结果对输入条件的响应：</p> \n<p></p> \n<p><img alt=\"图片\" height=\"144\" src=\"https://i-blog.csdnimg.cn/img_convert/9cdbecb7d31ecfe85872319a97c755e3.png\" width=\"1080\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：图片\"></p> \n<p>其中，ω≥1 表示引导强度，c 表示文本提示词或类别标签。</p> \n<p></p> \n<p>问题在于：<strong>生成过程中的不同阶段，条件信息并不具有相同的有效性</strong>。 在反向采样初期，图像仍接近随机噪声，条件信号相对微弱；随着去噪推进，图像结构逐渐清晰，条件信息开始对生成方向产生更明显的影响。如果在尚未形成足够有效语义结构时就施加强引导，可能放大不稳定的预测差异。</p> \n<p></p> \n<p>已有工作从不同角度优化这一过程。例如，团队此前的 CVPR 2026 工作&nbsp;<strong>C²FG&nbsp;</strong>[2] 主要研究如何根据 score discrepancy 动态调整 CFG 强度；<strong>Interval Guidance</strong>&nbsp;则证明，将引导限制在部分采样区间可能优于全程引导。但一个更根本的问题仍然存在：<strong>能不能不靠手工指定时间区间，而是从理论上推导出一个可以被模型自己检测的 CFG 开启条件？</strong></p> \n<p></p> \n<h2 id=\"section-二-核心理论-信息瓶颈揭示-cfg-的关键激活阶段\">二、核心理论：信息瓶颈揭示 CFG 的关键激活阶段<a class=\"heading-anchor\" href=\"#section-二-核心理论-信息瓶颈揭示-cfg-的关键激活阶段\" aria-label=\"链接到本节：二、核心理论：信息瓶颈揭示 CFG 的关键激活阶段\">#</a></h2> \n<p>本文引入信息瓶颈（Information Bottleneck, IB）原理，将条件信息 C、原始数据<em>X<a>0</a></em>与扩散中间状态&nbsp;<em>X<a>t</a></em>&nbsp;描述为马尔可夫链：</p> \n<p></p> \n<p><img alt=\"图片\" height=\"144\" src=\"https://i-blog.csdnimg.cn/img_convert/a84b54d52ea5a195c9620e57dd03d1d1.png\" width=\"1080\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：图片\"></p> \n<p>研究团队进一步构造随扩散时间变化的信息瓶颈目标：</p> \n<p></p> \n<p><img alt=\"图片\" height=\"144\" src=\"https://i-blog.csdnimg.cn/img_convert/ec2aee761b53f2965d6d5ffe7c575e2f.png\" width=\"1080\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：图片\"></p> \n<p>这里，<em>I</em>(&nbsp;<em>X<a>0&nbsp;</a></em>;&nbsp;<em>X<a>t&nbsp;</a></em>) 衡量中间状态保留了多少原始数据信息，<em>I</em>(&nbsp;<em>X<a>t&nbsp;</a></em>;&nbsp;<em>C&nbsp;</em>) 衡量其与条件信息的相关性。两者的权衡刻画了<strong>数据结构保留与条件语义表达之间的平衡</strong>。</p> \n<p></p> \n<p><strong>关键理论结论（Theorem 1）：&nbsp;</strong>在论文所述前向 SDE、互信息可微且最优时刻位于时间区间内部等条件下，信息瓶颈目标的内部极小值&nbsp;<em>t</em>*满足</p> \n<p></p> \n<p><img alt=\"图片\" height=\"144\" src=\"https://i-blog.csdnimg.cn/img_convert/de93e4beaab5bb3a787e2036cf3afb16.png\" width=\"1080\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：图片\"></p> \n<p>其中&nbsp;<em>J</em>(⋅;⋅) 为 Fisher mutual information。这给出了一个<strong>识别 CFG 有效激活区域的必要平衡条件</strong>：由条件带来的信息增益，与生成状态保留的数据相关信息，在特定时刻达到权衡。</p> \n<p></p> \n<p>在相应的高斯扩散设定下，Fisher 信息可以借助模型的 score 估计。令</p> \n<p></p> \n<p><img alt=\"图片\" height=\"144\" src=\"https://i-blog.csdnimg.cn/img_convert/fff75dbcf5037d222b4f3c45cc5612ab.png\" width=\"1080\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：图片\"></p> \n<p>则理论条件可以转化为<strong>条件与无条件 score 的平方范数统计差异。</strong>这一步非常关键：原本抽象、难以直接计算的互信息平衡，被连接到了采样过程中能够观测到的网络输出。</p> \n<p></p> \n<p>针对直接估计 Fisher 信息存在噪声、数值敏感的问题，论文进一步引入重标定系数&nbsp;<em>β<a>∗</a></em>，采用更稳定的代理条件：</p> \n<p></p> \n<p><img alt=\"图片\" height=\"185\" src=\"https://i-blog.csdnimg.cn/img_convert/e29cee4357bb407d5f89294393ae06ca.png\" width=\"1080\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：图片\"></p> \n<p>其中&nbsp;<em>n</em>&nbsp;是数据维度，<em>m(t)</em>&nbsp;表示对应高斯扩散核的噪声方差项。重标定改善了阈值求解对超参数扰动的敏感性。</p> \n<p></p> \n<p><img alt=\"图片\" height=\"450\" src=\"https://i-blog.csdnimg.cn/img_convert/8191582b792e1b897fc40ad156662789.jpeg\" width=\"1080\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：图片\"></p> \n<p><em>Figure 1：相比原始参数化，重标定后的曲线在阈值附近具有更好的数值条件，使激活时刻的选择对超参数扰动更加稳定。</em></p> \n<p></p> \n<h2 id=\"section-三-方法-让模型自己决定何时开启-cfg\">三、方法：让模型自己决定何时开启 CFG<a class=\"heading-anchor\" href=\"#section-三-方法-让模型自己决定何时开启-cfg\" aria-label=\"链接到本节：三、方法：让模型自己决定何时开启 CFG\">#</a></h2> \n<p>有了上述理论，方法设计就变得直接：<strong>不预先指定 CFG 起始时间，而是在反向采样过程中监测 score 的统计变化，一旦达到阈值便开启 CFG 增强。</strong></p> \n<p></p> \n<p>具体而言，论文在每个采样步联合计算 conditional 与 unconditional 分支，并根据一个 batch 内的 score 平方范数构造经验统计量：</p> \n<p></p> \n<p><img alt=\"图片\" height=\"201\" src=\"https://i-blog.csdnimg.cn/img_convert/68b9c29b4f36a4deeaf85b66d8de27b0.png\" width=\"1080\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：图片\"></p> \n<p>随后沿着&nbsp;<em>T</em>→ 0 的反向采样方向检测阈值，定义开启时刻：</p> \n<p></p> \n<p><img alt=\"图片\" height=\"199\" src=\"https://i-blog.csdnimg.cn/img_convert/1b5174e0a6bd5f400a4bbb6f0395b709.png\" width=\"1080\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：图片\"></p> \n<p>在实际采样流程中：</p> \n<ul><li> <p><strong>达到阈值前：</strong>&nbsp;使用条件分支的原始预测（等效于 ω=1），暂不施加 CFG 额外放大；</p> </li><li> <p><strong>首次达到阈值后：</strong>&nbsp;启动设定强度的 CFG，并在后续采样步骤中保持开启；</p> </li><li> <p><strong>整个过程：</strong>&nbsp;无需重新训练模型，也不需要额外的外部分类器，可作为现有采样流程的轻量级组件接入。</p> </li></ul> \n<p></p> \n<p><strong>这里的“CFG 未开启”不代表无条件生成：</strong>在启动额外引导之前，模型仍然使用条件预测，只是不放大条件与无条件预测之间的差异。</p> \n<p></p> \n<p><img alt=\"图片\" height=\"490\" src=\"https://i-blog.csdnimg.cn/img_convert/4d988ee3bb53d43c229eb72923c7335d.jpeg\" width=\"1080\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：图片\"></p> \n<p><em>Figure 2：模型在线估计 guidance gain，并在统计量越过阈值后，从普通条件预测切换到 CFG 增强预测。</em></p> \n<p></p> \n<p><strong>与 Interval Guidance 有什么关系？</strong></p> \n<p>论文进一步指出，当 batch size 逐渐增大时，经验 score 统计量会发生集中，随机激活时刻趋于一个更稳定的边界。因此，<strong>固定时间边界的 Interval Guidance，可以被理解为这一自适应激活机制在大 batch 集中情形下的极限对应形式。</strong></p> \n<p></p> \n<p>区别在于：Interval Guidance 通常要事先指定激活区间，而本文的方法在有限 batch 情况下<strong>根据实际生成轨迹自适应确定开启时刻。</strong></p> \n<p></p> \n<h2 id=\"section-四-实验结果-跨架构验证自适应引导的有效性\">四、实验结果：跨架构验证自适应引导的有效性<a class=\"heading-anchor\" href=\"#section-四-实验结果-跨架构验证自适应引导的有效性\" aria-label=\"链接到本节：四、实验结果：跨架构验证自适应引导的有效性\">#</a></h2> \n<p>论文在 ImageNet 类别条件生成和文本生成图像任务上进行了实验，涵盖 DiT、SiT、SD3、FLUX.1 等模型，以及不同采样器和分辨率。</p> \n<p></p> \n<p><strong>ImageNet 类别条件生成：FID 进一步改善</strong></p> \n<p></p> \n<p><img alt=\"图片\" height=\"439\" src=\"https://i-blog.csdnimg.cn/img_convert/d6c36a5983fe6d77a32e08a60aa28845.png\" width=\"1080\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：图片\"></p> \n<p></p> \n<p>尤其值得关注的是，本文的自适应策略不仅适用于扩散式的 DiT，也能应用于基于 Flow Matching 的 SiT，并在 SDE / ODE 采样条件下表现出有效性。</p> \n<p></p> \n<p><strong>文本生成图像：SD3 与 FLUX.1 同样受益</strong></p> \n<p>在&nbsp;<strong>Stable Diffusion 3（1024×1024、28 steps）</strong>上，相同 ω=7.5 设置下，论文报告 FID 从&nbsp;<strong>25.98 降至 24.88</strong>，HPSv2.1 的平均分从&nbsp;<strong>30.33 提升至 30.55</strong>。</p> \n<p></p> \n<p>在 F<strong>LUX.1（256×256、50 steps）</strong>上，相同 ω=1.5 设置下，FID 从&nbsp;<strong>30.93 降至 30.36</strong>；HPSv2.1 平均分从&nbsp;<strong>29.24 提升至 29.36</strong>。需要说明的是，该配置下 CLIP Score 略有下降，因此不同指标并非全部同步提高。</p> \n<p></p> \n<p>论文还在&nbsp;<strong>FLUX.1（1024×1024、28 steps）</strong>上测试了单样本推理：<em>B</em>=1 时，HPSv2.1 平均分仍达到&nbsp;<strong>30.29</strong>（论文中标准 CFG 配置为 20.13），说明该方法<strong>不依赖大 batch 才能工作</strong>；batch 统计则有助于提高激活判据的稳定性。</p> \n<p></p> \n<p><img alt=\"图片\" height=\"634\" src=\"https://i-blog.csdnimg.cn/img_convert/bf0e0395947938bf76ad2a3519aece5f.jpeg\" width=\"1080\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：图片\"></p> \n<p><em>Figure 3：红色文本标出提示词中的关键语义要求，方框突出模型生成细节的差异。</em></p> \n<p></p> \n<h2 id=\"section-五-更进一步-随机激活时刻并非偶然\">五、更进一步：随机激活时刻并非偶然<a class=\"heading-anchor\" href=\"#section-五-更进一步-随机激活时刻并非偶然\" aria-label=\"链接到本节：五、更进一步：随机激活时刻并非偶然\">#</a></h2> \n<p>相较于手动指定的固定时间点，本文的激活时刻 τ 具有<strong>随生成 batch 和轨迹变化的随机性</strong>。论文在 SiT-XL/2 上分析了这一现象：</p> \n<ul><li> <p>不同 batch size 下，激活时间的均值基本维持在 τ≈0.68；</p> </li><li> <p>batch size 从&nbsp;<strong>8 增加到 32</strong>&nbsp;时，激活时间标准差由<strong>&nbsp;0.107 下降至 0.054</strong>；</p> </li><li> <p>对采集到的激活时刻进行分布拟合时，<strong>Weibull 分布</strong>在所比较的候选分布中取得了最高拟合对数似然。</p> </li></ul> \n<p></p> \n<p><img alt=\"图片\" height=\"723\" src=\"https://i-blog.csdnimg.cn/img_convert/39aa539892c3b267986fcc43a55a77fd.jpeg\" width=\"978\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：图片\"></p> \n<p><em>Figure 4：激活时刻集中在约 0.68 附近，但存在明显分布宽度，表明所有采样轨迹并不一定适合完全相同的开启时间。</em></p> \n<p></p> \n<p>此外，论文的多随机种子实验表明，相较所测试的 Interval Guidance 配置，本文方法的&nbsp;<strong>FID</strong>&nbsp;为 4.98±0.06（<strong>对照为</strong>&nbsp;5.18±0.08），体现了在该实验条件下较稳定的改进。阈值消融也显示：<strong>引导不是越早越好，也不是越晚越好</strong>，合适的激活区域才能更好地权衡质量与条件响应。</p> \n<p></p> \n<p><img alt=\"图片\" height=\"780\" src=\"https://i-blog.csdnimg.cn/img_convert/061d118501db4a5b6c0d10a157247676.jpeg\" width=\"936\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：图片\"></p> \n<p><em>Figure 5：改变 logβ<a><em>⋆</em></a>&nbsp;会改变激活时机；FID 展现非单调变化，提示阈值选择仍是需要调节的因素。</em></p> \n<p></p> \n<h2 id=\"section-六-总结-从-怎么调-cfg-走向-什么时候该用-cfg\">六、总结：从“怎么调 CFG”走向“什么时候该用 CFG”<a class=\"heading-anchor\" href=\"#section-六-总结-从-怎么调-cfg-走向-什么时候该用-cfg\" aria-label=\"链接到本节：六、总结：从“怎么调 CFG”走向“什么时候该用 CFG”\">#</a></h2> \n<p>传统 CFG 将注意力集中于引导强度；近期的动态 CFG 研究进一步讨论如何随时间调节强度。本文则把问题推进到另一个层面：<strong>当条件信息的作用沿采样过程不断变化时，能否依据可观测的信息论判据，决定额外引导在什么时候介入？</strong></p> \n<p></p> \n<p>这项 NeurIPS 2026 工作的价值不仅是提出一个 training-free、plug-and-play 的动态 CFG 激活策略，更在于<strong>打通了信息瓶颈、Fisher 信息与实际 score 统计量之间的联系</strong>，为理解和设计推理期的条件控制提供了新的视角。</p> \n<p></p> \n<p>需要指出的是，理论推导对扩散过程以及随机插值路径具有特定假设；对于某些确定性耦合的 Rectified Flow 模型，文中使用的是具有局部理论依据的实用近似，而非无条件成立的严格定理。未来，如何建立更普适的 Flow 理论，并进一步提升单样本自适应判据的稳定性，仍值得探索。</p> \n<p></p> \n<p><img alt=\"图片\" height=\"1085\" src=\"https://i-blog.csdnimg.cn/img_convert/c2b456bec57377fe861c11689dc8bb40.jpeg\" width=\"1080\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：图片\"></p> \n<p><em>Figure 6：在不同生成模型上的更多可视化示例。</em></p> \n<p></p> \n<p>引用：</p> \n<ul><li> <p>[1] Gao et al., Opening the Black Box of Classifier-Free Guidance via Information Bottleneck, NeurIPS 2026.</p> </li><li> <p>[2] Gao et al., C<a>2</a>FG:Control Classifier-Free Guidance via Score Discrepancy Analysis, CVPR 2026.</p> </li></ul> \n<p></p> \n<p></p> \n<blockquote> \n <p><strong>vivo BlueImage Lab</strong></p> \n <p>蓝图实验室，主要负责移动影像算法创新，包括图像/视频处理、图像/视频交互、图像/视频增强、多模态理解大模型等方面的技术前沿探索。</p> \n <p>致力于不断提升vivo移动影像的算法能力，使用户能够拍摄出更加清晰、美观的照片和视频。同时积极探索增强现实、具身智能等新兴技术领域的应用，努力为用户提供更加丰富和便捷的影像体验。</p> \n <p>欢迎持续关注 vivo 影像技术，获取前沿技术创新经验分享与热招岗位信息。</p> \n</blockquote>",
+    "headings": [
+      {
+        "id": "section-导读",
+        "level": 2,
+        "text": "导读"
+      },
+      {
+        "id": "section-一-为什么-cfg-不能从头到尾-一直开",
+        "level": 2,
+        "text": "一、为什么 CFG 不能从头到尾“一直开”？"
+      },
+      {
+        "id": "section-二-核心理论-信息瓶颈揭示-cfg-的关键激活阶段",
+        "level": 2,
+        "text": "二、核心理论：信息瓶颈揭示 CFG 的关键激活阶段"
+      },
+      {
+        "id": "section-三-方法-让模型自己决定何时开启-cfg",
+        "level": 2,
+        "text": "三、方法：让模型自己决定何时开启 CFG"
+      },
+      {
+        "id": "section-四-实验结果-跨架构验证自适应引导的有效性",
+        "level": 2,
+        "text": "四、实验结果：跨架构验证自适应引导的有效性"
+      },
+      {
+        "id": "section-五-更进一步-随机激活时刻并非偶然",
+        "level": 2,
+        "text": "五、更进一步：随机激活时刻并非偶然"
+      },
+      {
+        "id": "section-六-总结-从-怎么调-cfg-走向-什么时候该用-cfg",
+        "level": 2,
+        "text": "六、总结：从“怎么调 CFG”走向“什么时候该用 CFG”"
+      }
+    ],
+    "textLength": 4744,
+    "readingMinutes": 11,
     "sourceId": "vivo-csdn",
     "sourceUrl": "https://blog.csdn.net/vivo_tech/article/details/172994931",
+    "ruleId": "csdn",
+    "ruleVersion": "3",
     "engineVersion": "radar-reader-2",
-    "checkedAt": "2026-12-24T07:27:54.609Z",
-    "nextRetryAt": "2026-12-31T07:27:54.609Z",
-    "error": "正文获取失败：rsshub-http、camoufox 均未取得可用正文。",
-    "warnings": []
+    "contentHash": "aa4a8733f974df42ac4986ff7c289bcd4cef3845337023a836f553b66d0de13b",
+    "fetchedAt": "2026-12-25T07:41:11.781Z",
+    "checkedAt": "2026-12-25T07:41:11.781Z",
+    "nextRetryAt": "2027-01-24T07:41:11.781Z",
+    "warnings": [],
+    "acquisition": {
+      "provider": "rsshub-http",
+      "attempts": [
+        {
+          "provider": "rsshub-http",
+          "status": "success"
+        }
+      ]
+    }
   }
 }
