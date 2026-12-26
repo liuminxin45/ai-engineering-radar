@@ -2,25 +2,25 @@
   "schemaVersion": 1,
   "version": "static-screen-1",
   "mode": "enforce",
-  "generatedAt": "2026-12-25T07:41:13.730Z",
+  "generatedAt": "2026-12-26T07:17:15.579Z",
   "stats": {
-    "total": 590,
-    "keep": 360,
+    "total": 591,
+    "keep": 361,
     "borderline": 59,
     "drop": 171,
     "overridden": 0
   },
   "byCompany": {
+    "tencent": {
+      "total": 51,
+      "keep": 33,
+      "borderline": 6,
+      "drop": 12
+    },
     "bytedance": {
       "total": 34,
       "keep": 14,
       "borderline": 8,
-      "drop": 12
-    },
-    "tencent": {
-      "total": 50,
-      "keep": 32,
-      "borderline": 6,
       "drop": 12
     },
     "dewu": {
@@ -91,8 +91,8 @@
     }
   },
   "byReason": {
+    "keep:符合 AI 工程落地实践": 361,
     "borderline:处于边界区间，建议人工或增量复核": 59,
-    "keep:符合 AI 工程落地实践": 360,
     "drop:AI 工程相关性不足": 119,
     "hard-event": 12,
     "drop:工程实操深度不足": 10,
@@ -104,6 +104,62 @@
     "hard-promo": 1
   },
   "entries": [
+    {
+      "id": "c81138a13347f627a534",
+      "companyId": "tencent",
+      "publisherId": "tencent-official",
+      "title": "边界比能力更早决定 Agent 的成败",
+      "canonicalUrl": "https://news.qq.com/rain/a/20261225A0ES3J00",
+      "publishedAt": "2026-12-25T09:44:44.000Z",
+      "effectiveDecision": "keep",
+      "result": {
+        "decision": "keep",
+        "gate": null,
+        "reason": "符合 AI 工程落地实践（高相关 + 有工程深度 + 低水文）",
+        "basis": "full-body",
+        "scores": {
+          "aiRelevance": 95,
+          "engineeringDepth": 70,
+          "fluffPenalty": 0
+        },
+        "metrics": {
+          "textLength": 19152,
+          "headingCount": 37,
+          "preCount": 0,
+          "codeChars": 0,
+          "tableCount": 4,
+          "imgCount": 25,
+          "bodyStatus": "ready"
+        },
+        "evidence": [
+          {
+            "zone": "ai",
+            "text": "AI 工程信号: Agent, 智能体, 向量检索, 向量库, MCP"
+          },
+          {
+            "zone": "depth",
+            "text": "通过才算过。那次偶发的失败不是噪声。忽略它，就是把一个已知的、可量化"
+          },
+          {
+            "zone": "depth",
+            "text": "生产环境"
+          },
+          {
+            "zone": "depth",
+            "text": "瓶颈"
+          },
+          {
+            "zone": "depth",
+            "text": "代码"
+          },
+          {
+            "zone": "metric",
+            "text": "从 99% 升到 99"
+          }
+        ],
+        "version": "static-screen-1"
+      }
+    },
     {
       "id": "711a4e314e8a9f6ae30c",
       "companyId": "bytedance",
