@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "version": "static-screen-1",
   "mode": "enforce",
-  "generatedAt": "2026-12-27T07:14:00.568Z",
+  "generatedAt": "2026-12-28T08:07:29.067Z",
   "stats": {
-    "total": 591,
-    "keep": 361,
+    "total": 592,
+    "keep": 362,
     "borderline": 59,
     "drop": 171,
     "overridden": 0
@@ -34,6 +34,12 @@
       "keep": 16,
       "borderline": 4,
       "drop": 11
+    },
+    "meituan": {
+      "total": 18,
+      "keep": 15,
+      "borderline": 1,
+      "drop": 2
     },
     "alibaba": {
       "total": 183,
@@ -71,12 +77,6 @@
       "borderline": 2,
       "drop": 8
     },
-    "meituan": {
-      "total": 17,
-      "keep": 14,
-      "borderline": 1,
-      "drop": 2
-    },
     "jd": {
       "total": 16,
       "keep": 11,
@@ -91,7 +91,7 @@
     }
   },
   "byReason": {
-    "keep:符合 AI 工程落地实践": 361,
+    "keep:符合 AI 工程落地实践": 362,
     "borderline:处于边界区间，建议人工或增量复核": 59,
     "drop:AI 工程相关性不足": 119,
     "hard-event": 12,
@@ -399,6 +399,62 @@
           {
             "zone": "depth",
             "text": "配置"
+          }
+        ],
+        "version": "static-screen-1"
+      }
+    },
+    {
+      "id": "e4550c12c1f483d9a9b0",
+      "companyId": "meituan",
+      "publisherId": "meituan-official",
+      "title": "《Agent评测白皮书》业务实践篇：美团闪购商家知识库的评测闭环与演进",
+      "canonicalUrl": "https://tech.meituan.com/2026/12/24/Agent-Evaluation-White-Paper-03-Knowledge-Base.html",
+      "publishedAt": "2026-12-23T16:00:00.000Z",
+      "effectiveDecision": "keep",
+      "result": {
+        "decision": "keep",
+        "gate": null,
+        "reason": "符合 AI 工程落地实践（高相关 + 有工程深度 + 低水文）",
+        "basis": "full-body",
+        "scores": {
+          "aiRelevance": 90,
+          "engineeringDepth": 80,
+          "fluffPenalty": 0
+        },
+        "metrics": {
+          "textLength": 7157,
+          "headingCount": 25,
+          "preCount": 0,
+          "codeChars": 0,
+          "tableCount": 0,
+          "imgCount": 27,
+          "bodyStatus": "ready"
+        },
+        "evidence": [
+          {
+            "zone": "ai",
+            "text": "AI 工程信号: Agent, RAG, 检索增强, 评测集, LLM"
+          },
+          {
+            "zone": "depth",
+            "text": "通过高级检索"
+          },
+          {
+            "zone": "depth",
+            "text": "我们"
+          },
+          {
+            "zone": "depth",
+            "text": "挑战"
+          },
+          {
+            "zone": "depth",
+            "text": "配置"
+          },
+          {
+            "zone": "metric",
+            "text": "从 59.3% 提升到 95"
           }
         ],
         "version": "static-screen-1"
