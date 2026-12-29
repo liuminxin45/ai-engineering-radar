@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "body": {
+    "articleId": "34ace0b09f9308f41426",
+    "status": "ready",
+    "html": "<p>作者：计缘、天暠、念鲁</p><p><br></p><blockquote>1.3 万余名员工、近 3 个月 7721 个高质对话场景、累计孵化 465 个 AI 原生应用，盈康一生把小盈 Agent OS 从「能演示」做到「可上生产」，依次跨过工程化、规模化、协作化三道坎，让 Agent 从个人工具进入组织运行体系。</blockquote><p><br></p><p>上万名员工同时在线、成百上千个 Agent 并发运行，一个企业级 Agent OS 要跨过几道坎，才能从演示走到生产？</p><p><br></p><p>让 1.3 万名员工日常用上 AI，最难的不是做几个演示，而是让 Agent 稳定跑在真实业务里。对大多数企业来说，拦路的是同样三件事：不稳定的不能要，不合规的不敢用，进不了流程的用不长。</p><p><br></p><p>海尔集团旗下的大健康品牌盈康一生携手阿里云，把面向全员的 AI 入口「小盈 Agent OS」分阶段推向生产：<strong>以&nbsp;Alibaba Cloud AgentCore&nbsp;为智能体运行与协作底座，AgentLoop&nbsp;负责观测与评估，再加上&nbsp;AI 网关、百炼大模型服务、智能体安全、IAM 与 Qoder 的支撑</strong>，让员工在一个入口完成办公、应用与代码共创，也让 Agent 在授权边界内进入业务流程与组织协同。</p><p></p><figure><img src=\"https://ucc.alicdn.com/pic/developer-ecology/pawmkwdq37c7s_94a40fc12a124611941c4945c02eded7.png\" alt=\"\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：文章图片\"></figure><p></p><h2 id=\"section-agent-如何从-能演示-做到-可上生产\">Agent 如何从“能演示”做到“可上生产”？<a class=\"heading-anchor\" href=\"#section-agent-如何从-能演示-做到-可上生产\" aria-label=\"链接到本节：Agent 如何从“能演示”做到“可上生产”？\">#</a></h2><p>把 Agent 从演示做到生产，盈康一生实践中遇到的三个难点。</p><h3 id=\"section-工程化-概率智能难以稳定可信\">▍<strong>工程化：概率智能难以稳定可信</strong><a class=\"heading-anchor\" href=\"#section-工程化-概率智能难以稳定可信\" aria-label=\"链接到本节：▍工程化：概率智能难以稳定可信\">#</a></h3><p>大模型输出具有不确定性，效果不稳定的智能体没有企业价值。员工是否愿意持续使用，取决于每一次任务是否稳定、可解释、可改进。企业需要能还原每一步执行过程、能回归评估、能人工干预和发布门禁的工程体系，而单点 Agent 工具无法提供。</p><h3 id=\"section-规模化-性能-成本-安全三角难以兼顾\">▍<strong>规模化：性能、成本、安全三角难以兼顾</strong><a class=\"heading-anchor\" href=\"#section-规模化-性能-成本-安全三角难以兼顾\" aria-label=\"链接到本节：▍规模化：性能、成本、安全三角难以兼顾\">#</a></h3><p>面向上万员工、成百上千个 Agent 并发运行时，需要毫秒级的隔离执行环境与多租户能力；医疗行业对安全合规与审计证据链要求极高；模型调用成本则直接决定 AI 能否在全员范围持续推广。</p><h3 id=\"section-协作化-agent-难以进入流程与组织协同\">▍<strong>协作化：Agent 难以进入流程与组织协同</strong><a class=\"heading-anchor\" href=\"#section-协作化-agent-难以进入流程与组织协同\" aria-label=\"链接到本节：▍协作化：Agent 难以进入流程与组织协同\">#</a></h3><p>个体提效不等于组织提效。Agent 要进入业务流程，需要多智能体协作编排、可被调用的数据与能力资产，以及清晰的身份授权与责任边界，避免“无主操作”，做到“谁授权、边界多大、责任归谁”可追溯。</p><p><br></p><p>这三个难点有一个共性，它们都不是「模型不够聪明」的问题，而是工程体系、规模化能力与协作机制的问题。单点的 Agent 工具，无法解决其中任何一个。</p><h2 id=\"section-基于-agentcore-agentloop-的解决方案\">基于 AgentCore+AgentLoop 的解决方案<a class=\"heading-anchor\" href=\"#section-基于-agentcore-agentloop-的解决方案\" aria-label=\"链接到本节：基于 AgentCore+AgentLoop 的解决方案\">#</a></h2><p>阿里云以 Agentic Cloud 为底座，用 Alibaba Cloud AgentCore 作智能体运行与协作底座、AgentLoop 作观测与评估引擎，支撑小盈 Agent OS 从工具走向生产力、从基础设施走向组织协同。</p><h3 id=\"section-从工具到生产力-用-agentloop-建立质量闭环\">▍<strong>从工具到生产力，用 AgentLoop 建立质量闭环</strong><a class=\"heading-anchor\" href=\"#section-从工具到生产力-用-agentloop-建立质量闭环\" aria-label=\"链接到本节：▍从工具到生产力，用 AgentLoop 建立质量闭环\">#</a></h3><p>首先是<strong>执行层面的规范化</strong>。小盈 Agent OS 统一了感知、规划、工具调用、观测与修正的执行流程，明确每次任务的输入输出、责任边界、交接时限与异常处理，并在关键节点支持人工接管、纠偏和熔断。</p><p><br></p><p><strong>在规范执行的基础上，实现全链路可观测</strong>。AI 网关统一鉴权与路由，智能路由自适应承载长程任务；AgentLoop 记录调用关系、执行顺序与业务结果，形成全链路 Trace，运行指标与任务轨迹持续回流至 Harness 评估体系。</p><p><br></p><p><strong>可观测进一步支撑评估归因</strong>。评估环节归集失败样本与优质轨迹，以 AI 评审结合专家标注，定位问题出在提示词、工具、知识还是模型，而非笼统归因于模型能力。改进方案先在 AgentCore 沙箱中回测，评估通过并经人工确认后发布；版本全程留痕，必要时可回滚。</p><p><br></p><p>从规范执行，到全链路可观测，再到评估归因、回测发布，Agent 的工作方式由此形成完整的质量闭环。</p><h3 id=\"section-用-agentcore-把性能-安全和成本做成底座\">▍<strong>用 AgentCore 把性能、安全和成本做成底座</strong><a class=\"heading-anchor\" href=\"#section-用-agentcore-把性能-安全和成本做成底座\" aria-label=\"链接到本节：▍用 AgentCore 把性能、安全和成本做成底座\">#</a></h3><p>质量闭环解决的是可信问题；要服务上万员工，还需在更大规模上兼顾性能、安全与成本。</p><ul><li>性能上，AgentCore 提供毫秒级沙箱隔离与环境复刻、多租户隔离、以 Remote Workspace 承载的远程执行，配合高并发调度与资源弹性伸缩，保障成百上千个 Agent 并发运行且互不干扰。</li><li>安全上，智能体安全覆盖资产、AI 安全、Runtime 检测与协作的全链路治理，面向医疗场景沉淀安全证据链，操作全程可审计、可追溯。</li><li>成本上，百炼大模型服务提供多尺寸、全模态模型，业务系统经 Supabase、API 与 MCP 接入，知识、工具与轻应用统一纳管，支撑员工共创轻应用。</li></ul><p><br></p><p>AgentCore 保障运行，安全服务控制风险，模型与数据支撑智能能力，三者叠加，Agent 由单点工具纳入企业级基础设施。</p><h3 id=\"section-从基础设施到组织-让智能体进入协作流程\">▍<strong>从基础设施到组织，让智能体进入协作流程</strong><a class=\"heading-anchor\" href=\"#section-从基础设施到组织-让智能体进入协作流程\" aria-label=\"链接到本节：▍从基础设施到组织，让智能体进入协作流程\">#</a></h3><p>前两个环节解决的是 Agent 自身的问题；而个体提效不等于组织提效，盈康一生的进一步实践，是以应用为载体让 Agent 进入组织协同。</p><ul><li><strong>改变应用的生产方式。</strong> 将需求、经验、流程与标准规范化，由 AI 生成并迭代应用，经「应用生成 → 沙箱验证 → 授权发布」三步完成；团队协同在应用中进行，流程、经验和责任随之沉淀固化。</li><li><strong>实现能力的复用与组合。</strong> AI 自动将数据接入「数据地图」、前后台能力接入「能力地图」，供 Agent 检索、编排与组合；AgentCore 围绕应用自动装配多智能体协作，应用需要什么角色就配置什么 Agent，并以应用为中心沉淀 Agent Skill、工具插件、流程自动化、知识资产与复用模板，形成能力资产仓。AgentCore 与 AgentLoop 形成「使用观测 → 评估复盘 → 新需求迭代」的反馈回路，使能力资产持续演进。</li><li><strong>明确人机协作的权责边界。</strong> AgentLoop 负责运行时控制，包括任务能否执行、走哪条回路、出错如何纠偏；IAM 负责身份与权责，包括 User 与 Agent 联合授权、唯一身份标识、最小权限与动态凭据、随时收回与异常熔断；配合统一安全底座，实现全程可审计追溯。</li></ul><h2 id=\"section-业务价值\">业务价值<a class=\"heading-anchor\" href=\"#section-业务价值\" aria-label=\"链接到本节：业务价值\">#</a></h2><p>生产落地之后，变化首先体现在使用规模上。小盈目前服务大健康产业 1.3 万余名员工，成为集团统一的 AI 工作入口，办公、应用与代码共创在一个入口完成。</p><p><br></p><p>更深层的变化在员工与 AI 的关系上。近 3 个月，7,721 个高质对话场景经评估体系筛选后沉淀下来，成为新应用孵化与能力资产建设的依据，而不只是聊天记录的堆积；从这些场景出发，员工累计孵化出 465 个 AI 原生应用——他们从 AI 的使用者，变成了应用的共创者。</p><p><br></p><p>这套体系也回答了企业最关心的两个问题：成本和质量。</p><ul><li>成本上，基于真实业务会话后训练的 AMOR 调度大模型完成智能调度，预估可降低模型调用成本 30.97%（该数字为后训练模型的预估结论，非实测结算值），为全员推广腾出空间；</li><li>质量上，AgentLoop 全链路观测与 Harness 评估归因、结合 AgentCore 沙箱回测与发布门禁，让 Agent 质量从「凭感觉」变为可度量、可回测、可回滚。</li></ul><p><br></p><p>最终，个体提效汇聚成了组织提效：<strong>流程由应用承载、角色由 Agent 承担，通过数据地图、能力地图与多智能体编排，组织能力得以复用和放大，服务从被动响应走向主动触达。</strong></p><p><strong><br></strong></p><p>从工具、生产力、基础设施到组织，盈康一生以「盈康大脑 × 小盈 Agent OS × 阿里云 AgentCore × 阿里云 AgentLoop」验证了一条企业级智能体落地路径：当 Agent 能在授权边界内协同工作，AI 就从个人工具真正进入了组织运行体系。后续工作继续围绕任务质量度量、能力资产沉淀与权责边界深化展开，以实际运行数据判断改进效果，而不是仅以应用数量或功能清单衡量进展。</p>",
+    "headings": [
+      {
+        "id": "section-agent-如何从-能演示-做到-可上生产",
+        "level": 2,
+        "text": "Agent 如何从“能演示”做到“可上生产”？"
+      },
+      {
+        "id": "section-工程化-概率智能难以稳定可信",
+        "level": 3,
+        "text": "▍工程化：概率智能难以稳定可信"
+      },
+      {
+        "id": "section-规模化-性能-成本-安全三角难以兼顾",
+        "level": 3,
+        "text": "▍规模化：性能、成本、安全三角难以兼顾"
+      },
+      {
+        "id": "section-协作化-agent-难以进入流程与组织协同",
+        "level": 3,
+        "text": "▍协作化：Agent 难以进入流程与组织协同"
+      },
+      {
+        "id": "section-基于-agentcore-agentloop-的解决方案",
+        "level": 2,
+        "text": "基于 AgentCore+AgentLoop 的解决方案"
+      },
+      {
+        "id": "section-从工具到生产力-用-agentloop-建立质量闭环",
+        "level": 3,
+        "text": "▍从工具到生产力，用 AgentLoop 建立质量闭环"
+      },
+      {
+        "id": "section-用-agentcore-把性能-安全和成本做成底座",
+        "level": 3,
+        "text": "▍用 AgentCore 把性能、安全和成本做成底座"
+      },
+      {
+        "id": "section-从基础设施到组织-让智能体进入协作流程",
+        "level": 3,
+        "text": "▍从基础设施到组织，让智能体进入协作流程"
+      },
+      {
+        "id": "section-业务价值",
+        "level": 2,
+        "text": "业务价值"
+      }
+    ],
+    "textLength": 3118,
+    "readingMinutes": 7,
+    "sourceId": "aliyun-apphub",
+    "sourceUrl": "https://developer.aliyun.com/article/1807454",
+    "ruleId": "aliyun-lake",
+    "ruleVersion": "2",
+    "engineVersion": "radar-reader-2",
+    "contentHash": "cd6304f17ebf3d65b000091271855593fde36df6533ee56e81305cf47bc2a3df",
+    "fetchedAt": "2026-12-29T08:20:48.109Z",
+    "checkedAt": "2026-12-29T08:20:48.109Z",
+    "nextRetryAt": "2027-01-28T08:20:48.109Z",
+    "warnings": []
+  }
+}

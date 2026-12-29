@@ -20,7 +20,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -59,7 +59,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -99,7 +99,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -139,7 +139,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -178,7 +178,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -200,6 +200,46 @@
       "duplicateCandidates": []
     },
     {
+      "id": "06c465756ecaf81d842d",
+      "publisherId": "aliyun-cloud-native",
+      "companyId": "alibaba",
+      "contentType": "blog",
+      "title": "用云监控 2.0 + STAROps，重新组织 Elasticsearch 的观测与诊断",
+      "canonicalUrl": "https://developer.aliyun.com/article/1807442",
+      "author": "阿里云云原生",
+      "language": "zh-CN",
+      "publishedAt": "2026-12-27T16:00:00.000Z",
+      "discoveredAt": "2026-12-29T08:20:39.779Z",
+      "updatedAt": "2026-12-29T08:20:39.779Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "aliyun-apphub",
+          "externalId": "1807442",
+          "url": "https://developer.aliyun.com/article/1807442",
+          "listingHash": "8eab77e2ba7a18e778cfcd309506b7a66cdc6ab74ab78b164258ceac4c95db68"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "insufficient",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "缺少短摘要且标题没有明确营销信号，暂不标记；待补充材料复核。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
       "id": "073e6318f89775eb9193",
       "publisherId": "aliyun-cloud-native",
       "companyId": "alibaba",
@@ -218,7 +258,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -258,7 +298,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -298,7 +338,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -337,7 +377,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -377,7 +417,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -416,7 +456,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -456,7 +496,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -495,7 +535,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -535,7 +575,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -575,7 +615,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -614,7 +654,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -653,7 +693,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -693,7 +733,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -733,7 +773,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -773,7 +813,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -813,7 +853,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -853,7 +893,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -892,7 +932,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -932,7 +972,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -972,7 +1012,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -1012,7 +1052,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -1052,7 +1092,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -1092,7 +1132,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -1134,7 +1174,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -1174,7 +1214,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -1213,7 +1253,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -1253,7 +1293,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -1293,7 +1333,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -1333,7 +1373,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -1373,7 +1413,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -1413,7 +1453,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -1453,7 +1493,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -1492,7 +1532,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -1531,7 +1571,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -1571,7 +1611,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -1610,7 +1650,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -1650,7 +1690,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -1689,7 +1729,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -1728,7 +1768,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -1768,7 +1808,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -1808,7 +1848,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -1848,7 +1888,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "suspected",
@@ -1892,7 +1932,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -1914,6 +1954,46 @@
       "duplicateCandidates": []
     },
     {
+      "id": "34ace0b09f9308f41426",
+      "publisherId": "aliyun-cloud-native",
+      "companyId": "alibaba",
+      "contentType": "blog",
+      "title": "465 个 AI 应用、7721 个场景：海尔盈康一生用 AgentCore 把 Agent 做成全员生产力",
+      "canonicalUrl": "https://developer.aliyun.com/article/1807454",
+      "author": "阿里云云原生",
+      "language": "zh-CN",
+      "publishedAt": "2026-12-27T16:00:00.000Z",
+      "discoveredAt": "2026-12-29T08:20:39.779Z",
+      "updatedAt": "2026-12-29T08:20:39.779Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "aliyun-apphub",
+          "externalId": "1807454",
+          "url": "https://developer.aliyun.com/article/1807454",
+          "listingHash": "7ccc48e10fda01ced6df5675dddf48b3e532a8c5179ac23654559ea47cce5179"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "insufficient",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "缺少短摘要且标题没有明确营销信号，暂不标记；待补充材料复核。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
       "id": "36671fc6127b22df1e17",
       "publisherId": "aliyun-cloud-native",
       "companyId": "alibaba",
@@ -1932,7 +2012,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -1972,7 +2052,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -2011,7 +2091,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -2051,7 +2131,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -2090,7 +2170,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -2129,7 +2209,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -2169,7 +2249,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -2208,7 +2288,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -2248,7 +2328,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -2288,7 +2368,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -2328,7 +2408,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -2367,7 +2447,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -2407,7 +2487,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -2447,7 +2527,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -2487,7 +2567,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -2527,7 +2607,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -2548,6 +2628,46 @@
       "duplicateCandidates": []
     },
     {
+      "id": "4809ae74f536893d79ef",
+      "publisherId": "aliyun-cloud-native",
+      "companyId": "alibaba",
+      "contentType": "blog",
+      "title": "阿里云 AI 网关 x 联想百应：构建 Token Plan 平台&词元宝 Token Key 产品，让模型服务走向规模化运营",
+      "canonicalUrl": "https://developer.aliyun.com/article/1807413",
+      "author": "阿里云云原生",
+      "language": "zh-CN",
+      "publishedAt": "2026-12-27T16:00:00.000Z",
+      "discoveredAt": "2026-12-29T08:20:39.779Z",
+      "updatedAt": "2026-12-29T08:20:39.779Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "aliyun-apphub",
+          "externalId": "1807413",
+          "url": "https://developer.aliyun.com/article/1807413",
+          "listingHash": "9f2d6cae775f972a04ced99026f16eb05106812639ded9075bfccb45e5f48bc5"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "insufficient",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "缺少短摘要且标题没有明确营销信号，暂不标记；待补充材料复核。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
       "id": "48e472e503d2acf485bf",
       "publisherId": "aliyun-cloud-native",
       "companyId": "alibaba",
@@ -2566,7 +2686,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -2606,7 +2726,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -2646,7 +2766,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -2686,7 +2806,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -2726,7 +2846,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -2766,7 +2886,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -2806,7 +2926,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -2849,7 +2969,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -2889,7 +3009,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -2929,7 +3049,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -2969,7 +3089,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -3009,7 +3129,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -3049,7 +3169,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -3089,7 +3209,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -3129,7 +3249,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -3168,7 +3288,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -3208,7 +3328,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -3247,7 +3367,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -3269,6 +3389,46 @@
       "duplicateCandidates": []
     },
     {
+      "id": "5ccbd36f569d99063d23",
+      "publisherId": "aliyun-cloud-native",
+      "companyId": "alibaba",
+      "contentType": "blog",
+      "title": "近期开源的 Durable Harness 对 Always-on 有什么帮助？",
+      "canonicalUrl": "https://developer.aliyun.com/article/1807459",
+      "author": "阿里云云原生",
+      "language": "zh-CN",
+      "publishedAt": "2026-12-27T16:00:00.000Z",
+      "discoveredAt": "2026-12-29T08:20:39.779Z",
+      "updatedAt": "2026-12-29T08:20:39.779Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "aliyun-apphub",
+          "externalId": "1807459",
+          "url": "https://developer.aliyun.com/article/1807459",
+          "listingHash": "4ab9dba46795214e42db6d9742b2e5ac029dde9c1e29882222f7e335d1adbc40"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "insufficient",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "缺少短摘要且标题没有明确营销信号，暂不标记；待补充材料复核。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
       "id": "5d711e16a983b84ffd37",
       "publisherId": "aliyun-cloud-native",
       "companyId": "alibaba",
@@ -3287,7 +3447,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -3327,7 +3487,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -3368,7 +3528,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -3408,7 +3568,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -3448,7 +3608,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -3488,7 +3648,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -3528,7 +3688,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -3568,7 +3728,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -3608,7 +3768,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -3647,7 +3807,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -3687,7 +3847,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -3726,7 +3886,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -3766,7 +3926,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -3805,7 +3965,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -3845,7 +4005,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -3885,7 +4045,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -3925,7 +4085,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -3965,7 +4125,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -4005,7 +4165,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -4044,7 +4204,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -4084,7 +4244,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -4106,6 +4266,46 @@
       "duplicateCandidates": []
     },
     {
+      "id": "82828f7dc246647428d5",
+      "publisherId": "aliyun-cloud-native",
+      "companyId": "alibaba",
+      "contentType": "blog",
+      "title": "AgentTeams 1.2.8：全新工作台与新官网，一键开启团队协作",
+      "canonicalUrl": "https://developer.aliyun.com/article/1807419",
+      "author": "阿里云云原生",
+      "language": "zh-CN",
+      "publishedAt": "2026-12-27T16:00:00.000Z",
+      "discoveredAt": "2026-12-29T08:20:39.779Z",
+      "updatedAt": "2026-12-29T08:20:39.779Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "aliyun-apphub",
+          "externalId": "1807419",
+          "url": "https://developer.aliyun.com/article/1807419",
+          "listingHash": "91627175cc995bdce5c99a2e1c51197a96234b34761e2626f1df070cf3ed3ef9"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "insufficient",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "缺少短摘要且标题没有明确营销信号，暂不标记；待补充材料复核。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
       "id": "853a2bec303778cc1280",
       "publisherId": "aliyun-cloud-native",
       "companyId": "alibaba",
@@ -4124,7 +4324,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -4164,7 +4364,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -4204,7 +4404,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -4243,7 +4443,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -4283,7 +4483,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -4323,7 +4523,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -4363,7 +4563,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -4403,7 +4603,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -4443,7 +4643,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -4483,7 +4683,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -4523,7 +4723,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -4563,7 +4763,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -4603,7 +4803,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -4643,7 +4843,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -4683,7 +4883,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -4723,7 +4923,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -4744,6 +4944,46 @@
       "duplicateCandidates": []
     },
     {
+      "id": "98a626268446317ba00c",
+      "publisherId": "aliyun-cloud-native",
+      "companyId": "alibaba",
+      "contentType": "blog",
+      "title": "STAROps 实践丨访问体验与源站异常排查的痛点与实践",
+      "canonicalUrl": "https://developer.aliyun.com/article/1807482",
+      "author": "阿里云云原生",
+      "language": "zh-CN",
+      "publishedAt": "2026-12-27T16:00:00.000Z",
+      "discoveredAt": "2026-12-29T08:20:39.779Z",
+      "updatedAt": "2026-12-29T08:20:39.779Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "aliyun-apphub",
+          "externalId": "1807482",
+          "url": "https://developer.aliyun.com/article/1807482",
+          "listingHash": "178400074dbee5ef702f211fdc63b91c4f5de12b1b338568ee7d7a3ec933d44c"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "insufficient",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "缺少短摘要且标题没有明确营销信号，暂不标记；待补充材料复核。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
       "id": "98af38a557e48e0be121",
       "publisherId": "aliyun-cloud-native",
       "companyId": "alibaba",
@@ -4762,7 +5002,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -4802,7 +5042,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -4842,7 +5082,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -4882,7 +5122,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -4922,7 +5162,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -4962,7 +5202,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -5002,7 +5242,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -5042,7 +5282,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -5082,7 +5322,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -5122,7 +5362,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -5161,7 +5401,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -5201,7 +5441,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -5240,7 +5480,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -5280,7 +5520,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -5320,7 +5560,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -5360,7 +5600,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -5400,7 +5640,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -5440,7 +5680,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -5480,7 +5720,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -5520,7 +5760,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -5560,7 +5800,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -5600,7 +5840,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -5640,7 +5880,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -5680,7 +5920,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -5719,7 +5959,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -5758,7 +5998,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -5797,7 +6037,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -5837,7 +6077,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -5876,7 +6116,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -5915,7 +6155,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -5955,7 +6195,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -5995,7 +6235,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -6035,7 +6275,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -6076,7 +6316,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -6116,7 +6356,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -6156,7 +6396,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -6195,7 +6435,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -6234,7 +6474,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -6274,7 +6514,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -6314,7 +6554,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -6353,7 +6593,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -6393,7 +6633,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -6433,7 +6673,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -6473,7 +6713,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -6512,7 +6752,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -6552,7 +6792,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -6591,7 +6831,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -6630,7 +6870,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -6670,7 +6910,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -6710,7 +6950,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -6752,7 +6992,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -6792,7 +7032,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -6832,7 +7072,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -6872,7 +7112,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -6911,7 +7151,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -6950,7 +7190,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -6971,6 +7211,49 @@
       "duplicateCandidates": []
     },
     {
+      "id": "ed9396418eeb41911aae",
+      "publisherId": "aliyun-cloud-native",
+      "companyId": "alibaba",
+      "contentType": "blog",
+      "title": "让 Agent 成为企业生产力丨Alibaba Cloud AgentCore 企业智能体构建与治理沙龙·南京站精彩回顾 & PPT 下载",
+      "canonicalUrl": "https://developer.aliyun.com/article/1807477",
+      "author": "阿里云云原生",
+      "language": "zh-CN",
+      "publishedAt": "2026-12-27T16:00:00.000Z",
+      "discoveredAt": "2026-12-29T08:20:39.779Z",
+      "updatedAt": "2026-12-29T08:20:39.779Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "aliyun-apphub",
+          "externalId": "1807477",
+          "url": "https://developer.aliyun.com/article/1807477",
+          "listingHash": "36f17b428230f266d7df8bf9a997f775e438d384c64c552e8c00cda1f7048251"
+        }
+      ],
+      "duplicateCandidates": [
+        "e37db5ecd791ac8ff24a",
+        "e43a8609e73f044255c7"
+      ],
+      "advertorial": {
+        "status": "insufficient",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "缺少短摘要且标题没有明确营销信号，暂不标记；待补充材料复核。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
       "id": "eec0ad60ef1e16faffd3",
       "publisherId": "aliyun-cloud-native",
       "companyId": "alibaba",
@@ -6989,7 +7272,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -7029,7 +7312,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -7068,7 +7351,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -7108,7 +7391,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -7147,7 +7430,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -7186,7 +7469,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -7226,7 +7509,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",
@@ -7266,7 +7549,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-28T08:06:27.950Z"
+        "classifiedAt": "2026-12-29T08:20:42.509Z"
       },
       "advertorial": {
         "status": "insufficient",

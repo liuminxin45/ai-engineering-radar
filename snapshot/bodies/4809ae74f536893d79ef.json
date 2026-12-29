@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "body": {
+    "articleId": "4809ae74f536893d79ef",
+    "status": "ready",
+    "html": "<p>作者：王泉力（梓洋）</p><p><span><strong><span><br></span></strong></span></p><h2 id=\"section-01-服务企业客户-让-ai-能力更容易获取和使用\">01 服务企业客户，让 AI 能力更容易获取和使用<br><a class=\"heading-anchor\" href=\"#section-01-服务企业客户-让-ai-能力更容易获取和使用\" aria-label=\"链接到本节：01 服务企业客户，让 AI 能力更容易获取和使用\">#</a></h2><p><span></span><span></span></p><figure><img src=\"https://ucc.alicdn.com/pic/developer-ecology/pawmkwdq37c7s_d3ea14e117fc44fdac1be27ae601ec1d.png\" alt=\"\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：文章图片\"></figure><span></span><p></p><p><span><span><span><span>联想百应面向企业提供 AI 服务与解决方案，降低 AI 应用门槛。随着 AI 深入业务，企业需要稳定获取模型能力，并高效管理身份、权限、额度与成本。</span></span></span></span></p><p><span><span><span><span><br></span></span></span></span></p><p><span><span><span><span>为此，联想百应推出</span><strong>&nbsp;Token Plan 平台与词元宝（Token Key）</strong><span>，打通模型供给、套餐权益和终端应用。Token Plan 面向个人开发者、团队及企业，提供大模型套餐、用量查询，以及成员、调用凭证和额度的统一管理，帮助企业掌握资源使用情况，支持预算规划与日常运营。</span></span></span></span></p><p><span><span><span><span><br></span></span></span></span></p><p><span><span><span><span>联想百应词元宝是国内首个软硬一体 Token 解决方案，支持多模型统一接入、指纹级硬件密钥管控和即插即用，可降低词元成本、提升数据安全并简化运维。通过衔接 Token Plan 及联想百应 AI 主机、智能体等场景，实现模型服务标准化交付、透明化管理和便捷应用。</span></span></span></span></p><p><span><span><span><span><br></span></span></span></span></p><p><span><span><span>为支撑不同用户、模型和服务来源的统一管理，</span><span>联想百应采用</span><strong>阿里云云原生 API 网关、AI 网关与日志服务 SLS，</strong><span>构建 Token Plan 与词元宝的模型服务承载和治理体系，</span><span>为模型接入、调用管理、用量统计、套餐额度管理及后续运营优化提供支撑。</span></span></span></p><p><span><strong><span><br></span></strong></span></p><h2 id=\"section-02-业务挑战-模型接入之后-平台还要管好每一次调用\">02 业务挑战：模型接入之后，平台还要管好每一次调用<a class=\"heading-anchor\" href=\"#section-02-业务挑战-模型接入之后-平台还要管好每一次调用\" aria-label=\"链接到本节：02 业务挑战：模型接入之后，平台还要管好每一次调用\">#</a></h2><p><span><span><span>首先，联想百应 Token Plan 平台（以下简称“平台”）</span><strong>面临大规模用户的精细化管理需求，</strong><span>需要区分不同用户的模型使用权限，同时处理 Token 计量计费，以及 Token 扣减。随着用户规模扩大，这些规则需要得到一致执行，才能支撑套餐管理与服务交付。</span></span></span></p><p><span><span><span><br></span></span></span></p><p><span><span><span>例如</span></span></span><span><span><span>，</span></span></span><span><span><span>平台</span></span></span><span><span><span>在设计不同 Token Plan 套餐时，需要明确各套餐对应的模型访问范围与可用额度。用户请求到达后，系统需要识别其身份，再依据权限和额度规则处理调用。如果这些逻辑散落在各个应用和模型接入程序中，新增套餐或调整规则都会带来重复开发，也容易增加运营维护的复杂度。</span></span></span></p><p><span><span><span><br></span></span></span></p><p><span><span><strong>第二个挑战是模型调用的精细观测。</strong></span></span><span><span><span>平台</span></span></span><span><span><span>除了需要知道请求是否成功，还需要统计模型返回的用量字段、性能字段和错误字段。用量信息关系到计量计费，首 Token 响应时间等性能指标关系到用户体验，错误信息则帮助团队判断服务异常。将这些信息关联起来，平台才能形成开展用量核算和优化模型调度的数据基础。</span></span></span></p><p><span><span><span><br></span></span></span></p><p><span><span><strong>第三个挑战来自上游模型服务的限流约束。</strong><span>单一模型平台的 API Key 通常有调用配额限制。即使词元宝自身能够接收更多用户请求，上游模型服务的调用额度仍可能成为瓶颈。平台需要在不同服务来源之间分配流量，充分使用可用配额，并在服务受限或异常时，按照预设规则执行备用路由，降低单一服务来源对整体体验的影响。</span></span></span></p><p><span><span><span><br></span></span></span></p><p><span><span><span>此外，不同应用使用的模型调用协议存在差异。平台需要兼顾应用侧的接入方式与模型侧的接口能力，让聚合后的模型服务能够适配不同终端和智能体场景。</span></span></span></p><p><span><span><span><br></span></span></span></p><p><span><span><span>这些问题共同指向词元宝的建设重点：围绕每一次模型调用，形成覆盖用户、用量和服务质量的管理能力。</span></span></span></p><p><span><strong><span><br></span></strong></span></p><h2 id=\"section-03-方案落地-api-网关-ai-网关与-sls-协同承载\">03 方案落地：API 网关、AI 网关与 SLS 协同承载<a class=\"heading-anchor\" href=\"#section-03-方案落地-api-网关-ai-网关与-sls-协同承载\" aria-label=\"链接到本节：03 方案落地：API 网关、AI 网关与 SLS 协同承载\">#</a></h2><p></p><figure><img src=\"https://ucc.alicdn.com/pic/developer-ecology/pawmkwdq37c7s_1b48414a04e547c8afa78eb053209abd.png\" alt=\"\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：文章图片\"></figure><p></p><p><span><span><span>围绕上述挑战，</span><strong>联想百应将阿里云 API 网关与 AI 网关组合使用，并以日志服务 SLS 承接观测数据加工，形成整体方案。</strong></span></span></p><p><span><span><strong><br></strong></span></span></p><p><span><span><span>其中，API 网关承载请求鉴权，AI 网关承担模型管理、用量观测、模型流量调度等工作。SLS 则承接调用日志及相关字段的数据处理，为计量计费体系提供依据。</span></span></span></p><p><span><span><span><br></span></span></span></p><p><span><span><span>在业务架构中，聚合 Qwen、MiniMax、DeepSeek、GLM、Kimi 等模型服务，并向上连接终端与智能体使用场景。统一入口让模型供给、用户管理和实际调用之间建立起清晰的关联，也为后续扩展服务来源提供了基础。</span></span></span></p><h3 id=\"section-ai-网关-将模型调用纳入统一运营体系\"><span><span><span>▍</span></span><span><strong><span>AI 网关：将模型调用纳入统一运营体系</span></strong></span></span><a class=\"heading-anchor\" href=\"#section-ai-网关-将模型调用纳入统一运营体系\" aria-label=\"链接到本节：▍AI 网关：将模型调用纳入统一运营体系\">#</a></h3><h4 id=\"article-anchor-2\"><span><span><strong>精细观测：让计费与调度共享调用数据</strong></span></span></h4><p></p><figure><img src=\"https://ucc.alicdn.com/pic/developer-ecology/pawmkwdq37c7s_71874d702ae341af9fd0127df282ba83.png\" alt=\"\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：文章图片\"></figure><p></p><p><span><span><span>在联想百应 Token Plan 平台&amp;联想词元宝 Token Key 产品的方案中，观测数据同时服务于计费核算和模型调度。AI 网关在流量入口层统计模型平台返回的用量、性能与错误信息，再通过对 SLS 日志数据的加工，为平台运营提供数据支持。</span></span></span></p><p><span><span><span><br></span></span></span></p><p><span><span><span>用量字段帮助平台归集模型消耗，为套餐使用核算与计量计费提供依据。性能字段则帮助团队观察模型服务的响应情况。其中，TTFT，即首 Token 响应时间，反映了请求发出后用户等待首个生成结果的时间，是理解流式交互体验的重要指标。</span></span></span></p><p><span><span><span><br></span></span></span></p><p><span><span><span>错误字段与上述信息结合后，可以帮助运营和技术团队分析调用失败的原因，并为路由策略调整提供参考。例如，某个服务来源的错误增加或响应变慢时，平台可以结合调用数据判断是否需要调整流量分配。观测能力由此贯穿用户使用、用量核算与服务优化的全过程。</span></span></span></p><p><span><span><span><br></span></span></span></p><p><span><span><span>通过网关观测能力与 SLS 数据加工的配合，联想百应构建了计量计费体系，也为快速上线提供了支撑。</span></span></span></p><h4 id=\"article-anchor-3\"><span><span><strong>模型调度与 Fallback：应对上游配额和服务波动</strong></span></span></h4><p><span></span><span></span></p><figure><img src=\"https://ucc.alicdn.com/pic/developer-ecology/pawmkwdq37c7s_16304de6d6494e589f0603fdad88b540.png\" alt=\"\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：文章图片\"></figure><span></span><p></p><p><span><span><span>面对大量模型请求，联想百应 Token Plan 平台&amp;词元宝 Token Key 产品需要在多个服务来源之间合理组织流量。AI 网关支持根据模型名称或流量比例进行分发，帮助平台使用不同模型服务的可用配额，减少流量集中在单一服务来源上的压力。</span></span></span></p><p><span><span><span><br></span></span></span></p><p><span><span><span>按模型名称分发，使请求能够进入对应的模型服务路径；按流量比例分配，则为不同服务来源之间的负载安排提供了配置手段。平台可以结合业务需求和观测结果调整策略，为模型服务供给建立更灵活的组织方式。</span></span></span></p><p><span><span><span><br></span></span></span></p><p><span><span><span>面对限流或异常场景，AI 网关提供 Fallback 能力，支持针对不同模型配置相应的备用策略。当调用符合预设的切换条件时，网关可按配置选择备用服务路径，降低上游波动对用户请求的影响。</span></span></span></p><p><span><span><span><br></span></span></span></p><p><span><span><span>定向配置也让备用策略能够体现不同模型的使用要求。平台可以结合模型能力、业务需求与资源安排，选择合适的备用目标，为服务连续性提供支撑。</span></span></span></p><h4 id=\"article-anchor-4\"><span><span><strong>协议转换：衔接应用需求与模型供给</strong></span></span></h4><p><span><span><span>在模型聚合之外，还需要处理应用侧的协议适配问题。AI 网关的协议转换能力，可以将只支持 OpenAI 协议的模型服务转换为 Anthropic 协议对外提供，为采用相应协议的应用调用模型服务提供适配能力。</span></span></span></p><p><span><span><span><br></span></span></span></p><p><span><span><span>这一能力使平台在选择上游模型服务时，可以更灵活地衔接应用侧的协议要求，减少各接入场景重复开展接口适配的工作。在面向多种终端和智能体工具的服务架构中，统一处理协议差异，有助于扩大模型能力的可用范围。</span></span></span></p><h3 id=\"section-token-key-连接模型服务与终端交付\"><span><span><span>▍</span></span><span><strong><span>Token Key：连接模型服务与终端交付</span></strong></span></span><a class=\"heading-anchor\" href=\"#section-token-key-连接模型服务与终端交付\" aria-label=\"链接到本节：▍Token Key：连接模型服务与终端交付\">#</a></h3><p><span><span><span>联想 Token Plan 平台&amp;词元宝 Token Key 产品的整体方案还关注用户如何获取和配置服务。在用户交付侧，方案以 Token Key 连接模型服务与终端使用，围绕即插即用、一键配置、安全存储、一键加密和设备绑定进行设计，并强调用量透明。</span></span></span></p><p><span><span><span><br></span></span></span></p><p><span><span><span>对于面向企业的 AI 服务，配置过程本身就是产品体验的一部分。模型服务能否方便地接入设备和应用，用户能否清楚了解使用情况，都会影响后续使用。Token Key 将服务配置与交付入口连接起来，网关侧则负责请求进入之后的身份、权限和用量管理。</span></span></span></p><p><span><span><span><br></span></span></span></p><p><span><span><span>两者配合，形成从服务配置到实际调用的交付链路。在方案架构中，百应 AI 主机、百应智能体等使用场景与后端模型服务通过这一体系衔接，让 Token Plan 的产品权益能够通过具体的使用入口交付给用户。</span></span></span></p><p><span><strong><span><br></span></strong></span></p><h2 id=\"section-04-ai-网关-finops-体系\">04 AI 网关 FinOps 体系<a class=\"heading-anchor\" href=\"#section-04-ai-网关-finops-体系\" aria-label=\"链接到本节：04 AI 网关 FinOps 体系\">#</a></h2><h3 id=\"section-消费者管理-把用户身份与模型权限关联起来\"><span><span><span>▍</span></span><span><strong><span>消费者管理：把用户身份与模型权限关联起来</span></strong></span></span><a class=\"heading-anchor\" href=\"#section-消费者管理-把用户身份与模型权限关联起来\" aria-label=\"链接到本节：▍消费者管理：把用户身份与模型权限关联起来\">#</a></h3><p><span></span><span></span></p><figure><img src=\"https://ucc.alicdn.com/pic/developer-ecology/pawmkwdq37c7s_31faa11d06a941e5aa95a3e6c962c411.png\" alt=\"\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：文章图片\"></figure><span></span><p></p><p><span><span><span>AI 网关的消费者体系，为用户提供了统一的调用身份管理方式。通过创建消费者并建立相应绑定关系，消费者维度同时连接了权限管理与用量管理。平台能够围绕同一身份查看模型使用情况，为额度管理和计费处理提供关联依据。用户的服务权益由此落实到实际调用过程，后台运营也有了明确的管理对象。</span></span></span></p><h3 id=\"section-token-与-credit-管理-让套餐权益有据可依\"><span><span><span>▍</span></span><span><strong><span>Token 与 Credit 管理：让套餐权益有据可依</span></strong></span></span><a class=\"heading-anchor\" href=\"#section-token-与-credit-管理-让套餐权益有据可依\" aria-label=\"链接到本节：▍Token 与 Credit 管理：让套餐权益有据可依\">#</a></h3><p><span></span><span></span></p><figure><img src=\"https://ucc.alicdn.com/pic/developer-ecology/pawmkwdq37c7s_4c19d10e27e14792b886350d5fe6f830.png\" alt=\"\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：文章图片\"></figure><span></span><p></p><p><span><span><span>AI 网关的用量观测与 FinOps 能力，可以围绕不同消费者配置 Credit Quota，为设计不同 Token Plan 套餐提供支撑。</span></span></span></p><p><span><span><span><br></span></span></span></p><p><span><span><span>在这一体系中，依托 AI 网关底层的可观测能力，构建 Token 到 Credit 转换以及 Quota 扣减体系，为上层套餐额度管理提供了配置方式。平台可以围绕业务规则组织套餐权益，将用户调用产生的用量与额度管理关联起来。</span></span></span></p><p><span><span><span><br></span></span></span></p><p><span><span><span>对于运营团队，这意味着套餐管理能够建立在实际使用数据之上。每个消费者的使用情况可以归集，模型权限可以按规则配置，额度管理也有了对应的执行基础。对于用户，清晰的用量与账单信息有助于理解服务消耗，提升使用过程的透明度。</span></span></span></p><p><span><strong><span><br></span></strong></span></p><h2 id=\"section-05-建设成效与未来展望\">05 建设成效与未来展望<a class=\"heading-anchor\" href=\"#section-05-建设成效与未来展望\" aria-label=\"链接到本节：05 建设成效与未来展望\">#</a></h2><p><span><span><span>通过 API 网关、AI 网关与日志服务 SLS 的组合，联想百应为 Token Plan 平台&amp;词元宝 Token Key 产品建立了面向 Token Plan 的服务管理基础。&nbsp;</span></span></span></p><p><span><span><span><br></span></span></span></p><p><span><span><span>这些基础能力帮助联想百应 Token Plan 平台&amp;词元宝 Token Key 产品快速上线，也使平台能够围绕统一的调用入口开展后续运营。用户管理、模型供给和使用数据之间建立了关联，平台在扩展接入场景或调整服务策略时，有了可以复用的治理能力。</span></span></span></p><p><span><span><span><br></span></span></span></p><p><span><span><span>对于业务团队，套餐设计能够与模型权限、额度配置相衔接；对于技术团队，模型接入、流量分配和异常处理拥有了统一的管理入口；对于运营团队，调用日志与用量数据则成为核算服务消耗、分析运行情况的依据。不同工作环节围绕同一套调用体系协同，有助于支撑平台持续运营。</span></span></span></p><p><span><span><span><br></span></span></span></p><p><span><span><span>在规模扩展方面，API 网关与 AI 网关的组合架构面向未来百万级用户访问需求进行承载规划，并支撑精准计量计费，为后续业务增长预留基础设施能力。</span></span></span></p><p><span><span><span><br></span></span></span></p><p><span><span><span>随着使用场景扩展，可在现有体系上继续丰富模型服务来源，结合调用质量与使用情况优化流量策略，并围绕不同用户需求完善 Token Plan。统一的用户管理、观测与调度机制，将为这些持续调整提供支持。</span></span></span></p><p><br></p><h2 id=\"section-06-写在最后\">06 写在最后<a class=\"heading-anchor\" href=\"#section-06-写在最后\" aria-label=\"链接到本节：06 写在最后\">#</a></h2><p><span><span><span>联想百应Token Plan 平台&amp;词元宝 Token Key 产品的建设体现了模型服务平台的一项核心要求：模型能力需要通过清晰的权限、可靠的计量和稳定的调用链路，才能成为可持续交付的服务。</span></span></span></p><p><span><span><span><br></span></span></span></p><p><span><span><span>联想百应结合面向企业的服务场景，组织终端、智能体与 Token Plan 的产品交付；阿里云 AI 网关及相关产品提供模型调用治理、流量调度与观测能力。双方共同构建的联想百应 Token Plan 平台&amp;词元宝 Token Key 产品，将模型梳理全文产品名称及主语指代，统一相关表述。</span></span></span></p>",
+    "headings": [
+      {
+        "id": "section-01-服务企业客户-让-ai-能力更容易获取和使用",
+        "level": 2,
+        "text": "01 服务企业客户，让 AI 能力更容易获取和使用"
+      },
+      {
+        "id": "section-02-业务挑战-模型接入之后-平台还要管好每一次调用",
+        "level": 2,
+        "text": "02 业务挑战：模型接入之后，平台还要管好每一次调用"
+      },
+      {
+        "id": "section-03-方案落地-api-网关-ai-网关与-sls-协同承载",
+        "level": 2,
+        "text": "03 方案落地：API 网关、AI 网关与 SLS 协同承载"
+      },
+      {
+        "id": "section-ai-网关-将模型调用纳入统一运营体系",
+        "level": 3,
+        "text": "▍AI 网关：将模型调用纳入统一运营体系"
+      },
+      {
+        "id": "section-token-key-连接模型服务与终端交付",
+        "level": 3,
+        "text": "▍Token Key：连接模型服务与终端交付"
+      },
+      {
+        "id": "section-04-ai-网关-finops-体系",
+        "level": 2,
+        "text": "04 AI 网关 FinOps 体系"
+      },
+      {
+        "id": "section-消费者管理-把用户身份与模型权限关联起来",
+        "level": 3,
+        "text": "▍消费者管理：把用户身份与模型权限关联起来"
+      },
+      {
+        "id": "section-token-与-credit-管理-让套餐权益有据可依",
+        "level": 3,
+        "text": "▍Token 与 Credit 管理：让套餐权益有据可依"
+      },
+      {
+        "id": "section-05-建设成效与未来展望",
+        "level": 2,
+        "text": "05 建设成效与未来展望"
+      },
+      {
+        "id": "section-06-写在最后",
+        "level": 2,
+        "text": "06 写在最后"
+      }
+    ],
+    "textLength": 4159,
+    "readingMinutes": 10,
+    "sourceId": "aliyun-apphub",
+    "sourceUrl": "https://developer.aliyun.com/article/1807413",
+    "ruleId": "aliyun-lake",
+    "ruleVersion": "2",
+    "engineVersion": "radar-reader-2",
+    "contentHash": "ff6e7d6c392bedaa0de185ad5ec5d915d16efb094c7ef9ee7b877d01073fd011",
+    "fetchedAt": "2026-12-29T08:20:47.420Z",
+    "checkedAt": "2026-12-29T08:20:47.420Z",
+    "nextRetryAt": "2027-01-28T08:20:47.420Z",
+    "warnings": []
+  }
+}

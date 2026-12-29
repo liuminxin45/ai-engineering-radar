@@ -2,20 +2,32 @@
   "schemaVersion": 1,
   "version": "static-screen-1",
   "mode": "enforce",
-  "generatedAt": "2026-12-28T08:07:29.067Z",
+  "generatedAt": "2026-12-29T08:21:00.430Z",
   "stats": {
-    "total": 592,
-    "keep": 362,
-    "borderline": 59,
-    "drop": 171,
+    "total": 602,
+    "keep": 368,
+    "borderline": 60,
+    "drop": 174,
     "overridden": 0
   },
   "byCompany": {
+    "emqx": {
+      "total": 54,
+      "keep": 23,
+      "borderline": 5,
+      "drop": 26
+    },
     "tencent": {
-      "total": 51,
-      "keep": 33,
-      "borderline": 6,
+      "total": 53,
+      "keep": 34,
+      "borderline": 7,
       "drop": 12
+    },
+    "alibaba": {
+      "total": 190,
+      "keep": 123,
+      "borderline": 12,
+      "drop": 55
     },
     "bytedance": {
       "total": 34,
@@ -40,18 +52,6 @@
       "keep": 15,
       "borderline": 1,
       "drop": 2
-    },
-    "alibaba": {
-      "total": 183,
-      "keep": 119,
-      "borderline": 12,
-      "drop": 52
-    },
-    "emqx": {
-      "total": 53,
-      "keep": 22,
-      "borderline": 5,
-      "drop": 26
     },
     "bilibili": {
       "total": 21,
@@ -91,10 +91,10 @@
     }
   },
   "byReason": {
-    "keep:符合 AI 工程落地实践": 362,
-    "borderline:处于边界区间，建议人工或增量复核": 59,
-    "drop:AI 工程相关性不足": 119,
-    "hard-event": 12,
+    "keep:符合 AI 工程落地实践": 368,
+    "borderline:处于边界区间，建议人工或增量复核": 60,
+    "hard-event": 13,
+    "drop:AI 工程相关性不足": 121,
     "drop:工程实操深度不足": 10,
     "hard-thin-body": 16,
     "hard-model-release": 7,
@@ -104,6 +104,490 @@
     "hard-promo": 1
   },
   "entries": [
+    {
+      "id": "cf0aae1e71c45e020541",
+      "companyId": "emqx",
+      "publisherId": "emqx-official",
+      "title": "从设备关系到智能排查：设备知识图谱让 AI 更懂你的工厂",
+      "canonicalUrl": "https://www.emqx.com/zh/blog/device-knowledge-graph-ai",
+      "publishedAt": "2026-12-28T16:00:00.000Z",
+      "effectiveDecision": "keep",
+      "result": {
+        "decision": "keep",
+        "gate": null,
+        "reason": "符合 AI 工程落地实践（高相关 + 有工程深度 + 低水文）",
+        "basis": "full-body",
+        "scores": {
+          "aiRelevance": 100,
+          "engineeringDepth": 63,
+          "fluffPenalty": 0
+        },
+        "metrics": {
+          "textLength": 6073,
+          "headingCount": 20,
+          "preCount": 0,
+          "codeChars": 0,
+          "tableCount": 1,
+          "imgCount": 9,
+          "bodyStatus": "ready"
+        },
+        "evidence": [
+          {
+            "zone": "ai",
+            "text": "AI 工程信号: Agent, 智能体, RAG, 工作流"
+          },
+          {
+            "zone": "depth",
+            "text": "定位"
+          },
+          {
+            "zone": "depth",
+            "text": "瓶颈"
+          },
+          {
+            "zone": "depth",
+            "text": "配置"
+          }
+        ],
+        "version": "static-screen-1"
+      }
+    },
+    {
+      "id": "50207ee5796afb2e9043",
+      "companyId": "tencent",
+      "publisherId": "tencent-official",
+      "title": "元宝搜索登榜全球第一梯队：答案准不准，先看搜索强不强",
+      "canonicalUrl": "https://news.qq.com/rain/a/20261228A0EJI800",
+      "publishedAt": "2026-12-28T09:44:41.000Z",
+      "effectiveDecision": "borderline",
+      "result": {
+        "decision": "borderline",
+        "gate": null,
+        "reason": "处于边界区间，建议人工或增量复核",
+        "basis": "full-body",
+        "scores": {
+          "aiRelevance": 45,
+          "engineeringDepth": 61,
+          "fluffPenalty": 0
+        },
+        "metrics": {
+          "textLength": 1719,
+          "headingCount": 7,
+          "preCount": 0,
+          "codeChars": 0,
+          "tableCount": 0,
+          "imgCount": 5,
+          "bodyStatus": "ready"
+        },
+        "evidence": [
+          {
+            "zone": "ai",
+            "text": "AI 工程信号: Agent, 智能体, Prompt, 大模型"
+          },
+          {
+            "zone": "depth",
+            "text": "我们"
+          },
+          {
+            "zone": "depth",
+            "text": "API"
+          },
+          {
+            "zone": "metric",
+            "text": "准确率达到 92%"
+          }
+        ],
+        "version": "static-screen-1"
+      }
+    },
+    {
+      "id": "09d424aa5ca0b5c3a851",
+      "companyId": "tencent",
+      "publisherId": "tencent-official",
+      "title": "AI 编程时代的降熵方法与工程实践",
+      "canonicalUrl": "https://news.qq.com/rain/a/20261228A0EJI000",
+      "publishedAt": "2026-12-28T09:44:41.000Z",
+      "effectiveDecision": "keep",
+      "result": {
+        "decision": "keep",
+        "gate": null,
+        "reason": "符合 AI 工程落地实践（高相关 + 有工程深度 + 低水文）",
+        "basis": "full-body",
+        "scores": {
+          "aiRelevance": 68,
+          "engineeringDepth": 64,
+          "fluffPenalty": 0
+        },
+        "metrics": {
+          "textLength": 13862,
+          "headingCount": 19,
+          "preCount": 0,
+          "codeChars": 0,
+          "tableCount": 1,
+          "imgCount": 12,
+          "bodyStatus": "ready"
+        },
+        "evidence": [
+          {
+            "zone": "ai",
+            "text": "AI 工程信号: Agent, 智能体, Prompt, Memory, 工作流"
+          },
+          {
+            "zone": "depth",
+            "text": "通过四条原则锁死架构"
+          },
+          {
+            "zone": "depth",
+            "text": "团队"
+          },
+          {
+            "zone": "depth",
+            "text": "瓶颈"
+          },
+          {
+            "zone": "depth",
+            "text": "代码"
+          }
+        ],
+        "version": "static-screen-1"
+      }
+    },
+    {
+      "id": "ed9396418eeb41911aae",
+      "companyId": "alibaba",
+      "publisherId": "aliyun-cloud-native",
+      "title": "让 Agent 成为企业生产力丨Alibaba Cloud AgentCore 企业智能体构建与治理沙龙·南京站精彩回顾 & PPT 下载",
+      "canonicalUrl": "https://developer.aliyun.com/article/1807477",
+      "publishedAt": "2026-12-27T16:00:00.000Z",
+      "effectiveDecision": "drop",
+      "result": {
+        "decision": "drop",
+        "gate": "hard-event",
+        "reason": "标题为直播预告、沙龙或活动报名通告",
+        "basis": "full-body",
+        "scores": {
+          "aiRelevance": 0,
+          "engineeringDepth": 0,
+          "fluffPenalty": 95
+        },
+        "metrics": {
+          "textLength": 2503,
+          "headingCount": 7,
+          "preCount": 0,
+          "codeChars": 0,
+          "tableCount": 0,
+          "imgCount": 14,
+          "bodyStatus": "ready"
+        },
+        "evidence": [
+          {
+            "zone": "title",
+            "text": "让 Agent 成为企业生产力丨Alibaba Cloud AgentCore 企业智能体构建与治理沙龙·南京站精彩回顾 & PPT 下载"
+          }
+        ],
+        "version": "static-screen-1"
+      }
+    },
+    {
+      "id": "98a626268446317ba00c",
+      "companyId": "alibaba",
+      "publisherId": "aliyun-cloud-native",
+      "title": "STAROps 实践丨访问体验与源站异常排查的痛点与实践",
+      "canonicalUrl": "https://developer.aliyun.com/article/1807482",
+      "publishedAt": "2026-12-27T16:00:00.000Z",
+      "effectiveDecision": "drop",
+      "result": {
+        "decision": "drop",
+        "gate": null,
+        "reason": "AI 工程相关性不足（ai=31 < 35）",
+        "basis": "full-body",
+        "scores": {
+          "aiRelevance": 31,
+          "engineeringDepth": 93,
+          "fluffPenalty": 0
+        },
+        "metrics": {
+          "textLength": 20575,
+          "headingCount": 23,
+          "preCount": 9,
+          "codeChars": 1974,
+          "tableCount": 7,
+          "imgCount": 0,
+          "bodyStatus": "ready"
+        },
+        "evidence": [
+          {
+            "zone": "ai",
+            "text": "AI 工程信号: Agent, 智能体, 提示词, Qoder, 大模型"
+          },
+          {
+            "zone": "depth",
+            "text": "定位"
+          },
+          {
+            "zone": "depth",
+            "text": "痛点"
+          },
+          {
+            "zone": "depth",
+            "text": "配置"
+          },
+          {
+            "zone": "metric",
+            "text": "延迟 3-8 秒"
+          }
+        ],
+        "version": "static-screen-1"
+      }
+    },
+    {
+      "id": "82828f7dc246647428d5",
+      "companyId": "alibaba",
+      "publisherId": "aliyun-cloud-native",
+      "title": "AgentTeams 1.2.8：全新工作台与新官网，一键开启团队协作",
+      "canonicalUrl": "https://developer.aliyun.com/article/1807419",
+      "publishedAt": "2026-12-27T16:00:00.000Z",
+      "effectiveDecision": "keep",
+      "result": {
+        "decision": "keep",
+        "gate": null,
+        "reason": "符合 AI 工程落地实践（高相关 + 有工程深度 + 低水文）",
+        "basis": "full-body",
+        "scores": {
+          "aiRelevance": 98,
+          "engineeringDepth": 68,
+          "fluffPenalty": 0
+        },
+        "metrics": {
+          "textLength": 5018,
+          "headingCount": 19,
+          "preCount": 2,
+          "codeChars": 116,
+          "tableCount": 0,
+          "imgCount": 9,
+          "bodyStatus": "ready"
+        },
+        "evidence": [
+          {
+            "zone": "ai",
+            "text": "AI 工程信号: AgentTeams, Agent, MCP, Codex, AI 网关"
+          },
+          {
+            "zone": "depth",
+            "text": "团队"
+          },
+          {
+            "zone": "depth",
+            "text": "局限"
+          },
+          {
+            "zone": "depth",
+            "text": "代码"
+          }
+        ],
+        "version": "static-screen-1"
+      }
+    },
+    {
+      "id": "5ccbd36f569d99063d23",
+      "companyId": "alibaba",
+      "publisherId": "aliyun-cloud-native",
+      "title": "近期开源的 Durable Harness 对 Always-on 有什么帮助？",
+      "canonicalUrl": "https://developer.aliyun.com/article/1807459",
+      "publishedAt": "2026-12-27T16:00:00.000Z",
+      "effectiveDecision": "keep",
+      "result": {
+        "decision": "keep",
+        "gate": null,
+        "reason": "符合 AI 工程落地实践（高相关 + 有工程深度 + 低水文）",
+        "basis": "full-body",
+        "scores": {
+          "aiRelevance": 55,
+          "engineeringDepth": 59,
+          "fluffPenalty": 0
+        },
+        "metrics": {
+          "textLength": 4763,
+          "headingCount": 6,
+          "preCount": 0,
+          "codeChars": 0,
+          "tableCount": 0,
+          "imgCount": 2,
+          "bodyStatus": "ready"
+        },
+        "evidence": [
+          {
+            "zone": "ai",
+            "text": "AI 工程信号: Agent, Token, Sandbox, 沙箱, AgentScope"
+          },
+          {
+            "zone": "depth",
+            "text": "通过持久日志记录调用意图和结果，再用可靠队列"
+          },
+          {
+            "zone": "depth",
+            "text": "我们"
+          },
+          {
+            "zone": "depth",
+            "text": "配置"
+          }
+        ],
+        "version": "static-screen-1"
+      }
+    },
+    {
+      "id": "4809ae74f536893d79ef",
+      "companyId": "alibaba",
+      "publisherId": "aliyun-cloud-native",
+      "title": "阿里云 AI 网关 x 联想百应：构建 Token Plan 平台&词元宝 Token Key 产品，让模型服务走向规模化运营",
+      "canonicalUrl": "https://developer.aliyun.com/article/1807413",
+      "publishedAt": "2026-12-27T16:00:00.000Z",
+      "effectiveDecision": "keep",
+      "result": {
+        "decision": "keep",
+        "gate": null,
+        "reason": "符合 AI 工程落地实践（高相关 + 有工程深度 + 低水文）",
+        "basis": "full-body",
+        "scores": {
+          "aiRelevance": 100,
+          "engineeringDepth": 59,
+          "fluffPenalty": 0
+        },
+        "metrics": {
+          "textLength": 4208,
+          "headingCount": 10,
+          "preCount": 0,
+          "codeChars": 0,
+          "tableCount": 0,
+          "imgCount": 6,
+          "bodyStatus": "ready"
+        },
+        "evidence": [
+          {
+            "zone": "ai",
+            "text": "AI 工程信号: Token, AI 网关, 智能体, 大模型"
+          },
+          {
+            "zone": "depth",
+            "text": "团队"
+          },
+          {
+            "zone": "depth",
+            "text": "挑战"
+          },
+          {
+            "zone": "depth",
+            "text": "API"
+          }
+        ],
+        "version": "static-screen-1"
+      }
+    },
+    {
+      "id": "34ace0b09f9308f41426",
+      "companyId": "alibaba",
+      "publisherId": "aliyun-cloud-native",
+      "title": "465 个 AI 应用、7721 个场景：海尔盈康一生用 AgentCore 把 Agent 做成全员生产力",
+      "canonicalUrl": "https://developer.aliyun.com/article/1807454",
+      "publishedAt": "2026-12-27T16:00:00.000Z",
+      "effectiveDecision": "keep",
+      "result": {
+        "decision": "keep",
+        "gate": null,
+        "reason": "符合 AI 工程落地实践（高相关 + 有工程深度 + 低水文）",
+        "basis": "full-body",
+        "scores": {
+          "aiRelevance": 100,
+          "engineeringDepth": 57,
+          "fluffPenalty": 0
+        },
+        "metrics": {
+          "textLength": 3157,
+          "headingCount": 9,
+          "preCount": 0,
+          "codeChars": 0,
+          "tableCount": 0,
+          "imgCount": 1,
+          "bodyStatus": "ready"
+        },
+        "evidence": [
+          {
+            "zone": "ai",
+            "text": "AI 工程信号: Agent, AgentCore, 智能体, MCP, 提示词"
+          },
+          {
+            "zone": "depth",
+            "text": "基于真实业务会话后训练的 AMOR 调度大模型完成智能调度"
+          },
+          {
+            "zone": "depth",
+            "text": "定位"
+          },
+          {
+            "zone": "depth",
+            "text": "代码"
+          },
+          {
+            "zone": "metric",
+            "text": "降低模型调用成本 30.97%"
+          }
+        ],
+        "version": "static-screen-1"
+      }
+    },
+    {
+      "id": "06c465756ecaf81d842d",
+      "companyId": "alibaba",
+      "publisherId": "aliyun-cloud-native",
+      "title": "用云监控 2.0 + STAROps，重新组织 Elasticsearch 的观测与诊断",
+      "canonicalUrl": "https://developer.aliyun.com/article/1807442",
+      "publishedAt": "2026-12-27T16:00:00.000Z",
+      "effectiveDecision": "drop",
+      "result": {
+        "decision": "drop",
+        "gate": null,
+        "reason": "AI 工程相关性不足（ai=13 < 35）",
+        "basis": "full-body",
+        "scores": {
+          "aiRelevance": 13,
+          "engineeringDepth": 83,
+          "fluffPenalty": 0
+        },
+        "metrics": {
+          "textLength": 9425,
+          "headingCount": 22,
+          "preCount": 4,
+          "codeChars": 510,
+          "tableCount": 5,
+          "imgCount": 20,
+          "bodyStatus": "ready"
+        },
+        "evidence": [
+          {
+            "zone": "title",
+            "text": "传统工程主题（无标题/小标题 AI 核心信号）：用云监控 2.0 + STAROps，重新组织 Elasticsearch 的观测与诊断"
+          },
+          {
+            "zone": "depth",
+            "text": "排查"
+          },
+          {
+            "zone": "depth",
+            "text": "不足"
+          },
+          {
+            "zone": "depth",
+            "text": "API"
+          },
+          {
+            "zone": "metric",
+            "text": "CPU 都在 40%"
+          }
+        ],
+        "version": "static-screen-1"
+      }
+    },
     {
       "id": "c81138a13347f627a534",
       "companyId": "tencent",

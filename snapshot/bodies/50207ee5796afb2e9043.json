@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "body": {
+    "articleId": "50207ee5796afb2e9043",
+    "status": "ready",
+    "html": "<section><span><span><span><span><span>元宝搜索 Skill</span></span></span> 已经上架 <span><span><span>GitHub</span></span></span>，复制一句提示词发给你的 AI 就能装好：</span><span><br></span><span><span><span><span>https://github.com/Tencent/TencentYuanbaoSearch</span></span></span></span></span><span><span>🆓 免费领取每月 2000 次额度：https://console.cloud.tencent.com/wsapi/activity</span></span></section><h2 id=\"section-你问元宝一个问题-它是怎么回答你的\"><span>你问元宝一个问题，它是怎么回答你的？</span><a class=\"heading-anchor\" href=\"#section-你问元宝一个问题-它是怎么回答你的\" aria-label=\"链接到本节：你问元宝一个问题，它是怎么回答你的？\">#</a></h2><p><span>你向元宝提问，它先去搜索，再把搜到的东西整理成答案。所以答案准不准、新不新、靠不靠谱，很大程度上取决于背后这套「找答案」的能力。</span></p><p><span>这套能力从一开始就是为大模型做的：</span><strong><span>对大模型友好、主动适配 <span><span><span>Agent</span></span></span>，</span></strong><span>围绕智能体的检索与调用需求不断进化。我们想把它做成 AI 时代的「水电煤」——你不用操心它，但离不开它。</span></p><p><span>最近，它交出了两份成绩单。</span></p><h2 id=\"section-成绩单①-aa-搜索指数-全球第一梯队-国内第一\"><span>成绩单① AA 搜索指数：全球第一梯队、国内第一</span><a class=\"heading-anchor\" href=\"#section-成绩单①-aa-搜索指数-全球第一梯队-国内第一\" aria-label=\"链接到本节：成绩单① AA 搜索指数：全球第一梯队、国内第一\">#</a></h2><p><span>国际独立 AI 评测机构 <span><span><span>Artificial Analysis</span></span></span>（以下简称 AA）的 <span><span><span>Search Index 搜索指数</span></span></span>显示，截至 2026 年 12 月 10 日，在全球 16 家服务商、29 款 <span><span><span>Search API</span></span></span> 产品中，元宝搜索旗舰版以&nbsp;</span><strong><span>82 分</span></strong><span>位列</span><span><strong><span>全球第一梯队、国内第一</span></strong><span>。</span></span></p><section><img src=\"https://inews.gtimg.com/om_bt/OGa3xDDdL3UIdABnD4W7K1oxLS-HodyQ9-L3k4mIBn_70AA/641\" alt=\"图片\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：图片\"></section><p><span><span>图｜Artificial Analysis搜索API排行榜详情</span></span></p><p><span>落到你手上，是三个感受：</span></p><ul><li><span><strong><span>更准</span></strong><span>：</span></span><section><span>在公认最难的网页检索基准 <span><span><span>BrowseComp</span></span></span> 上，旗舰版准确率达到&nbsp;</span><span><strong><span>92%</span></strong><span>；</span></span></section></li><li><span><strong><span>更快</span></strong><span>：</span></span><section><span>通用版每任务平均耗时&nbsp;</span><span><strong><span>19.8 秒</span></strong><span>，</span></span><span>国内引擎耗时最低；</span></section></li><li><span><strong><span>更省</span></strong><span>：</span></span><section><span>通用版每任务平均成本仅&nbsp;</span><span><strong><span>0.022 美元</span></strong><span>，</span></span><span>约合&nbsp;</span><span><strong><span>4 元 / 千次</span></strong><span>。</span></span></section></li></ul><p><span>质量高、速度快、成本低——这三件事叠在一起，就是我们说的「<span><span><span>高质价比</span></span></span>」。</span></p><section><img src=\"https://inews.gtimg.com/om_bt/OR_YYicGvRobuU7c9lsi3bedvH8wD1XlMuNIcbyd78XdcAA/641\" alt=\"图片\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：图片\"></section><p><span>图｜BrowseComp高难度网页检索问答</span></p><p><span>准确率达92%</span></p><h2 id=\"section-成绩单②-不仅看搜得好不好-还要看最后答得对不对\"><span>成绩单②：不仅看搜得好不好，还要看最后答得对不对</span><a class=\"heading-anchor\" href=\"#section-成绩单②-不仅看搜得好不好-还要看最后答得对不对\" aria-label=\"链接到本节：成绩单②：不仅看搜得好不好，还要看最后答得对不对\">#</a></h2><p><span>搜到一堆相关网页，不等于问题解决了。我们还想知道另一件事：把搜索结果交给一个 AI，它最后能不能把问题答对？</span></p><p><span><span><span><span>EvoBrowseComp</span></span></span> 就是按这个思路出题的。它由<span><span><span>腾讯微信 AI 团队</span></span></span>和东北大学研究者联合提出，论文被 <span><span><span>EMNLP 2026 Findings</span></span></span> 收录：</span></p><ul><li><section><span>中、英文各&nbsp;</span><strong><span>400 道</span></strong><span>难题，平均每题要跨&nbsp;</span><strong><span>4 个以上</span></strong><span>网站找线索；</span></section></li><li><section><span>题目从实时网页自动生成，还能定期换新，AI 没法靠「背题」拿分；</span></section></li><li><section><span>考的是完整的一套动作：搜索 → 读网页 → 推理 → 给出答案。</span></section></li></ul><p><span>我们拿它考了 14 款搜索 <span><span><span>API</span></span></span>，结果是这样：</span></p><section><img src=\"https://inews.gtimg.com/om_bt/OMfK_rHjG4gKnQrO4ki1O5_7N6bSqF-BM0skhlcbABTmIAA/641\" alt=\"图片\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：图片\"></section><p><span>图｜EvoBrowseComp 800题评测结果</span></p><p><span>元宝搜索旗舰版综合44.25%，国产搜索API第一</span></p><p><span>通用版搜索耗时0.39秒，全场最短</span></p><blockquote><p><span>注：以上 EvoBrowseComp 数据为元宝搜索团队基于公开题集自测，运行日期为 2026 年 12 月；所有引擎使用同一答题模型、同一 Agent 评测框架与评分规则，仅搜索 API 不同。每题答案由评分模型对照参考答案判定对错，不看过程，只看 Agent 最终有没有答对。完整评测方法、Prompt 与评分规则见 GitHub README「EvoBrowseComp 评测复现说明」，任何人都可复现。分数会随搜索索引更新而波动。</span></p></blockquote><p><span>翻译下就是：</span></p><ul><li><section><span>不搜索直接作答，只能答对&nbsp;</span><span><strong><span>13.50%</span></strong><span>；</span></span><span>接上元宝搜索旗舰版，涨到&nbsp;</span><span><strong><span>44.25%</span></strong><span>，</span></span><span><strong><span>翻了三倍多</span></strong><span>；</span></span></section></li><li><section><span>在国产搜索 <span><span><span>API</span></span></span> 里，</span><span><strong><span>旗舰版综合排第一</span></strong><span>，</span></span><span>中文题旗舰版和通用版包揽前二；</span></section></li><li><section><span>通用版单次搜索只要&nbsp;</span><span><strong><span>0.39 秒</span></strong><span>，</span></span><span><strong><span>全部参评引擎里最快</span></strong><span>；</span></span></section></li><li><section><span>完整榜单和方法都在 <span><span><span>GitHub</span></span></span> 上，谁都可以自己测一遍。</span></section></li></ul><h2 id=\"section-答案为什么更靠谱-因为-搜什么-变了\"><span>答案为什么更靠谱？因为「搜什么」变了</span><a class=\"heading-anchor\" href=\"#section-答案为什么更靠谱-因为-搜什么-变了\" aria-label=\"链接到本节：答案为什么更靠谱？因为「搜什么」变了\">#</a></h2><p><span>过去二十年，搜索是给「人」看的：返回一列网页，你自己去点、去读、去判断。</span></p><p><span>现在，搜索的读者换成了大模型和 Agent。评判标准也跟着变了——不再看「哪一篇网页和问题相关」，而是看「这一组网页能不能拼出一个完整、不冲突的答案」。</span></p><p><span>为此，元宝搜索把整条链路重新做了一遍：让搜索、排序、筛选都围绕「答案好不好」来做。</span></p><p><span>想深挖技术细节，可以看元宝搜索技术团队的原文：</span></p><blockquote><p><span>延伸阅读：从「相关」走向「有用」：元宝搜索如何为大模型 Agent 重构搜索</span></p><p><span>技术报告：<span><span><span>https://arxiv.org/abs/2612.29115</span></span></span></span></p></blockquote><h2 id=\"section-这份-找答案-的能力-来自哪里\"><span>这份「找答案」的能力，来自哪里？</span><a class=\"heading-anchor\" href=\"#section-这份-找答案-的能力-来自哪里\" aria-label=\"链接到本节：这份「找答案」的能力，来自哪里？\">#</a></h2><p><span>元宝搜索已经沉淀了</span><span><strong><span>千亿级索引</span></strong><span>，</span></span><span>覆盖</span><strong><span>十余个<span><span><span>垂直领域</span></span></span></span></strong><span>的<span><span><span>权威信源</span></span></span>，也早已在元宝 App、WorkBuddy、ima、QQ 浏览器、搜狗输入法、腾讯地图、腾讯视频等腾讯核心产品中规模化验证。</span></p><section><img src=\"https://inews.gtimg.com/om_bt/OpxatyNUiOx6VJeK6FS5oXWasZUYFMfVQCbZeIaIregvEAA/641\" alt=\"图片\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：图片\"></section><section><span><span>图｜已在腾讯全线核心产品中规模化验证</span></span></section><h2 id=\"section-现在-这套能力也向你开放\"><span>现在，这套能力也向你开放</span><a class=\"heading-anchor\" href=\"#section-现在-这套能力也向你开放\" aria-label=\"链接到本节：现在，这套能力也向你开放\">#</a></h2><p><span>你用的是元宝 App 里的搜索。而同样的搜索能力，现在通过<span><span><span>腾讯云</span></span></span>向开发者和企业开放——你可以把它接进自己的 AI 应用里。</span></p><ul><li><section><span>提供</span><strong><span>通用版</span></strong><span>和</span><strong><span>旗舰版</span></strong><span>两种选择；</span></section></li><li><section><span>提供</span><span><strong><span>每月 2000 次免费调用额度</span></strong><span>，</span></span><span>先体验、再验证、后部署；</span></section></li><li><strong><span>Skill / <span><span><span>MCP</span></span></span> / <span><span><span>API</span></span></span></span></strong><section><span>&nbsp;三种接入方式，即开即用。</span></section></li></ul><section><img src=\"https://inews.gtimg.com/om_bt/O-77X8y1Q9Ym5NqO3u53vZTnkuv_s-i6jepwK8idKnFOIAA/641\" alt=\"图片\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：图片\"></section><section><span><span>图｜三种灵活接入方式，快速调用搜索能力</span></span></section><h2 id=\"section-写在最后\"><span>写在最后</span><a class=\"heading-anchor\" href=\"#section-写在最后\" aria-label=\"链接到本节：写在最后\">#</a></h2><p><span>搜得到，是搜索的及格线；让 AI 答得对，才是 AI 时代搜索的考题。</span></p><p><span>从「帮一个人找到更好的答案」，到「让更多人和更多应用找到更好的答案」。</span></p><p><strong><span>全球第一梯队的搜索能力，现在，为你所用。</span></strong></p><section><span><span>👉 立即领取免费额度：元宝搜索活动专区</span></span><span><span>https://console.cloud.tencent.com/wsapi/activity</span></span><span><span>元宝搜索官网：版本介绍、应用场景及计费方式</span><span><br></span><span>https://search.tencent.com/home</span></span><span><span>（复制链接至网页即可访问）</span></span></section>",
+    "headings": [
+      {
+        "id": "section-你问元宝一个问题-它是怎么回答你的",
+        "level": 2,
+        "text": "你问元宝一个问题，它是怎么回答你的？"
+      },
+      {
+        "id": "section-成绩单①-aa-搜索指数-全球第一梯队-国内第一",
+        "level": 2,
+        "text": "成绩单① AA 搜索指数：全球第一梯队、国内第一"
+      },
+      {
+        "id": "section-成绩单②-不仅看搜得好不好-还要看最后答得对不对",
+        "level": 2,
+        "text": "成绩单②：不仅看搜得好不好，还要看最后答得对不对"
+      },
+      {
+        "id": "section-答案为什么更靠谱-因为-搜什么-变了",
+        "level": 2,
+        "text": "答案为什么更靠谱？因为「搜什么」变了"
+      },
+      {
+        "id": "section-这份-找答案-的能力-来自哪里",
+        "level": 2,
+        "text": "这份「找答案」的能力，来自哪里？"
+      },
+      {
+        "id": "section-现在-这套能力也向你开放",
+        "level": 2,
+        "text": "现在，这套能力也向你开放"
+      },
+      {
+        "id": "section-写在最后",
+        "level": 2,
+        "text": "写在最后"
+      }
+    ],
+    "textLength": 2217,
+    "readingMinutes": 5,
+    "sourceId": "tencent-qqnews",
+    "sourceUrl": "https://news.qq.com/rain/a/20261228A0EJI800",
+    "ruleId": "tencent-news",
+    "ruleVersion": "2",
+    "engineVersion": "radar-reader-2",
+    "contentHash": "409a5535c81f976c065e46414162cfce2e0694b92bc046416d0c94f057abb179",
+    "fetchedAt": "2026-12-29T08:20:46.156Z",
+    "checkedAt": "2026-12-29T08:20:46.156Z",
+    "nextRetryAt": "2027-01-28T08:20:46.156Z",
+    "warnings": []
+  }
+}

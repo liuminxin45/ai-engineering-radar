@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "body": {
+    "articleId": "ed9396418eeb41911aae",
+    "status": "ready",
+    "html": "<p>作者：盈楹</p><p><br></p><p>近日，让 Agent 成为企业生产力丨Alibaba Cloud AgentCore 企业智能体构建与治理沙龙·深圳站圆满落幕。本场活动吸引了 80 名技术从业者深度参与，现场围绕企业 Agent 规模化落地展开，涵盖 AgentCore 构建与治理、多 Agent 协作及落地实践等相关议题，并设置了&nbsp;Agent 企业落地工作坊环节。</p><p></p><figure><img src=\"https://ucc.alicdn.com/pic/developer-ecology/pawmkwdq37c7s_eb5fb41ae6a74c5281d445e2d2c77038.png\" alt=\"\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：文章图片\"></figure><p></p><p>关注「阿里云云原生」公众号，后台回复：1211</p><p>免费获得深圳站讲师 PPT 合辑</p><h2 id=\"section-精彩回顾\">精彩回顾<a class=\"heading-anchor\" href=\"#section-精彩回顾\" aria-label=\"链接到本节：精彩回顾\">#</a></h2><h3 id=\"section-议题一-企业级-agent-从单点应用到规模化落地丨刘警-阿里云智能高级产品解决方案架构师\">▍<strong>议题一</strong>：企业级 Agent ：从单点应用到规模化落地丨刘警 ，阿里云智能高级产品解决方案架构师<a class=\"heading-anchor\" href=\"#section-议题一-企业级-agent-从单点应用到规模化落地丨刘警-阿里云智能高级产品解决方案架构师\" aria-label=\"链接到本节：▍议题一：企业级 Agent ：从单点应用到规模化落地丨刘警 ，阿里云智能高级产品解决方案架构师\">#</a></h3><p>AI 的价值不在工具数量，而在营收、利润与效率的实质改变，个人助手很难自动加总为组织收益。AgentCore 把工作交给 Agent，需回答执行、治理、沉淀、收益四问，并以一条围绕业务任务组织企业能力的生命周期回应工程化、规模化、组织化三项要求：基础设施层用 Runtime 承载运行、Harness 管理状态与恢复、身份网关约束行动；平台层让知识与经验进入执行，上下文答“依据什么”、Skill 答“怎样做”、工具连接真实业务；协作层支持并发探索与按需编队；进化层以 Trace、Judge、Dataset、回归验证形成闭环；组织层则明确业务负责人、领域专家、平台团队三类责任，让企业把真实工作持续放心地交给智能体。</p><p></p><figure><img src=\"https://ucc.alicdn.com/pic/developer-ecology/pawmkwdq37c7s_a968eac80ab14af5b6d281c2044c3eea.png\" alt=\"\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：文章图片\"></figure><p></p><h3 id=\"section-议题二-企业智能体构建与治理平台-agentcore-全景-让-agent-建得快-管得住-协作好丨姚翔-阿里云智能产品解决方案架构师\">▍<strong>议题二</strong>：企业智能体构建与治理平台 AgentCore 全景：让 Agent 建得快、管得住、协作好丨姚翔，阿里云智能产品解决方案架构师<a class=\"heading-anchor\" href=\"#section-议题二-企业智能体构建与治理平台-agentcore-全景-让-agent-建得快-管得住-协作好丨姚翔-阿里云智能产品解决方案架构师\" aria-label=\"链接到本节：▍议题二：企业智能体构建与治理平台 AgentCore 全景：让 Agent 建得快、管得住、协作好丨姚翔，阿里云智能产品解决方案架构师\">#</a></h3><p>真正难的并非做出一个 Agent，而是让它在企业中长期、可信、规模化地工作，要迈过构建运行、多智能体协作、资产沉淀、安全成本四道门槛。AgentCore 用一套企业级底座覆盖全生命周期：构建运行提供 Agentic OS 弹性运行时，支持开源/商业 harness 托管、自研代码包镜像交付，以及云上云下本地多网络 Agent「纳管不接管」地统一治理；上下文工程以 Session、记忆、知识库、数据连接支撑执行，Skill 与资产进统一目录做版本、权限与安全扫描；协作采用 Leader-Worker 的 Team 模式，借 Matrix 共享上下文并支持人类随时介入；治理以入站、出站双检查点实现 user×agent 对等鉴权、权限取交集、授权原子到 Tool，再配合凭证托管与成本 FinOps。其中 AgentCore×AgentLoop 的 RSI 闭环在客服 Agent 311 题验证中，把整题通过率从 79% 提到 88%，SDLC 研发效能是代表性落地场景。</p><p></p><figure><img src=\"https://ucc.alicdn.com/pic/developer-ecology/pawmkwdq37c7s_5f0c244eb7074cd982bde04c7a0cbf62.png\" alt=\"\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：文章图片\"></figure><p></p><h3 id=\"section-议题三-基于阿里云-agentcore-x-agentloop-小鹏汽车营销服-agent-持续优化及自进化实践丨宋明强-阿里云智能产品解决方案架构师-陈贤星-\">▍<strong>议题三</strong>：基于阿里云 AgentCore X AgentLoop ，小鹏汽车营销服 Agent 持续优化及自进化实践丨宋明强，阿里云智能产品解决方案架构师；陈贤星，小鹏营销服产品专家（AI Infra 方向）<a class=\"heading-anchor\" href=\"#section-议题三-基于阿里云-agentcore-x-agentloop-小鹏汽车营销服-agent-持续优化及自进化实践丨宋明强-阿里云智能产品解决方案架构师-陈贤星-\" aria-label=\"链接到本节：▍议题三：基于阿里云 AgentCore X AgentLoop ，小鹏汽车营销服 Agent 持续优化及自进化实践丨宋明强，阿里云智能产品解决方案架构师；陈贤星，小鹏营销服产品专家（AI Infra 方向）\">#</a></h3><p>Agent 效果不是调出来的，而是跑出来、评出来、改出来、回归出来的，企业规模化落地普遍卡在看不清、评不准、存不下、改不动、控不住、复制难六关。AgentLoop&nbsp;面向企业级智能体提供一站式自进化平台，通过 Agent 全栈观测与审计、Agent 评估与实验、Agent 归因分析与 RSI 自进化等核心能力，助力企业构建智能体进化数据飞轮。小鹏营销服 Agent 业务选择与阿里云 Agentloop 体系共创探索，完成构建了问题自动发现 → 归因标注提效 → 标注资产沉淀实现自迭代闭环路径和业务标注流程的重塑，把标注 8 步 SOP 压成 4 步，按 AI/人工标注差异与低置信度驱动，彻底替代原多维表格低效作业，排障从小时级降到分钟级，构建了 RSI自进化的优化闭环并逐步推动业务走向自运营。</p><p></p><figure><img src=\"https://ucc.alicdn.com/pic/developer-ecology/pawmkwdq37c7s_214e694949c0411796d6dcc1bd0cef00.png\" alt=\"\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：文章图片\"></figure><p></p><p></p><figure><img src=\"https://ucc.alicdn.com/pic/developer-ecology/pawmkwdq37c7s_2577487e3973450fb32ec95ca625adba.png\" alt=\"\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：文章图片\"></figure><p></p><h3 id=\"section-议题四-多-agent-协作-让复杂任务分工完成丨姜展鹏-阿里云智能技术专家\">▍<strong>议题四</strong>：多 Agent 协作：让复杂任务分工完成丨姜展鹏，阿里云智能技术专家<a class=\"heading-anchor\" href=\"#section-议题四-多-agent-协作-让复杂任务分工完成丨姜展鹏-阿里云智能技术专家\" aria-label=\"链接到本节：▍议题四：多 Agent 协作：让复杂任务分工完成丨姜展鹏，阿里云智能技术专家\">#</a></h3><p>当工具与技能增多、跨领域上下文混杂、能力集中维护成本高，单个 Agent 难以胜任复杂任务，于是借鉴人类分工，把 AI 能力从个体智能、工具使用扩展到组织协作。企业用好协作要满足资产按需组合、跨部门权责分清、任务持续追踪、质量成本可衡量四点。AgentCore 的落地机制是三件套：AgentIdentity 统一身份认证与映射，Matrix 承载人与 Agent、Agent 与 Agent 的房间通信，任务系统以 Task/SubTask 分层管理从创建、分派、执行到验收的完整生命周期，并由内置 Skill 与任务 CLI、定时规则驱动流转。企业侧则先沉淀知识库/工具/Skill，按业务模块构建专业 Agent，再配置 Admin、Leader、Worker 组队，经五种入口接入业务，并结合 AgentLoop 持续优化交付质量、周期与单位成本。</p><p></p><figure><img src=\"https://ucc.alicdn.com/pic/developer-ecology/pawmkwdq37c7s_8cc8f14437bf4c9f9f1cadf1135c026a.png\" alt=\"\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：文章图片\"></figure><p></p><h3 id=\"section-议题五-客户实践-agentcore-从场景验证到业务落地丨徐政-阿里云智能高级技术运营专家\">▍<strong>议题五</strong>：客户实践：AgentCore 从场景验证到业务落地丨徐政，阿里云智能高级技术运营专家<a class=\"heading-anchor\" href=\"#section-议题五-客户实践-agentcore-从场景验证到业务落地丨徐政-阿里云智能高级技术运营专家\" aria-label=\"链接到本节：▍议题五：客户实践：AgentCore 从场景验证到业务落地丨徐政，阿里云智能高级技术运营专家\">#</a></h3><p>给每个员工配 AI 工具，公司效率却没明显提升——个人线性提效仅 10%-15%，80% 提效只有 37% 转成财务收益，根因在于个人助手不在组织的责任链、数据链与资产链里。AgentCore 面向八类场景族，用对话式接入 IM、服务化嵌入 Web 两种方式快速构建数字员工：远东控股把系统、文档与专家经验组织为按业务条线划分的工作区与协作团队，客情研报从 2-3 小时缩到 2 分钟并延伸 11 家产业子公司；万联智策 39 天上线、约 800 个 Agent 按需运行；滔搏让经营、商品、陪练、会员等 Agent 协作，单月练货 17 万人次、顾客唤醒率从 8% 提到 12%、成交率从 2% 提到 2.8%。更关键的是提出三方协作范式——业务定题担责、AI 转译构建、IT 承载守底、安全合规独立放行，配七步法与八个契约物，把单点探索复制到全业务。</p><p></p><figure><img src=\"https://ucc.alicdn.com/pic/developer-ecology/pawmkwdq37c7s_af137e40505c40d19358e1473269a10c.png\" alt=\"\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：文章图片\"></figure><p></p><p>此外，现场设置了&nbsp;Agent 企业落地工作坊环节，客户围绕真实业务场景展开两轮共创讨论，深入梳理业务痛点与理想产品形态，并结合 AgentCore 能力标注功能匹配情况与新增需求，现场交流互动热烈。</p><h2 id=\"section-现场精彩瞬间\">现场精彩瞬间<a class=\"heading-anchor\" href=\"#section-现场精彩瞬间\" aria-label=\"链接到本节：现场精彩瞬间\">#</a></h2><p></p><figure><img src=\"https://ucc.alicdn.com/pic/developer-ecology/pawmkwdq37c7s_9e5f55c3df594849ab1bffc1ef3adba2.png\" alt=\"\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：文章图片\"></figure><p></p><p></p><figure><img src=\"https://ucc.alicdn.com/pic/developer-ecology/pawmkwdq37c7s_8293c3b711e24ae4911483dcd5a0958b.png\" alt=\"\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：文章图片\"></figure><p></p><p></p><figure><img src=\"https://ucc.alicdn.com/pic/developer-ecology/pawmkwdq37c7s_bef2b41acb1a456ca901c89d4c123bbf.png\" alt=\"\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：文章图片\"></figure><p></p><p></p><figure><img src=\"https://ucc.alicdn.com/pic/developer-ecology/pawmkwdq37c7s_c979b005917f4b6b869966cc732a2743.png\" alt=\"\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：文章图片\"></figure><p></p><p></p><figure><img src=\"https://ucc.alicdn.com/pic/developer-ecology/pawmkwdq37c7s_4d6a58a3bd9d42a0b147ccf117445efb.png\" alt=\"\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：文章图片\"></figure><p></p><p></p><figure><img src=\"https://ucc.alicdn.com/pic/developer-ecology/pawmkwdq37c7s_5037cc437cbb43b6b5f38d702b39cad5.png\" alt=\"\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：文章图片\"></figure><p></p><p></p><figure><img src=\"https://ucc.alicdn.com/pic/developer-ecology/pawmkwdq37c7s_44f9e8593fa14a9d881e864fd7db34f9.png\" alt=\"\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" role=\"button\" tabindex=\"0\" aria-label=\"查看大图：文章图片\"></figure><p></p>",
+    "headings": [
+      {
+        "id": "section-精彩回顾",
+        "level": 2,
+        "text": "精彩回顾"
+      },
+      {
+        "id": "section-议题一-企业级-agent-从单点应用到规模化落地丨刘警-阿里云智能高级产品解决方案架构师",
+        "level": 3,
+        "text": "▍议题一：企业级 Agent ：从单点应用到规模化落地丨刘警 ，阿里云智能高级产品解决方案架构师"
+      },
+      {
+        "id": "section-议题二-企业智能体构建与治理平台-agentcore-全景-让-agent-建得快-管得住-协作好丨姚翔-阿里云智能产品解决方案架构师",
+        "level": 3,
+        "text": "▍议题二：企业智能体构建与治理平台 AgentCore 全景：让 Agent 建得快、管得住、协作好丨姚翔，阿里云智能产品解决方案架构师"
+      },
+      {
+        "id": "section-议题三-基于阿里云-agentcore-x-agentloop-小鹏汽车营销服-agent-持续优化及自进化实践丨宋明强-阿里云智能产品解决方案架构师-陈贤星-",
+        "level": 3,
+        "text": "▍议题三：基于阿里云 AgentCore X AgentLoop ，小鹏汽车营销服 Agent 持续优化及自进化实践丨宋明强，阿里云智能产品解决方案架构师；陈贤星，小鹏营销服产品专家（AI Infra 方向）"
+      },
+      {
+        "id": "section-议题四-多-agent-协作-让复杂任务分工完成丨姜展鹏-阿里云智能技术专家",
+        "level": 3,
+        "text": "▍议题四：多 Agent 协作：让复杂任务分工完成丨姜展鹏，阿里云智能技术专家"
+      },
+      {
+        "id": "section-议题五-客户实践-agentcore-从场景验证到业务落地丨徐政-阿里云智能高级技术运营专家",
+        "level": 3,
+        "text": "▍议题五：客户实践：AgentCore 从场景验证到业务落地丨徐政，阿里云智能高级技术运营专家"
+      },
+      {
+        "id": "section-现场精彩瞬间",
+        "level": 2,
+        "text": "现场精彩瞬间"
+      }
+    ],
+    "textLength": 2487,
+    "readingMinutes": 6,
+    "sourceId": "aliyun-apphub",
+    "sourceUrl": "https://developer.aliyun.com/article/1807477",
+    "ruleId": "aliyun-lake",
+    "ruleVersion": "2",
+    "engineVersion": "radar-reader-2",
+    "contentHash": "926a234be65bcb45a23411f6191c6baec7037ffce9e19d2abcc856222c248848",
+    "fetchedAt": "2026-12-29T08:20:43.371Z",
+    "checkedAt": "2026-12-29T08:20:43.371Z",
+    "nextRetryAt": "2027-01-28T08:20:43.371Z",
+    "warnings": []
+  }
+}
