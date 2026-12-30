@@ -2,38 +2,38 @@
   "schemaVersion": 1,
   "version": "static-screen-1",
   "mode": "enforce",
-  "generatedAt": "2026-12-29T08:21:00.430Z",
+  "generatedAt": "2026-12-30T07:55:29.000Z",
   "stats": {
-    "total": 602,
-    "keep": 368,
-    "borderline": 60,
-    "drop": 174,
+    "total": 605,
+    "keep": 369,
+    "borderline": 61,
+    "drop": 175,
     "overridden": 0
   },
   "byCompany": {
+    "bytedance": {
+      "total": 36,
+      "keep": 14,
+      "borderline": 9,
+      "drop": 13
+    },
+    "tencent": {
+      "total": 54,
+      "keep": 35,
+      "borderline": 7,
+      "drop": 12
+    },
     "emqx": {
       "total": 54,
       "keep": 23,
       "borderline": 5,
       "drop": 26
     },
-    "tencent": {
-      "total": 53,
-      "keep": 34,
-      "borderline": 7,
-      "drop": 12
-    },
     "alibaba": {
       "total": 190,
       "keep": 123,
       "borderline": 12,
       "drop": 55
-    },
-    "bytedance": {
-      "total": 34,
-      "keep": 14,
-      "borderline": 8,
-      "drop": 12
     },
     "dewu": {
       "total": 28,
@@ -91,10 +91,10 @@
     }
   },
   "byReason": {
-    "keep:符合 AI 工程落地实践": 368,
-    "borderline:处于边界区间，建议人工或增量复核": 60,
+    "borderline:处于边界区间，建议人工或增量复核": 61,
+    "drop:AI 工程相关性不足": 122,
+    "keep:符合 AI 工程落地实践": 369,
     "hard-event": 13,
-    "drop:AI 工程相关性不足": 121,
     "drop:工程实操深度不足": 10,
     "hard-thin-body": 16,
     "hard-model-release": 7,
@@ -104,6 +104,158 @@
     "hard-promo": 1
   },
   "entries": [
+    {
+      "id": "74ee33563af3008002aa",
+      "companyId": "bytedance",
+      "publisherId": "bytedance-official",
+      "title": "要不，这次用AI把它做出来？",
+      "canonicalUrl": "https://www.toutiao.com/article/7724904687531246095",
+      "publishedAt": "2026-12-30T01:35:44.000Z",
+      "effectiveDecision": "borderline",
+      "result": {
+        "decision": "borderline",
+        "gate": null,
+        "reason": "处于边界区间，建议人工或增量复核",
+        "basis": "full-body",
+        "scores": {
+          "aiRelevance": 59,
+          "engineeringDepth": 36,
+          "fluffPenalty": 0
+        },
+        "metrics": {
+          "textLength": 2247,
+          "headingCount": 0,
+          "preCount": 0,
+          "codeChars": 0,
+          "tableCount": 0,
+          "imgCount": 9,
+          "bodyStatus": "ready"
+        },
+        "evidence": [
+          {
+            "zone": "ai",
+            "text": "AI 工程信号: 提示词, Trae, Token, 大模型"
+          },
+          {
+            "zone": "depth",
+            "text": "设计了AI模型的架构"
+          },
+          {
+            "zone": "depth",
+            "text": "团队"
+          }
+        ],
+        "version": "static-screen-1"
+      }
+    },
+    {
+      "id": "bf9b4910ca4039f4a422",
+      "companyId": "bytedance",
+      "publisherId": "bytedance-official",
+      "title": "从本地存储到弹性存储：火山引擎消息队列 Kafka 版的存储演进",
+      "canonicalUrl": "https://www.toutiao.com/article/7724688301155680804",
+      "publishedAt": "2026-12-29T11:35:55.000Z",
+      "effectiveDecision": "drop",
+      "result": {
+        "decision": "drop",
+        "gate": null,
+        "reason": "AI 工程相关性不足（ai=0 < 35）",
+        "basis": "full-body",
+        "scores": {
+          "aiRelevance": 0,
+          "engineeringDepth": 50,
+          "fluffPenalty": 0
+        },
+        "metrics": {
+          "textLength": 4798,
+          "headingCount": 0,
+          "preCount": 0,
+          "codeChars": 0,
+          "tableCount": 0,
+          "imgCount": 7,
+          "bodyStatus": "ready"
+        },
+        "evidence": [
+          {
+            "zone": "title",
+            "text": "传统工程主题（无标题/小标题 AI 核心信号）：从本地存储到弹性存储：火山引擎消息队列 Kafka 版的存储演进"
+          },
+          {
+            "zone": "depth",
+            "text": "通过远端元数据找到对应的 Segment，再通过索引"
+          },
+          {
+            "zone": "depth",
+            "text": "我们"
+          },
+          {
+            "zone": "depth",
+            "text": "瓶颈"
+          },
+          {
+            "zone": "depth",
+            "text": "接口"
+          }
+        ],
+        "version": "static-screen-1"
+      }
+    },
+    {
+      "id": "83d21ac0e3a36b4de726",
+      "companyId": "tencent",
+      "publisherId": "tencent-official",
+      "title": "UltraCache：高性能 KV Cache 架构实践",
+      "canonicalUrl": "https://news.qq.com/rain/a/20261229A0FIPR00",
+      "publishedAt": "2026-12-29T09:57:32.000Z",
+      "effectiveDecision": "keep",
+      "result": {
+        "decision": "keep",
+        "gate": null,
+        "reason": "符合 AI 工程落地实践（高相关 + 有工程深度 + 低水文）",
+        "basis": "full-body",
+        "scores": {
+          "aiRelevance": 98,
+          "engineeringDepth": 84,
+          "fluffPenalty": 0
+        },
+        "metrics": {
+          "textLength": 9551,
+          "headingCount": 23,
+          "preCount": 0,
+          "codeChars": 0,
+          "tableCount": 2,
+          "imgCount": 18,
+          "bodyStatus": "ready"
+        },
+        "evidence": [
+          {
+            "zone": "ai",
+            "text": "AI 工程信号: KV Cache, 提示词, vLLM, SGLang, 推理服务"
+          },
+          {
+            "zone": "depth",
+            "text": "利用。 独立缓存"
+          },
+          {
+            "zone": "depth",
+            "text": "压测"
+          },
+          {
+            "zone": "depth",
+            "text": "瓶颈"
+          },
+          {
+            "zone": "depth",
+            "text": "配置"
+          },
+          {
+            "zone": "metric",
+            "text": "吞吐和单批时延，其中批写 P99 为 1.18 秒"
+          }
+        ],
+        "version": "static-screen-1"
+      }
+    },
     {
       "id": "cf0aae1e71c45e020541",
       "companyId": "emqx",

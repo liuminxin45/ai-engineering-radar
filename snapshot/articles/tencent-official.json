@@ -20,7 +20,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-29T08:20:42.508Z"
+        "classifiedAt": "2026-12-30T07:55:05.969Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -60,7 +60,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-29T08:20:42.508Z"
+        "classifiedAt": "2026-12-30T07:55:05.969Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -101,7 +101,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-29T08:20:42.508Z"
+        "classifiedAt": "2026-12-30T07:55:05.969Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -142,7 +142,15 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-29T08:20:42.509Z"
+        "classifiedAt": "2026-12-30T07:55:05.969Z"
+      },
+      "advertorial": {
+        "status": "unmarked",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "标题摘要未命中试运行标记规则；不代表全文已经审查。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
       },
       "publicationStatus": "published",
       "locations": [
@@ -153,15 +161,7 @@
           "listingHash": "1f07490cec6ec957cb79e06b83afd19c46e4cd572c1d4071d6d4fcf83fd24c99"
         }
       ],
-      "duplicateCandidates": [],
-      "advertorial": {
-        "status": "unmarked",
-        "method": "rules",
-        "basis": "title-description",
-        "reason": "标题摘要未命中试运行标记规则；不代表全文已经审查。",
-        "evidence": [],
-        "version": "advertorial-trial-1"
-      }
+      "duplicateCandidates": []
     },
     {
       "id": "16312dfc8ef5ffb3aafa",
@@ -183,7 +183,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-29T08:20:42.508Z"
+        "classifiedAt": "2026-12-30T07:55:05.969Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -223,7 +223,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-29T08:20:42.508Z"
+        "classifiedAt": "2026-12-30T07:55:05.969Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -263,7 +263,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-29T08:20:42.508Z"
+        "classifiedAt": "2026-12-30T07:55:05.969Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -304,7 +304,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-29T08:20:42.508Z"
+        "classifiedAt": "2026-12-30T07:55:05.969Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -345,7 +345,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-29T08:20:42.508Z"
+        "classifiedAt": "2026-12-30T07:55:05.969Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -385,7 +385,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-29T08:20:42.508Z"
+        "classifiedAt": "2026-12-30T07:55:05.969Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -426,7 +426,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-29T08:20:42.508Z"
+        "classifiedAt": "2026-12-30T07:55:05.969Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -466,7 +466,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-29T08:20:42.508Z"
+        "classifiedAt": "2026-12-30T07:55:05.969Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -507,7 +507,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-29T08:20:42.508Z"
+        "classifiedAt": "2026-12-30T07:55:05.969Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -548,7 +548,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-29T08:20:42.508Z"
+        "classifiedAt": "2026-12-30T07:55:05.969Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -589,7 +589,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-29T08:20:42.508Z"
+        "classifiedAt": "2026-12-30T07:55:05.969Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -630,7 +630,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-29T08:20:42.508Z"
+        "classifiedAt": "2026-12-30T07:55:05.969Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -671,7 +671,15 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-29T08:20:42.509Z"
+        "classifiedAt": "2026-12-30T07:55:05.969Z"
+      },
+      "advertorial": {
+        "status": "unmarked",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "标题摘要未命中试运行标记规则；不代表全文已经审查。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
       },
       "publicationStatus": "published",
       "locations": [
@@ -682,15 +690,7 @@
           "listingHash": "bacce37cf90d84cf660135b5299554e4ba1d27ad3b8535a0f3a7c0cc26e9ff32"
         }
       ],
-      "duplicateCandidates": [],
-      "advertorial": {
-        "status": "unmarked",
-        "method": "rules",
-        "basis": "title-description",
-        "reason": "标题摘要未命中试运行标记规则；不代表全文已经审查。",
-        "evidence": [],
-        "version": "advertorial-trial-1"
-      }
+      "duplicateCandidates": []
     },
     {
       "id": "55b64462eb10f1cfde63",
@@ -712,7 +712,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-29T08:20:42.508Z"
+        "classifiedAt": "2026-12-30T07:55:05.969Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -752,7 +752,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-29T08:20:42.508Z"
+        "classifiedAt": "2026-12-30T07:55:05.969Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -792,7 +792,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-29T08:20:42.508Z"
+        "classifiedAt": "2026-12-30T07:55:05.969Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -832,7 +832,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-29T08:20:42.508Z"
+        "classifiedAt": "2026-12-30T07:55:05.969Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -873,7 +873,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-29T08:20:42.508Z"
+        "classifiedAt": "2026-12-30T07:55:05.969Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -913,7 +913,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-29T08:20:42.508Z"
+        "classifiedAt": "2026-12-30T07:55:05.969Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -953,7 +953,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-29T08:20:42.508Z"
+        "classifiedAt": "2026-12-30T07:55:05.969Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -994,7 +994,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-29T08:20:42.508Z"
+        "classifiedAt": "2026-12-30T07:55:05.969Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -1035,7 +1035,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-29T08:20:42.508Z"
+        "classifiedAt": "2026-12-30T07:55:05.969Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -1076,7 +1076,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-29T08:20:42.508Z"
+        "classifiedAt": "2026-12-30T07:55:05.969Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -1117,7 +1117,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-29T08:20:42.508Z"
+        "classifiedAt": "2026-12-30T07:55:05.969Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -1158,7 +1158,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-29T08:20:42.508Z"
+        "classifiedAt": "2026-12-30T07:55:05.969Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -1199,7 +1199,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-29T08:20:42.508Z"
+        "classifiedAt": "2026-12-30T07:55:05.969Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -1240,7 +1240,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-29T08:20:42.508Z"
+        "classifiedAt": "2026-12-30T07:55:05.969Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -1262,6 +1262,47 @@
       "duplicateCandidates": []
     },
     {
+      "id": "83d21ac0e3a36b4de726",
+      "publisherId": "tencent-official",
+      "companyId": "tencent",
+      "contentType": "blog",
+      "title": "UltraCache：高性能 KV Cache 架构实践",
+      "canonicalUrl": "https://news.qq.com/rain/a/20261229A0FIPR00",
+      "author": "腾讯技术工程",
+      "description": "作者：刘金明导语 UltraCache 是一套与推理服务伴生的高性能分布式 KV Cache。在 SGLang 或 vLLM 中一次配置，即可利用推理机富余的内存、SSD 和 RDMA 带宽，按网络域自动组池，随推理服务弹性扩缩容，无需独立部署缓存集群。在 SGLang HiCache 多进程压测中，UltraCache 的单机聚合读吞吐达到 122.89 GiB/s，写吞吐达到 1...",
+      "language": "zh-CN",
+      "publishedAt": "2026-12-29T09:57:32.000Z",
+      "discoveredAt": "2026-12-30T07:54:59.946Z",
+      "updatedAt": "2026-12-30T07:54:59.946Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-30T07:55:05.969Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "tencent-qqnews",
+          "externalId": "20261229A0FIPR00",
+          "url": "https://news.qq.com/rain/a/20261229A0FIPR00",
+          "listingHash": "2ed956b41706881ad9f830b9a2173ba3f97cdd62c8e5b2c7e33ba5ddd1b6af24"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "unmarked",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "标题摘要未命中试运行标记规则；不代表全文已经审查。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
       "id": "848ee0e5c4fdc978cdf8",
       "publisherId": "tencent-official",
       "companyId": "tencent",
@@ -1281,7 +1322,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-29T08:20:42.508Z"
+        "classifiedAt": "2026-12-30T07:55:05.969Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -1322,7 +1363,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-29T08:20:42.508Z"
+        "classifiedAt": "2026-12-30T07:55:05.969Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -1362,7 +1403,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-29T08:20:42.508Z"
+        "classifiedAt": "2026-12-30T07:55:05.969Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -1403,7 +1444,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-29T08:20:42.508Z"
+        "classifiedAt": "2026-12-30T07:55:05.969Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -1444,7 +1485,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-29T08:20:42.508Z"
+        "classifiedAt": "2026-12-30T07:55:05.969Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -1484,7 +1525,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-29T08:20:42.508Z"
+        "classifiedAt": "2026-12-30T07:55:05.969Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -1524,7 +1565,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-29T08:20:42.508Z"
+        "classifiedAt": "2026-12-30T07:55:05.969Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -1565,7 +1606,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-29T08:20:42.508Z"
+        "classifiedAt": "2026-12-30T07:55:05.969Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -1606,7 +1647,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-29T08:20:42.508Z"
+        "classifiedAt": "2026-12-30T07:55:05.969Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -1647,7 +1688,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-29T08:20:42.508Z"
+        "classifiedAt": "2026-12-30T07:55:05.969Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -1687,7 +1728,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-29T08:20:42.508Z"
+        "classifiedAt": "2026-12-30T07:55:05.969Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -1728,7 +1769,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-29T08:20:42.508Z"
+        "classifiedAt": "2026-12-30T07:55:05.969Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -1768,7 +1809,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-29T08:20:42.508Z"
+        "classifiedAt": "2026-12-30T07:55:05.969Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -1808,7 +1849,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-29T08:20:42.508Z"
+        "classifiedAt": "2026-12-30T07:55:05.969Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -1848,7 +1889,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-29T08:20:42.508Z"
+        "classifiedAt": "2026-12-30T07:55:05.969Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -1888,7 +1929,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-29T08:20:42.508Z"
+        "classifiedAt": "2026-12-30T07:55:05.969Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -1929,7 +1970,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-29T08:20:42.508Z"
+        "classifiedAt": "2026-12-30T07:55:05.969Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -1970,7 +2011,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-29T08:20:42.508Z"
+        "classifiedAt": "2026-12-30T07:55:05.969Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -2011,7 +2052,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-29T08:20:42.508Z"
+        "classifiedAt": "2026-12-30T07:55:05.969Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -2052,7 +2093,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-29T08:20:42.508Z"
+        "classifiedAt": "2026-12-30T07:55:05.969Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -2092,7 +2133,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-29T08:20:42.508Z"
+        "classifiedAt": "2026-12-30T07:55:05.969Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -2133,7 +2174,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-29T08:20:42.508Z"
+        "classifiedAt": "2026-12-30T07:55:05.969Z"
       },
       "advertorial": {
         "status": "unmarked",

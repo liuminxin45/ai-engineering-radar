@@ -1,15 +1,15 @@
 ## 纯静态筛选报告（enforce · static-screen-1）
 
-总计 **602** 篇：`keep` **368**（61.1%） · `borderline` **60**（10.0%） · `drop` **174**（28.9%）
+总计 **605** 篇：`keep` **369**（61.0%） · `borderline` **61**（10.1%） · `drop` **175**（28.9%）
 
 | 公司 | 总数 | keep | borderline | drop | 留存率 |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | alibaba | 190 | 123 | 12 | 55 | 64.7% |
 | zilliz | 55 | 43 | 9 | 3 | 78.2% |
+| tencent | 54 | 35 | 7 | 12 | 64.8% |
 | emqx | 54 | 23 | 5 | 26 | 42.6% |
-| tencent | 53 | 34 | 7 | 12 | 64.2% |
 | juicefs | 52 | 14 | 7 | 31 | 26.9% |
-| bytedance | 34 | 14 | 8 | 12 | 41.2% |
+| bytedance | 36 | 14 | 9 | 13 | 38.9% |
 | vivo | 31 | 16 | 4 | 11 | 51.6% |
 | baidu | 30 | 20 | 2 | 8 | 66.7% |
 | dewu | 28 | 24 | 0 | 4 | 85.7% |
@@ -22,9 +22,9 @@
 
 | 分类 / 原因 | 数量 |
 | --- | ---: |
-| keep:符合 AI 工程落地实践 | 368 |
-| drop:AI 工程相关性不足 | 121 |
-| borderline:处于边界区间，建议人工或增量复核 | 60 |
+| keep:符合 AI 工程落地实践 | 369 |
+| drop:AI 工程相关性不足 | 122 |
+| borderline:处于边界区间，建议人工或增量复核 | 61 |
 | hard-thin-body | 16 |
 | hard-event | 13 |
 | drop:工程实操深度不足 | 10 |
@@ -34,10 +34,11 @@
 | hard-explainer | 1 |
 | hard-promo | 1 |
 
-### 边界待复核文章（borderline · 60 篇）
+### 边界待复核文章（borderline · 61 篇）
 
 | 公司 | 标题 | ai / depth / fluff | 原因 |
 | --- | --- | --- | --- |
+| bytedance | [要不，这次用AI把它做出来？](https://www.toutiao.com/article/7724904687531246095) | 59 / 36 / 0 | 处于边界区间，建议人工或增量复核 |
 | tencent | [元宝搜索登榜全球第一梯队：答案准不准，先看搜索强不强](https://news.qq.com/rain/a/20261228A0EJI800) | 45 / 61 / 0 | 处于边界区间，建议人工或增量复核 |
 | bytedance | [模型之上：拆解视频 AI 落地的三重技术跃迁](https://www.toutiao.com/article/7722832856216502825) | 77 / 45 / 0 | 处于边界区间，建议人工或增量复核 |
 | alibaba | [我们用 AI 给 AgentLoop 手搓了一套海底世界探秘游戏，并开源了](https://developer.aliyun.com/article/1803033) | 85 / 46 / 25 | 处于边界区间，建议人工或增量复核 |
@@ -99,10 +100,11 @@
 | juicefs | [从 MLPerf Storage v2.0 看 AI 训练中的存储性能与扩展能力](https://juicefs.com/zh-cn/blog/engineering/juicefs-mlperf-storage-v2-ai-training-storage-performance) | 40 / 84 / 0 | 处于边界区间，建议人工或增量复核 |
 | juicefs | [稿定科技：多云架构下的 AI 存储挑战与 JuiceFS 实践](https://juicefs.com/zh-cn/blog/user-stories/gaoding-ai-storage-challenges-multi-cloud-juicefs) | 40 / 60 / 0 | 处于边界区间，建议人工或增量复核 |
 
-### 已拦截文章（drop · 174 篇）
+### 已拦截文章（drop · 175 篇）
 
 | 公司 | 标题 | gate / 分数 | 原因 |
 | --- | --- | --- | --- |
+| bytedance | [从本地存储到弹性存储：火山引擎消息队列 Kafka 版的存储演进](https://www.toutiao.com/article/7724688301155680804) | 0/50/0 | AI 工程相关性不足（ai=0 < 35） |
 | alibaba | [让 Agent 成为企业生产力丨Alibaba Cloud AgentCore 企业智能体构建与治理沙龙·南京站精彩回顾 & PPT 下载](https://developer.aliyun.com/article/1807477) | hard-event | 标题为直播预告、沙龙或活动报名通告 |
 | alibaba | [STAROps 实践丨访问体验与源站异常排查的痛点与实践](https://developer.aliyun.com/article/1807482) | 31/93/0 | AI 工程相关性不足（ai=31 < 35） |
 | alibaba | [用云监控 2.0 + STAROps，重新组织 Elasticsearch 的观测与诊断](https://developer.aliyun.com/article/1807442) | 13/83/0 | AI 工程相关性不足（ai=13 < 35） |
