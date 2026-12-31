@@ -2,20 +2,38 @@
   "schemaVersion": 1,
   "version": "static-screen-1",
   "mode": "enforce",
-  "generatedAt": "2026-12-30T07:55:29.000Z",
+  "generatedAt": "2026-12-31T07:58:28.829Z",
   "stats": {
-    "total": 605,
-    "keep": 369,
-    "borderline": 61,
-    "drop": 175,
+    "total": 610,
+    "keep": 371,
+    "borderline": 63,
+    "drop": 176,
     "overridden": 0
   },
   "byCompany": {
+    "dewu": {
+      "total": 29,
+      "keep": 25,
+      "borderline": 0,
+      "drop": 4
+    },
     "bytedance": {
-      "total": 36,
+      "total": 38,
       "keep": 14,
-      "borderline": 9,
+      "borderline": 11,
       "drop": 13
+    },
+    "emqx": {
+      "total": 55,
+      "keep": 23,
+      "borderline": 5,
+      "drop": 27
+    },
+    "juicefs": {
+      "total": 53,
+      "keep": 15,
+      "borderline": 7,
+      "drop": 31
     },
     "tencent": {
       "total": 54,
@@ -23,23 +41,11 @@
       "borderline": 7,
       "drop": 12
     },
-    "emqx": {
-      "total": 54,
-      "keep": 23,
-      "borderline": 5,
-      "drop": 26
-    },
     "alibaba": {
       "total": 190,
       "keep": 123,
       "borderline": 12,
       "drop": 55
-    },
-    "dewu": {
-      "total": 28,
-      "keep": 24,
-      "borderline": 0,
-      "drop": 4
     },
     "vivo": {
       "total": 31,
@@ -65,12 +71,6 @@
       "borderline": 9,
       "drop": 3
     },
-    "juicefs": {
-      "total": 52,
-      "keep": 14,
-      "borderline": 7,
-      "drop": 31
-    },
     "baidu": {
       "total": 30,
       "keep": 20,
@@ -91,9 +91,9 @@
     }
   },
   "byReason": {
-    "borderline:处于边界区间，建议人工或增量复核": 61,
-    "drop:AI 工程相关性不足": 122,
-    "keep:符合 AI 工程落地实践": 369,
+    "keep:符合 AI 工程落地实践": 371,
+    "borderline:处于边界区间，建议人工或增量复核": 63,
+    "drop:AI 工程相关性不足": 123,
     "hard-event": 13,
     "drop:工程实操深度不足": 10,
     "hard-thin-body": 16,
@@ -104,6 +104,246 @@
     "hard-promo": 1
   },
   "entries": [
+    {
+      "id": "a79e796b670aba80d5c0",
+      "companyId": "dewu",
+      "publisherId": "dewu-tech",
+      "title": "交易 Multi-Agent：从“会回答”到“会分工、会规划、会进化”｜得物技术",
+      "canonicalUrl": "https://developer.cloud.tencent.com/article/2826519",
+      "publishedAt": "2026-12-31T02:12:54.000Z",
+      "effectiveDecision": "keep",
+      "result": {
+        "decision": "keep",
+        "gate": null,
+        "reason": "符合 AI 工程落地实践（高相关 + 有工程深度 + 低水文）",
+        "basis": "full-body",
+        "scores": {
+          "aiRelevance": 100,
+          "engineeringDepth": 70,
+          "fluffPenalty": 0
+        },
+        "metrics": {
+          "textLength": 7941,
+          "headingCount": 16,
+          "preCount": 0,
+          "codeChars": 0,
+          "tableCount": 0,
+          "imgCount": 13,
+          "bodyStatus": "ready"
+        },
+        "evidence": [
+          {
+            "zone": "ai",
+            "text": "AI 工程信号: Agent, Multi-Agent, RAG, Rerank, MCP"
+          },
+          {
+            "zone": "depth",
+            "text": "整体架构"
+          },
+          {
+            "zone": "depth",
+            "text": "SQL"
+          },
+          {
+            "zone": "metric",
+            "text": "召回率（Context Recall）为 96.8%"
+          }
+        ],
+        "version": "static-screen-1"
+      }
+    },
+    {
+      "id": "73ab34efbead291e437d",
+      "companyId": "bytedance",
+      "publisherId": "bytedance-official",
+      "title": "一个人能用AI做出产品，谁会为它买单？｜2026 JueJinXLab 年度大会观察",
+      "canonicalUrl": "https://www.toutiao.com/article/7725152166440206886",
+      "publishedAt": "2026-12-30T17:36:03.000Z",
+      "effectiveDecision": "borderline",
+      "result": {
+        "decision": "borderline",
+        "gate": null,
+        "reason": "处于边界区间，建议人工或增量复核",
+        "basis": "full-body",
+        "scores": {
+          "aiRelevance": 56,
+          "engineeringDepth": 48,
+          "fluffPenalty": 0
+        },
+        "metrics": {
+          "textLength": 4185,
+          "headingCount": 3,
+          "preCount": 0,
+          "codeChars": 0,
+          "tableCount": 0,
+          "imgCount": 18,
+          "bodyStatus": "ready"
+        },
+        "evidence": [
+          {
+            "zone": "ai",
+            "text": "AI 工程信号: Agent, 智能体, 工作流, Trae, Token"
+          },
+          {
+            "zone": "depth",
+            "text": "线上"
+          },
+          {
+            "zone": "depth",
+            "text": "代码"
+          }
+        ],
+        "version": "static-screen-1"
+      }
+    },
+    {
+      "id": "f6dbe36f93e088ddd128",
+      "companyId": "bytedance",
+      "publisherId": "bytedance-official",
+      "title": "AgentKit 全新升级：助力企业 Agent 走向规模应用",
+      "canonicalUrl": "https://www.toutiao.com/article/7725152101843649052",
+      "publishedAt": "2026-12-30T17:35:49.000Z",
+      "effectiveDecision": "borderline",
+      "result": {
+        "decision": "borderline",
+        "gate": null,
+        "reason": "处于边界区间，建议人工或增量复核",
+        "basis": "full-body",
+        "scores": {
+          "aiRelevance": 85,
+          "engineeringDepth": 56,
+          "fluffPenalty": 30
+        },
+        "metrics": {
+          "textLength": 6709,
+          "headingCount": 0,
+          "preCount": 0,
+          "codeChars": 0,
+          "tableCount": 0,
+          "imgCount": 10,
+          "bodyStatus": "ready"
+        },
+        "evidence": [
+          {
+            "zone": "ai",
+            "text": "AI 工程信号: Agent, AgentKit, 智能体, MCP, Prompt"
+          },
+          {
+            "zone": "depth",
+            "text": "通过队列把任务分发至企业自托管的沙箱"
+          },
+          {
+            "zone": "depth",
+            "text": "生产环境"
+          },
+          {
+            "zone": "depth",
+            "text": "挑战"
+          },
+          {
+            "zone": "depth",
+            "text": "API"
+          },
+          {
+            "zone": "metric",
+            "text": "P90 可以做到 100 毫秒"
+          }
+        ],
+        "version": "static-screen-1"
+      }
+    },
+    {
+      "id": "c6014690cc79e5ca4503",
+      "companyId": "emqx",
+      "publisherId": "emqx-official",
+      "title": "迈向后量子时代：EMQX Cloud 的后量子 TLS 与 MQTT 安全",
+      "canonicalUrl": "https://www.emqx.com/zh/blog/emqx-cloud-post-quantum-tls",
+      "publishedAt": "2026-12-30T16:00:00.000Z",
+      "effectiveDecision": "drop",
+      "result": {
+        "decision": "drop",
+        "gate": null,
+        "reason": "AI 工程相关性不足（ai=2 < 35）",
+        "basis": "full-body",
+        "scores": {
+          "aiRelevance": 2,
+          "engineeringDepth": 73,
+          "fluffPenalty": 0
+        },
+        "metrics": {
+          "textLength": 5094,
+          "headingCount": 12,
+          "preCount": 5,
+          "codeChars": 911,
+          "tableCount": 1,
+          "imgCount": 1,
+          "bodyStatus": "ready"
+        },
+        "evidence": [
+          {
+            "zone": "depth",
+            "text": "团队"
+          },
+          {
+            "zone": "depth",
+            "text": "挑战"
+          },
+          {
+            "zone": "depth",
+            "text": "配置"
+          }
+        ],
+        "version": "static-screen-1"
+      }
+    },
+    {
+      "id": "3fc8d89962763b144e28",
+      "companyId": "juicefs",
+      "publisherId": "juicefs-official",
+      "title": "JuiceFS 2026：当 AI Agent 成为新用户",
+      "canonicalUrl": "https://juicefs.com/zh-cn/blog/company/2026-juicefs-year-in-review",
+      "publishedAt": "2026-12-30T16:00:00.000Z",
+      "effectiveDecision": "keep",
+      "result": {
+        "decision": "keep",
+        "gate": null,
+        "reason": "符合 AI 工程落地实践（高相关 + 有工程深度 + 低水文）",
+        "basis": "full-body",
+        "scores": {
+          "aiRelevance": 91,
+          "engineeringDepth": 62,
+          "fluffPenalty": 0
+        },
+        "metrics": {
+          "textLength": 2518,
+          "headingCount": 3,
+          "preCount": 0,
+          "codeChars": 0,
+          "tableCount": 0,
+          "imgCount": 4,
+          "bodyStatus": "ready"
+        },
+        "evidence": [
+          {
+            "zone": "ai",
+            "text": "AI 工程信号: Agent, 大模型, LLM, 多模态, 具身智能"
+          },
+          {
+            "zone": "depth",
+            "text": "我们"
+          },
+          {
+            "zone": "depth",
+            "text": "SDK"
+          },
+          {
+            "zone": "metric",
+            "text": "耗时从 190 秒"
+          }
+        ],
+        "version": "static-screen-1"
+      }
+    },
     {
       "id": "74ee33563af3008002aa",
       "companyId": "bytedance",

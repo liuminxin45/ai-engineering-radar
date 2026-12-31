@@ -20,7 +20,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-30T07:55:05.969Z"
+        "classifiedAt": "2026-12-31T07:58:00.884Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -60,7 +60,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-30T07:55:05.969Z"
+        "classifiedAt": "2026-12-31T07:58:00.884Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -100,7 +100,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-30T07:55:05.969Z"
+        "classifiedAt": "2026-12-31T07:58:00.884Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -140,7 +140,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-30T07:55:05.969Z"
+        "classifiedAt": "2026-12-31T07:58:00.884Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -180,7 +180,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-30T07:55:05.969Z"
+        "classifiedAt": "2026-12-31T07:58:00.884Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -220,7 +220,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-30T07:55:05.969Z"
+        "classifiedAt": "2026-12-31T07:58:00.884Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -260,7 +260,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-30T07:55:05.969Z"
+        "classifiedAt": "2026-12-31T07:58:00.884Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -300,7 +300,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-30T07:55:05.969Z"
+        "classifiedAt": "2026-12-31T07:58:00.884Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -340,7 +340,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-30T07:55:05.969Z"
+        "classifiedAt": "2026-12-31T07:58:00.884Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -380,7 +380,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-30T07:55:05.969Z"
+        "classifiedAt": "2026-12-31T07:58:00.884Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -420,7 +420,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-30T07:55:05.969Z"
+        "classifiedAt": "2026-12-31T07:58:00.884Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -460,7 +460,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-30T07:55:05.969Z"
+        "classifiedAt": "2026-12-31T07:58:00.884Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -482,6 +482,46 @@
       "duplicateCandidates": []
     },
     {
+      "id": "73ab34efbead291e437d",
+      "publisherId": "bytedance-official",
+      "companyId": "bytedance",
+      "contentType": "blog",
+      "title": "一个人能用AI做出产品，谁会为它买单？｜2026 JueJinXLab 年度大会观察",
+      "canonicalUrl": "https://www.toutiao.com/article/7725152166440206886",
+      "author": "字节跳动技术团队",
+      "description": "12 月 26 日， 2026 JueJin X-Lab 年度大会在深圳圆满落幕。本届大会以「AI 带来的新生意」为主题，汇聚开发者、创业者、投资人及行业嘉宾，共同探讨 AI 浪潮下的新技术、新产品与新商业机会。",
+      "publishedAt": "2026-12-30T17:36:03.000Z",
+      "discoveredAt": "2026-12-31T07:57:56.232Z",
+      "updatedAt": "2026-12-31T07:57:56.232Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-31T07:58:00.884Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "bytedance-tech-toutiao",
+          "externalId": "MS4wLjABAAAAVKlHQZBJGZmdsWK7YD2J35tCaIoSsZnMTKNkAzw6qEE:7725152166440206886",
+          "url": "https://www.toutiao.com/article/7725152166440206886",
+          "listingHash": "b3e8e4fed31a427a97473554843127f14c79b06deb7125bcb644a00eeea3429c"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "unmarked",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "标题摘要未命中试运行标记规则；不代表全文已经审查。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
       "id": "73bb8a68f5ab826bc8bc",
       "publisherId": "bytedance-official",
       "companyId": "bytedance",
@@ -500,7 +540,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-30T07:55:05.969Z"
+        "classifiedAt": "2026-12-31T07:58:00.884Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -540,7 +580,15 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-30T07:55:05.969Z"
+        "classifiedAt": "2026-12-31T07:58:00.884Z"
+      },
+      "advertorial": {
+        "status": "unmarked",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "标题摘要未命中试运行标记规则；不代表全文已经审查。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
       },
       "publicationStatus": "published",
       "locations": [
@@ -551,15 +599,7 @@
           "listingHash": "051c9edf7a570fbff3dc062bbfddb577ec599c27750219310d02a45aa79d0c96"
         }
       ],
-      "duplicateCandidates": [],
-      "advertorial": {
-        "status": "unmarked",
-        "method": "rules",
-        "basis": "title-description",
-        "reason": "标题摘要未命中试运行标记规则；不代表全文已经审查。",
-        "evidence": [],
-        "version": "advertorial-trial-1"
-      }
+      "duplicateCandidates": []
     },
     {
       "id": "7c6ba5f124dcaa6d63da",
@@ -580,7 +620,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-30T07:55:05.969Z"
+        "classifiedAt": "2026-12-31T07:58:00.884Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -620,7 +660,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-30T07:55:05.969Z"
+        "classifiedAt": "2026-12-31T07:58:00.884Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -660,7 +700,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-30T07:55:05.969Z"
+        "classifiedAt": "2026-12-31T07:58:00.884Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -700,7 +740,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-30T07:55:05.969Z"
+        "classifiedAt": "2026-12-31T07:58:00.884Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -740,7 +780,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-30T07:55:05.969Z"
+        "classifiedAt": "2026-12-31T07:58:00.884Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -780,7 +820,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-30T07:55:05.969Z"
+        "classifiedAt": "2026-12-31T07:58:00.884Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -820,7 +860,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-30T07:55:05.969Z"
+        "classifiedAt": "2026-12-31T07:58:00.884Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -860,7 +900,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-30T07:55:05.969Z"
+        "classifiedAt": "2026-12-31T07:58:00.884Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -900,7 +940,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-30T07:55:05.969Z"
+        "classifiedAt": "2026-12-31T07:58:00.884Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -940,7 +980,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-30T07:55:05.969Z"
+        "classifiedAt": "2026-12-31T07:58:00.884Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -980,7 +1020,15 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-30T07:55:05.969Z"
+        "classifiedAt": "2026-12-31T07:58:00.884Z"
+      },
+      "advertorial": {
+        "status": "unmarked",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "标题摘要未命中试运行标记规则；不代表全文已经审查。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
       },
       "publicationStatus": "published",
       "locations": [
@@ -991,15 +1039,7 @@
           "listingHash": "65d10a883d2e87299df336b6c1170c27492efd6577fc937141fc47d5dbe8e331"
         }
       ],
-      "duplicateCandidates": [],
-      "advertorial": {
-        "status": "unmarked",
-        "method": "rules",
-        "basis": "title-description",
-        "reason": "标题摘要未命中试运行标记规则；不代表全文已经审查。",
-        "evidence": [],
-        "version": "advertorial-trial-1"
-      }
+      "duplicateCandidates": []
     },
     {
       "id": "bf9dbdd7388c7191e1a3",
@@ -1020,7 +1060,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-30T07:55:05.969Z"
+        "classifiedAt": "2026-12-31T07:58:00.884Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -1060,7 +1100,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-30T07:55:05.969Z"
+        "classifiedAt": "2026-12-31T07:58:00.884Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -1100,7 +1140,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-30T07:55:05.969Z"
+        "classifiedAt": "2026-12-31T07:58:00.884Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -1140,7 +1180,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-30T07:55:05.969Z"
+        "classifiedAt": "2026-12-31T07:58:00.884Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -1180,7 +1220,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-30T07:55:05.969Z"
+        "classifiedAt": "2026-12-31T07:58:00.884Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -1220,7 +1260,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-30T07:55:05.969Z"
+        "classifiedAt": "2026-12-31T07:58:00.884Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -1260,7 +1300,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-30T07:55:05.969Z"
+        "classifiedAt": "2026-12-31T07:58:00.884Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -1300,7 +1340,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-30T07:55:05.969Z"
+        "classifiedAt": "2026-12-31T07:58:00.884Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -1340,7 +1380,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-30T07:55:05.969Z"
+        "classifiedAt": "2026-12-31T07:58:00.884Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -1380,7 +1420,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-30T07:55:05.969Z"
+        "classifiedAt": "2026-12-31T07:58:00.884Z"
       },
       "advertorial": {
         "status": "unmarked",
@@ -1402,6 +1442,46 @@
       "duplicateCandidates": []
     },
     {
+      "id": "f6dbe36f93e088ddd128",
+      "publisherId": "bytedance-official",
+      "companyId": "bytedance",
+      "contentType": "blog",
+      "title": "AgentKit 全新升级：助力企业 Agent 走向规模应用",
+      "canonicalUrl": "https://www.toutiao.com/article/7725152101843649052",
+      "author": "字节跳动技术团队",
+      "description": "近期，在 2026 火山引擎 FORCE 原动力大会「AgentKit 企业级 Agent 实践论坛」上，火山引擎 AgentKit 产研负责人江楠以《Agent Scaling:从生产可用到规模应用的基础设施演进》为题，分享了火山引擎在企业级 Agent 基础设施领域的思考与实践。",
+      "publishedAt": "2026-12-30T17:35:49.000Z",
+      "discoveredAt": "2026-12-31T07:57:56.232Z",
+      "updatedAt": "2026-12-31T07:57:56.232Z",
+      "classification": {
+        "status": "accepted",
+        "topics": [],
+        "reason": "收录自已核验的国内官方技术账号；首批不进行文章内容筛选或自动主题分类。",
+        "evidence": [],
+        "method": "source",
+        "version": "source-index-1",
+        "classifiedAt": "2026-12-31T07:58:00.884Z"
+      },
+      "publicationStatus": "published",
+      "locations": [
+        {
+          "sourceId": "bytedance-tech-toutiao",
+          "externalId": "MS4wLjABAAAAVKlHQZBJGZmdsWK7YD2J35tCaIoSsZnMTKNkAzw6qEE:7725152101843649052",
+          "url": "https://www.toutiao.com/article/7725152101843649052",
+          "listingHash": "9a7871ec6e409f193ca1c77b13909468aaab7470ece53432c390fa9bfa4c08e0"
+        }
+      ],
+      "duplicateCandidates": [],
+      "advertorial": {
+        "status": "unmarked",
+        "method": "rules",
+        "basis": "title-description",
+        "reason": "标题摘要未命中试运行标记规则；不代表全文已经审查。",
+        "evidence": [],
+        "version": "advertorial-trial-1"
+      }
+    },
+    {
       "id": "fa85a37562576e1c6cea",
       "publisherId": "bytedance-official",
       "companyId": "bytedance",
@@ -1420,7 +1500,7 @@
         "evidence": [],
         "method": "source",
         "version": "source-index-1",
-        "classifiedAt": "2026-12-30T07:55:05.969Z"
+        "classifiedAt": "2026-12-31T07:58:00.884Z"
       },
       "advertorial": {
         "status": "unmarked",
