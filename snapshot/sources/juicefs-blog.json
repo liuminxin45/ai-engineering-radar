@@ -2,12 +2,12 @@
   "schemaVersion": 1,
   "state": {
     "sourceId": "juicefs-blog",
-    "lastCheckedAt": "2026-12-31T07:57:57.608Z",
-    "lastSuccessAt": "2026-12-31T07:57:57.608Z",
-    "nextRunAt": "2027-01-01T07:57:57.608Z",
+    "lastCheckedAt": "2027-01-01T08:18:02.195Z",
+    "lastSuccessAt": "2027-01-01T08:18:02.195Z",
+    "nextRunAt": "2027-01-02T08:18:02.195Z",
     "consecutiveFailures": 0,
     "status": "success",
-    "discovered": 18,
+    "discovered": 9,
     "httpStatus": 200
   }
 }
