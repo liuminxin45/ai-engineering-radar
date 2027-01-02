@@ -2,11 +2,11 @@
   "schemaVersion": 1,
   "state": {
     "sourceId": "dewu-tencent",
-    "lastCheckedAt": "2027-01-01T08:17:59.295Z",
-    "lastSuccessAt": "2027-01-01T08:17:59.295Z",
-    "nextRunAt": "2027-01-02T08:17:59.295Z",
+    "lastCheckedAt": "2027-01-02T07:45:42.220Z",
+    "lastSuccessAt": "2027-01-02T07:45:42.220Z",
+    "nextRunAt": "2027-01-03T07:45:42.220Z",
     "consecutiveFailures": 0,
-    "etag": "W/\"229f2-ZsHPU5Lqkq0MJ46VLSpKeI53X0U\"",
+    "etag": "W/\"229f7-Ib4yqlfNeG+JEMq8sIHQ5P6+V6I\"",
     "status": "success",
     "discovered": 20,
     "httpStatus": 200
